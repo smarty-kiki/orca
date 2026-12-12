@@ -92,7 +92,7 @@ export function useSmartWorkspaceFieldAvailability({
       return item.id === 'text'
     }
     if (item.id === 'github') {
-      return !repoBackedSourcesDisabled
+      return false
     }
     if (item.id === 'gitlab') {
       return gitlabSourceAvailable

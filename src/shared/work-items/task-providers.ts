@@ -1,11 +1,11 @@
-/** non-GitHub providers stay in the type for reading older profiles, but are no longer selectable. */
+/** All providers stay in the type for reading older profiles, but only GitLab remains a browsable task source. */
 export type TaskProvider = 'github' | 'gitlab' | 'linear' | 'jira'
 
-export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'gitlab']
+export const TASK_PROVIDERS: readonly TaskProvider[] = ['gitlab']
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 /** Every provider a persisted profile may still name, selectable or not. */
-const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([...TASK_PROVIDERS, 'linear', 'jira'])
+const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([...TASK_PROVIDERS, 'github', 'linear', 'jira'])
 
 export function isTaskProvider(value: unknown): value is TaskProvider {
   return TASK_PROVIDER_SET.has(value as TaskProvider)
@@ -22,7 +22,7 @@ export function normalizeTaskProviderSettings(value: {
   const visibleTaskProviders = normalizeVisibleTaskProviders(value.visibleTaskProviders)
   const defaultTaskSource = isTaskProvider(value.defaultTaskSource)
     ? value.defaultTaskSource
-    : resolveVisibleTaskProvider('github', visibleTaskProviders)
+    : resolveVisibleTaskProvider('gitlab', visibleTaskProviders)
 
   if (visibleTaskProviders.includes(defaultTaskSource)) {
     return { visibleTaskProviders, defaultTaskSource }
@@ -69,7 +69,7 @@ export function filterAvailableTaskProviders(
     isTaskProviderAvailable(provider, availability)
   )
 
-  return available.length > 0 ? available : ['github']
+  return available.length > 0 ? available : ['gitlab']
 }
 
 export function restoreAvailableDefaultTaskProvider(
@@ -98,7 +98,7 @@ function isTaskProviderAvailable(
   availability: TaskProviderAvailability
 ): boolean {
   if (provider === 'github') {
-    return true
+    return false
   }
   if (provider === 'gitlab') {
     return availability.gitlabInstalled
@@ -119,5 +119,5 @@ export function resolveVisibleTaskProvider(
   if (preferred && visibleProviders.includes(preferred)) {
     return preferred
   }
-  return visibleProviders[0] ?? 'github'
+  return visibleProviders[0] ?? 'gitlab'
 }

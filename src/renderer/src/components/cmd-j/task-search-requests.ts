@@ -44,7 +44,7 @@ export function createCmdJTaskSearchRequests(args: {
       (!filter.hostIds.length || filter.hostIds.includes(getRepoExecutionHostId(repo)))
   )
   for (const repo of getTaskEligibleRepos(eligibleRepos)) {
-    for (const provider of ['github', 'gitlab'] as const) {
+    for (const provider of ['gitlab'] as const) {
       if (!providers.includes(provider)) {
         continue
       }
@@ -71,33 +71,6 @@ export function createCmdJTaskSearchRequests(args: {
         run: async () => {
           if (signal.aborted) {
             return []
-          }
-          if (provider === 'github') {
-            // Why: a search held by a pending source save is obsolete, not empty; re-read once it settles.
-            const items = await state.githubSourceCollections.readCurrent(
-              [repo],
-              () =>
-                state.fetchWorkItems(
-                  repo.id,
-                  repo.path,
-                  RESULT_LIMIT,
-                  `is:issue is:open ${query}`,
-                  {
-                    sourceContext: source,
-                    requireComplete: true
-                  }
-                ),
-              signal
-            )
-            if (!items) {
-              throw new Error('GitHub search did not settle.')
-            }
-            // Open-only is applied to what Cmd-J shows, after pending edits (a reopen) are added.
-            return items
-              .filter((issue) => issue.type === 'issue')
-              .map((issue) =>
-                makeCmdJTaskSearchResult({ provider, issue }, source, repo.id, hostLabel)
-              )
           }
           const result = await gitLabApiFor({
             repoPath: repo.path,
