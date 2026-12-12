@@ -10,14 +10,10 @@ const FolderWorkspaceSourceControl = lazy(
   () => import('./folder-workspaces/FolderWorkspaceSourceControlPanel')
 )
 const SourceControl = lazy(() => import('./source-control/panel/SourceControl'))
-const ChecksPanel = lazy(() => import('./checks-panel/ChecksPanel'))
 const PortsPanel = lazy(() => import('./ports/PortsPanel'))
 const AiVaultSidebarPanel = lazy(() => import('./ai-vault/panel/AiVaultSidebarPanel'))
 const FolderWorkspaceWorktreesPanel = lazy(
   () => import('./folder-workspaces/FolderWorkspaceWorktreesPanel')
-)
-const FolderWorkspacePrChecksPanel = lazy(
-  () => import('./hosted-review/folder-checks/FolderWorkspacePrChecksPanel')
 )
 const BotActivityPanel = lazy(() => import('../bots/BotActivityPanel'))
 const BotConnectorsPanel = lazy(() => import('../bots/BotConnectorsPanel'))
@@ -56,7 +52,6 @@ export function RightSidebarPanelContent({
           ) : (
             <SourceControl />
           ))}
-        {effectiveTab === 'checks' && <ChecksPanel />}
         {/* SSH forwarding needs raw ports.detect data absent from the workspace-scoped status popover. */}
         {effectiveTab === 'ports' && (
           <PortsPanel isVisible={rightSidebarOpen && effectiveTab === 'ports'} />
@@ -68,11 +63,6 @@ export function RightSidebarPanelContent({
           />
         )}
         {effectiveTab === 'workspaces' && <FolderWorkspaceWorktreesPanel />}
-        {effectiveTab === 'pr-checks' && (
-          <FolderWorkspacePrChecksPanel
-            isVisible={rightSidebarOpen && effectiveTab === 'pr-checks'}
-          />
-        )}
         {effectiveTab === 'bot-activity' && <BotActivityPanel />}
         {effectiveTab === 'bot-connectors' && <BotConnectorsPanel />}
         {effectiveTab === 'bot-chats' && <BotChatsPanel />}
