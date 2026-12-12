@@ -12,7 +12,6 @@ export type FeatureWallSetupProgressInput = {
   ready?: boolean
   settings: GlobalSettings | null
   featureInteractions: FeatureInteractionState
-  hasConnectedTaskSource: boolean
   browserUseBlocked?: boolean
   browserUseSkillInstalled: boolean
   computerUseBlocked?: boolean
@@ -74,7 +73,6 @@ export function hasCompletedPreBrowserSetup(input: FeatureWallSetupProgressInput
     input.settings.notifications.agentTaskComplete === true &&
     hasFeatureInteraction(input.featureInteractions, 'terminal-pane-split') &&
     countAvailableNonMainWorktrees(selectWorktreesByRepo(input)) >= 1 &&
-    input.hasConnectedTaskSource &&
     setupGuideAgentCapabilitiesDone(input) &&
     input.hasSetupScript
   )
