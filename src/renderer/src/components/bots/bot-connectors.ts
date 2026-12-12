@@ -21,10 +21,8 @@ import {
   type Bot
 } from '../../../../shared/bot-types'
 import { DiscordIcon } from '../icons/DiscordIcon'
-import { GitHubIcon } from '../icons/GitHubIcon'
 import { GoogleIcon } from '../icons/GoogleIcon'
 import { LarkIcon } from '../icons/LarkIcon'
-import { LinearIcon } from '../icons/LinearIcon'
 import { SlackIcon } from '../icons/SlackIcon'
 import { TelegramIcon } from '../icons/TelegramIcon'
 import { useWebhooksConnector } from './webhooks/use-webhooks-connector'
@@ -62,8 +60,6 @@ export const BOT_CONNECTORS: readonly BotConnector[] = [
     add: 'link'
   },
   { id: 'google', label: 'Google', Icon: GoogleIcon, available: true, add: 'link' },
-  { id: 'linear', label: 'Linear', Icon: LinearIcon, available: true, add: 'link' },
-  { id: 'github', label: 'GitHub', Icon: GitHubIcon, available: true, add: 'link' },
   {
     id: 'webhooks',
     get label() {

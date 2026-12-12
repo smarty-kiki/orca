@@ -57,12 +57,10 @@ export type BotDirectApp = { category: BotAppCategory; composio?: readonly strin
 )
 
 export const DIRECT_APPS: readonly BotDirectApp[] = [
-  { route: 'connector', connector: 'github', category: 'coding', composio: ['github'] },
   { route: 'connector', connector: 'slack', category: 'chat', composio: ['slack'] },
   { route: 'connector', connector: 'discord', category: 'chat', composio: ['discord'] },
   { route: 'connector', connector: 'telegram', category: 'chat' },
   { route: 'connector', connector: 'lark', category: 'chat' },
-  { route: 'connector', connector: 'linear', category: 'docs', composio: ['linear'] },
   { route: 'connector', connector: 'google', category: 'mail', composio: ['gmail'] },
   ...BOT_MCP_APPS.map(
     ({ id, name, line, url, variable, signIn, category, composio }): BotDirectApp => ({
