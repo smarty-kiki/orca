@@ -62,7 +62,6 @@ const WORKBENCH_DEPTH_STEP: Record<WorkbenchStepId, FeatureWallTourDepthStep> = 
 
 const REVIEW_DEPTH_STEP: Record<ReviewStepId, FeatureWallTourDepthStep> = {
   notes: 'review_notes',
-  'pr-view': 'review_pr_view',
   ship: 'review_ship'
 }
 
