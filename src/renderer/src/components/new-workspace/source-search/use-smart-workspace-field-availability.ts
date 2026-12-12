@@ -45,7 +45,7 @@ export function useSmartWorkspaceFieldAvailability({
   linearStatusChecked,
   linearStatusPending,
   checkLinearConnection,
-  jiraSourceConnected
+  jiraSourceConnected: _jiraSourceConnected
 }: {
   props: NormalizedWorkItemSourceSearchProps
   state: FieldState
@@ -110,7 +110,7 @@ export function useSmartWorkspaceFieldAvailability({
       return linearAvailable
     }
     if (item.id === 'jira') {
-      return jiraSourceConnected
+      return false
     }
     if (item.id === 'branches') {
       return branchesEnabled && !repoBackedSourcesDisabled
