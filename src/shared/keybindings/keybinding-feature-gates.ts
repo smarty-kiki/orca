@@ -1,11 +1,20 @@
 import type { GlobalSettings } from '../settings/global-settings-types'
 import type { KeybindingActionId, KeybindingOverrides } from './types'
 import { isWorkspaceBoardAvailable } from '../settings/workspace-board-availability'
-
-const NO_UNAVAILABLE_ACTIONS: readonly KeybindingActionId[] = []
-const AGENT_DASHBOARD_OFF: readonly KeybindingActionId[] = ['dashboard.toggle']
-const WORKSPACE_BOARD_OFF: readonly KeybindingActionId[] = ['workspace.openBoard']
-const BOTH_OFF: readonly KeybindingActionId[] = ['dashboard.toggle', 'workspace.openBoard']
+import { RETIRED_KEYBINDING_ACTION_IDS } from './retired-actions'
+const AGENT_DASHBOARD_OFF: readonly KeybindingActionId[] = [
+  'dashboard.toggle',
+  ...RETIRED_KEYBINDING_ACTION_IDS
+]
+const WORKSPACE_BOARD_OFF: readonly KeybindingActionId[] = [
+  'workspace.openBoard',
+  ...RETIRED_KEYBINDING_ACTION_IDS
+]
+const BOTH_OFF: readonly KeybindingActionId[] = [
+  'dashboard.toggle',
+  'workspace.openBoard',
+  ...RETIRED_KEYBINDING_ACTION_IDS
+]
 
 /** Actions whose feature is switched off: their saved chords stay stored but must not claim keys. */
 export function getUnavailableKeybindingActionIds(
@@ -20,7 +29,7 @@ export function getUnavailableKeybindingActionIds(
   if (dashboardOff) {
     return boardOff ? BOTH_OFF : AGENT_DASHBOARD_OFF
   }
-  return boardOff ? WORKSPACE_BOARD_OFF : NO_UNAVAILABLE_ACTIONS
+  return boardOff ? WORKSPACE_BOARD_OFF : RETIRED_KEYBINDING_ACTION_IDS
 }
 
 /** The overrides that may claim keys: unavailable actions' saved chords unbound, the same map when none are saved. */

@@ -20,6 +20,7 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { disabledAgentTabActionIds, groupDefinitions, type ShortcutGroup } from './shortcut-groups'
 import { inactiveFloatingWorkspaceActionIds } from '../../../../../shared/settings/floating-workspace-cohort'
+import { RETIRED_KEYBINDING_ACTION_IDS } from '../../../../../shared/keybindings/retired-actions'
 
 export type ShortcutDefinitionCatalog = {
   groups: ShortcutGroup[]
@@ -57,7 +58,8 @@ export function buildShortcutDefinitionCatalog(
   )
   const inactiveActionIds: readonly KeybindingActionId[] = [
     ...inactiveFloatingWorkspaceActionIds(options.floatingWorkspaceShortcutsActive),
-    ...(options.workspaceBoardAvailable === false ? (['workspace.openBoard'] as const) : [])
+    ...(options.workspaceBoardAvailable === false ? (['workspace.openBoard'] as const) : []),
+    ...RETIRED_KEYBINDING_ACTION_IDS
   ]
   // Rows, conflicts and the live map agree: an inactive action is neither listed nor checked.
   const groups = groupDefinitions(options.disabledTuiAgents, pluginDefinitions, inactiveActionIds)
