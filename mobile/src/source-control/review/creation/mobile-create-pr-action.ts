@@ -104,19 +104,10 @@ function buildCreatePrActionState(
       onPress: noop
     }
   }
-  // Mirror the desktop provider gate; do not depend on hosts supplying hidden blocked reasons.
+  // Review creation is retired on every forge; the desktop gate returns false for every provider,
+  // so the action hides instead of showing a disabled "unavailable" button.
   if (!supportsHostedReviewCreation(eligibility.provider)) {
-    return {
-      visible: true,
-      label: t(
-        'sourceControl.createPrAction.providerUnavailable',
-        'Review creation unavailable for this provider'
-      ),
-      disabled: true,
-      loading: false,
-      pushFirst: false,
-      onPress: noop
-    }
+    return hiddenAction(noop, t)
   }
   const copy = hostedReviewCopy(eligibility.provider, t)
   const label = t('sourceControl.createPrAction.createReview', 'Create {{titleLabel}}', {
