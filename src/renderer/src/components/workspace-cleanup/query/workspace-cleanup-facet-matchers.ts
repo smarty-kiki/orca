@@ -115,18 +115,12 @@ export function matchesWorkspaceCleanupReview(
   facets: WorkspaceCleanupFacets,
   filter: WorkspaceCleanupReviewFilterState
 ): boolean {
-  if (!matchesWorkspaceCleanupPresence(filter.presence, facets.review.hasReview)) {
-    return false
-  }
-  if (filter.states.length > 0) {
-    if (facets.reviewState === null || !filter.states.includes(facets.reviewState)) {
-      return false
-    }
-  }
-  if (filter.providers.length === 0) {
-    return true
-  }
-  return facets.review.provider !== null && filter.providers.includes(facets.review.provider)
+  // No candidate carries review evidence now that review is retired: a saved review filter must
+  // not hide the whole list, so it passes everything. `hasReview` is always false here, which also
+  // makes a saved "has review" presence filter hide nothing.
+  void facets
+  void filter
+  return true
 }
 
 export function matchesWorkspaceCleanupTicket(
