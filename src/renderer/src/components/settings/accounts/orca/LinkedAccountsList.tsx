@@ -1,7 +1,7 @@
 // Settings › Orca Account › Linked accounts: the Slack, GitHub and Linear people linked to the account,
 // several per service. Presentational; LinkedAccountsSettings feeds it the host's state.
 import { useState, type ComponentType } from 'react'
-import { Loader2, Plus } from 'lucide-react'
+import { Github, Loader2, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -15,6 +15,7 @@ import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingsSubsectionHeader } from '@/components/settings/form-controls/SettingsFormControls'
 import { BOT_CONNECTORS } from '@/components/bots/bot-connectors'
+import { LinearIcon } from '@/components/icons/LinearIcon'
 import {
   CONNECTOR_LINK_SOURCES,
   type ConnectorLink,
@@ -34,12 +35,25 @@ const ROW_HOVER =
 const REVEAL =
   'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 has-[[data-state=open]]:opacity-100'
 
+/** GitHub and Linear no longer appear in BOT_CONNECTORS, but links made before their removal
+ *  still list under those names. */
+const RETIRED_CONNECTOR_LABELS: Partial<
+  Record<ConnectorLinkSource, { label: string; Icon: ComponentType<{ className?: string }> }>
+> = {
+  github: { label: 'GitHub', Icon: Github },
+  linear: { label: 'Linear', Icon: LinearIcon }
+}
+
 function connectorOf(source: ConnectorLinkSource): {
   label: string
   Icon: ComponentType<{ className?: string }> | undefined
 } {
   const connector = BOT_CONNECTORS.find((entry) => entry.id === source)
-  return { label: connector?.label ?? source, Icon: connector?.Icon }
+  if (connector) {
+    return { label: connector.label, Icon: connector.Icon }
+  }
+  const retired = RETIRED_CONNECTOR_LABELS[source]
+  return { label: retired?.label ?? source, Icon: retired?.Icon }
 }
 
 function canStartLink(trip: LinkedAccountsTrip): boolean {

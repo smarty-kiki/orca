@@ -35,7 +35,6 @@ import { SourceControlAiActionRecipeDefaults } from './SourceControlAiActionReci
 import { matchesSettingsSearch } from '../search/settings-search'
 import { getSettingOwnershipSummary } from '../page/setting-ownership'
 import { useTranslate } from '@/i18n/use-translate'
-import { HostedReviewCreationDefaults } from './HostedReviewCreationDefaults'
 
 type CommitMessageAiPaneProps = {
   settings: GlobalSettings
@@ -132,18 +131,6 @@ export function CommitMessageAiPane({
 
   const onCustomCommandChange = (value: string): void => {
     writeImmediateConfig({ customAgentCommand: value })
-  }
-
-  const onPrDefaultChange = (
-    key: keyof NonNullable<SourceControlAiSettings['prCreationDefaults']>,
-    value: boolean
-  ): void => {
-    writeImmediateConfig((current) => ({
-      prCreationDefaults: {
-        ...current.prCreationDefaults,
-        [key]: value
-      }
-    }))
   }
 
   const sections: React.ReactNode[] = []
@@ -261,39 +248,6 @@ export function CommitMessageAiPane({
           onChange={onCustomCommandChange}
         />
       </SearchableSetting>
-    )
-  }
-
-  if (
-    config.enabled &&
-    matchesSettingsSearch(searchQuery, {
-      title: t(
-        'auto.components.settings.CommitMessageAiPane.2dafc7646e',
-        'Hosted-review creation defaults'
-      ),
-      description: t(
-        'auto.components.settings.CommitMessageAiPane.e9d46a544d',
-        'Defaults used when the hosted-review composer opens.'
-      ),
-      keywords: [
-        t('auto.components.settings.CommitMessageAiPane.19e10a12bb', 'hosted review'),
-        t('auto.components.settings.CommitMessageAiPane.b388463881', 'pull request'),
-        t('auto.components.settings.CommitMessageAiPane.fdee745b87', 'merge request'),
-        t('auto.components.settings.CommitMessageAiPane.02bab6542c', 'pr'),
-        t('auto.components.settings.CommitMessageAiPane.ebed4d2a29', 'draft'),
-        t('auto.components.settings.CommitMessageAiPane.6c84ba6de3', 'template'),
-        t('auto.components.settings.CommitMessageAiPane.34d0348e34', 'generate'),
-        t('auto.components.settings.CommitMessageAiPane.2c5436c018', 'open')
-      ]
-    })
-  ) {
-    const prDefaults = config.prCreationDefaults ?? {}
-    sections.push(
-      <HostedReviewCreationDefaults
-        key="pr-creation-defaults"
-        prDefaults={prDefaults}
-        onPrDefaultChange={onPrDefaultChange}
-      />
     )
   }
 

@@ -46,7 +46,7 @@ export function useComposerNavigationActions(input: ComposerNavigationActionsInp
       if (!selected) {
         return
       }
-      openSettingsTarget({ pane: 'integrations', repoId: null })
+      openSettingsTarget({ pane: 'tasks', repoId: null })
       openSettingsPage()
       closeModal()
     })

@@ -10,7 +10,6 @@ import {
 } from '../../../../../shared/work-items/task-providers'
 import { JiraIcon } from '@/components/icons/JiraIcon'
 import { LinearIcon } from '@/components/icons/LinearIcon'
-import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { CodeHostSetupSteps } from './TaskSourceCodeHostSetup'
@@ -92,8 +91,6 @@ const PROVIDER_META: Record<
 export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.JSX.Element {
   const t = useTranslate()
   const visibleProviders = normalizeVisibleTaskProviders(settings.visibleTaskProviders)
-  const openSettingsPage = useAppStore((s) => s.openSettingsPage)
-  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
   const readinessByProvider = useTaskSourceProviderReadiness(visibleProviders)
   useIntegrationProviderStatusRefresh()
@@ -124,15 +121,6 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
     updateSettings({
       visibleTaskProviders: nextProviders,
       defaultTaskSource: resolveVisibleTaskProvider(settings.defaultTaskSource, nextProviders)
-    })
-  }
-
-  const openIntegrations = (sectionId?: string): void => {
-    openSettingsPage()
-    openSettingsTarget({
-      pane: 'integrations',
-      repoId: null,
-      ...(sectionId ? { sectionId } : {})
     })
   }
 
@@ -202,7 +190,6 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
                 visible={visible}
                 canHide={canHide}
                 onToggleVisible={() => toggleProvider(provider)}
-                onOpenIntegrations={() => openIntegrations()}
                 onRetryConnection={() =>
                   void refreshPreflightStatus({ force: true, wakeWslDistro: true })
                 }
@@ -213,19 +200,6 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
       </SearchableSetting>
 
       <p data-settings-row="" className="py-3 text-xs text-muted-foreground">
-        {t(
-          'auto.components.settings.TasksPane.integrationsHint',
-          'Credentials for all providers also live under'
-        )}{' '}
-        <Button
-          type="button"
-          variant="link"
-          size="sm"
-          className="h-auto p-0 text-xs align-baseline"
-          onClick={() => openIntegrations()}
-        >
-          {t('auto.components.settings.TasksPane.integrationsLink', 'Integrations')}
-        </Button>
         {t(
           'auto.components.settings.TasksPane.skillHint',
           '. After Linear is connected, usage examples stay under Settings → Linear.'

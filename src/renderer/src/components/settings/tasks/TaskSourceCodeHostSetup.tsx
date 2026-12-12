@@ -8,7 +8,6 @@ export function CodeHostSetupSteps(
   props: ConnectStepProps & {
     providerLabel: string
     unavailable?: boolean
-    onOpenIntegrations: () => void
     onRetryConnection: () => void
   }
 ): React.JSX.Element {
@@ -35,21 +34,11 @@ export function CodeHostSetupSteps(
         )}
         description={connectionDescription}
         action={
-          <Button
-            type="button"
-            size="sm"
-            variant={props.connected ? 'outline' : 'default'}
-            onClick={props.unavailable ? props.onRetryConnection : props.onOpenIntegrations}
-          >
-            {props.unavailable
-              ? t('auto.components.settings.TasksPane.retryConnection', 'Try again')
-              : props.connected
-                ? t('auto.components.settings.TasksPane.openIntegrations', 'Integrations')
-                : t(
-                    'auto.components.settings.TasksPane.connectInIntegrations',
-                    'Open Integrations'
-                  )}
-          </Button>
+          props.unavailable ? (
+            <Button type="button" size="sm" variant="outline" onClick={props.onRetryConnection}>
+              {t('auto.components.settings.TasksPane.retryConnection', 'Try again')}
+            </Button>
+          ) : null
         }
       />
       <TaskSourceShowInTasksStep

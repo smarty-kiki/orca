@@ -76,18 +76,17 @@ describe('activity bar arrangement', () => {
   it.each([
     [
       ['explorer', 'plugin:test/panel', 'vault'],
-      ['explorer', 'plugin:test/panel', 'vault', 'workspaces', 'pr-checks', 'source-control']
+      ['explorer', 'plugin:test/panel', 'vault', 'workspaces', 'source-control']
     ],
     [
       ['plugin:test/panel', 'explorer', 'vault'],
-      ['plugin:test/panel', 'explorer', 'vault', 'workspaces', 'pr-checks', 'source-control']
+      ['plugin:test/panel', 'explorer', 'vault', 'workspaces', 'source-control']
     ]
   ])('inserts folder tabs using the production default for saved %j', (saved, expected) => {
     const defaults = getDefaultRightSidebarActivityItems({
       t: translate,
       explorerShortcut: '',
       sourceControlShortcut: '',
-      checksShortcut: '',
       portsShortcut: ''
     })
     const plugin = {
@@ -107,12 +106,11 @@ describe('activity bar arrangement', () => {
     })
     expect(arrangeActivityItems(folderItems, saved).map((item) => item.id)).toEqual(expected)
   })
-  it('places newly available PR Checks after its saved built-in predecessor', () => {
+  it('keeps a saved order over the remaining tabs now that Checks tabs are gone', () => {
     const defaults = getDefaultRightSidebarActivityItems({
       t: translate,
       explorerShortcut: '',
       sourceControlShortcut: '',
-      checksShortcut: '',
       portsShortcut: ''
     })
     const plugin = {
@@ -123,9 +121,7 @@ describe('activity bar arrangement', () => {
       shortcut: ''
     }
     const available = [
-      ...defaults.filter((item) =>
-        ['explorer', 'vault', 'pr-checks', 'source-control', 'checks'].includes(item.id)
-      ),
+      ...defaults.filter((item) => ['explorer', 'vault', 'source-control'].includes(item.id)),
       plugin
     ]
     expect(
@@ -136,14 +132,13 @@ describe('activity bar arrangement', () => {
         'source-control',
         'checks'
       ]).map((item) => item.id)
-    ).toEqual(['explorer', 'plugin:test/panel', 'vault', 'pr-checks', 'source-control', 'checks'])
+    ).toEqual(['explorer', 'plugin:test/panel', 'vault', 'source-control'])
   })
   it('keeps bot-page tabs in their page order and lets a saved order move them', () => {
     const defaults = getDefaultRightSidebarActivityItems({
       t: translate,
       explorerShortcut: '',
       sourceControlShortcut: '',
-      checksShortcut: '',
       portsShortcut: '',
       isBot: true,
       needsYou: 0,
