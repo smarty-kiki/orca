@@ -4,7 +4,6 @@ import { activateTabNumberShortcut } from '@/lib/keyboard/tab-number-shortcuts'
 import { emitCmdJRowIndexJump } from '@/lib/workspace/search/palette/cmd-j-row-index-jump'
 import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree-list/listing/visible-worktrees'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
@@ -69,16 +68,6 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       })
     )
   }
-
-  unsubs.push(
-    window.api.ui.onOpenTasks(() => {
-      const store = useAppStore.getState()
-      if (store.activeView === 'settings' || !store.repos.some((repo) => isGitRepoKind(repo))) {
-        return
-      }
-      runBuiltInOrReplacement('view.tasks', () => store.openTaskPage())
-    })
-  )
 
   unsubs.push(
     window.api.ui.onJumpToWorktreeIndex((index) => {
