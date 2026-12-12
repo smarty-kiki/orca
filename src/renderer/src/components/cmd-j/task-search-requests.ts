@@ -1,20 +1,9 @@
 import { useAppStore } from '@/store'
-import {
-  linearSearchIssuesForTarget,
-  linearStatusForTarget
-} from '@/runtime/linear/runtime-linear-client'
-import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { gitLabApiFor } from '@/runtime/repository-gitlab/gitlab-owner-api'
 import {
   getRepoExecutionHostId,
-  parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
-import type { RuntimeClientTarget } from '../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-import {
-  normalizeTaskSourceContext,
-  type TaskSourceContext
-} from '../../../../shared/work-items/task-source-context'
 import {
   normalizeVisibleTaskProviders,
   type TaskProvider
@@ -147,98 +136,6 @@ export function createCmdJTaskSearchRequests(args: {
       })
     }
   }
-  const hostIds = filter.hostIds.length
-    ? filter.hostIds
-    : filter.repoIds.length
-      ? [...new Set(eligibleRepos.map(getRepoExecutionHostId))]
-      : [args.accountBackedTaskSourceHostId]
-  const accountRequestIds = new Set<string>()
-  for (const requestedHostId of hostIds) {
-    const parsed = parseExecutionHostId(requestedHostId)
-    if (!parsed) {
-      continue
-    }
-    const initialRepo =
-      eligibleRepos.find((repo) => getRepoExecutionHostId(repo) === requestedHostId) ?? null
-    if (filter.repoIds.length && !initialRepo) {
-      continue
-    }
-    for (const provider of ['linear'] as const) {
-      if (!providers.includes(provider) || parsed.kind === 'ssh') {
-        continue
-      }
-      const hostId = parsed.id
-      const requestId = `${provider}:${hostId}`
-      const target = ipcOrRuntimeTargetForHostId(hostId)
-      if (!target || accountRequestIds.has(requestId)) {
-        continue
-      }
-      const hostLabel = hostLabels.get(hostId) ?? hostId
-      const source = normalizeTaskSourceContext({
-        provider,
-        projectId:
-          (initialRepo ? getTaskPageRepoSourceContext(initialRepo, 'github')?.projectId : null) ??
-          initialRepo?.id ??
-          'account-backed-task-source',
-        hostId,
-        repoId: initialRepo?.id ?? null
-      })
-      if (!source) {
-        continue
-      }
-      accountRequestIds.add(requestId)
-      requests.push({
-        id: requestId,
-        provider,
-        hostId,
-        hostLabel,
-        run: async () => {
-          if (signal.aborted) {
-            return []
-          }
-          return searchLinear(source, target, query, signal, initialRepo?.id ?? null, hostLabel)
-        }
-      })
-    }
-  }
   return requests
 }
 
-async function searchLinear(
-  source: TaskSourceContext,
-  target: RuntimeClientTarget,
-  query: string,
-  signal: AbortSignal,
-  initialRepoId: string | null,
-  hostLabel: string
-): Promise<CmdJTaskSearchResult[]> {
-  const status = await linearStatusForTarget(target)
-  if (signal.aborted || !status.connected) {
-    return []
-  }
-  const workspaceId = status.selectedWorkspaceId ?? status.activeWorkspaceId ?? undefined
-  const issues = await linearSearchIssuesForTarget(target, query, RESULT_LIMIT, workspaceId)
-  return issues.flatMap((issue) => {
-    const itemSource = normalizeTaskSourceContext({
-      ...source,
-      providerIdentity: {
-        provider: 'linear',
-        workspaceId: issue.workspaceId ?? (workspaceId === 'all' ? null : workspaceId) ?? null,
-        workspaceName: issue.workspaceName ?? null,
-        teamId: issue.team.id,
-        teamKey: issue.team.key
-      },
-      accountLabel: issue.workspaceName ?? null
-    })
-    return itemSource
-      ? [
-          makeCmdJTaskSearchResult(
-            { provider: 'linear', issue },
-            itemSource,
-            initialRepoId,
-            hostLabel
-          )
-        ]
-      : []
-  })
-}

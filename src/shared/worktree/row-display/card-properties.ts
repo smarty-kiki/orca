@@ -4,9 +4,9 @@ import type { WorktreeCardMode, WorktreeCardProperty } from '../../ui-chrome/ui-
 
 const FIXED_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = ['status', 'unread']
 
-export const TASK_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = ['issue', 'linear-issue']
+export const TASK_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = ['issue']
 
-/** `jira-issue` stays a known property for older profiles, but no longer defaults on (or renders). */
+/** `linear-issue` / `jira-issue` stay known for older profiles, but no longer default on (or render). */
 export const DEFAULT_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = [
   ...FIXED_WORKTREE_CARD_PROPERTIES,
   ...TASK_WORKTREE_CARD_PROPERTIES,

@@ -14,13 +14,11 @@ import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store/index'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { CodeHostSetupSteps } from './TaskSourceCodeHostSetup'
-import { TaskSourceLinearSetup } from './TaskSourceLinearSetup'
 import { TaskSourceProviderCard } from './TaskSourceProviderCard'
 import {
   getStalledVisibleTaskProviders,
   resolveStickyAutoExpandedTaskProvider
 } from './task-source-setup-state'
-import { LINEAR_INTEGRATION_SECTION_ID } from '../../integrations/task-trackers/task-provider-integration-section-ids'
 import { getTasksPaneSearchKeywords } from './tasks-search'
 import { useIntegrationProviderStatusRefresh } from '../../../runtime/hosts/observations/use-integration-provider-status-refresh'
 import { useTaskSourceProviderReadiness } from './use-task-source-provider-readiness'
@@ -196,30 +194,19 @@ export function TasksPane({ settings, updateSettings }: TasksPaneProps): React.J
               defaultExpanded={autoExpandedProvider === provider}
               onToggleVisible={() => toggleProvider(provider)}
             >
-              {provider === 'linear' ? (
-                <TaskSourceLinearSetup
-                  connected={readiness.connected}
-                  checking={readiness.checking}
-                  visible={visible}
-                  canHide={canHide}
-                  onToggleVisible={() => toggleProvider('linear')}
-                  onOpenIntegrations={() => openIntegrations(LINEAR_INTEGRATION_SECTION_ID)}
-                />
-              ) : (
-                <CodeHostSetupSteps
-                  providerLabel={meta.label}
-                  connected={readiness.connected}
-                  checking={readiness.checking}
-                  unavailable={readiness.unavailable}
-                  visible={visible}
-                  canHide={canHide}
-                  onToggleVisible={() => toggleProvider(provider)}
-                  onOpenIntegrations={() => openIntegrations()}
-                  onRetryConnection={() =>
-                    void refreshPreflightStatus({ force: true, wakeWslDistro: true })
-                  }
-                />
-              )}
+              <CodeHostSetupSteps
+                providerLabel={meta.label}
+                connected={readiness.connected}
+                checking={readiness.checking}
+                unavailable={readiness.unavailable}
+                visible={visible}
+                canHide={canHide}
+                onToggleVisible={() => toggleProvider(provider)}
+                onOpenIntegrations={() => openIntegrations()}
+                onRetryConnection={() =>
+                  void refreshPreflightStatus({ force: true, wakeWslDistro: true })
+                }
+              />
             </TaskSourceProviderCard>
           )
         })}

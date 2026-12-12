@@ -1,5 +1,4 @@
-import { useEffect, useMemo } from 'react'
-import { filterAvailableTaskProviders } from '../../../../../shared/work-items/task-providers'
+import { useEffect } from 'react'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { getMrStateFilters, getSmartWorkspaceNameModes } from './smart-workspace-localized-options'
 import {
@@ -41,7 +40,7 @@ export function useSmartWorkspaceFieldAvailability({
   preflightStatusContextKey,
   expectedPreflightContextKey,
   refreshPreflightStatus,
-  linearStatus,
+  linearStatus: _linearStatus,
   linearStatusChecked,
   linearStatusPending,
   checkLinearConnection,
@@ -87,15 +86,7 @@ export function useSmartWorkspaceFieldAvailability({
       sourceHostId: target.gitlabSourceContext?.hostId
     })
   )
-  const availableTaskProviders = useMemo(
-    () =>
-      filterAvailableTaskProviders(['github', 'gitlab', 'linear'], {
-        gitlabInstalled: gitlabSourceAvailable,
-        linearConnected: linearStatus.connected === true
-      }),
-    [gitlabSourceAvailable, linearStatus.connected]
-  )
-  const linearAvailable = availableTaskProviders.includes('linear')
+  const linearAvailable = false
   const availableModes = getSmartWorkspaceNameModes(t).filter((item) => {
     if (textOnly) {
       return item.id === 'text'

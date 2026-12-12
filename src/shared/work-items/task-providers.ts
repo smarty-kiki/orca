@@ -1,11 +1,11 @@
-/** Jira stays in the type for reading older persisted profiles and attachments, but is no longer selectable. */
+/** non-GitHub providers stay in the type for reading older profiles, but are no longer selectable. */
 export type TaskProvider = 'github' | 'gitlab' | 'linear' | 'jira'
 
-export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'gitlab', 'linear']
+export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'gitlab']
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 /** Every provider a persisted profile may still name, selectable or not. */
-const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([...TASK_PROVIDERS, 'jira'])
+const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([...TASK_PROVIDERS, 'linear', 'jira'])
 
 export function isTaskProvider(value: unknown): value is TaskProvider {
   return TASK_PROVIDER_SET.has(value as TaskProvider)
@@ -104,6 +104,9 @@ function isTaskProviderAvailable(
     return availability.gitlabInstalled
   }
   if (provider === 'jira') {
+    return false
+  }
+  if (provider === 'linear') {
     return false
   }
   return availability.linearConnected
