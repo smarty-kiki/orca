@@ -12,7 +12,6 @@ import { sendAppMenuPasteRequest } from '../window/editing/app-menu-paste-reques
 import { createAppWindowMenu } from './app-menu-window'
 
 export type AppearanceMenuState = {
-  showTasksButton: boolean
   showAutomationsButton: boolean
   showMobileButton: boolean
   showTitlebarAppName: boolean
@@ -212,12 +211,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
         click: () => onToggleAppearance('statusBarVisible')
       },
       { type: 'separator' },
-      {
-        label: translateMain('menu.showTasksButton', 'Show Tasks Button'),
-        type: 'checkbox',
-        checked: appearance.showTasksButton,
-        click: () => onToggleAppearance('showTasksButton')
-      },
       {
         label: translateMain('menu.showAutomationsButton', 'Show Automations Button'),
         type: 'checkbox',
