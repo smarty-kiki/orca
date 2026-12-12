@@ -10,7 +10,6 @@ import {
 } from '@/components/settings/runtime-environments/catalog/runtime-environments-search'
 import { getTerminalPaneSearchEntries } from '@/components/settings/terminal/terminal-search'
 import { isMacUserAgent, isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
-import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useSettingsNavigationWindowsHost } from './use-settings-navigation-windows-host'
@@ -77,7 +76,6 @@ export function buildSettingsNavigationMetadata(
     workspaceBoardAvailable = true,
     isDev = import.meta.env.DEV,
     showAgentDashboardExperiment = false,
-    isLinearConnected = false,
     accountSelfDeleteAvailable = false,
     mcpServersAvailable = false,
     defaultWorktreeHostAvailable = false,
@@ -124,7 +122,6 @@ export function buildSettingsNavigationMetadata(
     optInOnlyExperiments: {
       agentDashboard: showAgentDashboardExperiment
     },
-    isLinearConnected,
     accountSelfDeleteAvailable,
     mcpServersAvailable,
     defaultWorktreeHostAvailable,
@@ -185,7 +182,6 @@ export function useSettingsNavigationMetadata(
   const isMac = isMacUserAgent()
   const isWindows = isWindowsUserAgent()
   const isWebClient = isWebClientLocation()
-  const isLinearConnected = useLinearProviderConnected()
   const accountSelfDeleteAvailable = useAppStore(
     (state) => !isWebClient && isOrcaAccountSelfDeleteAvailable(state.orcaProfileAuthStatus)
   )
@@ -233,7 +229,6 @@ export function useSettingsNavigationMetadata(
               workspaceBoardAvailable,
               isDev: import.meta.env.DEV,
               showAgentDashboardExperiment: optInOnlyExperiments.agentDashboard,
-              isLinearConnected,
               accountSelfDeleteAvailable,
               mcpServersAvailable,
               defaultWorktreeHostAvailable,
@@ -267,7 +262,6 @@ export function useSettingsNavigationMetadata(
       floatingWorkspaceShortcutsActive,
       workspaceBoardAvailable,
       optInOnlyExperiments.agentDashboard,
-      isLinearConnected,
       accountSelfDeleteAvailable,
       mcpServersAvailable,
       defaultWorktreeHostAvailable,
