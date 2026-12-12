@@ -9,7 +9,6 @@ import { WORKTREE_NATIVE_CONTEXT_MENU_ATTR } from '../../workspace-actions/conte
 import { useWorkspaceReferenceLinkActions } from '../review/use-workspace-reference-link-actions'
 import { WorktreeCardLinkedItemsSection } from '../review/WorktreeCardLinkedItemsSection'
 import { WorktreeCardLinkedReviewActions } from '../review/WorktreeCardReviewActions'
-import { WorktreeCardReviewDetailSection } from '../review/WorktreeCardReviewDetailSection'
 import { WorktreeCardTaskDetailSection } from '../review/WorktreeCardTaskDetailSection'
 import { getWorktreeCardTaskActions } from '../review/worktree-card-task-actions'
 import { DetailHeader, MetadataActionIcon } from '../metadata/WorktreeCardMetadataControls'
@@ -82,8 +81,7 @@ export function WorktreeCardHoverContent({
   linkedItemsFilter
 }: WorktreeCardHoverContentProps): React.JSX.Element {
   const t = useTranslate()
-  const { reviewMenuOpen, handleIssueMenuOpenChange, handleReviewMenuOpenChange, closeHover } =
-    detailsHoverControl
+  const { handleIssueMenuOpenChange, handleReviewMenuOpenChange, closeHover } = detailsHoverControl
   const { linkActionPopoverProps, onOpenLink, onAuxClickCapture } =
     useWorkspaceReferenceLinkActions(workspace?.id, detailsHoverControl)
 
@@ -137,28 +135,15 @@ export function WorktreeCardHoverContent({
           ) : null}
 
           {!showAttachmentCollection ? (
-            <>
-              <WorktreeCardReviewDetailSection
-                review={review}
-                onManageLinks={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
-                reviewMenuOpen={reviewMenuOpen}
-                onReviewMenuOpenChange={handleReviewMenuOpenChange}
-                onOpenReviewInOrca={onOpenReviewInOrca}
-                onOpenLink={onOpenLink}
-                onUnlinkReview={onUnlinkReview}
-                closeHover={closeHover}
-              />
-
-              <WorktreeCardTaskDetailSection
-                issue={issue}
-                linearIssue={linearIssue}
-                jiraIssue={jiraIssue}
-                actions={taskActions}
-                onMenuOpenChange={handleIssueMenuOpenChange}
-                onOpenLink={onOpenLink}
-                onManageLinks={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
-              />
-            </>
+            <WorktreeCardTaskDetailSection
+              issue={issue}
+              linearIssue={linearIssue}
+              jiraIssue={jiraIssue}
+              actions={taskActions}
+              onMenuOpenChange={handleIssueMenuOpenChange}
+              onOpenLink={onOpenLink}
+              onManageLinks={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
+            />
           ) : null}
           <WorktreeCardLinkedItemsSection
             workspace={workspace}
