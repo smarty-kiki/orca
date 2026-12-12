@@ -26,8 +26,8 @@ export function selectAppRailWidth(state: AppRailSettingsState): number {
 }
 
 /** Pages that live on the rail below Workspaces, in this order. With the rail on, each fills the page and hides the list. */
+// Tasks is retired with every task source; the rail lists the remaining pages.
 export const APP_RAIL_DESTINATION_IDS = [
-  'tasks',
   'automations',
   'artifacts',
   'skills',

@@ -12,7 +12,6 @@ import { createAppCommandHandlers, type AppShortcutState } from './app-command-h
 // view is still the page is lost to the collapsed list.
 
 const OPEN_PAGE: Record<(typeof APP_RAIL_DESTINATION_IDS)[number], (s: AppState) => void> = {
-  tasks: (s) => s.openTaskPage(),
   automations: (s) => s.openAutomationsPage(),
   artifacts: (s) => s.openArtifactsPage(),
   skills: (s) => s.openSkillsPage(),

@@ -5,7 +5,6 @@ import {
   CalendarClock,
   Files,
   Layers,
-  List,
   PanelLeftDashed,
   Smartphone
 } from 'lucide-react'
@@ -233,8 +232,6 @@ export function AppRail({
   // The list rows' labels and icons, so the rail reads the same.
   const destinationLabel = (id: AppRailDestinationId): string => {
     switch (id) {
-      case 'tasks':
-        return t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')
       case 'automations':
         return t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')
       case 'artifacts':
@@ -255,8 +252,6 @@ export function AppRail({
   ): React.ReactNode => {
     const props = { size, strokeWidth, className, 'aria-hidden': true }
     switch (id) {
-      case 'tasks':
-        return <List {...props} />
       case 'automations':
         return <CalendarClock {...props} />
       case 'artifacts':

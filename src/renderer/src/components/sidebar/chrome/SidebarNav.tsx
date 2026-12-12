@@ -51,13 +51,6 @@ export function shouldShowAgentDashboardButton(
 const AgentDashboardSidebarEntry = lazyWithRetry(
   () => import('../../dashboard/sidebar/AgentDashboardSidebarEntry')
 )
-const LazySidebarTaskNavButton = lazyWithRetry(
-  () =>
-    import('./SidebarTaskNavButton').then((module) => ({
-      default: module.SidebarTaskNavButton
-    })),
-  { reloadKey: 'sidebar-task-nav-button' }
-)
 
 const SidebarNav = React.memo(function SidebarNav() {
   const t = useTranslate()
@@ -137,11 +130,6 @@ const SidebarNav = React.memo(function SidebarNav() {
         </span>
       </button>
       <SetupGuideSidebarEntry />
-      {appRailVisible ? null : (
-        <React.Suspense fallback={null}>
-          <LazySidebarTaskNavButton />
-        </React.Suspense>
-      )}
       {showArtifactsButton && !appRailVisible ? (
         <ContextMenu>
           <ContextMenuTrigger asChild>

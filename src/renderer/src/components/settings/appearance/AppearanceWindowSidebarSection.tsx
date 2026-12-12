@@ -247,29 +247,12 @@ export function AppearanceWindowSidebarSection({
               ) : null}
 
               <SearchableSetting
-                title={t('auto.components.settings.AppearancePane.e0f9902e18', 'Show tasks button')}
-                description={sidebarEntries[0]?.description}
-                keywords={sidebarEntries[0]?.keywords ?? ['tasks', 'sidebar', 'button']}
-              >
-                <SettingsSwitchRow
-                  label={t(
-                    'auto.components.settings.AppearancePane.e0f9902e18',
-                    'Show tasks button'
-                  )}
-                  checked={settings.showTasksButton !== false}
-                  onChange={() =>
-                    updateSettings({ showTasksButton: !(settings.showTasksButton !== false) })
-                  }
-                />
-              </SearchableSetting>
-
-              <SearchableSetting
                 title={t(
                   'auto.components.settings.AppearancePane.7be0027489',
                   'Show automations button'
                 )}
-                description={sidebarEntries[1]?.description}
-                keywords={sidebarEntries[1]?.keywords ?? ['automations', 'automation', 'schedule']}
+                description={sidebarEntries[0]?.description}
+                keywords={sidebarEntries[0]?.keywords ?? ['automations', 'automation', 'schedule']}
               >
                 <SettingsSwitchRow
                   label={t(
@@ -290,8 +273,8 @@ export function AppearanceWindowSidebarSection({
                   'auto.components.settings.AppearancePane.d2b4ddbea0',
                   'Show Orca Mobile button'
                 )}
-                description={sidebarEntries[2]?.description}
-                keywords={sidebarEntries[2]?.keywords ?? ['mobile', 'phone', 'sidebar']}
+                description={sidebarEntries[1]?.description}
+                keywords={sidebarEntries[1]?.keywords ?? ['mobile', 'phone', 'sidebar']}
               >
                 <SettingsSwitchRow
                   label={t(
