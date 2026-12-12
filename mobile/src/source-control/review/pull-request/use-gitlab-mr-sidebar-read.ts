@@ -2,16 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'reac
 import type { QueryClient, UseQueryResult } from '@tanstack/react-query'
 import type { PRInfo } from '../../../../../src/shared/github/pull-requests/pull-request-types'
 import type { GitLabProjectRef } from '../../../../../src/shared/gitlab/gitlab-types'
-import { readHostQueryLive, useHostQuery } from '../../../query/host-query'
+import { useHostQuery } from '../../../query/host-query'
 import { isHostNotConnectedError } from '../../../query/host-query-errors'
 import { hostQueryKey, type HostQueryTarget } from '../../../query/host-query-key'
 import { useLastShownData } from '../../../query/use-last-shown-data'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
-import { isSupportedPrPanelProvider } from './mobile-gitlab-mr-adapter'
 import {
   gitlabMrChecksQuery,
   gitlabMrDetailsQuery,
-  hostedReviewProviderQuery,
   NO_GITLAB_MR,
   type GitLabMrDetailsInput
 } from './mobile-gitlab-mr-queries'
@@ -22,47 +20,25 @@ export function isSidebarQueryReadFailed(query: UseQueryResult<unknown>): boolea
   return query.isError && !isHostNotConnectedError(query.error)
 }
 
-const NO_PROVIDER_INPUT = {}
-
+/**
+ * Pull request review is retired: no screen draws a PR, so mounting a Source Control screen must
+ * not run a forge probe on the host. The hook keeps its shape and reports no supported provider.
+ */
 export function useHostedReviewProviderRead(args: {
   queryClient: QueryClient
   host: { hostId: string; client: RpcClient | null }
   target: HostQueryTarget
   worktreeId: string
 }) {
-  const { queryClient, host, target, worktreeId } = args
-  const providerQuery = useHostQuery(hostedReviewProviderQuery, host, target, NO_PROVIDER_INPUT, {
-    enabled: worktreeId !== ''
-  })
-  const provider = providerQuery.data ?? null
-  const supportedProvider: PrSidebarProvider | null = isSupportedPrPanelProvider(provider)
-    ? provider
-    : null
-  const refreshRepoProbe = useCallback(async (): Promise<boolean> => {
-    if (!host.client || worktreeId === '') {
-      return false
-    }
-    try {
-      const next = await readHostQueryLive(
-        queryClient,
-        hostedReviewProviderQuery,
-        { hostId: host.hostId, client: host.client },
-        target,
-        NO_PROVIDER_INPUT,
-        { replace: false }
-      )
-      return isSupportedPrPanelProvider(next)
-    } catch {
-      return false
-    }
-  }, [host.client, host.hostId, queryClient, target, worktreeId])
+  void args
+  const refreshRepoProbe = useCallback(async (): Promise<boolean> => false, [])
   return {
-    provider,
-    supportedProvider,
-    isGithubRepo: supportedProvider === 'github',
-    isGitLabRepo: supportedProvider === 'gitlab',
-    isSupportedRepo: supportedProvider !== null,
-    probeLoaded: providerQuery.data !== undefined || isSidebarQueryReadFailed(providerQuery),
+    provider: null,
+    supportedProvider: null,
+    isGithubRepo: false,
+    isGitLabRepo: false,
+    isSupportedRepo: false,
+    probeLoaded: true,
     refreshRepoProbe
   }
 }

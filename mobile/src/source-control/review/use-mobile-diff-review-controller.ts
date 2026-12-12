@@ -116,7 +116,6 @@ export function useMobileDiffReviewController(input: ControllerInput) {
     client,
     connState,
     worktreeId,
-    filter,
     screenState,
     prSidebar,
     setActionError

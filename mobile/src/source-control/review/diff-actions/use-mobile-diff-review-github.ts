@@ -13,10 +13,7 @@ import {
   gitHubViewedFile,
   type MobileDiffReviewGitHub
 } from './mobile-diff-review-github'
-import type {
-  MobileDiffReviewQueueFilter,
-  MobileDiffReviewQueueItem
-} from '../diff-state/mobile-diff-review-queue'
+import type { MobileDiffReviewQueueItem } from '../diff-state/mobile-diff-review-queue'
 import type { ReviewScreenState } from '../diff-state/mobile-diff-review-screen-model'
 import {
   isPrSidebarDetailsPlaceholder,
@@ -29,7 +26,6 @@ type Input = {
   client: RpcClient | null
   connState: ConnectionState
   worktreeId: string
-  filter: MobileDiffReviewQueueFilter
   screenState: ReviewScreenState
   prSidebar: MobilePrSidebarController
   setActionError: (message: string | null) => void
@@ -37,8 +33,7 @@ type Input = {
 
 /** The branch's GitHub pull request as the diff screen uses it: viewed state, threads and line comments. */
 export function useMobileDiffReviewGitHub(input: Input) {
-  const { hostId, client, connState, worktreeId, filter, screenState, prSidebar, setActionError } =
-    input
+  const { hostId, client, connState, worktreeId, screenState, prSidebar, setActionError } = input
   const {
     prSidebarState,
     prSidebarIsGithubRepo,
@@ -47,7 +42,9 @@ export function useMobileDiffReviewGitHub(input: Input) {
     ensurePrSidebarDetails,
     patchPrFileViewed
   } = prSidebar
-  const wantsPullRequest = filter === 'branch' && prSidebarIsGithubRepo
+  // Pull request review is retired: the diff screen no longer reads a PR's threads or viewed state.
+  const wantsPullRequest = false
+  void prSidebarIsGithubRepo
 
   // Committed files are the PR's files, so load its details (threads, viewed state) with the screen.
   const sidebarKind = prSidebarState.kind
