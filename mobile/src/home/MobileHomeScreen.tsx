@@ -14,7 +14,6 @@ import { useSoftKeyboard } from '../platform/keyboard/keyboard-occlusion'
 import { useMobileDictationClearance } from '../dictation/mobile-dictation-host-context'
 import { useAgentListRowActions } from '../agents/use-agent-list-row-actions'
 import { AgentSpinnerActiveContext } from '../agents/presentation/agent-spinner-visibility'
-import { useOpenMobileTasks } from '../tasks/use-open-mobile-tasks'
 import { useOpenMobileAutomations } from '../automations/use-open-mobile-automations'
 import { spacing } from '../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../theme/themed-styles'
@@ -57,7 +56,6 @@ export function MobileHomeScreen() {
   useHomeSparePage(data.hostCatalogLoaded ? data.sortedHosts.map((host) => host.id) : [])
   const insets = useSafeAreaInsets()
   const openMobileHostEdit = useOpenMobileHostEdit()
-  const openMobileTasks = useOpenMobileTasks()
   const openMobileAutomations = useOpenMobileAutomations()
   const openMobileAccounts = useOpenMobileAccounts()
   const disconnectHostClient = useDisconnectHostClient()
@@ -146,7 +144,6 @@ export function MobileHomeScreen() {
     }
   }, [])
 
-  const openTasks = useCallback((hostId: string) => openMobileTasks(hostId), [openMobileTasks])
   const openAutomations = useCallback(
     (hostId: string) => openMobileAutomations(hostId),
     [openMobileAutomations]
@@ -254,7 +251,6 @@ export function MobileHomeScreen() {
                     onOpenHostActions={openHostActions}
                     onPairDesktop={pairDesktop}
                     onPastePairingCode={pastePairingCode}
-                    onOpenTasks={openTasks}
                     onOpenSettings={openSettings}
                     active={id === tab}
                   />

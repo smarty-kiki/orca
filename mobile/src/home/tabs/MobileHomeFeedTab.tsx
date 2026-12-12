@@ -22,7 +22,6 @@ import { MobileHomeAppMoveBanner } from '../MobileHomeAppMoveBanner'
 import { MobileHomeActiveAgents } from '../MobileHomeActiveAgents'
 import { MobileHomeBots } from '../MobileHomeBots'
 import type { HomeBotRow } from '../bots/home-bot-rows'
-import { MobileHomeTasksSection } from '../MobileHomeTasksSection'
 import type { MobileHomeData } from '../use-mobile-home-data'
 import { HOME_EASE_OUT } from './home-tabs'
 import {
@@ -44,7 +43,6 @@ export function MobileHomeFeedTab(props: {
   onOpenHostActions: (host: HostCatalogEntry) => void
   onPairDesktop: () => void
   onPastePairingCode: (code: string) => void
-  onOpenTasks: (hostId: string) => void
   onOpenSettings: () => void
   /** Feed is the shown tab. */
   active: boolean
@@ -162,10 +160,6 @@ export function MobileHomeFeedTab(props: {
               onOpen={props.onOpenHost}
               onOpenActions={props.onOpenHostActions}
               onPairDesktop={props.onPairDesktop}
-            />
-            <MobileHomeTasksSection
-              connectedHosts={data.connectedHosts}
-              onOpen={props.onOpenTasks}
             />
             <MobileHomeAppUpdateCard />
           </FeedSection>
