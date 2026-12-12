@@ -1,8 +1,7 @@
 import type { AppState } from '../../types'
 import type {
   GitHubPRRefreshAlias,
-  GitHubPRRefreshCandidate,
-  GitHubPRRefreshReason
+  GitHubPRRefreshCandidate
 } from '../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { runtimeTargetForOwnerEnvironment } from '../../../runtime/rpc/targets/runtime-client-target'
@@ -61,35 +60,6 @@ export function getPRRefreshRuntimeRepoTarget(
   )
 }
 
-export function shouldEnqueueLocalPRRefresh(candidate: GitHubPRRefreshCandidate): boolean {
-  // Why: the local coordinator owns local git + SSH-bridge refreshes; runtime-owned and disconnected-SSH repos must not hit the IPC crash path.
-  if (getPRRefreshOwnerRuntimeEnvironmentId(candidate) !== null) {
-    return false
-  }
-  return !candidate.connectionId || candidate.connectionState === 'connected'
-}
-
-export function enqueueLocalGitHubPRRefresh(
-  args: {
-    candidate: GitHubPRRefreshCandidate
-    reason: GitHubPRRefreshReason
-    priority: number
-  },
-  onNotQueued?: () => void | Promise<unknown>
-): void {
-  const enqueue = window.api.gh.enqueuePRRefresh
-  if (!enqueue) {
-    return
-  }
-  // Why: renderer refresh triggers are best-effort — main may reject stale paths, and this must not become an unhandled-rejection crash.
-  void enqueue(args)
-    .then((queued) =>
-      queued === false || queued?.kind === 'fallback' ? onNotQueued?.() : undefined
-    )
-    .catch((err) => {
-      console.warn('Failed to enqueue PR refresh:', err)
-    })
-}
 export function getRefreshAliasExecutionHostId(alias: GitHubPRRefreshAlias): string {
   const explicitHostId = normalizeExecutionHostId(alias.executionHostId)
   if (explicitHostId) {
