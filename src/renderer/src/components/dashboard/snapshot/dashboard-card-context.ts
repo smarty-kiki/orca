@@ -1,18 +1,10 @@
-import { branchName } from '@/lib/source-control/branches/branch-name'
-import { getHostedReviewCacheKey } from '@/store/slices/hosted-review/hosted-review-cache-identity'
 import type { AppState } from '@/store/types'
 import type { DashboardCardReview } from '../../../../../shared/agent-status/presentation/dashboard-snapshot'
-import { hostedReviewInfoFromGitHubPRInfo } from '../../../../../shared/source-control/hosted-review/hosted-review-github'
 import { isPositiveHostedReviewNumber } from '../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { WorkspaceStatusDefinition, Worktree } from '../../../../../shared/worktree/types'
 import { getWorkspaceStatus } from '../../../../../shared/workspace/status/workspace-statuses'
 import { DEFAULT_WORKSPACE_STATUSES } from '../../../../../shared/workspace/status/workspace-status-defaults'
-import {
-  canUseParentPrChecksGitHubPRCacheEntry,
-  getParentPrChecksGitHubPRCacheEntry
-} from '../../right-sidebar/hosted-review/folder-checks/parent-pr-checks-github-pr-cache'
-import { canUseParentPrChecksHostedReviewCacheEntry } from '../../right-sidebar/hosted-review/folder-checks/parent-pr-checks-hosted-review-cache'
 import type { Translate } from '@/i18n/use-translate'
 
 export type DashboardCardContextState = Partial<
@@ -36,44 +28,13 @@ function hasLinkedReview(worktree: Worktree): boolean {
 }
 
 function resolveReview(
-  state: DashboardCardContextState,
-  repo: Repo | null,
-  worktree: Worktree,
-  t?: Translate
+  _state: DashboardCardContextState,
+  _repo: Repo | null,
+  _worktree: Worktree,
+  _t?: Translate
 ): DashboardCardReview | undefined {
-  if (!repo || !state.hostedReviewCache || !state.prCache || repo.kind === 'folder') {
-    return undefined
-  }
-  const branch = branchName(worktree.branch)
-  const hostedReviewEntry =
-    state.hostedReviewCache[
-      getHostedReviewCacheKey(
-        repo.path,
-        branch,
-        state.settings,
-        repo.id,
-        repo.connectionId,
-        repo.executionHostId,
-        true
-      )
-    ]
-  const hostedReview = hostedReviewEntry?.data
-  if (
-    hostedReview &&
-    canUseParentPrChecksHostedReviewCacheEntry(worktree, hostedReview, hostedReviewEntry, t)
-  ) {
-    return { number: hostedReview.number, state: hostedReview.state }
-  }
-  const prEntry = getParentPrChecksGitHubPRCacheEntry({
-    prCache: state.prCache,
-    repo,
-    branch,
-    settings: state.settings ?? null
-  })
-  const review = canUseParentPrChecksGitHubPRCacheEntry(worktree, prEntry, hostedReviewEntry)
-    ? hostedReviewInfoFromGitHubPRInfo(prEntry.data)
-    : undefined
-  return review ? { number: review.number, state: review.state } : undefined
+  // Orca no longer reviews pull/merge requests, so a dashboard card shows no review.
+  return undefined
 }
 
 export function resolveDashboardCardContext(
