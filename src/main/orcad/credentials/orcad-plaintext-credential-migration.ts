@@ -14,7 +14,6 @@ import {
   getWorkspaceTokenPath,
   LEGACY_WORKSPACE_ID
 } from '../../linear/accounts/linear-credential-paths'
-import { getTokenDir as getJiraTokenDir } from '../../jira/site-credential-store'
 import { getSecretPath as getBitbucketSecretPath } from '../../bitbucket/credential-store'
 import { getOpenAiKeyPath } from '../../speech/openai-api-key-store'
 import {
@@ -56,7 +55,6 @@ function listPlaintextCredentialTargets(): PlaintextCredentialTarget[] {
   return [
     { path: getWorkspaceTokenPath(LEGACY_WORKSPACE_ID), raw: true },
     ...encFilesIn(getWorkspaceTokenDir()).map((path) => ({ path, raw: true })),
-    ...encFilesIn(getJiraTokenDir()).map((path) => ({ path, raw: true })),
     { path: getBitbucketSecretPath(), raw: true },
     { path: getOpenAiKeyPath(), raw: true },
     { path: getMiniMaxCookiePath(), envelopePrefix: COOKIE_ENVELOPE_PREFIX, raw: true },

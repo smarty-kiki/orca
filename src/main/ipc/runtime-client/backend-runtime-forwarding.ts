@@ -7,8 +7,7 @@ import {
   BACKEND_RUNTIME_SUBSCRIBE_METHOD,
   BackendRuntimeCoreIpcHostParamsSchema,
   BackendRuntimeStreamEventParamsSchema,
-  backendRuntimeUnavailableResponse,
-  type JiraImageGrantSnapshot
+  backendRuntimeUnavailableResponse
 } from '../../../shared/backend/backend-runtime-contract'
 import type { RuntimeRpcResponse } from '../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import { backendRoleMessages } from '../../backend-desktop/backend-supervisor-state'
@@ -51,8 +50,7 @@ type ActiveStream = {
  * to the backend utility process with zero replay and a single `backend_unavailable` error contract.
  */
 export function createBackendRuntimeForwarder(
-  backend: BackendRuntimeControlClient,
-  onJiraGrants?: (grants: JiraImageGrantSnapshot[]) => void
+  backend: BackendRuntimeControlClient
 ): BackendRuntimeForwarder {
   const disconnectedMessage = backendRoleMessages('runtime').disconnected
   const activeStreams = new Map<string, ActiveStream>()
@@ -203,10 +201,6 @@ export function createBackendRuntimeForwarder(
         const parsed = BackendRuntimeCoreIpcHostParamsSchema.parse(params)
         if (parsed.op === 'trash') {
           await shell.trashItem(parsed.path)
-          return null
-        }
-        if (parsed.op === 'jiraGrant') {
-          onJiraGrants?.(parsed.grants)
           return null
         }
         if (parsed.op === 'proxySettings') {

@@ -50,10 +50,10 @@ export function findJiraIssueDefaultRepo(
   const matches = repos.filter(
     (repo) =>
       resolveJiraSourceHostId({ workspaceHostId: getRepoExecutionHostId(repo) }) === hostId &&
-      repo.defaultJiraProject &&
+      (repo as { defaultJiraProject?: JiraProjectReference | null }).defaultJiraProject &&
       matchesJiraProject(
         { ...issue.project, siteId: issue.siteId ?? issue.project.siteId },
-        repo.defaultJiraProject
+        (repo as { defaultJiraProject?: JiraProjectReference | null }).defaultJiraProject!
       )
   )
   return matches.length === 1 ? matches[0] : null

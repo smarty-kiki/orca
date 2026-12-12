@@ -57,11 +57,6 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     return [...LINEAR_METHODS, ...LINEAR_AGENT_ACCESS_METHODS]
   }),
   prefixRpcMethodGroup(
-    ['jira.'],
-    async () => (await import('./integrations/jira/jira')).JIRA_METHODS,
-    { streamingNames: ['jira.attachmentImage', 'jira.getIssueStream', 'jira.issueCommentsStream'] }
-  ),
-  prefixRpcMethodGroup(
     ['computer.'],
     async () => (await import('./computer/computer')).COMPUTER_METHODS
   ),

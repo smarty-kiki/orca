@@ -172,19 +172,6 @@ export function registerBackendIntegrationIpcHandlers(
     const { registerGitLabHandlers } = await import('../ipc/source-control/gitlab')
     registerGitLabHandlers(store, ipc)
   })
-  registerLazyBackendIpcGroup(registrar, channelsByPrefix('jira:'), async (ipc) => {
-    const [{ registerJiraHandlers }, { registerJiraIssueSummaryGenerationHandlers }] =
-      await Promise.all([
-        import('../ipc/jira/register-handlers'),
-        import('../ipc/jira/issue-summary-generation')
-      ])
-    registerJiraHandlers(ipc)
-    registerJiraIssueSummaryGenerationHandlers(
-      store,
-      runtime.getCommitMessageAgentEnvironmentResolvers(),
-      ipc
-    )
-  })
   registerLazyBackendIpcGroup(registrar, channelsByPrefix('linear:'), async (ipc) => {
     const { registerLinearHandlers } = await import('../ipc/linear/register-handlers')
     registerLinearHandlers(ipc)
