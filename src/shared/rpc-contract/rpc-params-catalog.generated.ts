@@ -670,6 +670,7 @@ import {
 import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
 import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
 import { StatusGetParams } from './host-management/status-params'
+import { Connect, IssueKey, ListIssues, SearchIssues } from './jira/jira-params'
 import {
   AgentIssueContext,
   AgentSearchIssues,
@@ -688,9 +689,12 @@ import {
   LinearTeamLookup,
   LinearWorkspaceRead
 } from './linear/linear-agent-access-params'
-import { ListIssues, McpListIssues } from './linear/linear-issue-list-params'
 import {
-  Connect,
+  ListIssues as ListIssuesOfLinearIssueListParams,
+  McpListIssues
+} from './linear/linear-issue-list-params'
+import {
+  Connect as ConnectOfLinearParams,
   CreateIssue as CreateIssueOfLinearParams,
   CustomViewContents,
   CustomViewId,
@@ -702,7 +706,7 @@ import {
   ListProjects,
   ProjectId,
   ProjectIssues,
-  SearchIssues,
+  SearchIssues as SearchIssuesOfLinearParams,
   SelectWorkspace,
   TeamId,
   WorkspaceSelection
@@ -1227,6 +1231,12 @@ import { NetworkPortForwardAttachParams } from '../workspace/ports/port-forward-
 // matches the dispatcher. Clients must import it for types only — parsing a params
 // schema client-side runs the coercing transforms and rewrites the wire bytes.
 export const RPC_PARAMS_BY_METHOD = {
+  'jira.connect': Connect,
+  'jira.status': null,
+  'jira.listIssues': ListIssues,
+  'jira.searchIssues': SearchIssues,
+  'jira.getIssue': IssueKey,
+  'jira.issueComments': IssueKey,
   'accounts.addClaudeFromConfigDir': AddClaudeFromConfigDirParams,
   'accounts.addCodexFromHome': AddCodexFromHomeParams,
   'accounts.addDataFromHome': AddDataAccountParams,
@@ -2044,7 +2054,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.agentTeamStates': LinearTeamLookup,
   'linear.commentDelete': LinearCommentDelete,
   'linear.commentEdit': LinearCommentEdit,
-  'linear.connect': Connect,
+  'linear.connect': ConnectOfLinearParams,
   'linear.createIssue': CreateIssueOfLinearParams,
   'linear.createProject': CreateProject,
   'linear.disconnect': WorkspaceSelection,
@@ -2062,14 +2072,14 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.listCustomViewIssues': CustomViewContents,
   'linear.listCustomViewProjects': CustomViewContents,
   'linear.listCustomViews': ListCustomViews,
-  'linear.listIssues': ListIssues,
+  'linear.listIssues': ListIssuesOfLinearIssueListParams,
   'linear.listProjectIssues': ProjectIssues,
   'linear.listProjects': ListProjects,
   'linear.listTeams': WorkspaceSelection,
   'linear.mcpListIssues': McpListIssues,
   'linear.resolveCurrentIssue': LinearCurrentContext,
   'linear.saveIssue': LinearSaveIssue,
-  'linear.searchIssues': SearchIssues,
+  'linear.searchIssues': SearchIssuesOfLinearParams,
   'linear.selectWorkspace': SelectWorkspace,
   'linear.status': null,
   'linear.teamLabels': TeamId,
