@@ -163,7 +163,8 @@ export function getWorktreeCardDetails(
     issue: shows('issue'),
     linearIssue: shows('linear-issue'),
     jiraIssue: shows('jira-issue'),
-    pr: shows('pr'),
+    // Orca no longer reviews pull/merge requests: a profile that still lists `pr` shows nothing.
+    pr: false,
     automation: shows('automation'),
     cli: shows('cli'),
     comment: shows('comment'),
