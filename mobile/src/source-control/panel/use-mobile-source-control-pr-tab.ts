@@ -29,6 +29,7 @@ type Args = {
   prBranch: string | null
   prHeadSha: string | null
   ready: boolean
+  /** Kept in the contract for the hub; the retired review tab no longer switches. */
   selectTab: (tab: SourceControlHubTab) => void
   onRefresh: () => void
   /** The bar and Changes-tab Create PR entries reach the PR tab's sheets through this. */
@@ -51,7 +52,7 @@ export function useMobileSourceControlPrTab({
   prBranch,
   prHeadSha,
   ready,
-  selectTab,
+  selectTab: _selectTab,
   onRefresh,
   openersRef,
   openScreen,
@@ -104,27 +105,15 @@ export function useMobileSourceControlPrTab({
       if (!created) {
         return
       }
-      // GitHub and GitLab have an in-app review tab; other providers keep today's Created notice with its Open link.
+      // The in-app review tab is retired; a created review keeps today's Created notice with its
+      // Open link, and there is nowhere to switch to.
       if ((created.provider === 'github' || created.provider === 'gitlab') && isHostedRepo) {
         void refetchPr({ includeDetails: true })
-        selectTab('pr')
-        // "Created, but not refreshed" or "already open" still needs saying, with its link.
-        if (!created.warning) {
-          return
-        }
       }
       setCreatedPrUrl(created.url)
       setCreatedPrWarning(created.warning)
     },
-    [
-      isHostedRepo,
-      loadStatus,
-      refetchPr,
-      selectTab,
-      setCommitMessage,
-      setCreatedPrUrl,
-      setCreatedPrWarning
-    ]
+    [isHostedRepo, loadStatus, refetchPr, setCommitMessage, setCreatedPrUrl, setCreatedPrWarning]
   )
   const prTab = useMobilePrTab({
     // Comments keep their threads fresh; the tab and Checks need only the PR and its checks.
