@@ -21,13 +21,6 @@ const getWorkflowCopyById = createLocalizedCatalog(
         'Orca splits each task into an isolated workspace so agents can run in parallel.'
       )
     },
-    tasks: {
-      title: translate('featureWall.workflows.tasks.title', 'Tasks'),
-      lede: translate(
-        'featureWall.workflows.tasks.lede',
-        'Start work directly from GitHub or Linear.'
-      )
-    },
     'agents-orchestration': {
       title: translate('featureWall.workflows.agents.title', 'Agents'),
       lede: translate(

@@ -104,7 +104,6 @@ export function buildFeatureWallTourDepthSummary(
 ): FeatureWallTourDepthSummary {
   const visitedDepthSteps = [
     ...(input.visitedWorkflows.has('workspaces') ? (['workspaces'] as const) : []),
-    ...(input.visitedWorkflows.has('tasks') ? (['tasks'] as const) : []),
     ...[...input.visitedAgentSteps].map((step) => AGENT_DEPTH_STEP[step]),
     ...[...input.visitedWorkbenchSteps].map((step) => WORKBENCH_DEPTH_STEP[step]),
     ...[...input.visitedReviewSteps].map((step) => REVIEW_DEPTH_STEP[step])

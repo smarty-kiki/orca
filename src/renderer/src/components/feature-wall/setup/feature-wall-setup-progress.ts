@@ -99,7 +99,6 @@ export function getFeatureWallSetupProgress(
       input.settings.notifications.agentTaskComplete === true,
     'two-worktrees': countAvailableNonMainWorktrees(selectWorktreesByRepo(input)) >= 1,
     browser: hasFeatureInteraction(input.featureInteractions, 'browser'),
-    'task-sources': input.hasConnectedTaskSource,
     'agent-capabilities': setupGuideAgentCapabilitiesDone(input),
     'setup-script': input.hasSetupScript
   }
