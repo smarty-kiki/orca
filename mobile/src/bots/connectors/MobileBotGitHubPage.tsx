@@ -297,11 +297,10 @@ export function MobileBotGitHubPage(props: {
       />
       {props.banner}
       <SettingsNote>
-        {t(
-          'bots.github.howToAskPlain',
-          'Mention {{mention}} {{handle}} … on an issue or pull request.',
-          { mention: GITHUB_BOT_MENTION, handle: bot.folder }
-        )}
+        {t('bots.github.howToAskPlain', 'Mention {{mention}} {{handle}} … on a pull request.', {
+          mention: GITHUB_BOT_MENTION,
+          handle: bot.folder
+        })}
       </SettingsNote>
       {ghSignedOut(state) ? <MobileGhSignedOutLine host={hostName} /> : null}
       {github.view.status === 'failed' ? (

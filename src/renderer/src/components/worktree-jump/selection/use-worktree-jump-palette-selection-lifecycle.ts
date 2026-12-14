@@ -11,7 +11,6 @@ import {
 } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 import { useAppStore } from '@/store/index'
 import { CREATE_WORKSPACE_QUICK_ACTION_ITEM_ID } from '../worktree-jump-palette-model'
-import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
 import type { WorktreeJumpPaletteListEntries } from '../results/use-worktree-jump-palette-list-entries'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 import type { WorktreeJumpPaletteOpenTabs } from '../tabs/use-worktree-jump-palette-open-tabs'
@@ -23,7 +22,6 @@ import type { WorktreeJumpPaletteWorktrees } from '../workspaces/use-worktree-ju
 
 type WorktreeJumpPaletteSelectionLifecycleInput = WorktreeJumpPaletteStoreState &
   WorktreeJumpPaletteLocalState &
-  Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   WorktreeJumpPaletteOpenTabs &
   WorktreeJumpPaletteProjectTargets &
   WorktreeJumpPaletteQuickActions &
@@ -39,7 +37,6 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
   simulatorTabEntries,
   workspaceTabEntries,
   middleItems,
-  taskItems,
   visible,
   wasVisibleRef,
   recordFeatureInteraction,
@@ -61,7 +58,6 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
   setSelectedItemId,
   setExpandedSectionCaps,
   selectionMovedByUserRef,
-  taskSourceUrl,
   listRef,
   preserveCreateLookupOnCloseRef,
   selectedItemId,
@@ -151,16 +147,14 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
   const commandSelectedItemId =
     selectedItemId === CREATE_WORKTREE_ITEM_ID &&
     !selectionMovedByUserRef.current &&
-    taskItems.length
-      ? (taskItems[0]?.id ?? selectedItemId)
-      : getNextWorktreePaletteSelection({
-          currentSelectedItemId: selectedItemId,
-          queryChanged: false,
-          selectableItemIds: selectionItemIds,
-          defaultSelectableItemId: defaultSelectionItemId,
-          showCreateAction,
-          autoSelectCreateAction: taskSourceUrl !== null
-        })
+    getNextWorktreePaletteSelection({
+      currentSelectedItemId: selectedItemId,
+      queryChanged: false,
+      selectableItemIds: selectionItemIds,
+      defaultSelectableItemId: defaultSelectionItemId,
+      showCreateAction,
+      autoSelectCreateAction: false
+    })
   const handleCommandSelectionChange = useCallback(
     (nextItemId: string) => {
       setSelectedItemId(nextItemId)
@@ -182,7 +176,7 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
         selectableItemIds: selectionItemIds,
         defaultSelectableItemId: defaultSelectionItemId,
         showCreateAction,
-        autoSelectCreateAction: taskSourceUrl !== null
+        autoSelectCreateAction: false
       })
     )
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- selection resets only when the deferred query or result readiness commits.

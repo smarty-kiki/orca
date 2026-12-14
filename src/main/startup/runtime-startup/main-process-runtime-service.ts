@@ -8,7 +8,6 @@ import {
   setBeforeRuntimeEnvironmentRemoval
 } from '../../ipc/runtime-environments/catalog/runtime-environment-removal-hooks'
 import { wireRecipeWorkspaceRemoval } from '../../ephemeral-vm/recipe-workspace-removal-wiring'
-import { wireGitHubIssueLinkTitleFill } from '../../github/workspace-links/github-issue-link-title-wiring'
 import {
   applySessionSearchSettingsChange,
   installChildSessionSearchService
@@ -140,9 +139,6 @@ export function initializeMainProcessRuntime(
     recordDurableCrashBreadcrumb('agent_state_rules_active', rules)
   )
   wireRecipeWorkspaceRemoval(runtime, store, () => userDataPath)
-  // Each host titles its own workspaces' untitled GitHub issue links once, when they are linked.
-  const disposeIssueLinkTitleFill = wireGitHubIssueLinkTitleFill(store, runtime)
-  deps.registerCleanup(disposeIssueLinkTitleFill)
   bindTerminalPaneStatusLifecycle(runtime, store)
   core.runtime = runtime
   providePairedDesktopComputerName(() => runtime.readMachineName())

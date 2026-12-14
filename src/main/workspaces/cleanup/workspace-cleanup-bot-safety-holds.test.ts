@@ -252,7 +252,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
       getRepos: () => [repo],
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.
       getBots: () => [{ id: 'bot-1', folderWorkspaceId: 'fw-bot-1' } as Bot],
-      getGitHubCache: () => ({ pr: prCache, issue: {} }),
+      getGitHubCache: () => ({ pr: prCache }),
       getAllWorkspaceLineage: () =>
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.
         ({
@@ -465,8 +465,7 @@ describe('bot worktree auto-cleanup mandatory safety invariants', () => {
       listAutomations: () => [automation],
       listAutomationRuns: () => [activeRun],
       getGitHubCache: () => ({
-        pr: { 'repo-1::bot/auto-active': { data: makePR({ headSha: headOid }), fetchedAt: NOW } },
-        issue: {}
+        pr: { 'repo-1::bot/auto-active': { data: makePR({ headSha: headOid }), fetchedAt: NOW } }
       })
     })
     const workspaces = await collectWorkspaceCleanupWorkspaces({

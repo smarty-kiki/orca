@@ -361,7 +361,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
       const store = partialRuntimeStore({
         getRepos: () => [repo],
         getBots: () => [bot],
-        getGitHubCache: () => ({ pr: prCache, issue: {} }),
+        getGitHubCache: () => ({ pr: prCache }),
         getAllWorkspaceLineage: () =>
           handedOver
             ? // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.
@@ -811,7 +811,7 @@ describe('dedicated bot worktree qualification and human-only fast path', () => 
     const store = partialRuntimeStore({
       getRepos: () => [repo],
       getSettings: () => ({ workspaceCleanupPolicy: getDefaultWorkspaceCleanupRules() }),
-      getGitHubCache: () => ({ pr: {}, issue: {} })
+      getGitHubCache: () => ({ pr: {} })
     })
     const runner = new WorkspaceCleanupRunner({
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: test fixture stub provides the subset of fields exercised by this test.

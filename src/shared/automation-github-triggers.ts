@@ -12,7 +12,6 @@ export const GITHUB2_EVENT_KINDS: readonly string[] = [
   'pr_closed',
   'pr_ready',
   'labeled',
-  'issue_closed',
   'deploy_finished',
   'security_alert'
 ]

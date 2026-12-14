@@ -50,7 +50,7 @@ describe('existing-profile default cohorts', () => {
     worktreeMeta: {},
     settings,
     ui: {},
-    githubCache: { pr: {}, issue: {} },
+    githubCache: { pr: {} },
     workspaceSession: {}
   })
 

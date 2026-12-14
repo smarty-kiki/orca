@@ -89,12 +89,12 @@ export const githubPrIssueCommentAdd = mutationStatusOperation(
 
 export const githubPrIssueCommentEdit = mutationStatusOperation(
   'github.update-issue-comment-by-slug',
-  'github.project.updateIssueCommentBySlug'
+  'github.updateIssueCommentBySlug'
 )
 
 export const githubPrIssueCommentDelete = mutationStatusOperation(
   'github.delete-issue-comment-by-slug',
-  'github.project.deleteIssueCommentBySlug'
+  'github.deleteIssueCommentBySlug'
 )
 
 // These two methods require explicit boolean confirmation; status-envelope void-success semantics would accept false.

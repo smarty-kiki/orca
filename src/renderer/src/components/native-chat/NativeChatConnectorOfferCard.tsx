@@ -5,13 +5,12 @@ import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useCardBot } from '@/lib/bot-catalog'
-import { useBotGitHub } from '@/lib/bot-github-state'
 import { slackTeamState, useBotSlack } from '@/lib/bot-slack-state'
 import { connectorDescription } from '../bots/bot-connector-descriptions'
 import { BotAppBrandLogo } from '../bots/apps/BotAppBrandLogo'
 import { BOT_CONNECTORS, connectorAddAccessLabel, connectorAdded } from '../bots/bot-connectors'
 import { useConnectorSetup } from '../bots/ConnectorSetupDialogs'
-import { botLinearWorkspaces, botSlackApps, type Bot } from '../../../../shared/bot-types'
+import { botSlackApps, type Bot } from '../../../../shared/bot-types'
 import type {
   ConnectorOffer,
   ConnectorOfferSource,
@@ -30,7 +29,6 @@ import { OrcaCloudSignInLine, orcaCloudSignInReason } from '../bots/orca-cloud-s
 import { useOrcaCloudNeedsSignIn } from '../bots/orca-cloud-signed-out'
 import { BotConnectorsHostNotice, useServerNoticeState } from '../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../bots/use-bot-host-label'
-import { GhSignedOutLine, useGhSignedOutHost } from '../bots/github/GhSignedOutLine'
 
 type OfferProps = {
   bot: Bot
@@ -48,25 +46,6 @@ function SlackOffer(props: OfferProps): React.JSX.Element {
     return team?.state === 'installed' && team.teamName ? [team.teamName] : []
   })
   return <OfferCard {...props} names={names} />
-}
-
-function GitHubOffer(props: OfferProps): React.JSX.Element {
-  const view = useBotGitHub(props.bot.hostId)
-  const ghHost = useGhSignedOutHost(props.bot.hostId, view)
-  const removed = props.bot.github?.removedInstallationIds ?? []
-  const names =
-    props.bot.github && view.status === 'ready'
-      ? view.github.installations
-          .filter((entry) => !removed.includes(entry.installationId))
-          .map((entry) => entry.accountLogin)
-      : []
-  return (
-    <OfferCard
-      {...props}
-      names={names}
-      note={ghHost ? <GhSignedOutLine host={ghHost} /> : undefined}
-    />
-  )
 }
 
 // How the bot can work there without the connector: as its owner.
@@ -222,21 +201,16 @@ function LocalOffer(
   )
 }
 
-function SourceOffer(props: OfferProps): React.JSX.Element {
+function SourceOffer(props: OfferProps): React.JSX.Element | null {
   switch (props.offer.source) {
     case 'slack':
       return <SlackOffer {...props} />
     case 'github':
-      return <GitHubOffer {...props} />
+    case 'linear':
+      // Both connectors were retired; their old offer cards draw nothing.
+      return null
     case 'google':
       return <NativeChatGoogleOfferCard bot={props.bot} messageId={props.messageId} />
-    case 'linear':
-      return (
-        <OfferCard
-          {...props}
-          names={botLinearWorkspaces(props.bot).map((entry) => entry.workspaceName)}
-        />
-      )
   }
 }
 

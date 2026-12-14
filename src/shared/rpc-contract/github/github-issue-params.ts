@@ -1,12 +1,8 @@
 import { z } from 'zod'
-import { RepoSelector, RepoWithGitHubTarget, SlugRepo } from './github-repo-target-params'
+import { RepoSelector, SlugRepo } from './github-repo-target-params'
 import { requiredString } from '../rpc-param-primitives'
 import { IssueUpdate } from './github-issue-update-params'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
-
-export const Issue = lazyZodSchema(() =>
-  RepoWithGitHubTarget.extend({ number: z.number().int().positive() })
-)
 
 export const CreateIssue = lazyZodSchema(() =>
   RepoSelector.extend({

@@ -24,13 +24,12 @@ export function isSidebarQueryReadFailed(query: UseQueryResult<unknown>): boolea
  * Pull request review is retired: no screen draws a PR, so mounting a Source Control screen must
  * not run a forge probe on the host. The hook keeps its shape and reports no supported provider.
  */
-export function useHostedReviewProviderRead(args: {
+export function useHostedReviewProviderRead(_args: {
   queryClient: QueryClient
   host: { hostId: string; client: RpcClient | null }
   target: HostQueryTarget
   worktreeId: string
 }) {
-  void args
   const refreshRepoProbe = useCallback(async (): Promise<boolean> => false, [])
   return {
     provider: null,

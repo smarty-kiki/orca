@@ -1,20 +1,12 @@
 import { ipcMain } from 'electron'
 import { setGitHubWorkItemMutationPort } from '../../github/work-items/github-work-item-mutation-port'
-import { electronPRRefreshRenderer } from '../../host/electron-pr-refresh-renderer'
 import type { Store } from '../../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
-import type { StatsCollector } from '../../stats/collector'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
-import { registerGitHubPRRefreshHandlers } from './github-pr-refresh-handlers'
 import { broadcastGitHubWorkItemMutation } from './github-work-item-mutation-events'
 import { registerLazyGitHubSecondaryHandlers } from './lazy-github-secondary-handlers'
 
 const GITHUB_WORK_ITEM_CHANNELS = [
-  'gh:issue',
-  'gh:listIssues',
-  'gh:createIssue',
   'gh:listWorkItems',
-  'gh:countWorkItems',
   'gh:workItem',
   'gh:workItemByOwnerRepo',
   'gh:workItemDetails',
@@ -38,13 +30,8 @@ function clearChannels(channels: readonly string[]): void {
   }
 }
 
-export function registerGitHubHandlers(
-  store: Store,
-  stats: StatsCollector,
-  runtime: Pick<OrcaRuntimeService, 'notifyPullRequestChangedForRemoteClients'>
-): void {
+export function registerGitHubHandlers(store: Store): void {
   setGitHubWorkItemMutationPort(broadcastGitHubWorkItemMutation)
-  registerGitHubPRRefreshHandlers(store, stats, runtime, ipcMain, electronPRRefreshRenderer)
 
   clearChannels(GITHUB_WORK_ITEM_CHANNELS)
   registerLazyIpcHandleGroup(GITHUB_WORK_ITEM_CHANNELS, async (ipc) => {

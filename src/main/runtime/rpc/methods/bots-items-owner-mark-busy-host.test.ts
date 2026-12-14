@@ -168,7 +168,7 @@ beforeEach(() => {
     workRuntime: { getOrchestrationDb: () => null },
     db: client,
     bots: () => store.getBots(),
-    githubCache: () => ({ pr: {}, issue: {} }),
+    githubCache: () => ({ pr: {} }),
     automations: () => [],
     chatTitle: () => null,
     chatExists: () => true,

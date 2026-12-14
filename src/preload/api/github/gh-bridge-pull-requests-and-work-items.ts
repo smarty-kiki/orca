@@ -1,42 +1,13 @@
 import type { GhAccountBinding } from '../../../shared/github/accounts/account-binding'
 import { ipcRenderer } from 'electron'
 import type { GitHubReactionContent } from '../../../shared/github/comments/comment-types'
-import {
-  PR_REFRESH_BACKEND_INCARNATION,
-  PR_REFRESH_BACKEND_READY,
-  type GitHubPRRefreshCandidate,
-  type GitHubPRRefreshEvent,
-  type GitHubPRRefreshReason
-} from '../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../shared/github/repositories/repository-identity'
 import type {
   GitHubWorkItem,
   ListWorkItemsResult
 } from '../../../shared/github/work-items/work-item-types'
-import type { GitHubCreateIssueResult } from '../../../shared/work-items/issue-mutation-types'
 import type { TaskSourceContext } from '../../../shared/work-items/task-source-context'
 import type { PreloadApi } from '../../api-types'
-
-const prRefreshBackendReadyListeners = new Set<() => void>()
-let prRefreshBackendIncarnation: string | undefined
-let prRefreshBackendStatusVersion = 0
-
-function updatePRRefreshBackendIncarnation(incarnation: string | undefined): void {
-  if (incarnation === prRefreshBackendIncarnation) {
-    return
-  }
-  prRefreshBackendIncarnation = incarnation
-  if (incarnation) {
-    for (const listener of prRefreshBackendReadyListeners) {
-      listener()
-    }
-  }
-}
-
-ipcRenderer.on(PR_REFRESH_BACKEND_READY, (_event, incarnation: string) => {
-  prRefreshBackendStatusVersion += 1
-  updatePRRefreshBackendIncarnation(incarnation)
-})
 
 export const ghPullRequestsAndWorkItemsApi = {
   viewer: () => ipcRenderer.invoke('gh:viewer'),
@@ -44,63 +15,6 @@ export const ghPullRequestsAndWorkItemsApi = {
     ipcRenderer.invoke('gh:repoSlug', args),
   repoUpstream: (args: { repoPath: string; repoId?: string }) =>
     ipcRenderer.invoke('gh:repoUpstream', args),
-  prForBranch: (args: {
-    repoPath: string
-    repoId?: string | null
-    branch: string
-    linkedPRNumber?: number | null
-    linkedPRUrl?: string
-    fallbackPRNumber?: number | null
-    acceptMergedFallbackPR?: boolean
-    currentHeadOid?: string | null
-    wakeWslDistro?: boolean
-  }) => ipcRenderer.invoke('gh:prForBranch', args),
-  refreshPRNow: (args: { candidate: GitHubPRRefreshCandidate }) =>
-    ipcRenderer.invoke('gh:refreshPRNow', args),
-  enqueuePRRefresh: (args: {
-    candidate: GitHubPRRefreshCandidate
-    reason: GitHubPRRefreshReason
-    priority?: number
-  }) => ipcRenderer.invoke('gh:enqueuePRRefresh', args),
-  reportVisiblePRRefreshCandidates: (args: {
-    candidates: GitHubPRRefreshCandidate[]
-    generation: number
-  }) =>
-    ipcRenderer.invoke('gh:reportVisiblePRRefreshCandidates', {
-      ...args,
-      backendIncarnation: prRefreshBackendIncarnation
-    }),
-  onPRRefreshBackendReady: (listener: () => void): (() => void) => {
-    prRefreshBackendReadyListeners.add(listener)
-    if (prRefreshBackendIncarnation) {
-      listener()
-    } else {
-      // A window that loads after the ready notification still needs the current incarnation.
-      const version = prRefreshBackendStatusVersion
-      void ipcRenderer.invoke(PR_REFRESH_BACKEND_INCARNATION).then(
-        (incarnation: string | null) => {
-          if (incarnation && version === prRefreshBackendStatusVersion) {
-            updatePRRefreshBackendIncarnation(incarnation)
-          }
-        },
-        () => {}
-      )
-    }
-    return () => prRefreshBackendReadyListeners.delete(listener)
-  },
-  onPRRefreshEvent: (callback: (event: GitHubPRRefreshEvent) => void): (() => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, event: GitHubPRRefreshEvent): void =>
-      callback(event)
-    ipcRenderer.on('gh:prRefreshEvent', listener)
-    return () => ipcRenderer.removeListener('gh:prRefreshEvent', listener)
-  },
-  issue: (args: {
-    repoPath: string
-    repoId?: string | null
-    sourceContext?: TaskSourceContext | null
-    number: number
-    ownerRepo?: GitHubOwnerRepo
-  }) => ipcRenderer.invoke('gh:issue', args),
   workItem: (args: {
     repoPath: string
     repoId?: string | null
@@ -147,23 +61,6 @@ export const ghPullRequestsAndWorkItemsApi = {
     headSha: string
     baseSha: string
   }) => ipcRenderer.invoke('gh:prFileContents', args),
-  listIssues: (args: { repoPath: string; repoId?: string; limit?: number }) =>
-    ipcRenderer.invoke('gh:listIssues', args),
-  createIssue: (args: {
-    repoPath: string
-    repoId?: string | null
-    sourceContext?: TaskSourceContext | null
-    title: string
-    body: string
-    labels?: string[]
-    assignees?: string[]
-  }): Promise<GitHubCreateIssueResult> => ipcRenderer.invoke('gh:createIssue', args),
-  countWorkItems: (args: {
-    repoPath: string
-    repoId?: string
-    query?: string
-    wakeWslDistro?: boolean
-  }): Promise<number> => ipcRenderer.invoke('gh:countWorkItems', args),
   listWorkItems: (args: {
     repoPath: string
     repoId?: string | null
@@ -247,6 +144,15 @@ export const ghPullRequestsAndWorkItemsApi = {
     title: string
     prRepo?: GitHubOwnerRepo | null
   }): Promise<boolean> => ipcRenderer.invoke('gh:updatePRTitle', args),
+  updatePR: (args: {
+    repoPath: string
+    repoId?: string | null
+    sourceContext?: TaskSourceContext | null
+    prNumber: number
+    updates: { title?: string; body?: string }
+    prRepo?: GitHubOwnerRepo | null
+  }): Promise<{ ok: true } | { ok: false; error: string }> =>
+    ipcRenderer.invoke('gh:updatePR', args),
   mergePR: (args: {
     repoPath: string
     repoId?: string | null

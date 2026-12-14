@@ -8,7 +8,7 @@ import { removePRReviewers, requestPRReviewers } from '../../github/client/updat
 import { rerunPRChecks } from '../../github/client/check/rerun-pr-checks'
 import { setPRAutoMerge } from '../../github/client/merge/pr-auto-merge'
 import { updatePRState } from '../../github/client/update/pr-state'
-import { updatePRTitle } from '../../github/client/update/pr-details'
+import { updatePRDetails, updatePRTitle } from '../../github/client/update/pr-details'
 import type { Store } from '../../persistence/loading-store/store'
 import {
   assertRegisteredGitHubRepo,
@@ -48,6 +48,30 @@ export function registerGitHubPRMutationHandlers(store: Store, ipc: IpcHandleReg
       )
       broadcastSuccessfulPRMutation(ok, repo.path, repo.id, args.prNumber, event.sender.id)
       return ok
+    }
+  )
+
+  ipc.handle(
+    'gh:updatePR',
+    async (
+      event,
+      args: GitHubRepoScopedArgs & {
+        prNumber: number
+        updates: { title?: string; body?: string }
+        prRepo?: GitHubOwnerRepo | null
+      }
+    ) => {
+      const repo = assertRegisteredGitHubRepo(args, store)
+      const result = await updatePRDetails(
+        repo.path,
+        args.prNumber,
+        args.updates,
+        getGitHubRepoConnectionId(repo),
+        args.prRepo ?? null,
+        ...getGitHubLocalGitOptionArgs(store, repo)
+      )
+      broadcastSuccessfulPRMutation(result.ok, repo.path, repo.id, args.prNumber, event.sender.id)
+      return result
     }
   )
 

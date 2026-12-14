@@ -3,7 +3,7 @@ import React from 'react'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { WorkspaceReviewChecksSummary } from '../../../../../../shared/workspace-attachments/workspace-review-checks'
-import { ReviewIcon } from '@/components/github/review-status-icon'
+import { PullRequestIcon } from '../../workspace-card/identity/worktree-card-glyphs'
 import { reviewStateLabel } from '../../workspace-card/metadata/WorktreeCardMetadataStatusBadges'
 
 export function workspaceReviewChecksLabel(
@@ -37,18 +37,11 @@ export function workspaceReviewChecksLabel(
 }
 
 export function WorkspaceReviewChecksIndicator({
-  summary,
   className
 }: {
   summary: WorkspaceReviewChecksSummary
   className?: string
 }): React.JSX.Element {
-  return (
-    <ReviewIcon
-      review={{ state: summary.reviewState }}
-      className={className}
-      variant="generic"
-      showChecks={false}
-    />
-  )
+  // The provider-specific review glyph was retired; a neutral pull-request mark still labels the lane.
+  return <PullRequestIcon className={className} aria-hidden="true" />
 }

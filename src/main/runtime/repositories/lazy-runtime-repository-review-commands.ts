@@ -19,11 +19,9 @@ export type HostedReviewCommandName =
 
 export type GitHubRepositoryQueryCommandName =
   | 'listRepoWorkItems'
-  | 'listRepoIssues'
   | 'getRepoWorkItem'
   | 'getRepoWorkItemByOwnerRepo'
   | 'getRepoWorkItemDetails'
-  | 'countRepoWorkItems'
   | 'getRepoIssueSource'
   | 'listRepoLabels'
   | 'listRepoAssignableUsers'
@@ -110,9 +108,6 @@ export class LazyRuntimeGitHubRepositoryQueryCommands implements RuntimeGitHubRe
   listRepoWorkItems: RuntimeGitHubRepositoryQuerySurface['listRepoWorkItems'] = async (...args) =>
     (await this.load()).listRepoWorkItems(...args)
 
-  listRepoIssues: RuntimeGitHubRepositoryQuerySurface['listRepoIssues'] = async (...args) =>
-    (await this.load()).listRepoIssues(...args)
-
   getRepoWorkItem: RuntimeGitHubRepositoryQuerySurface['getRepoWorkItem'] = async (...args) =>
     (await this.load()).getRepoWorkItem(...args)
 
@@ -122,9 +117,6 @@ export class LazyRuntimeGitHubRepositoryQueryCommands implements RuntimeGitHubRe
   getRepoWorkItemDetails: RuntimeGitHubRepositoryQuerySurface['getRepoWorkItemDetails'] = async (
     ...args
   ) => (await this.load()).getRepoWorkItemDetails(...args)
-
-  countRepoWorkItems: RuntimeGitHubRepositoryQuerySurface['countRepoWorkItems'] = async (...args) =>
-    (await this.load()).countRepoWorkItems(...args)
 
   getRepoIssueSource: RuntimeGitHubRepositoryQuerySurface['getRepoIssueSource'] = async (...args) =>
     (await this.load()).getRepoIssueSource(...args)

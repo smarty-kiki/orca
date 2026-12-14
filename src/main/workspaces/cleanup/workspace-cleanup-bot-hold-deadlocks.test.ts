@@ -68,7 +68,7 @@ describe('bot workspace cleanup hold deadlocks', () => {
     expect([...repoIdsWithCachedOpenPR([repo], prCache)]).toEqual([])
     expect([...repoIdsWithCachedOpenPR([repo], prCache, { includeClosed: true })]).toEqual(['r1'])
 
-    let cache = { pr: { ...prCache }, issue: {} }
+    let cache = { pr: { ...prCache } }
     let remote: PRInfo['state'] = 'closed'
     let now = NOW
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: fixture supplies botOwner and linkedPR.

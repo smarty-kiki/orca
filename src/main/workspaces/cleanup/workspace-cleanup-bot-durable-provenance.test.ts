@@ -202,7 +202,7 @@ async function runPass(wt: ReturnType<typeof createWt>, branch: string, a: PassO
     getBots: () => [],
     getWorktreeMeta: (id) => (id === wt.id ? a.meta : undefined),
     getAllWorktreeLineage: () => a.wtLineage ?? {},
-    getGitHubCache: () => ({ pr: a.prCache ?? {}, issue: {} })
+    getGitHubCache: () => ({ pr: a.prCache ?? {} })
   })
   const { onBackfill } = a
   const backfill = onBackfill

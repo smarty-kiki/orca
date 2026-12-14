@@ -1,8 +1,8 @@
 import type { PreloadApi } from '../../api-types'
 import { ghPullRequestsAndWorkItemsApi } from './gh-bridge-pull-requests-and-work-items'
-import { ghMutationsAndProjectsApi } from './gh-bridge-mutations-and-projects'
+import { ghMutationsApi } from './gh-bridge-mutations'
 
 export const ghApi = {
   ...ghPullRequestsAndWorkItemsApi,
-  ...ghMutationsAndProjectsApi
+  ...ghMutationsApi
 } satisfies PreloadApi['gh']

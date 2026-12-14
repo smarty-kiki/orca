@@ -3,7 +3,6 @@ import type { WorkspaceAttachment } from '../worktree/types'
 import { normalizeWorkspaceAttachments } from './workspace-attachment-normalization'
 
 export const WORKSPACE_ATTACHMENT_NUMBER_SLOTS = [
-  ['linkedIssue', 'github', 'issue'],
   ['linkedPR', 'github', 'pr'],
   ['linkedGitLabMR', 'gitlab', 'mr'],
   ['linkedGitLabIssue', 'gitlab', 'issue'],

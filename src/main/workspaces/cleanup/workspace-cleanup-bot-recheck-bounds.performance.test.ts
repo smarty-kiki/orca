@@ -328,7 +328,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
       try {
         const store = partialRuntimeStore({
           getRepos: () => [repo],
-          getGitHubCache: () => ({ pr: {}, issue: {} }),
+          getGitHubCache: () => ({ pr: {} }),
           getWorktreeMeta: (id) =>
             id === targetWorktreeId
               ? {
@@ -447,7 +447,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
     const store = partialRuntimeStore({
       getRepos: () => [slowRepo, fastRepo],
       getSettings: () => ({ workspaceCleanupPolicy: getDefaultWorkspaceCleanupRules() }),
-      getGitHubCache: () => ({ pr: {}, issue: {} }),
+      getGitHubCache: () => ({ pr: {} }),
       getAllWorktreeMeta: () => ({ [fastWtId]: fastMeta }),
       getWorktreeMeta: (id) => (id === fastWtId ? fastMeta : undefined),
       listAutomations: () => [],
@@ -563,7 +563,7 @@ describe('bot worktree cleanup removal-recheck O(1) bounds', () => {
       } as unknown as WorktreeMeta)
     }
 
-    let cache = { pr: { ...prEntries }, issue: {} }
+    let cache = { pr: { ...prEntries } }
     let now = NOW
     const resolvedIdBatches: (readonly string[] | undefined)[] = []
     const readPR = vi.fn(async (repo: Repo, branch: string, prNum: number) => {

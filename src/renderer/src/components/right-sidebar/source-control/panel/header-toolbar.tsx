@@ -4,13 +4,8 @@ import type { GitBranchCompareSummary } from '../../../../../../shared/git/diff/
 import type { GitBranchLineTotal } from '../../../../../../shared/git/status/git-status-types'
 import type { SourceControlViewMode } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
-import type { PrimaryAction } from '../review/source-control-primary-action-types'
+import type { PrimaryAction } from '../primary-action-types'
 import type { WorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
-import {
-  HostedReviewToolbarLink,
-  CreatePrHeaderButton,
-  SuppressedGitHubPRToolbar
-} from './header-review-actions'
 import { SourceControlBranchContextRow } from './branch-context-row'
 import {
   SourceControlHeaderOverflowMenu,
@@ -27,12 +22,13 @@ import {
 } from './file-filter-controls'
 
 type SourceControlHeaderToolbarProps = SourceControlFileFilterProps & {
-  visibleCreatePrHeaderAction: PrimaryAction | null
-  hostedReview: HostedReviewInfo | null
-  onCreatePrHeaderClick: () => void
-  onOpenHostedReviewInChecks: () => void
-  suppressedGitHubPRNumber: number | null
-  onRelinkSuppressedGitHubPR: () => void
+  // Retired hosted-review surfaces; kept optional so callers and fixtures keep their shape.
+  visibleCreatePrHeaderAction?: PrimaryAction | null
+  hostedReview?: HostedReviewInfo | null
+  onCreatePrHeaderClick?: () => void
+  onOpenHostedReviewInChecks?: () => void
+  suppressedGitHubPRNumber?: number | null
+  onRelinkSuppressedGitHubPR?: () => void
   panelActions: SourceControlPanelActions
   onRefreshBranchCompare: () => void
   branchSummary: GitBranchCompareSummary | null
@@ -52,12 +48,6 @@ export function SourceControlHeaderToolbar({
   filterExpanded,
   onFilterQueryChange,
   onFilterExpandedChange,
-  visibleCreatePrHeaderAction,
-  hostedReview,
-  onCreatePrHeaderClick,
-  onOpenHostedReviewInChecks,
-  suppressedGitHubPRNumber,
-  onRelinkSuppressedGitHubPR,
   panelActions,
   onRefreshBranchCompare,
   branchSummary,
@@ -74,19 +64,8 @@ export function SourceControlHeaderToolbar({
   const { toggleRef, onCollapsed } = useSourceControlFilterToggleFocus()
   const filterProps = { filterQuery, filterExpanded, onFilterQueryChange, onFilterExpandedChange }
 
-  const reviewControl = hostedReview ? (
-    <HostedReviewToolbarLink
-      review={hostedReview}
-      onOpenHostedReviewInChecks={onOpenHostedReviewInChecks}
-    />
-  ) : suppressedGitHubPRNumber !== null ? (
-    <SuppressedGitHubPRToolbar
-      number={suppressedGitHubPRNumber}
-      onRelink={onRelinkSuppressedGitHubPR}
-    />
-  ) : visibleCreatePrHeaderAction ? (
-    <CreatePrHeaderButton action={visibleCreatePrHeaderAction} onClick={onCreatePrHeaderClick} />
-  ) : null
+  // Hosted-review links, creation, and PR relink controls are retired.
+  const reviewControl = null
 
   const branchContext = (
     <SourceControlBranchContextRow

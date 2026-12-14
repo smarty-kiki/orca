@@ -25,7 +25,6 @@ import {
 import { recordGitLabProjectRecent } from '../../gitlab/projects/gitlab-project-recents'
 import {
   LazyRuntimeGitHubIssueCommentCommands,
-  LazyRuntimeGitHubProjectCommands,
   LazyRuntimeGitHubReviewMutationCommands,
   LazyRuntimeGitHubReviewQueryCommands
 } from '../integrations/github/lazy-runtime-github-review-commands'
@@ -252,8 +251,6 @@ export abstract class OrcaRuntimeWithRepositoryCommands extends OrcaRuntimeWithF
     resolveRepo: (selector) => this.resolveRepoSelector(selector),
     getLocalGitArgs: (repo) => this.getLocalGitExecutionOptionArgs(repo)
   })
-
-  protected readonly gitHubProjectCommands = new LazyRuntimeGitHubProjectCommands()
 
   protected readonly repositoryHooks = new LazyRuntimeRepositoryHooksCommands({
     resolveRepo: (selector) => this.resolveRepoSelector(selector),

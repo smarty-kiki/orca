@@ -93,11 +93,11 @@ describe('integration-credential-file async secret sealing', () => {
       }
     )
     setSecretStore(backendStore)
-    await writeEncryptedCredential('Jira', tokenPath, 'jira_secret_token')
+    await writeEncryptedCredential('Linear', tokenPath, 'jira_secret_token')
 
     for (const nextMode of ['unavailable', 'disconnected', 'abort', 'overload'] as const) {
       mode = nextMode
-      const err = await readStoredCredentialToken('Jira', sealed).catch((e: unknown) => e)
+      const err = await readStoredCredentialToken('Linear', sealed).catch((e: unknown) => e)
       expect(err).toBeInstanceOf(Error)
       expect(err).not.toBeInstanceOf(CredentialDecryptionError)
     }
@@ -130,7 +130,7 @@ describe('integration-credential-file async secret sealing', () => {
     )
     setSecretStore(boundedStore)
     const results = await Promise.all(
-      Array.from({ length: 65 }, () => readStoredCredentialToken('Jira', sealed))
+      Array.from({ length: 65 }, () => readStoredCredentialToken('Linear', sealed))
     )
     expect(results.every((r) => r === 'jira_secret_token')).toBe(true)
     expect(maxInFlight).toBeLessThanOrEqual(8)
@@ -138,7 +138,7 @@ describe('integration-credential-file async secret sealing', () => {
 
     // Token file cache must not poison its error state on transient disconnects and must recover on retry.
     const cache = createIntegrationTokenFileCache({
-      service: 'Jira',
+      service: 'Linear',
       filePath: () => tokenPath
     })
     mode = 'disconnected'
@@ -149,7 +149,7 @@ describe('integration-credential-file async secret sealing', () => {
     expect(await cache.read('site-1')).toBe('jira_secret_token')
 
     mode = 'corrupt'
-    await expect(readStoredCredentialToken('Jira', sealed)).rejects.toBeInstanceOf(
+    await expect(readStoredCredentialToken('Linear', sealed)).rejects.toBeInstanceOf(
       CredentialDecryptionError
     )
   })

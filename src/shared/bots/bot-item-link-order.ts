@@ -23,11 +23,7 @@ function importance(row: BotItemLinkRow): number {
       return 1
     }
   }
-  if (
-    row.kind === 'github' &&
-    row.type === 'pr' &&
-    (row.state === 'open' || row.state === 'draft')
-  ) {
+  if (row.kind === 'github' && (row.state === 'open' || row.state === 'draft')) {
     return 2
   }
   return 3

@@ -9,16 +9,10 @@ export type DraftTargetSyncInput = Pick<
   | 'attachmentPaths'
   | 'baseBranch'
   | 'baseBranchNamesWorkspace'
-  | 'compareBaseRef'
   | 'eligibleRepos'
   | 'fetchSparsePresets'
   | 'folderSourceRepos'
   | 'isProjectGroupTarget'
-  | 'linkedGitLabIssue'
-  | 'linkedGitLabMR'
-  | 'linkedIssue'
-  | 'linkedPR'
-  | 'linkedWorkItem'
   | 'name'
   | 'note'
   | 'persistDraft'
@@ -34,7 +28,6 @@ export type DraftTargetSyncInput = Pick<
   | 'setSelectedProjectHostSetupOverrideHostId'
   | 'setSelectedProjectHostSetupOverrideId'
   | 'sparsePresetsByRepo'
-  | 'taskSourceContext'
   | 'tuiAgent'
 >
 
@@ -44,16 +37,10 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     attachmentPaths,
     baseBranch,
     baseBranchNamesWorkspace,
-    compareBaseRef,
     eligibleRepos,
     fetchSparsePresets,
     folderSourceRepos,
     isProjectGroupTarget,
-    linkedGitLabIssue,
-    linkedGitLabMR,
-    linkedIssue,
-    linkedPR,
-    linkedWorkItem,
     name,
     note,
     persistDraft,
@@ -69,7 +56,6 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     setSelectedProjectHostSetupOverrideHostId,
     setSelectedProjectHostSetupOverrideId,
     sparsePresetsByRepo,
-    taskSourceContext,
     tuiAgent
   } = state
 
@@ -102,15 +88,11 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
       prompt: agentPrompt,
       note,
       attachments: attachmentPaths,
-      linkedWorkItem,
-      linkedTaskSourceContext: taskSourceContext,
+      linkedWorkItem: null,
+      linkedIssue: '',
+      linkedPR: null,
       agent: tuiAgent,
-      linkedIssue,
-      linkedPR,
-      linkedGitLabIssue,
-      linkedGitLabMR,
-      ...(baseBranch !== undefined ? { baseBranch, baseBranchNamesWorkspace } : {}),
-      ...(compareBaseRef !== undefined ? { compareBaseRef } : {})
+      ...(baseBranch !== undefined ? { baseBranch, baseBranchNamesWorkspace } : {})
     })
   }, [
     persistDraft,
@@ -118,19 +100,12 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     attachmentPaths,
     baseBranch,
     baseBranchNamesWorkspace,
-    compareBaseRef,
-    linkedIssue,
-    linkedPR,
-    linkedGitLabIssue,
-    linkedGitLabMR,
-    linkedWorkItem,
     note,
     name,
     repoId,
     selectedProjectGroup,
     selectedWorkspaceTarget,
     setNewWorkspaceDraft,
-    taskSourceContext,
     tuiAgent
   ])
 

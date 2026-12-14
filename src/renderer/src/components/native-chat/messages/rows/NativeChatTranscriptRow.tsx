@@ -8,7 +8,6 @@ import { NativeChatResolutionReceipt } from '../../prompts/NativeChatResolutionR
 import { NativeChatWorkingStatus } from '../../conversation/turns/NativeChatWorkingStatus'
 import { NativeChatQuietTurnLeave } from '../../conversation/turns/NativeChatQuietTurnLeave'
 import { NativeChatTurnDiffRollup } from '../../tools/diffs/NativeChatTurnDiffRollup'
-import { NativeChatOpenedPullRequestCard } from '../../tools/pull-requests/NativeChatOpenedPullRequestCard'
 import { NativeChatSubagentHead } from '../../subagents/NativeChatSubagentHead'
 import type { NativeChatTaskListPredecessors } from '../../../../../../shared/native-chat/input/task-lists/native-chat-task-list-history'
 import type { NativeChatTranscriptSlot } from '../../conversation/slots/native-chat-transcript-slots'
@@ -132,18 +131,8 @@ export const NativeChatTranscriptRow = memo(function NativeChatTranscriptRow({
       />
     )
   }
-  const {
-    message,
-    turnKey,
-    status,
-    receipt,
-    turnDiff,
-    openedPullRequests,
-    workRun,
-    itemNotes,
-    updates,
-    needsYou
-  } = slot
+  const { message, turnKey, status, receipt, turnDiff, workRun, itemNotes, updates, needsYou } =
+    slot
   // Rows drawn from the slot's own list: a note cluster's or a fold's members.
   const members = itemNotes ?? updates ?? [message]
   const deliveryNotice = context.deliveryNotices?.get(message.id)
@@ -285,12 +274,6 @@ export const NativeChatTranscriptRow = memo(function NativeChatTranscriptRow({
       {newRowsMarker?.place === 'above-turn-bar' ? marker : null}
       {slot.statusAbove ? null : statusRow}
       {turnDiff ? <NativeChatTurnDiffRollup diff={turnDiff} /> : null}
-      {openedPullRequests ? (
-        <NativeChatOpenedPullRequestCard
-          pullRequests={openedPullRequests}
-          timestamp={message.timestamp}
-        />
-      ) : null}
       {members.flatMap(
         (member) =>
           context.timedRows?.get(member.id)?.map(({ key, node }) => <div key={key}>{node}</div>) ??

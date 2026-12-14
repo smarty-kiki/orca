@@ -19,9 +19,6 @@ export type LeftSidebarAppearanceMode = 'default' | 'match-terminal' | 'tinted'
 /** Strategy for the prefix prepended to worktree branch names. */
 export type BranchPrefixStrategy = 'git-username' | 'custom' | 'none'
 
-/** Casing of the Jira issue key inside generated Jira-linked workspace and branch names. */
-export type JiraIssueKeyCasing = 'lowercase' | 'preserve'
-
 export type FloatingTerminalCwdRequest = {
   path?: string
   requireTrusted?: boolean
@@ -37,10 +34,7 @@ export type WorktreeCardProperty =
   | 'ci'
   // Migration-only: legacy detailed cards showed branch identity as a visible row.
   | 'branch'
-  // Task metadata on workspace cards; provider-specific persisted values kept for older profiles.
-  | 'issue'
   | 'linear-issue'
-  | 'jira-issue'
   | 'pr'
   | 'automation'
   // Badge marking workspaces created through `orca worktree create`.
@@ -77,10 +71,6 @@ export type StatusBarItem =
 export type FloatingTerminalTriggerLocation = 'floating-button' | 'status-bar'
 
 export type TaskResumeState = {
-  githubMode?: 'items' | 'project'
-  githubItemsPreset?: TaskViewPresetId | null
-  githubItemsQuery?: string
-  githubProjectHiddenFieldIdsByView?: Record<string, string[]>
   linearMode?: 'issues' | 'projects' | 'views' | 'in-orca'
   linearPreset?: 'assigned' | 'created' | 'all' | 'completed'
   linearQuery?: string
@@ -90,8 +80,6 @@ export type TaskResumeState = {
     workspaceId: LinearConcreteWorkspaceId
     model?: LinearCustomViewModel
   }
-  jiraPreset?: 'assigned' | 'reported' | 'all' | 'done'
-  jiraQuery?: string
 }
 
 export const STATIC_RIGHT_SIDEBAR_TABS = [
@@ -131,7 +119,6 @@ export type ManualRepoOrderEntry = {
 export type TopLevelView =
   | 'terminal'
   | 'settings'
-  | 'tasks'
   | 'activity'
   | 'automations'
   | 'space'

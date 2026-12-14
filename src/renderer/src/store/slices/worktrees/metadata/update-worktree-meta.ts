@@ -1,7 +1,6 @@
 import {
   hasExplicitWorkspaceReviewSelection,
-  getWorkspaceReviewPersistenceUpdates,
-  getWorkspaceReviewRefreshHints
+  getWorkspaceReviewPersistenceUpdates
 } from './workspace-attachment-review-selection'
 import {
   getWorkspaceAttachments,
@@ -20,7 +19,6 @@ import {
 } from '../listing/detected-worktree-meta'
 import {
   bumpHostedReviewLinkMutationGeneration,
-  hasChangedHostedReviewLinkUpdates,
   hasHostedReviewLinkUpdates
 } from './hosted-review-link-mutation'
 import {
@@ -33,9 +31,6 @@ import { withPendingSidebarRowWrites } from '@/components/sidebar/sidebar-feed/s
 import { isRuntimeSelectorNotFoundError } from '../listing/runtime-worktree-rpc-errors'
 import { runtimeTargetForWorktreeOwner } from '../listing/worktree-owner-target'
 import { runtimeTargetForWorkspaceOwner } from '@/lib/workspace/ownership/resolve-owner'
-import { hasUniqueIndexedRepositoryHost } from '@/lib/workspace/ownership/repository-owner-index'
-import { resolveReviewRepository } from '@/lib/source-control/review/review-owner'
-import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
 import type { WorktreeSlice } from '../worktree-slice-contract'
 
@@ -138,15 +133,6 @@ export function createUpdateWorktreeMeta(
       currentResolvedPushTarget === undefined &&
       existingHostedReviewPushTargetLookup !== null &&
       existingHostedReviewPushTargetLookup.key !== nextHostedReviewPushTargetLookup?.key
-    const shouldRefreshHostedReview = Boolean(
-      worktreeForUpdate && hasChangedHostedReviewLinkUpdates(normalizedUpdates, worktreeForUpdate)
-    )
-    const reviewRepo =
-      shouldRefreshHostedReview && worktreeForUpdate
-        ? (resolveReviewRepository(get().repos, worktreeForUpdate) ?? undefined)
-        : undefined
-    const reviewBranch = worktreeForUpdate?.branch.replace(/^refs\/heads\//, '')
-
     // Why: bump lastActivityAt on comment edits so the time-decay sort doesn't drop a just-touched worktree.
     const displayNameProvenance =
       'displayName' in normalizedUpdates
@@ -187,9 +173,7 @@ export function createUpdateWorktreeMeta(
       return buildWorktreeMetaStateUpdate(s, {
         worktreeId,
         updates: enriched,
-        executionHostId,
-        reviewRepo,
-        reviewBranch
+        executionHostId
       })
     }
     if (!deferUpdate) {
@@ -212,26 +196,6 @@ export function createUpdateWorktreeMeta(
       )
       if (deferUpdate) {
         set(buildUpdate)
-      }
-      if (
-        !options?.suppressHostedReviewRefresh &&
-        reviewRepo &&
-        hasUniqueIndexedRepositoryHost(
-          get().repos,
-          reviewRepo.id,
-          getRepoExecutionHostId(reviewRepo)
-        ) &&
-        reviewBranch &&
-        typeof get().fetchHostedReviewForBranch === 'function'
-      ) {
-        // Why: refetch against post-update links so a cache entry from the previous provider link can't keep showing the removed review.
-        void get().fetchHostedReviewForBranch(reviewRepo.path, reviewBranch, {
-          repoId: reviewRepo.id,
-          repoOwnerExecutionHostId: getRepoExecutionHostId(reviewRepo),
-          ...getWorkspaceReviewRefreshHints(targetEnriched, worktreeForUpdate),
-          currentHeadOid: worktreeForUpdate?.head ?? null,
-          force: true
-        })
       }
     } catch (err) {
       if (isRuntimeSelectorNotFoundError(err)) {

@@ -20,7 +20,7 @@ function pr(state: PRInfo['state']): PRInfo {
 }
 
 function memoryStore() {
-  let cache: PersistedState['githubCache'] = { pr: {}, issue: {} }
+  let cache: PersistedState['githubCache'] = { pr: {} }
   return {
     getGitHubCache: () => cache,
     setGitHubCache: vi.fn((next: PersistedState['githubCache']) => {

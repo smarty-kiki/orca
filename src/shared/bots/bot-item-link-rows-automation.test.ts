@@ -65,14 +65,14 @@ describe('automation link rows', () => {
     expect(botItemLinkRows([...others, ...ended])).toHaveLength(others.length)
   })
 
-  it('leaves PR, issue, thread and worker rows exactly as they are', () => {
+  it('keeps PR and worker rows and lists issue links as plain web links', () => {
     const rows = botItemLinkRows([...others, ...ended, live]).filter(
       (row) => row.kind !== 'automation'
     )
     expect(rows.map((row) => [row.kind, row.key])).toEqual([
       ['worker', 'dispatch:ctx_1'],
-      ['github', 'url:https://github.com/stablyai/orca/issues/52000'],
       ['github', 'pr:stablyai/orca#48061'],
+      ['web', 'url:https://github.com/stablyai/orca/issues/52000'],
       ['web', 'url:https://acme.slack.com/archives/C1/p1700000000000100']
     ])
     expect(rows).toEqual(botItemLinkRows(others))

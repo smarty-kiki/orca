@@ -6,11 +6,11 @@ import type {
 } from '../../../../src/shared/remote-runtime/ssh/ssh-types'
 import { translate } from '../../i18n/mobile-i18n'
 import {
+  fileOwnershipRuntimeStatusRead,
   fileOwnershipSshStateRead,
   fileOwnershipWorktreeRead,
   type MobileFileOwnershipRpcSender
 } from './mobile-file-ownership-operations'
-import { taskRuntimeStatusRead } from '../../tasks/screen-state/mobile-task-runtime-operations'
 
 const FILE_MUTATION_TIMEOUT_MS = 15_000
 
@@ -56,10 +56,10 @@ export async function captureMobileFileMutationOwnership(
   client: MobileFileOwnershipRpcSender,
   worktree: string
 ): Promise<MobileFileMutationOwnership> {
-  const statusReply = await taskRuntimeStatusRead.request(client, undefined, {
+  const statusReply = await fileOwnershipRuntimeStatusRead.request(client, undefined, {
     timeoutMs: FILE_MUTATION_TIMEOUT_MS
   })
-  const status = taskRuntimeStatusRead.interpret(statusReply)
+  const status = fileOwnershipRuntimeStatusRead.interpret(statusReply)
   assertFileMutationOwnershipCapability(status)
 
   const worktreeReply = await fileOwnershipWorktreeRead.request(

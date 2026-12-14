@@ -46,7 +46,7 @@ export const composioRowOpen = defineFixture({
   width: 372,
   setup: () => stub({ linearLinked: true, composio: true }),
   render: () => <Panel bot={base} />,
-  interact: () => clickWhenShown(named('Jira'))
+  interact: () => clickWhenShown(named('Figma'))
 })
 
 export const slackOnlyRow = defineFixture({

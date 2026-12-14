@@ -1,7 +1,6 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { fixtureCos } from '../../../component-fixtures/fixture-bot-panel'
 import type { BotItemLinkView } from '../../../../../shared/bots/bot-items'
-import type { LinearIssue } from '../../../../../shared/linear/issue-types'
 import { useRef } from 'react'
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
@@ -10,18 +9,6 @@ import { useNativeChatLinkActions } from '@/components/native-chat/links/actions
 import { BotItemLinks } from './BotItemLinks'
 
 const now = Date.now()
-const SHARE_DIALOG_ISSUE: LinearIssue = {
-  id: 'lin-1',
-  identifier: 'ENG-4120',
-  title: 'Share dialog',
-  url: 'https://linear.app/acme/issue/eng-4120',
-  state: { name: 'Todo', type: 'unstarted', color: '#999999' },
-  team: { id: 't1', name: 'Eng', key: 'ENG' },
-  labels: [],
-  labelIds: [],
-  priority: 0,
-  updatedAt: '2026-11-14T00:00:00Z'
-}
 const min = 60_000
 type PrState = 'open' | 'draft' | 'merged' | 'closed'
 const pr = (
@@ -83,33 +70,21 @@ export const liveWorkersAndPr = defineFixture({
     ])
 })
 
-/** The signed-off mock's link set: every PR state, an uncached PR, a cached issue, another repo. */
+/** The signed-off mock's link set: every PR state, an uncached PR, another repo. */
 export const mixedLinks = defineFixture({
   width: 400,
-  store: {
-    linearIssueCache: {
-      'ENG-4120': {
-        data: SHARE_DIALOG_ISSUE,
-        fetchedAt: now
-      }
-    }
-  },
   render: () =>
     frame([
       worker('d1', 'Fix the snapshot test', 'working', { startedAt: now - 6 * min }),
       worker('d2', 'Build the share dialog', 'completed'),
-      {
-        kind: 'url',
-        ref: 'https://github.com/acme/app/issues/41201',
-        issue: { title: 'Share links open as editable for viewers', state: 'open' }
-      },
+      { kind: 'url', ref: 'https://github.com/acme/app/discussions/41201' },
       prLink(pr('acme/app', 41230, 'open', 'failure', 'Share dialog: view-only links by default')),
       prLink(pr('acme/app', 41236, 'open', 'success', 'Share link API with expiring tokens')),
       prLink(pr('acme/app', 41188, 'merged', 'success', 'Share dialog scaffolding')),
       prLink(pr('acme/infra', 412, 'closed', 'failure', 'Raise the share link rate limit')),
       prLink(pr('acme/app', 41251, 'draft', 'pending', 'Share dialog copy pass')),
       { kind: 'pr', ref: 'acme/app#41240', pr: null },
-      { kind: 'url', ref: 'https://github.com/acme/app/issues/41199' },
+      { kind: 'url', ref: 'https://github.com/acme/app/discussions/41199' },
       { kind: 'url', ref: 'https://linear.app/globex/issue/ENG-4120/share-dialog' },
       { kind: 'url', ref: 'https://example.com/docs/sharing' },
       {
@@ -122,36 +97,6 @@ export const mixedLinks = defineFixture({
         host: 'runtime:studio',
         pr: { shown: false, reason: 'server' }
       })
-    ])
-})
-
-/** A worker's PR the host read open with passing checks, merged since: this window's later read
- *  wins, so the row shows merged, not the old CI result. */
-export const mergedSinceHostRead = defineFixture({
-  width: 400,
-  store: {
-    prCache: {
-      'acme/app::share-dialog': {
-        data: {
-          number: 41188,
-          title: 'Share dialog scaffolding',
-          state: 'merged',
-          url: 'https://github.com/acme/app/pull/41188',
-          checksStatus: 'success',
-          updatedAt: '2026-11-16T00:00:00Z',
-          mergeable: 'UNKNOWN'
-        },
-        fetchedAt: now
-      }
-    }
-  },
-  render: () =>
-    frame([
-      prLink({
-        ...pr('acme/app', 41188, 'open', 'success', 'Share dialog scaffolding'),
-        checkedAt: now - 240 * min
-      }),
-      prLink(pr('acme/app', 41230, 'open', 'success', 'Share dialog: view-only links by default'))
     ])
 })
 

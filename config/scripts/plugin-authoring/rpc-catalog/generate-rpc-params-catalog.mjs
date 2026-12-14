@@ -149,36 +149,6 @@ function render({ methods, schemaModules }) {
   const imports = new Map()
   const taken = new Set()
 
-  // Retired methods stay in the catalog so paired clients still compile and type their calls;
-  // the host no longer registers handlers, so a call resolves to method-not-found.
-  const LEGACY_METHOD_PARAMS = [
-    ['jira.connect', 'rpc-contract/jira/jira-params.ts', 'Connect'],
-    ['jira.status', null],
-    ['jira.listIssues', 'rpc-contract/jira/jira-params.ts', 'ListIssues'],
-    ['jira.searchIssues', 'rpc-contract/jira/jira-params.ts', 'SearchIssues'],
-    ['jira.getIssue', 'rpc-contract/jira/jira-params.ts', 'IssueKey'],
-    ['jira.issueComments', 'rpc-contract/jira/jira-params.ts', 'IssueKey']
-  ]
-  const methodNames = new Set(methods.map((method) => method.name))
-  for (const [name, sharedRelative, exportName] of LEGACY_METHOD_PARAMS) {
-    if (methodNames.has(name)) {
-      continue
-    }
-    if (sharedRelative === null) {
-      entries.push(`  '${name}': null`)
-      continue
-    }
-    const modulePath = repoPath(path.join(SHARED_DIR, sharedRelative))
-    const key = `${modulePath}#${exportName}`
-    let local = imports.get(key)
-    if (!local) {
-      local = localNameFor({ modulePath, exportName }, taken)
-      taken.add(local)
-      imports.set(key, local)
-    }
-    entries.push(`  '${name}': ${local}`)
-  }
-
   for (const method of [...methods].sort((left, right) => (left.name < right.name ? -1 : 1))) {
     if (method.params === null) {
       entries.push(`  '${method.name}': null`)

@@ -1,4 +1,3 @@
-import type { GitHubPRRefreshCandidate } from '../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import {
   preparePRBranchRead,
   type PRReadSettlement
@@ -27,11 +26,8 @@ import { PRRefreshQueueScheduler } from './pr-refresh-queue-scheduler'
 import { deliverLocalPRRead } from './pr-refresh-local-delivery'
 import { PRRefreshAdmission } from './pr-refresh-admission'
 
-export type PRRefreshRegistrationCheck = (candidate: GitHubPRRefreshCandidate) => boolean
-
 export class PRRefreshQueueDrainer {
   private draining = false
-  registrationCheck: PRRefreshRegistrationCheck | null = null
   readonly watchJobs: PRWatchJobRunner
   readonly hostedJobs: HostedPRReadJobs
   readonly scheduler: PRRefreshQueueScheduler
@@ -118,7 +114,6 @@ export class PRRefreshQueueDrainer {
           continue
         }
         if (
-          !(this.registrationCheck?.(next.candidate) ?? true) ||
           (next.reason === 'visible' && !this.visibility.has(next.key)) ||
           // E9: gh/Git in a stopped distro's repo boots it; a queued refresh keeps the current status.
           (isBackground(next.reason) &&

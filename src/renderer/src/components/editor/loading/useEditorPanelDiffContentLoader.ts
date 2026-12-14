@@ -2,7 +2,6 @@ import { useCallback, type Dispatch, type MutableRefObject, type SetStateAction 
 import { getEditorFileReadContext } from '@/lib/editor/file-operations/editor-file-operation-owner'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { useAppStore } from '@/store/index'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import {
   getRuntimeGitBranchDiff,
   getRuntimeGitCommitDiff,
@@ -108,13 +107,13 @@ export function useEditorPanelDiffContentLoader({
               worktreePath
             )
             // Why: a Task Folder tab's path is relative to the folder root; Git must run in the member repo holding it.
-            const taskFolderMember =
+            const knownWorktree =
               fileTarget.kind === 'local'
-                ? findTaskFolderGitMemberForPath(
-                    findWorktreeById(state, file.worktreeId, LOCAL_EXECUTION_HOST_ID)
-                      ?.taskFolderMembers,
-                    file.filePath
-                  )
+                ? state.getKnownWorktreeById(file.worktreeId, LOCAL_EXECUTION_HOST_ID)
+                : undefined
+            const taskFolderMember =
+              knownWorktree && 'taskFolderMembers' in knownWorktree
+                ? findTaskFolderGitMemberForPath(knownWorktree.taskFolderMembers, file.filePath)
                 : null
             const gitScope = getRuntimeGitScope(fileTarget, connectionId)
             const effectiveDiffSource: typeof file.diffSource =

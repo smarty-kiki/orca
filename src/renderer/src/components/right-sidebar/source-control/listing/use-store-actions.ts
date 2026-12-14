@@ -10,19 +10,12 @@ const commands = {
   allocateCommitMessageGenerationRequestId: (
     ...args: Parameters<AppState['allocateCommitMessageGenerationRequestId']>
   ) => useAppStore.getState().allocateCommitMessageGenerationRequestId(...args),
-  allocatePullRequestGenerationRequestId: (
-    ...args: Parameters<AppState['allocatePullRequestGenerationRequestId']>
-  ) => useAppStore.getState().allocatePullRequestGenerationRequestId(...args),
   beginGitBranchCompareRequest: (...args: Parameters<AppState['beginGitBranchCompareRequest']>) =>
     useAppStore.getState().beginGitBranchCompareRequest(...args),
   deleteDiffComment: (...args: Parameters<AppState['deleteDiffComment']>) =>
     useAppStore.getState().deleteDiffComment(...args),
   deleteDiffCommentsByIds: (...args: Parameters<AppState['deleteDiffCommentsByIds']>) =>
     useAppStore.getState().deleteDiffCommentsByIds(...args),
-  enqueueGitHubPRRefresh: (...args: Parameters<AppState['enqueueGitHubPRRefresh']>) =>
-    useAppStore.getState().enqueueGitHubPRRefresh(...args),
-  ensureHostedReviewPushTarget: (...args: Parameters<AppState['ensureHostedReviewPushTarget']>) =>
-    useAppStore.getState().ensureHostedReviewPushTarget(...args),
   fastForwardBranch: (...args: Parameters<AppState['fastForwardBranch']>) =>
     useAppStore.getState().fastForwardBranch(...args),
   fetchBranch: (...args: Parameters<AppState['fetchBranch']>) =>
@@ -48,9 +41,6 @@ const commands = {
     useAppStore.getState().setGitBranchCompareResult(...args),
   setGitStatus: (...args: Parameters<AppState['setGitStatus']>) =>
     useAppStore.getState().setGitStatus(...args),
-  setPullRequestGenerationRecord: (
-    ...args: Parameters<AppState['setPullRequestGenerationRecord']>
-  ) => useAppStore.getState().setPullRequestGenerationRecord(...args),
   setRightSidebarOpen: (...args: Parameters<AppState['setRightSidebarOpen']>) =>
     useAppStore.getState().setRightSidebarOpen(...args),
   setRightSidebarTab: (...args: Parameters<AppState['setRightSidebarTab']>) =>
@@ -62,9 +52,6 @@ const commands = {
   updateCommitMessageGenerationRecord: (
     ...args: Parameters<AppState['updateCommitMessageGenerationRecord']>
   ) => useAppStore.getState().updateCommitMessageGenerationRecord(...args),
-  updatePullRequestGenerationRecord: (
-    ...args: Parameters<AppState['updatePullRequestGenerationRecord']>
-  ) => useAppStore.getState().updatePullRequestGenerationRecord(...args),
   updateSettings: (...args: Parameters<AppState['updateSettings']>) =>
     useAppStore.getState().updateSettings(...args),
   updateWorktreeGitIdentity: (...args: Parameters<AppState['updateWorktreeGitIdentity']>) =>
@@ -78,37 +65,6 @@ export function useSourceControlStoreActions() {
 
   return useMemo(() => {
     const options = { placementWorkspaceId, executionHostId, runtimeEnvironmentId }
-    const createHostedReview: AppState['createHostedReview'] = (path, input) =>
-      useAppStore.getState().createHostedReview(path, {
-        ...input,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
-    const createStackedHostedReview: AppState['createStackedHostedReview'] = (path, input) =>
-      useAppStore.getState().createStackedHostedReview(path, {
-        ...input,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
-    const fetchHostedReviewForBranch: AppState['fetchHostedReviewForBranch'] = (
-      path,
-      branch,
-      options
-    ) =>
-      useAppStore.getState().fetchHostedReviewForBranch(path, branch, {
-        ...options,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
-    const fetchPRForBranch: AppState['fetchPRForBranch'] = (path, branch, options) =>
-      useAppStore.getState().fetchPRForBranch(path, branch, {
-        ...options,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
-    const getHostedReviewCreationEligibility: AppState['getHostedReviewCreationEligibility'] = (
-      args
-    ) =>
-      useAppStore.getState().getHostedReviewCreationEligibility({
-        ...args,
-        ...(executionHostId ? { repoOwnerExecutionHostId: executionHostId } : {})
-      })
     const openAllDiffs: AppState['openAllDiffs'] = (id, path, alternate, filter, entries, extra) =>
       useAppStore
         .getState()
@@ -153,20 +109,12 @@ export function useSourceControlStoreActions() {
     }
     return {
       allocateCommitMessageGenerationRequestId: commands.allocateCommitMessageGenerationRequestId,
-      allocatePullRequestGenerationRequestId: commands.allocatePullRequestGenerationRequestId,
       beginGitBranchCompareRequest: commands.beginGitBranchCompareRequest,
-      createHostedReview,
-      createStackedHostedReview,
       deleteDiffComment: commands.deleteDiffComment,
       deleteDiffCommentsByIds: commands.deleteDiffCommentsByIds,
-      enqueueGitHubPRRefresh: commands.enqueueGitHubPRRefresh,
-      ensureHostedReviewPushTarget: commands.ensureHostedReviewPushTarget,
       fastForwardBranch: commands.fastForwardBranch,
       fetchBranch: commands.fetchBranch,
-      fetchHostedReviewForBranch,
-      fetchPRForBranch,
       fetchUpstreamStatus: commands.fetchUpstreamStatus,
-      getHostedReviewCreationEligibility,
       openAllDiffs,
       openBranchAllDiffs,
       openConflictReview,
@@ -180,13 +128,11 @@ export function useSourceControlStoreActions() {
       setCommitMessageGenerationRecord: commands.setCommitMessageGenerationRecord,
       setGitBranchCompareResult: commands.setGitBranchCompareResult,
       setGitStatus: commands.setGitStatus,
-      setPullRequestGenerationRecord: commands.setPullRequestGenerationRecord,
       setRightSidebarOpen: commands.setRightSidebarOpen,
       setRightSidebarTab: commands.setRightSidebarTab,
       setUpstreamStatus: commands.setUpstreamStatus,
       syncBranch: commands.syncBranch,
       updateCommitMessageGenerationRecord: commands.updateCommitMessageGenerationRecord,
-      updatePullRequestGenerationRecord: commands.updatePullRequestGenerationRecord,
       updateRepo,
       updateSettings: commands.updateSettings,
       updateWorktreeGitIdentity: commands.updateWorktreeGitIdentity,

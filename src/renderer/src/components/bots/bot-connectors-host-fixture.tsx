@@ -349,13 +349,12 @@ export function stub(options: StubOptions): void {
         connections: options.composio
           ? [
               {
-                id: 'ca-jira',
-                app: 'jira',
-                name: 'Jira',
+                id: 'ca-figma',
+                app: 'figma',
+                name: 'Figma',
                 status: 'active',
-                label: 'carol@example.com'
+                label: 'Carol'
               },
-              { id: 'ca-figma', app: 'figma', name: 'Figma', status: 'active', label: 'Carol' },
               ...(options.sameService
                 ? [
                     {

@@ -16,7 +16,6 @@ import type { RepositoryPaneRepoUpdate } from '../repository-pane-repo-update'
 import { getRepositoryIconSectionId } from '../repository-settings-targets'
 import { RepositoryIconPicker } from '../identity/RepositoryIconPicker'
 import { RepoSettingsDraftInput } from '../RepositorySettingsDraftInput'
-import { RepositoryJiraProjectSection } from '../RepositoryJiraProjectSection'
 import { RepositorySidebarVisibilitySection } from '../RepositorySidebarVisibilitySection'
 import { RepositoryWorkspaceCleanupSection } from '../workspace-cleanup/RepositoryWorkspaceCleanupSection'
 import { RepositoryWorktreeDefaultsSection } from '../worktrees/RepositoryWorktreeDefaultsSection'
@@ -28,7 +27,6 @@ import { RepositoryAgentTrustSection } from '../RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from '../RepositoryBrowserProfileSection'
 import { RepositoryMcpSection } from '../mcp/RepositoryMcpSection'
 import { RepositoryForkSyncSection } from '../source-control/RepositoryForkSyncSection'
-import { RepositoryGitHubAccountSection } from '../source-control/RepositoryGitHubAccountSection'
 import { RepositorySourceControlAiSection } from '../source-control/RepositorySourceControlAiSection'
 import type { ProjectRuntimeSessionSummary } from '../runtime/repository-runtime-session-summary'
 import { ProjectMembersSection } from './ProjectMembersSection'
@@ -69,8 +67,7 @@ type ProjectSettingsSubpageViewProps = {
 export function ProjectSettingsSubpageView(
   props: ProjectSettingsSubpageViewProps
 ): React.JSX.Element {
-  const { subpage, repo, project, yamlHooks, selectedHostId, updateSelectedRepo, updateProject } =
-    props
+  const { subpage, repo, project, yamlHooks, updateSelectedRepo, updateProject } = props
   const t = useTranslate()
   const [openProviderDialog, setOpenProviderDialog] = useState<SecretProviderDialogKind>(null)
   const isFolder = isFolderRepo(repo)
@@ -107,12 +104,6 @@ export function ProjectSettingsSubpageView(
             >
               <RepositoryIconPicker repo={repo} updateRepo={updateSelectedRepo} />
             </div>
-            <RepositoryJiraProjectSection
-              key={`${selectedHostId}:${repo.id}`}
-              repo={repo}
-              updateRepo={updateSelectedRepo}
-              forceVisible
-            />
           </SettingsGroup>
           <RepositorySidebarVisibilitySection
             repo={repo}
@@ -239,11 +230,6 @@ export function ProjectSettingsSubpageView(
         <>
           <SettingsGroup title={t('settings.project.hub.sourceControl', 'Source Control & GitHub')}>
             <RepositoryForkSyncSection repo={repo} updateRepo={updateSelectedRepo} forceVisible />
-            <RepositoryGitHubAccountSection
-              repo={repo}
-              updateRepo={updateSelectedRepo}
-              forceVisible
-            />
           </SettingsGroup>
           <RepositorySourceControlAiSection
             repo={repo}

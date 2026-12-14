@@ -7,7 +7,7 @@ import {
 } from './workspace-target/composer-target-store'
 import { useComposerInitialTargetState } from './workspace-target/initial-target-state'
 import { useComposerRuntimeTargetSelection } from './workspace-target/runtime-target-selection'
-import { useComposerSourceContextState } from './linked-work-items/source-context-state'
+import { useComposerSourceContextState } from './source-context-state'
 import { useWorkspaceIdentityState } from './workspace-identity/workspace-identity-state'
 import { useComposerAsyncState } from './async-composer-state'
 import { useComposerProviderRuntimeSync } from './workspace-setup/provider-runtime-sync'
@@ -29,7 +29,6 @@ export function useComposerTargetState(
     eligibleRepos: composerTargetStore.eligibleRepos,
     initialProjectGroupId: composerTargetStore.initialProjectGroupId,
     initialRepoId: composerTargetStore.initialRepoId,
-    initialTaskSourceContext: composerTargetStore.initialTaskSourceContext,
     initialWorkspaceTarget: composerTargetStore.initialWorkspaceTarget,
     initialWorkspaceStatus: composerTargetStore.initialWorkspaceStatus,
     newWorkspaceDraft: composerTargetStore.newWorkspaceDraft,
@@ -69,27 +68,14 @@ export function useComposerTargetState(
     repoId: runtimeTargetSelection.resolvedRepoId
   }
   const sourceContextState = useComposerSourceContextState({
-    folderSourceRepos: runtimeTargetSelection.folderSourceRepos,
-    decisions: composerTargetStore.decisions,
-    initialLinkedWorkItem: composerTargetStore.initialLinkedWorkItem,
     initialName: composerTargetStore.initialName,
     initialPrompt: composerTargetStore.initialPrompt,
     initialNote: composerTargetStore.initialNote,
-    initialTaskSourceContext: composerTargetStore.initialTaskSourceContext,
-    isProjectGroupTarget: runtimeTargetSelection.isProjectGroupTarget,
     newWorkspaceDraft: composerTargetStore.newWorkspaceDraft,
     persistDraft: composerTargetStore.persistDraft,
     onRepoIdOverrideChange: composerTargetStore.onRepoIdOverrideChange,
-    projects: composerTargetStore.projects,
-    repoId: initialTargetState.repoId,
-    selectedProjectGroup: initialTargetState.selectedProjectGroup,
-    selectedProjectHostSetupId: runtimeTargetSelection.selectedProjectHostSetupId,
-    selectedProjectId: runtimeTargetSelection.selectedProjectId,
-    selectedRepo: runtimeTargetSelection.selectedRepo,
-    selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
     setInternalRepoId: initialTargetState.setInternalRepoId,
-    setPendingInitialWorkspaceTarget: initialTargetState.setPendingInitialWorkspaceTarget,
-    selectedWorkspaceTarget: runtimeTargetSelection.selectedWorkspaceTarget
+    setPendingInitialWorkspaceTarget: initialTargetState.setPendingInitialWorkspaceTarget
   })
   const workspaceIdentityState = useWorkspaceIdentityState({
     agentLaunchWorkspace: resolveComposerAgentRows({
@@ -98,11 +84,6 @@ export function useComposerTargetState(
     })?.target.workspace,
     initialBaseBranch: composerTargetStore.initialBaseBranch,
     initialParentWorktreeId: composerTargetStore.initialParentWorktreeId,
-    initialLinearBranchName: sourceContextState.initialLinearBranchName,
-    initialLinkedWorkItem: composerTargetStore.initialLinkedWorkItem,
-    linkedWorkItem: sourceContextState.linkedWorkItem,
-    linkedWorkItemSeedIdentity: sourceContextState.linkedWorkItemSeedIdentity,
-    name: sourceContextState.name,
     newWorkspaceDraft: composerTargetStore.newWorkspaceDraft,
     persistDraft: composerTargetStore.persistDraft,
     selectedRepoConnectionId: runtimeTargetSelection.selectedRepoConnectionId,
@@ -113,20 +94,12 @@ export function useComposerTargetState(
     agentPrompt: sourceContextState.agentPrompt,
     connectionId: workspaceIdentityState.connectionId,
     decisions: composerTargetStore.decisions,
-    draftLinkedWorkItemSeed: sourceContextState.draftLinkedWorkItemSeed,
-    enableIssueAutomation: composerTargetStore.enableIssueAutomation,
-    initialGitHubWorkItem: composerTargetStore.initialGitHubWorkItem,
-    initialLinkedWorkItemSeed: sourceContextState.initialLinkedWorkItemSeed,
     initialName: composerTargetStore.initialName,
-    initialRepoId: composerTargetStore.initialRepoId,
     name: sourceContextState.name,
     newWorkspaceDraft: composerTargetStore.newWorkspaceDraft,
-    note: sourceContextState.note,
     persistDraft: composerTargetStore.persistDraft,
     selectedRepo: runtimeTargetSelection.selectedRepo,
     selectedRepoConnectionId: runtimeTargetSelection.selectedRepoConnectionId,
-    selectedRepoHookContextKey: runtimeTargetSelection.selectedRepoHookContextKey,
-    selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
     setName: sourceContextState.setName
   })
   const providerRuntimeSync = useComposerProviderRuntimeSync({
@@ -139,7 +112,6 @@ export function useComposerTargetState(
     selectedRepoPath: asyncComposerState.selectedRepoPath,
     selectedRepoTarget: runtimeTargetSelection.selectedRepoTarget,
     setCheckedHooksContextKey: asyncComposerState.setCheckedHooksContextKey,
-    setSelectedRepoSlug: asyncComposerState.setSelectedRepoSlug,
     setSetupAgentStartupPolicy: asyncComposerState.setSetupAgentStartupPolicy,
     setYamlHooks: asyncComposerState.setYamlHooks,
     setupAgentStartupPolicyDraftRef: asyncComposerState.setupAgentStartupPolicyDraftRef,
@@ -152,21 +124,11 @@ export function useComposerTargetState(
     isProjectGroupTarget: runtimeTargetSelection.isProjectGroupTarget,
     agentPrompt: sourceContextState.agentPrompt,
     checkedHooksContextKey: asyncComposerState.checkedHooksContextKey,
-    enableIssueAutomation: composerTargetStore.enableIssueAutomation,
-    hasLoadedIssueCommand: asyncComposerState.hasLoadedIssueCommand,
-    issueCommandTemplate: asyncComposerState.issueCommandTemplate,
-    linkDebouncedQuery: asyncComposerState.linkDebouncedQuery,
-    linkDirectItem: asyncComposerState.linkDirectItem,
-    linkItems: asyncComposerState.linkItems,
-    linkedIssue: workspaceIdentityState.linkedIssue,
-    linkedPR: workspaceIdentityState.linkedPR,
-    linkedWorkItem: sourceContextState.linkedWorkItem,
     name: sourceContextState.name,
     repoId: initialTargetState.repoId,
     selectedRepo: runtimeTargetSelection.selectedRepo,
     selectedRepoHookContextKey: runtimeTargetSelection.selectedRepoHookContextKey,
     selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
-    selectedRepoSlug: asyncComposerState.selectedRepoSlug,
     setupDecision: asyncComposerState.setupDecision,
     sparseDirectories: asyncComposerState.sparseDirectories,
     sparseEnabled: asyncComposerState.sparseEnabled,
@@ -180,16 +142,10 @@ export function useComposerTargetState(
     attachmentPaths: sourceContextState.attachmentPaths,
     baseBranch: workspaceIdentityState.baseBranch,
     baseBranchNamesWorkspace: workspaceIdentityState.baseBranchNamesWorkspace,
-    compareBaseRef: workspaceIdentityState.compareBaseRef,
     eligibleRepos: composerTargetStore.eligibleRepos,
     fetchSparsePresets: composerTargetStore.fetchSparsePresets,
     folderSourceRepos: runtimeTargetSelection.folderSourceRepos,
     isProjectGroupTarget: runtimeTargetSelection.isProjectGroupTarget,
-    linkedGitLabIssue: workspaceIdentityState.linkedGitLabIssue,
-    linkedGitLabMR: workspaceIdentityState.linkedGitLabMR,
-    linkedIssue: workspaceIdentityState.linkedIssue,
-    linkedPR: workspaceIdentityState.linkedPR,
-    linkedWorkItem: sourceContextState.linkedWorkItem,
     name: sourceContextState.name,
     note: sourceContextState.note,
     persistDraft: composerTargetStore.persistDraft,
@@ -206,7 +162,6 @@ export function useComposerTargetState(
       initialTargetState.setSelectedProjectHostSetupOverrideHostId,
     setSelectedProjectHostSetupOverrideId: initialTargetState.setSelectedProjectHostSetupOverrideId,
     sparsePresetsByRepo: composerTargetStore.sparsePresetsByRepo,
-    taskSourceContext: sourceContextState.taskSourceContext,
     tuiAgent: workspaceIdentityState.tuiAgent
   })
   return {

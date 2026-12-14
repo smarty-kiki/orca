@@ -2,12 +2,12 @@ import type { ComposerModel } from '../composer-model'
 
 export type QuickSubmitPreparationInput = Pick<
   ComposerModel,
+  | 'baseBranch'
   | 'branchAutoNameRef'
   | 'branchIntent'
   | 'branchNameOverridePreservesNameEdits'
   | 'checkedHooksContextKey'
   | 'commitHookCheckIfCurrent'
-  | 'enableIssueAutomation'
   | 'isSubmissionCancelled'
   | 'loadHookCheckForRepo'
   | 'name'
@@ -25,5 +25,4 @@ export type QuickSubmitPreparationInput = Pick<
   | 'setupSupport'
   | 'setupDecision'
   | 'setupPolicy'
-  | 'smartNameMode'
 >

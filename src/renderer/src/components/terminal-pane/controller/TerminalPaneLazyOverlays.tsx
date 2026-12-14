@@ -9,7 +9,7 @@ import { useWorkspaceRuntimeEnvironmentId } from '@/lib/workspace/ownership/work
 import { selectWslHostAwaitingUserConnect } from '@/runtime/hosts/wsl/wsl-host-awaiting-user-connect'
 import { startWslHostAndReloadProjects } from '@/runtime/hosts/wsl/wsl-host-user-start'
 import { paneHostConnectTarget } from './pane-host-connect-target'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
+import { findWorktreeById } from '@/store/workspaces/catalog/worktree-lookup'
 import { parseWslUncPath } from '../../../../../shared/file-access/wsl-paths'
 
 const TerminalSearch = lazy(() => import('@/components/terminal-pane/search/TerminalSearch'))

@@ -3,6 +3,7 @@ import {
   isAgentLaunchResult,
   type AgentLaunchResult
 } from '../../../../src/shared/agent-launch/contracts/agent-launch-intent'
+import { salvagedOptional, salvagingArray } from '../../../../src/shared/validation/zod-salvage'
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../transport/rpc/rpc-operation-result-reader'
 import { connectionHostStatusRead } from '../../query/host-status-query'
@@ -12,9 +13,15 @@ import {
   worktreeCreateReceiptSchema,
   worktreeHostedBaseSchema
 } from './workspace-create-reply-schema'
-import { taskRuntimeStatusSchema } from '../../tasks/screen-state/task-runtime-reply-schema'
 
-// Replay receipts retain the full shared launch guard; create-time status shares the Tasks schema with different acceptance.
+// Guarded capabilities may be absent; keep idempotency policy unknown for the caller’s distinct absent/null/object cases.
+const worktreeCreateStatusSchema = z.looseObject({
+  capabilities: salvagedOptional('capabilities', salvagingArray(z.string())),
+  worktreeCreateIdempotency: z.unknown().optional(),
+  hostPlatform: salvagedOptional('hostPlatform', z.string())
+})
+
+// Replay receipts retain the full shared launch guard.
 
 // Preserve the original delivery-unknown rejection so retries reuse clientMutationId after lost replies.
 export const worktreeCreateRun = bindDeferredRpcOperation(
@@ -78,7 +85,7 @@ export const worktreeMrBaseResolve = bindDeferredRpcOperation(
   })
 )
 
-// Create-time status is advisory and may skip refusal; Tasks hydration requires the same reply to succeed.
+// Create-time status is advisory and may skip refusal.
 export const worktreeCreateCapabilityRead = connectionHostStatusRead(
   bindDeferredRpcOperation(
     defineRpcOperation({
@@ -86,7 +93,7 @@ export const worktreeCreateCapabilityRead = connectionHostStatusRead(
       method: 'status.get',
       acceptance: 'success-result-or-skip',
       barrier: 'after-caller-barrier',
-      read: rpcResultVariant('runtime-status', taskRuntimeStatusSchema)
+      read: rpcResultVariant('runtime-status', worktreeCreateStatusSchema)
     })
   )
 )

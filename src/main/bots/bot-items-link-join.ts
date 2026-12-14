@@ -1,6 +1,6 @@
 // An item's links joined with live state, read-only: each linked Dispatch by its lineage's newest
-// worker with its times and report, PRs and issues from the host's GitHub caches (PRs with the cache's
-// own read time).
+// worker with its times and report, and PRs from the host's GitHub cache (with the cache's own read
+// time).
 import {
   EVENT_ONLY_SCHEDULE,
   hasAutomationSchedule,
@@ -11,13 +11,12 @@ import type { AutomationLabelTrigger } from '../../shared/automations/automation
 import {
   botItemPrRefOfUrl,
   botItemPrUrl,
-  type BotItemIssue,
   type BotItemLinkView,
   type BotItemPullRequest,
   type BotItemWorkerState
 } from '../../shared/bots/bot-items'
 import type { Automation } from '../../shared/automations/automation-definition'
-import type { IssueInfo, PRInfo } from '../../shared/github/pull-requests/pull-request-types'
+import type { PRInfo } from '../../shared/github/pull-requests/pull-request-types'
 import type { BotItemLinkRecord } from './bot-items-schema'
 import type { BotWorkWorker } from './bot-work-types'
 import { workspaceReader, type BotWorkRuntime } from './bot-work-runtime'
@@ -25,7 +24,7 @@ import { LinkedWorkerStates, type LinkedWorkerState } from './bot-items-linked-w
 
 type CacheRecord<T> = Readonly<Record<string, { data: T | null; fetchedAt: number }>>
 
-export type BotItemGitHubCache = () => { pr: CacheRecord<PRInfo>; issue: CacheRecord<IssueInfo> }
+export type BotItemGitHubCache = () => { pr: CacheRecord<PRInfo> }
 
 /** The host's automations, read on use. */
 export type BotItemAutomations = () => readonly (Pick<
@@ -56,7 +55,6 @@ function urlIndex<T extends { url: string }>(key: (url: string) => string) {
 }
 
 const prsByUrl = urlIndex<PRInfo>((url) => url)
-const issuesByUrl = urlIndex<IssueInfo>((url) => url.toLowerCase())
 
 export type WorkerRead = LinkedWorkerState & { pr: BotItemPullRequest | null }
 
@@ -204,19 +202,6 @@ export class BotItemLinkJoin {
       : null
   }
 
-  /** A GitHub issue link's title and state, when the issue cache has read it. */
-  private cachedIssue(url: string): BotItemIssue | null {
-    const match = /^https?:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/(\d+)(?:[/?#].*)?$/i.exec(
-      url.trim()
-    )
-    if (!match) {
-      return null
-    }
-    const canonical = `https://github.com/${match[1]}/issues/${match[2]}`.toLowerCase()
-    const entry = issuesByUrl(this.githubCache().issue).get(canonical)
-    return entry ? { title: entry.data.title, state: entry.data.state } : null
-  }
-
   linkView(
     link: BotItemLinkRecord,
     read: WorkerRead | undefined,
@@ -252,8 +237,7 @@ export class BotItemLinkJoin {
         if (pr) {
           return { kind: 'pr', ref: pr, pr: this.explicitPr(pr) }
         }
-        const issue = this.cachedIssue(link.ref)
-        return issue ? { kind: 'url', ref: link.ref, issue } : { kind: 'url', ref: link.ref }
+        return { kind: 'url', ref: link.ref }
       }
       case 'file':
         return { kind: link.kind, ref: link.ref }

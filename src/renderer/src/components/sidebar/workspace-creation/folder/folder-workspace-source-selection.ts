@@ -1,7 +1,6 @@
 import type { SubmitFolderWorkspaceCreateParams } from './folder-workspace-composer-submit-input'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import {
-  buildWorkspaceSourceSelection,
   getWorkspaceSourceName,
   getWorkspaceSourceProvider,
   shouldApplyWorkspaceSourceAutoName
@@ -12,7 +11,6 @@ import '../../../../../../shared/project/groups/project-groups'
 import '../../../../../../shared/repository/repo-kind'
 import type { FolderWorkspace } from '../../../../../../shared/folder-workspaces/folder-workspace-types'
 
-import type { SmartWorkspaceNameSelection } from '@/components/new-workspace/name-field/smart-workspace-name-field-model'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import './folder-workspace-source-repos'
@@ -24,6 +22,9 @@ export function toFolderWorkspaceLinkedTask(
     return null
   }
   const provider = getWorkspaceSourceProvider(item)
+  if (provider === 'github' && item.type === 'issue') {
+    return null
+  }
   return {
     provider,
     type: item.type,
@@ -31,15 +32,8 @@ export function toFolderWorkspaceLinkedTask(
     title: item.title,
     url: item.url,
     ...(item.linearIdentifier ? { linearIdentifier: item.linearIdentifier } : {}),
-    ...(item.jiraIdentifier ? { jiraIdentifier: item.jiraIdentifier } : {}),
     ...(item.repoId ? { repoId: item.repoId } : {})
   }
-}
-
-export function getSmartNameSelection(
-  linkedWorkItem: LinkedWorkItemSummary | null
-): SmartWorkspaceNameSelection | null {
-  return buildWorkspaceSourceSelection({ linkedWorkItem }) as SmartWorkspaceNameSelection | null
 }
 
 export function getLinkedItemDisplayName(item: LinkedWorkItemSummary): string | null {

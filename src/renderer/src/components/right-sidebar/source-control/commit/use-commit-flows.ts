@@ -1,6 +1,5 @@
 import { useCallback } from 'react'
 import type { SourceControlPanelFoundation } from '../panel/use-panel-foundation'
-import { useSourceControlCreatePrIntentCommitMessage } from '../review/use-create-pr-intent-commit-message'
 import { useSourceControlConflictAbort } from '../sync/use-conflict-abort'
 import { useSourceControlRemoteActionRunner } from '../sync/use-remote-action-runner'
 import { useSourceControlRebaseContinue } from '../sync/use-rebase-continue'
@@ -23,7 +22,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     effectiveBaseRef,
     fastForwardBranch,
     fetchBranch,
-    getCreatePrIntentOperationTarget,
     grouped,
     openCommitGenerationDialog,
     operationStore,
@@ -34,7 +32,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     refreshBranchCompareRef,
     refreshGitHistoryRef,
     remoteStatus,
-    remoteStatusForActions,
     setCommitMessageGenerationRecord,
     syncBranch,
     unresolvedConflicts,
@@ -83,11 +80,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     },
     [commitStagedChanges, handleCancelGenerate]
   )
-  const createPrIntentCommitMessage = useSourceControlCreatePrIntentCommitMessage({
-    activeRepo,
-    getCreatePrIntentOperationTarget,
-    operationStore
-  })
   const remoteActionRunner = useSourceControlRemoteActionRunner({
     activeRepoTarget,
     activeWorktree,
@@ -106,7 +98,7 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     refreshBranchCompareRef,
     refreshGitHistoryRef,
     remoteStatus,
-    remoteStatusForActions,
+    remoteStatusForActions: remoteStatus,
     syncBranch,
     worktreePath
   })
@@ -145,7 +137,6 @@ export function useSourceControlCommitFlows(foundation: SourceControlPanelFounda
     handleCommit,
     handleCompleteMerge,
     ...commitMessageGeneration,
-    ...createPrIntentCommitMessage,
     ...remoteActionRunner,
     ...conflictAbort,
     ...rebaseContinue

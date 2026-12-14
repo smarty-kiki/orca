@@ -8,11 +8,8 @@ export const GITHUB_ACCOUNT_EXPECTATION_RUNTIME_CAPABILITY =
 /** Retained for paired clients that still declare it; the host no longer advertises Linear. */
 export const LINEAR_ISSUE_ATTRIBUTE_FILTER_RUNTIME_CAPABILITY =
   'linear.issue-attribute-filter.v1' as const
-/** Retained so paired clients still compile; the host no longer advertises Jira, so phones hide it. */
-export const JIRA_MOBILE_CONNECT_RUNTIME_CAPABILITY = 'jira.mobile-connect.v1' as const
-
 /**
- * GitHub, Linear and Jira task-source capabilities are no longer advertised, so paired clients fall
- * back to hiding them. Only the shared context contract stays; GitLab needs no capability flag.
+ * GitHub and Linear task-source capabilities are no longer advertised, so paired clients fall back to
+ * hiding them. Only the shared context contract stays; GitLab needs no capability flag.
  */
 export const TASK_SOURCE_RUNTIME_CAPABILITIES = [TASK_SOURCE_CONTEXT_RUNTIME_CAPABILITY] as const

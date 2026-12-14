@@ -112,7 +112,6 @@ export class RuntimeClientSettingsController {
       defaultLinearTeamSelection: Array.isArray(settings.defaultLinearTeamSelection)
         ? settings.defaultLinearTeamSelection.filter((id): id is string => typeof id === 'string')
         : null,
-      githubProjects: settings.githubProjects,
       experimentalNewWorktreeCardStyle: settings.experimentalNewWorktreeCardStyle === true,
       experimentalWorktreeCardV2: settings.experimentalWorktreeCardV2 === true,
       worktreeCardStyleInSettings: settings.worktreeCardStyleInSettings === true,

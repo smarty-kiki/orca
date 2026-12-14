@@ -180,7 +180,6 @@ export function useWorktreeCardActivationActions({
         repoId: worktree.repoId,
         executionHostId: worktree.hostId,
         currentDisplayName: worktree.displayName,
-        currentIssue: worktree.linkedIssue,
         currentPR: worktree.linkedPR,
         currentComment: worktree.comment
       })

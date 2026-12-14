@@ -3,8 +3,7 @@ import { hasComposerModalUnsavedDraft } from './composer-modal-data'
 
 const clean: Parameters<typeof hasComposerModalUnsavedDraft>[0] = {
   name: '',
-  note: '',
-  smartNameSelection: null
+  note: ''
 }
 
 it('counts a setup choice only when it differs from the repo default, and any sparse preset', () => {

@@ -34,17 +34,10 @@ type Input = {
 /** The branch's GitHub pull request as the diff screen uses it: viewed state, threads and line comments. */
 export function useMobileDiffReviewGitHub(input: Input) {
   const { hostId, client, connState, worktreeId, screenState, prSidebar, setActionError } = input
-  const {
-    prSidebarState,
-    prSidebarIsGithubRepo,
-    prQueries,
-    refetchPRSidebar,
-    ensurePrSidebarDetails,
-    patchPrFileViewed
-  } = prSidebar
+  const { prSidebarState, prQueries, refetchPRSidebar, ensurePrSidebarDetails, patchPrFileViewed } =
+    prSidebar
   // Pull request review is retired: the diff screen no longer reads a PR's threads or viewed state.
   const wantsPullRequest = false
-  void prSidebarIsGithubRepo
 
   // Committed files are the PR's files, so load its details (threads, viewed state) with the screen.
   const sidebarKind = prSidebarState.kind

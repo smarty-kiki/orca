@@ -1,5 +1,4 @@
 import type { RuntimeGitHubIssueCommentCommands } from '../integrations/github/runtime-github-issue-comment-commands'
-import type { RuntimeGitHubProjectCommands } from '../integrations/github/runtime-github-project-commands'
 import type { RuntimeGitHubReviewMutationCommands } from '../integrations/github/runtime-github-review-mutation-commands'
 import type { RuntimeGitHubReviewQueryCommands } from '../integrations/github/runtime-github-review-query-commands'
 import type { RuntimeGitLabMutationCommands } from '../integrations/gitlab/runtime-gitlab-mutation-commands'
@@ -7,9 +6,7 @@ import type { RuntimeGitLabQueryCommands } from '../integrations/gitlab/runtime-
 
 type GitLabQueryName = Exclude<keyof RuntimeGitLabQueryCommands, 'constructor'>
 type GitLabMutationName = Exclude<keyof RuntimeGitLabMutationCommands, 'constructor'>
-type GitHubProjectName = Exclude<keyof RuntimeGitHubProjectCommands, 'constructor'>
 type GitHubReviewQueryName =
-  | 'getRepoIssue'
   | 'getRepoPRChecks'
   | 'getRepoPRCheckDetails'
   | 'getRepoPRComments'
@@ -29,19 +26,19 @@ type GitHubReviewMutationName =
   | 'requestRepoPRReviewers'
   | 'removeRepoPRReviewers'
 type GitHubIssueCommentName =
-  | 'createRepoIssue'
   | 'uploadGitHubAttachment'
   | 'updateRepoIssue'
   | 'addRepoIssueComment'
   | 'addRepoPRReviewComment'
   | 'addRepoPRReviewCommentReply'
+  | 'updateIssueCommentBySlug'
+  | 'deleteIssueCommentBySlug'
 
 export type RuntimeReviewCommandSurface = {} & Pick<RuntimeGitLabQueryCommands, GitLabQueryName> &
   Pick<RuntimeGitLabMutationCommands, GitLabMutationName> &
   Pick<RuntimeGitHubReviewQueryCommands, GitHubReviewQueryName> &
   Pick<RuntimeGitHubReviewMutationCommands, GitHubReviewMutationName> &
-  Pick<RuntimeGitHubIssueCommentCommands, GitHubIssueCommentName> &
-  Pick<RuntimeGitHubProjectCommands, GitHubProjectName>
+  Pick<RuntimeGitHubIssueCommentCommands, GitHubIssueCommentName>
 
 type RuntimeReviewCommandOwners = {
   gitLabQueries: Pick<RuntimeGitLabQueryCommands, GitLabQueryName>
@@ -49,7 +46,6 @@ type RuntimeReviewCommandOwners = {
   gitHubReviewQueries: Pick<RuntimeGitHubReviewQueryCommands, GitHubReviewQueryName>
   gitHubReviewMutations: Pick<RuntimeGitHubReviewMutationCommands, GitHubReviewMutationName>
   gitHubIssueComments: Pick<RuntimeGitHubIssueCommentCommands, GitHubIssueCommentName>
-  gitHubProjects: Pick<RuntimeGitHubProjectCommands, GitHubProjectName>
 }
 
 export function installRuntimeReviewCommandSurface(
@@ -61,7 +57,6 @@ export function installRuntimeReviewCommandSurface(
   const ghq = owners.gitHubReviewQueries
   const ghm = owners.gitHubReviewMutations
   const comments = owners.gitHubIssueComments
-  const projects = owners.gitHubProjects
   Object.assign(target, {
     listGitLabRepoWorkItems: glq.listGitLabRepoWorkItems.bind(glq),
     listGitLabRepoMRs: glq.listGitLabRepoMRs.bind(glq),
@@ -85,7 +80,6 @@ export function installRuntimeReviewCommandSurface(
     updateGitLabRepoMRState: glm.updateGitLabRepoMRState.bind(glm),
     updateGitLabRepoMR: glm.updateGitLabRepoMR.bind(glm),
     updateGitLabRepoMRReviewers: glm.updateGitLabRepoMRReviewers.bind(glm),
-    getRepoIssue: ghq.getRepoIssue.bind(ghq),
     getRepoPRChecks: ghq.getRepoPRChecks.bind(ghq),
     getRepoPRCheckDetails: ghq.getRepoPRCheckDetails.bind(ghq),
     getRepoPRComments: ghq.getRepoPRComments.bind(ghq),
@@ -103,28 +97,12 @@ export function installRuntimeReviewCommandSurface(
     updateRepoPRState: ghm.updateRepoPRState.bind(ghm),
     requestRepoPRReviewers: ghm.requestRepoPRReviewers.bind(ghm),
     removeRepoPRReviewers: ghm.removeRepoPRReviewers.bind(ghm),
-    createRepoIssue: comments.createRepoIssue.bind(comments),
     uploadGitHubAttachment: comments.uploadGitHubAttachment.bind(comments),
     updateRepoIssue: comments.updateRepoIssue.bind(comments),
     addRepoIssueComment: comments.addRepoIssueComment.bind(comments),
     addRepoPRReviewComment: comments.addRepoPRReviewComment.bind(comments),
     addRepoPRReviewCommentReply: comments.addRepoPRReviewCommentReply.bind(comments),
-    listGitHubProjects: projects.listGitHubProjects.bind(projects),
-    listGitHubLabelsBySlug: projects.listGitHubLabelsBySlug.bind(projects),
-    listGitHubAssignableUsersBySlug: projects.listGitHubAssignableUsersBySlug.bind(projects),
-    listGitHubIssueTypesBySlug: projects.listGitHubIssueTypesBySlug.bind(projects),
-    resolveGitHubProjectRef: projects.resolveGitHubProjectRef.bind(projects),
-    listGitHubProjectViews: projects.listGitHubProjectViews.bind(projects),
-    getGitHubProjectViewTable: projects.getGitHubProjectViewTable.bind(projects),
-    getGitHubProjectWorkItemDetailsBySlug:
-      projects.getGitHubProjectWorkItemDetailsBySlug.bind(projects),
-    updateGitHubProjectItemField: projects.updateGitHubProjectItemField.bind(projects),
-    clearGitHubProjectItemField: projects.clearGitHubProjectItemField.bind(projects),
-    updateGitHubIssueBySlug: projects.updateGitHubIssueBySlug.bind(projects),
-    updateGitHubPullRequestBySlug: projects.updateGitHubPullRequestBySlug.bind(projects),
-    updateGitHubIssueTypeBySlug: projects.updateGitHubIssueTypeBySlug.bind(projects),
-    addGitHubIssueCommentBySlug: projects.addGitHubIssueCommentBySlug.bind(projects),
-    updateGitHubIssueCommentBySlug: projects.updateGitHubIssueCommentBySlug.bind(projects),
-    deleteGitHubIssueCommentBySlug: projects.deleteGitHubIssueCommentBySlug.bind(projects)
+    updateIssueCommentBySlug: comments.updateIssueCommentBySlug.bind(comments),
+    deleteIssueCommentBySlug: comments.deleteIssueCommentBySlug.bind(comments)
   })
 }

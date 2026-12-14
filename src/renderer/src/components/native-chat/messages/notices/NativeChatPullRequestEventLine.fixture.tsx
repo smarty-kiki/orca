@@ -1,6 +1,5 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { NativeChatPullRequestEventLine } from './NativeChatPullRequestEventLine'
-import { NativeChatOpenedPullRequestCard } from '../../tools/pull-requests/NativeChatOpenedPullRequestCard'
 
 // Journal keys percent-encode the line's client message id, as the host writes them.
 const MESSAGE_ID = 'orca:pr-event%3Agithub.com%2Fstablyai%2Forca%233%3A8d5f74b3c0e1d2f3%3A1'
@@ -16,28 +15,6 @@ function focusHide(frame: HTMLElement): void {
     ?.focus()
 }
 
-export const failingBesideOpenedCard = defineFixture({
-  width: 560,
-  render: () => (
-    <div className="space-y-2">
-      <NativeChatOpenedPullRequestCard
-        pullRequests={[
-          {
-            provider: 'github',
-            url: 'https://github.com/stablyai/orca/pull/3',
-            slug: { owner: 'stablyai', repo: 'orca' },
-            number: 3
-          }
-        ]}
-      />
-      <NativeChatPullRequestEventLine
-        block={{ type: 'text', text: 'CI failing on orca#3 at 8d5f74b', tone: 'failure' }}
-        messageId={MESSAGE_ID}
-        timestamp={AT}
-      />
-    </div>
-  )
-})
 export const greenHideShown = defineFixture({
   width: 560,
   render: () => (

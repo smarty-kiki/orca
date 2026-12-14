@@ -140,8 +140,6 @@ export type BotItemPullRequest =
   /** Server-hosted work: no remote PR read yet. */
   | { shown: false; reason: 'server' }
 
-export type BotItemIssue = { title: string; state: 'open' | 'closed' }
-
 export type BotItemLinkView =
   | {
       kind: 'dispatch'
@@ -165,8 +163,7 @@ export type BotItemLinkView =
       pr: BotItemPullRequest | null
     }
   | { kind: 'pr'; ref: string; pr: BotItemPullRequest | null }
-  /** `issue`: a GitHub issue link the host's issue cache has read. */
-  | { kind: 'url'; ref: string; issue?: BotItemIssue }
+  | { kind: 'url'; ref: string }
   | { kind: 'file'; ref: string }
   /** `automations create --item`: a wait or schedule that will wake the bot for it. `active`: it still
    *  exists and is on. */

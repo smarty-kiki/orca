@@ -12,12 +12,6 @@ export const WorkItemsList = lazyZodSchema(() =>
   })
 )
 
-export const IssuesList = lazyZodSchema(() =>
-  RepoSelector.extend({
-    limit: OptionalFiniteNumber
-  })
-)
-
 export const WorkItem = lazyZodSchema(() =>
   RepoSelector.extend({
     number: z.number().int().positive(),

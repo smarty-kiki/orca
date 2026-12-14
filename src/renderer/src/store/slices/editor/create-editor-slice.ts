@@ -19,7 +19,6 @@ import { createOpenHistoryDiff } from './git/open-history-diff'
 import { createOpenCombinedDiff } from './git/open-combined-diff'
 import { createOpenConflictFile } from './git/open-conflict-file'
 import { createOpenConflictReview } from './git/open-conflict-review'
-import { createCheckRunDetailsActions } from './checks/check-run-details-actions'
 import { createEditorCursorLine } from './focus/editor-cursor-line'
 import { createGitStatusActions } from './git/git-status-actions'
 import { createGitRemoteStatus } from './git/git-remote-status'
@@ -51,7 +50,6 @@ export const createEditorSlice: StateCreator<AppState, [], [], EditorSlice> = (s
   ...createOpenCombinedDiff(set, get),
   ...createOpenConflictFile(set, get),
   ...createOpenConflictReview(set, get),
-  ...createCheckRunDetailsActions(set, get),
   ...createEditorCursorLine(set, get),
   ...createGitStatusActions(set, get),
   ...createGitRemoteStatus(set, get),

@@ -27,7 +27,7 @@ function runtime(overrides: Partial<Runtime> = {}): Runtime {
     quitFlushStarted: false,
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the routine save reads only state.githubCache.
     state: {
-      githubCache: { pr: { 'o/r#1': { fetchedAt: 1 } }, issue: {} }
+      githubCache: { pr: { 'o/r#1': { fetchedAt: 1 } } }
     } as unknown as StoreRuntimeState['state'],
     writesFrozen: false,
     ...overrides

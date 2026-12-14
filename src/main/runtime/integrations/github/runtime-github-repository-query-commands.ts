@@ -3,11 +3,9 @@ import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../sh
 import type { ListWorkItemsResult } from '../../../../shared/github/work-items/work-item-types'
 import type { IssueSourcePreference, Repo } from '../../../../shared/repository/repo-types'
 import type { LocalProjectGhExecOptions } from '../../../workspaces/execution-host/project-runtime-git-options'
-import { countWorkItems } from '../../../github/client/list/count-work-items'
 import { getWorkItem, getWorkItemByOwnerRepo } from '../../../github/client/fetch/get-work-item'
 import { listAssignableUsers, listLabels } from '../../../github/issues/issue-field-options'
 import { resolveIssueGitHubApiRepositorySource } from '../../../github/repositories/github-api-repository'
-import { listIssues } from '../../../github/issues/issues'
 import { listWorkItems } from '../../../github/client/list/list-work-items'
 import type { MainWorkItem } from '../../../github/client/map/work-item-field-coercion'
 import {
@@ -49,21 +47,6 @@ export class RuntimeGitHubRepositoryQueryCommands {
       noCache,
       ...this.deps.getLocalGitArgs(repo)
     )
-  }
-
-  async listRepoIssues(
-    repoSelector: string,
-    limit?: number
-  ): Promise<Awaited<ReturnType<typeof listIssues>>['items']> {
-    const repo = await this.deps.resolveRepo(repoSelector)
-    const result = await listIssues(
-      repo.path,
-      limit,
-      repo.issueSourcePreference,
-      getRepoRoutingConnectionId(repo),
-      ...this.deps.getLocalGitArgs(repo)
-    )
-    return result.items
   }
 
   async getRepoWorkItem(
@@ -141,17 +124,6 @@ export class RuntimeGitHubRepositoryQueryCommands {
       { requireVerifiedProbe: true }
     )
     return source
-  }
-
-  async countRepoWorkItems(repoSelector: string, query?: string): Promise<number> {
-    const repo = await this.deps.resolveRepo(repoSelector)
-    return countWorkItems(
-      repo.path,
-      query,
-      repo.issueSourcePreference,
-      getRepoRoutingConnectionId(repo),
-      ...this.deps.getLocalGitArgs(repo)
-    )
   }
 
   async listRepoLabels(

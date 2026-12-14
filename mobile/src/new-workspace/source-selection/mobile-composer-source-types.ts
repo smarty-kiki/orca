@@ -15,12 +15,10 @@ export type ComposerBaseState = {
 
 export type SmartNameSelectionKind =
   | 'github-pr'
-  | 'github-issue'
   | 'gitlab-mr'
   | 'gitlab-issue'
   | 'branch'
   | 'linear'
-  | 'jira'
 
 export type SmartNameSelection = Omit<WorkspaceSourceSelection, 'kind'> & {
   kind: SmartNameSelectionKind

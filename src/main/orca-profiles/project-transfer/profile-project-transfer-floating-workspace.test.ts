@@ -52,7 +52,7 @@ const existingTarget = (settings: Record<string, unknown>) => ({
   worktreeMeta: {},
   settings: { theme: 'dark', floatingTerminalDefaultedForAllUsers: true, ...settings },
   ui: { sidebarWidth: 280 },
-  githubCache: { pr: {}, issue: {} },
+  githubCache: { pr: {} },
   workspaceSession: {}
 })
 

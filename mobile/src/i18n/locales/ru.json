@@ -1866,16 +1866,6 @@
       "title": "Предпросмотр HTML",
       "viewHtmlSource": "Показать исходный код HTML"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "Проверить снова",
-      "connectHint": "Добавьте сайт Jira в Orca на компьютере в разделе «Настройки → Интеграции», затем проверьте снова.",
-      "connectOnDesktop": "Подключите Jira на компьютере",
-      "credentialUnreadable": "Не удалось прочитать сохранённые данные Jira: {{credentialError}}",
-      "connectTitle": "Подключите аккаунт Jira",
-      "connectMessage": "Просматривайте назначенные вам задачи Jira и начинайте работу прямо из раздела «Задачи».",
-      "connect": "Подключить Jira",
-      "needsNewerOrca": "Для Jira нужна более новая версия."
-    },
     "markdownBlocks": {
       "copyCode": "Копировать код",
       "openImage": "Открыть изображение",
@@ -2025,11 +2015,8 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "Подключите репозиторий для поиска источников.",
-      "crossRepoMessage": "Этот элемент находится в репозитории {{owner}}/{{repo}}.",
-      "gitHubRemoteRequired": "Для просмотра задач и PR этому репозиторию на SSH-сервере нужен удалённый репозиторий на GitHub.",
       "noResults": "Ничего не найдено.",
       "searchPlaceholder": "Введите название или найдите источник",
-      "switchRepo": "Переключиться на {{repoName}}",
       "typeWorkspaceName": "Введите название рабочего пространства в поле ниже.",
       "workspaceName": "Название рабочего пространства",
       "startFrom": "Начать с"
@@ -2803,9 +2790,6 @@
       "needsNewerOrca": "Для автоматизаций нужна более новая версия.",
       "loading": "Загрузка автоматизаций…"
     },
-    "listFooter": {
-      "openTasksOn": "Открыть задачи на сервере"
-    },
     "listHeader": {
       "computersHeading": "Компьютеры"
     },
@@ -2848,9 +2832,6 @@
     },
     "bottomBar": {
       "newWorkspace": "Новое рабочее пространство"
-    },
-    "sections": {
-      "tasks": "Задачи"
     },
     "activeAgents": {
       "heading": "Активные",
@@ -3016,7 +2997,6 @@
       "reconnect": "Подключиться снова",
       "offlineSince": "Последний раз в сети: {{time}}",
       "notConnected": "Нет подключения",
-      "tasks": "Задачи",
       "automations": "Автоматизации",
       "moreActions": "Дополнительные действия",
       "sharedLinks": "Общие ссылки",
@@ -3070,12 +3050,8 @@
       "compact": "Компактно",
       "detailed": "Подробно",
       "fullList": "Полный список",
-      "githubIssues": "Задачи GitHub",
-      "githubTicket": "Задача GitHub",
       "host": "Сервер",
       "hover": "При наведении",
-      "jiraIssue": "Задача Jira",
-      "jiraIssues": "Задачи Jira",
       "linearIssue": "Задача Linear",
       "linearIssues": "Задачи Linear",
       "manual": "Вручную",
@@ -3086,7 +3062,6 @@
       "notes": "Заметки",
       "ports": "Порты",
       "pr": "PR",
-      "prMrLink": "Ссылка на PR/MR",
       "project": "Проект",
       "recent": "Недавние",
       "recentProjectOrderDescription": "Недавняя активность рабочих пространств",
@@ -3174,7 +3149,6 @@
       "host": "Сервер",
       "pullRequest": "Пул-реквест",
       "sourceControl": "Управление версиями",
-      "tasks": "Задачи",
       "terminal": "Терминал",
       "workspace": "Рабочее пространство",
       "automations": "Автоматизации",
@@ -4992,7 +4966,6 @@
       "checkoutBeforePublish": "Переключитесь на ветку перед публикацией коммитов.",
       "commitStagedChanges": "Создать коммит с изменениями в индексе.",
       "committing": "Создаётся коммит.",
-      "createPr": "Создать PR",
       "enterCommitMessage": "Введите сообщение, чтобы создать коммит.",
       "forcePushWithLease": "Обновить удалённую ветку принудительной отправкой с проверкой её состояния.",
       "forcePushing": "Выполняется принудительная отправка.",
@@ -5002,7 +4975,6 @@
       "pullCommits_many": "Получить и слить {{count}} коммитов.",
       "pullCommits_one": "Получить и слить {{count}} коммит.",
       "pullCommits_other": "Получить и слить {{count}} коммита.",
-      "pushAndCreatePr": "Отправить и создать PR",
       "pushCommits_few": "Отправить {{count}} коммита.",
       "pushCommits_many": "Отправить {{count}} коммитов.",
       "pushCommits_one": "Отправить {{count}} коммит.",
@@ -5098,7 +5070,6 @@
       "checkingStatus": "Получение статуса PR/MR…",
       "createPullRequest": "Создать пул-реквест",
       "createReview": "Создать {{titleLabel}}",
-      "providerUnavailable": "Создание PR/MR недоступно для этого провайдера",
       "statusUnavailable": "Статус PR/MR недоступен"
     },
     "dropdownCounts": {
@@ -5405,14 +5376,8 @@
       "commitMessageUnparseable": "Не удалось разобрать сгенерированное сообщение коммита.",
       "emptyCommitMessage": "{{label}} вернул пустое сообщение.",
       "emptyCommitMessageWithDetail": "{{label}} вернул пустое сообщение. Вывод CLI: {{detail}}",
-      "emptyJiraSummary": "{{label}} вернул пустой заголовок.",
-      "emptyJiraSummaryWithDetail": "{{label}} вернул пустой заголовок. Вывод CLI: {{detail}}",
       "emptyPullRequestDetails": "{{label}} не вернул никаких сведений.",
       "emptyPullRequestDetailsWithDetail": "{{label}} не вернул никаких сведений. Вывод CLI: {{detail}}",
-      "jiraAccountDisconnected": "Повторно подключите выбранную учётную запись Jira на этом сервере.",
-      "jiraDescriptionRequired": "Описание обязательно.",
-      "jiraSummaryBusyInOtherDraft": "Заголовок Jira уже генерируется в другом черновике.",
-      "jiraSummaryEmptyAfterSanitization": "После очистки сгенерированный заголовок оказался пустым.",
       "kimiAgentChangeOnResume": "Kimi не может сменить агента при возобновлении сессии. Уберите переопределение агента или начните новую сессию в рецепте создания текста или аргументах CLI.",
       "kimiAgentOptionsConflict": "Kimi получил конфликтующие или повторяющиеся параметры агента. Оставьте только один параметр --agent или --agent-file в рецепте создания текста или аргументах CLI и повторите попытку.",
       "kimiAuthFailed": "Kimi не удалось пройти аутентификацию. Войдите в учётную запись или исправьте учётные данные провайдера на сервере выполнения и повторите попытку.",
@@ -5589,462 +5554,24 @@
     }
   },
   "tasks": {
-    "hostedMerge": {
-      "confirmGitHubMerge": "Слить PR #{{number}}?",
-      "confirmGitHubSquash": "Объединить коммиты и слить PR #{{number}}?",
-      "confirmGitHubRebase": "Выполнить rebase и слить PR #{{number}}?",
-      "confirmGitLabMerge": "Слить запрос на слияние #{{number}}?",
-      "confirmGitLabSquash": "Объединить коммиты и слить запрос на слияние #{{number}}?",
-      "confirmGitLabRebase": "Выполнить rebase и слить запрос на слияние #{{number}}?"
-    },
-    "pagination": {
-      "pageUnreachable": "Страница {{page}} выходит за пределы результатов поиска GitHub.",
-      "loadPageFailed": "Не удалось загрузить страницу {{page}} из GitHub."
-    },
     "composerSource": {
       "baseFailed": "Не удалось определить базовую ветку.",
       "forkPushWarning": "В этом PR отключена настройка «Разрешить правки сопровождающим»; GitHub может отклонить отправку в форк."
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "Добавить комментарий",
-      "comments_few": "{{count}} комментария",
-      "comments_many": "{{count}} комментариев",
-      "comments_one": "{{count}} комментарий",
-      "comments_other": "{{count}} комментария",
-      "reopenThread": "Возобновить обсуждение",
-      "reply": "Ответить",
-      "resolveThread": "Закрыть обсуждение",
-      "resolvedCommentBy": "Закрытый комментарий от {{author}}",
-      "resolvedThreadBy": "Закрытое обсуждение от {{author}}",
-      "sendComment": "Отправить комментарий",
-      "show": "Показать"
-    },
-    "filterPickers": {
-      "allTeams": "Все команды",
-      "changeStatus": "Изменить статус",
-      "linearIssue": "Задача Linear",
-      "loadingStates": "Загрузка статусов…",
-      "noStates": "Нет доступных статусов",
-      "switchWorkspaceFailed": "Не удалось сменить рабочее пространство",
-      "teams_few": "{{count}} команды",
-      "teams_many": "{{count}} команд",
-      "teams_one": "{{count}} команда",
-      "teams_other": "{{count}} команды",
-      "statesFailed": "Не удалось загрузить состояния. Откройте снова, чтобы повторить."
-    },
-    "githubProjectList": {
-      "browseProjects": "Просмотреть проекты",
-      "chooseProject": "Выберите проект GitHub",
-      "emptyField": "Пусто",
-      "issueSubtitle": "Задача · {{repository}}{{number}}",
-      "itemSubtitle": "Элемент проекта · {{repository}}{{number}}",
-      "items": "Элементы",
-      "moreFields_few": "+{{count}} поля",
-      "moreFields_many": "+{{count}} полей",
-      "moreFields_one": "+{{count}} поле",
-      "moreFields_other": "+{{count}} поля",
-      "noItems": "В проекте нет элементов",
-      "pullRequestSubtitle": "Пул-реквест · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "Ещё {{count}}",
-      "loading": "Загрузка проекта…",
-      "noMatches": "Подходящих элементов проекта нет."
-    },
-    "githubProjectPickers": {
-      "add": "Добавить",
-      "addByUrlHint": "Добавьте недостающие проекты по URL.",
-      "addPlaceholder": "Добавить по URL или owner/number",
-      "adding": "Добавление…",
-      "browseAll": "Посмотреть все",
-      "browseLoading": "Посмотреть все (загрузка…)",
-      "chooseView": "Выберите представление проекта",
-      "loadFailed": "Не удалось загрузить проекты",
-      "noMatches": "Подходящих проектов не найдено.",
-      "noMoreProjects": "Больше проектов нет.",
-      "noProjects": "Нет загруженных проектов",
-      "organizationsError": "организации: {{message}}",
-      "organizationsLoadFailed": "Не удалось загрузить некоторые организации ({{count}}).",
-      "ownerLoadFailed": "Не удалось загрузить проекты {{owner}}.",
-      "pin": "Закрепить",
-      "pinned": "Закреплено",
-      "recent": "Недавние",
-      "retryHint": "Нажмите, чтобы повторить.",
-      "searchProjects": "Поиск проектов",
-      "subtitle": "Выберите представление проекта для страницы «Задачи».",
-      "title": "Проекты GitHub",
-      "unsupportedLayout": "Orca пока не поддерживает этот макет проекта GitHub.",
-      "view": "Представление проекта"
-    },
-    "githubViewControls": {
-      "openView": "Открыть представление в GitHub"
-    },
-    "itemActions": {
-      "changeStatus": "Изменить статус",
-      "mergeConflicts": "GitHub сообщает о конфликтах слияния.",
-      "mergeMergeRequest": "Слить запрос на слияние",
-      "mergePullRequest": "Слить пул-реквест",
-      "copyLink": "Скопировать ссылку",
-      "startWorkspace": "Создать рабочее пространство",
-      "moreActions": "Дополнительные действия"
-    },
-    "itemDetailContent": {
-      "checks": "Проверки",
-      "description": "Описание",
-      "discussion": "Обсуждение",
-      "subIssues": "Подзадачи",
-      "project": "Проект",
-      "priority": "Приоритет",
-      "assignees": "Исполнители",
-      "loading": "Загрузка подробностей…",
-      "checksFailing": "Не пройдено: {{count}}",
-      "checksPending": "В ожидании: {{count}}",
-      "checksPassed": "Все пройдены",
-      "labels": "Метки",
-      "checksCancelled": "Отменено",
-      "checksUnresolved": "Не определено"
-    },
-    "itemFieldEditors": {
-      "addLabels": "Метки для добавления (через запятую)",
-      "addUsernames": "Логины для добавления (через запятую)",
-      "assignees": "Исполнители",
-      "labels": "Метки",
-      "loadingAssignees": "Загрузка исполнителей…",
-      "loadingLabels": "Загрузка меток…",
-      "noAssignableUsers": "В этом репозитории не найдены пользователи, которых можно назначить исполнителями.",
-      "noLabels": "В этом репозитории нет меток.",
-      "none": "Нет",
-      "removeLabels": "Метки для удаления (через запятую)",
-      "removeUsernames": "Логины для удаления (через запятую)",
-      "saveTitle": "Сохранить заголовок",
-      "title": "Заголовок",
-      "updateAssignees": "Обновить исполнителей",
-      "updateLabels": "Обновить метки"
-    },
-    "itemReviewSections": {
-      "binaryFile": "Двоичный файл.",
-      "changedFilesTitle": "Изменённые файлы",
-      "descriptionPlaceholder": "Описание",
-      "fileContentsUnavailable": "Содержимое файла недоступно.",
-      "hideFile": "Скрыть",
-      "loadingReviewers": "Загрузка рецензентов…",
-      "markUnviewed": "Отметить непросмотренным",
-      "markViewed": "Отметить просмотренным",
-      "noDescription": "Описания нет.",
-      "noReviewerSuggestions": "Кандидаты в рецензенты не найдены.",
-      "noReviewersRequested": "Проверка ещё ни у кого не запрошена.",
-      "requestReview": "Запросить проверку",
-      "reviewersPlaceholder": "Пригласить рецензентов",
-      "reviewersTitle": "Рецензенты",
-      "saveDescription": "Сохранить описание",
-      "viewFile": "Просмотреть"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "Не удалось загрузить задачи из {{source}}.",
-      "mergeAction": "Слить",
-      "mergeMethodTitle": "Способ слияния",
-      "mergePullRequestTitle": "Слить пул-реквест",
-      "mergeRequestMergeMessage": "Выберите способ слияния этого запроса на слияние.",
-      "mergeRequestTitle": "Запрос на слияние",
-      "pullRequestMergeMessage": "Выберите способ слияния этого пул-реквеста.",
-      "retryLoadingIssues": "Повторить загрузку задач из {{source}}",
-      "retrying": "Повторная попытка…",
-      "sourceFallback": "Предпочтительный источник задач upstream недоступен для {{repo}}. Используется origin.",
-      "subIssueDataUnavailable": "Ваш токен не даёт доступа к данным подзадач.",
-      "updateItemTitle": "Обновить элемент"
-    },
-    "linearList": {
-      "changeStatusFrom": "Изменить статус «{{status}}»"
-    },
-    "listSurface": {
-      "connectLinearButton": "Подключить Linear",
-      "needsNewerOrca": "Для раздела «Задачи» нужна более новая версия.",
-      "connectLinearMessage": "Просматривайте назначенные вам задачи Linear и начинайте работу над ними прямо в разделе «Задачи».",
-      "connectLinearTitle": "Подключите учётную запись Linear",
-      "jiraStatusFailed": "Не удалось получить статус Jira"
-    },
-    "options": {
-      "all": "Все",
-      "assignedToMe": "Назначенные мне",
-      "assignee": "Исполнитель",
-      "board": "Доска",
-      "boardDescription": "Колонки по группам",
-      "closedState": "Закрытые",
-      "completedState": "Выполненные",
-      "createdState": "Созданные",
-      "githubAssignedIssuesDescription": "Открытые задачи, назначенные вам",
-      "githubDescription": "Задачи и пул-реквесты",
-      "githubIssuesDescription": "Задачи GitHub",
-      "githubOpenIssuesDescription": "Открытые задачи GitHub",
-      "githubProjectsDescription": "Представления GitHub Projects",
-      "githubPullRequestsDescription": "Пул-реквесты GitHub",
-      "gitlabAllDescription": "Любой статус GitLab",
-      "gitlabClosedDescription": "Закрытые задачи и запросы на слияние",
-      "gitlabDescription": "Задачи и запросы на слияние",
-      "gitlabMergedDescription": "Слитые запросы на слияние",
-      "gitlabOpenDescription": "Открытые задачи и запросы на слияние",
-      "identifier": "Идентификатор",
-      "issues": "Задачи",
-      "jiraDescription": "Назначенные вам и созданные вами задачи",
-      "labels": "Метки",
-      "linearAllDescription": "Открытые задачи в подключённых рабочих пространствах",
-      "linearAssignedDescription": "Задачи, назначенные вам",
-      "linearCompletedDescription": "Недавно выполненные задачи",
-      "linearCreatedDescription": "Задачи, созданные вами",
-      "linearDescription": "Назначенные вам задачи и задачи команды",
-      "list": "Список",
-      "listDescription": "Компактный список задач",
-      "mergedState": "Слитые",
-      "mine": "Мои",
-      "myIssues": "Мои задачи",
-      "myPullRequestsDescription": "Созданные вами пул-реквесты",
-      "myTodos": "Мои дела",
-      "myTodosDescription": "Невыполненные дела GitLab",
-      "needsReview": "Нужна проверка",
-      "noGrouping": "Без группировки",
-      "openPullRequestsDescription": "Открытые пул-реквесты",
-      "openState": "Открытые",
-      "priority": "Приоритет",
-      "projectMergeRequests": "MR проекта",
-      "projectMergeRequestsDescription": "Запросы на слияние и задачи по репозиториям",
-      "projects": "Проекты",
-      "repository": "Репозиторий",
-      "repositorySortDescription": "По репозиториям, внутри — сначала недавно обновлённые",
-      "pullRequestsKind": "Пул-реквесты",
-      "reviewRequestsDescription": "Запросы на проверку, назначенные вам",
-      "status": "Статус",
-      "team": "Команда",
-      "updated": "Обновлено",
-      "updatedSortDescription": "Сначала недавно обновлённые"
-    },
-    "pickerProjection": {
-      "allRepos": "Все репозитории",
-      "allSites": "Все сайты",
-      "currentlyAscending": "По возрастанию · нажмите для сортировки по убыванию",
-      "currentlyDescending": "По убыванию · нажмите для сортировки по возрастанию",
-      "fields": "Поля",
-      "repos_few": "{{count}} репозитория",
-      "repos_many": "{{count}} репозиториев",
-      "repos_one": "{{count}} репозиторий",
-      "repos_other": "{{count}} репозитория",
-      "selectTarget": "Выбрать место создания",
-      "selectedFields": "Поля: {{selected}}/{{total}}",
-      "sortAscending": "Сортировать по возрастанию",
-      "sources_few": "{{count}} источника",
-      "sources_many": "{{count}} источников",
-      "sources_one": "{{count}} источник",
-      "sources_other": "{{count}} источника",
-      "unsupportedLayout": "Макет не поддерживается на мобильных устройствах",
-      "updatedSort": "Обновлено",
-      "usesFieldAscending": "Сортировка: {{field}} по возрастанию",
-      "usesFieldDescending": "Сортировка: {{field}} по убыванию",
-      "usesGitHubRankOrder": "Порядок элементов из GitHub",
-      "viewNumber": "Представление № {{number}}",
-      "viewOrder": "Порядок представления"
-    },
-    "prFileDiff": {
-      "commentOnLine": "Комментировать строку {{line}}",
-      "commentPlaceholder": "Добавьте комментарий к строке",
-      "noTextChanges": "Текстовых изменений не найдено.",
-      "showingDiffLines": "Показаны строки сравнения с 1 по {{limit}} из {{total}}."
-    },
-    "projectComments": {
-      "comments_few": "{{count}} комментария",
-      "comments_many": "{{count}} комментариев",
-      "comments_one": "{{count}} комментарий",
-      "comments_other": "{{count}} комментария",
-      "discussion": "Обсуждение",
-      "editComment": "Редактировать комментарий",
-      "noComments": "Комментариев нет.",
-      "reopenThread": "Открыть обсуждение заново",
-      "reply": "Ответить",
-      "resolveThread": "Закрыть обсуждение",
-      "resolvedCommentBy": "Закрытый комментарий от {{author}}",
-      "resolvedThreadBy": "Закрытое обсуждение от {{author}}",
-      "show": "Показать"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "Репозиторий {{repository}} не добавлен в Orca. Добавьте его в настольном приложении, затем обновите раздел «Задачи» в мобильном приложении.",
-      "clearType": "Сбросить тип",
-      "closeItem": "Закрыть элемент",
-      "copyGitHubLink": "Скопировать ссылку на GitHub",
-      "copyRepository": "Скопировать имя репозитория",
-      "createWorkspace": "Создать рабочее пространство",
-      "draftIssue": "Черновик задачи",
-      "issue": "Задача",
-      "issueType": "Тип задачи",
-      "loadingIssueTypes": "Загрузка типов задач…",
-      "mergePullRequest": "Слить пул-реквест",
-      "mergeRepositoryRequirement": "Для слияния добавьте этот репозиторий в Orca.",
-      "noIssueTypes": "Для этого репозитория не настроены типы задач.",
-      "noType": "Без типа",
-      "openInGitHub": "Открыть на GitHub",
-      "projectItem": "Элемент проекта",
-      "projectSubtitle": "Проект GitHub · {{repository}}{{itemNumber}}",
-      "pullRequest": "Пул-реквест",
-      "reopenItem": "Открыть элемент заново",
-      "repositoryNotInOrca": "Репозиторий не добавлен в Orca",
-      "status": "Статус",
-      "type": "Тип",
-      "workspaceCreationRequirement": "Рабочие пространства можно создавать только на основе задач и пул-реквестов GitHub.",
-      "notInOrca": "Нет в Orca",
-      "cloneTo": "Клонировать на {{host}}",
-      "chooseItsFolder": "Выбрать папку…"
-    },
-    "projectFieldEditors": {
-      "clearField": "Очистить поле",
-      "completedIteration": "Завершена · {{startDate}} · {{duration}} дн.",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "Введите дату в формате YYYY-MM-DD.",
-      "invalidNumber": "Введите корректное число.",
-      "noIterations": "Нет доступных итераций.",
-      "numberPlaceholder": "Число",
-      "projectFields": "Поля проекта",
-      "saveField": "Сохранить поле",
-      "textPlaceholder": "Текст",
-      "upcomingIteration": "Текущая или предстоящая · {{startDate}} · {{duration}} дн."
-    },
-    "projectMetadataEditors": {
-      "assignees": "Исполнители",
-      "description": "Описание",
-      "labels": "Метки",
-      "loadingAssignees": "Загрузка исполнителей…",
-      "loadingLabels": "Загрузка меток…",
-      "noAssignableUsers": "Для этого репозитория не найдены пользователи, которых можно назначить исполнителями.",
-      "noDescription": "Описания нет.",
-      "noLabels": "В этом репозитории нет меток.",
-      "none": "Нет",
-      "saveDescription": "Сохранить описание",
-      "saveTitle": "Сохранить заголовок",
-      "title": "Заголовок"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "Двоичный файл.",
-      "changedFiles": "Изменённые файлы",
-      "checks": "Проверки",
-      "fileUnavailable": "Содержимое файла недоступно.",
-      "hideFile": "Скрыть",
-      "loadingReviewers": "Загрузка рецензентов…",
-      "markUnviewed": "Отметить непросмотренным",
-      "markViewed": "Отметить просмотренным",
-      "noChecks": "Проверки не найдены.",
-      "noReviewers": "Проверка ещё ни у кого не запрошена.",
-      "noSuggestions": "Подходящих рецензентов нет.",
-      "requestReview": "Запросить проверку",
-      "requestReviewers": "Укажите рецензентов",
-      "rerunAll": "Перезапустить все",
-      "reviewers": "Рецензенты",
-      "viewFile": "Просмотреть"
-    },
-    "providerPickers": {
-      "allRepositories": "Все репозитории",
-      "upstreamSource": "Вышестоящий · {{slug}}",
-      "originSource": "Исходный · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "Все",
-      "allSites": "Все сайты",
-      "allTeams": "Все команды",
-      "allWorkspaces": "Все рабочие пространства",
-      "chooseProject": "Выбрать проект",
-      "default": "По умолчанию",
-      "issues": "Задачи",
-      "openState": "Открытые",
-      "projects": "Проекты",
-      "pullRequests": "PR",
-      "teams_few": "{{count}} команды",
-      "teams_many": "{{count}} команд",
-      "teams_one": "{{count}} команда",
-      "teams_other": "{{count}} команды",
-      "workspace": "Рабочее пространство"
-    },
-    "reviewerLinear": {
-      "issues": "Задачи",
-      "unassigned": "Не назначено"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "Новая задача GitHub",
-      "newLinearIssue": "Новая задача Linear",
-      "more": "Ещё",
-      "title": "Задачи"
+      "pullRequests": "PR"
     },
     "smartSourceModes": {
-      "allStates": "Все",
       "branch": "Ветка",
-      "closedState": "Закрытые",
-      "mergedState": "Слитые",
       "name": "Название",
-      "openState": "Открытые",
       "smart": "Умный ввод"
     },
     "sparsePresetDraft": {
       "directoryRequired": "Добавьте хотя бы один каталог.",
       "repoRelativeDirectoriesRequired": "Укажите каталоги относительно репозитория. Корень, абсолютные пути и переходы к родительскому каталогу недопустимы."
     },
-    "taskViewOptions": {
-      "allSubtitle": "Нерешённые задачи на выбранных сайтах",
-      "assignedSubtitle": "Нерешённые задачи, назначенные вам",
-      "doneSubtitle": "Ваши недавно решённые задачи",
-      "noGitHubTasks": "Нет задач в GitHub",
-      "noGitLabTasks": "Нет задач в GitLab",
-      "noJiraTasks": "Нет задач в Jira",
-      "noLinearTasks": "Нет задач в Linear",
-      "reportedSubtitle": "Нерешённые задачи, созданные вами"
-    },
-    "tasksCreateDrawers": {
-      "connect": "Подключить",
-      "createWorkspaceIn": "Где создать рабочее пространство",
-      "description": "Описание",
-      "keySecurityHint": "Ваш ключ шифруется с помощью хранилища ключей ОС сервера и хранится локально.",
-      "linearSettingsLink": "Открыть настройки Linear",
-      "linearTeam": "Команда Linear",
-      "origin": "Исходный репозиторий",
-      "personalApiKey": "Личный API-ключ",
-      "repository": "Репозиторий",
-      "team": "Команда",
-      "title": "Заголовок",
-      "upstream": "Вышестоящий репозиторий",
-      "newIssue": "Новая задача",
-      "create": "Создать",
-      "fileInRow": "Где создать",
-      "connectLinear": "Подключить Linear"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "Пустой терминал"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "Добавьте репозиторий Git, прежде чем создавать рабочее пространство для задачи Linear.",
-      "advanced": "Дополнительно",
-      "agent": "Агент",
-      "connectFirst": "Сначала подключите репозиторий",
-      "defaultBranch": "Ветка по умолчанию",
-      "detectingAgents": "Поиск агентов…",
-      "remoteRepository": "Удалённый репозиторий",
-      "repository": "Репозиторий",
-      "repositoryNotFound": "Репозиторий не найден.",
-      "selectRepository": "Выберите репозиторий",
-      "startFrom": "Начать с",
-      "createWorkspace": "Создать рабочее пространство",
-      "nameSection": "Название рабочего пространства",
-      "connectRepositoryAction": "Подключить репозиторий"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "«{{name}}» уже существует.",
-      "nameRequired": "Укажите название.",
-      "nameTooLong": "Название должно быть не длиннее 80 символов.",
-      "openShell": "Открыть командную оболочку"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "Выберите существующую ветку или ссылку Git.",
-      "baseBranchTitle": "Начать с",
-      "branchName": "Имя ветки: {{name}}",
-      "defaultBranch": "Ветка по умолчанию",
-      "defaultBranchSubtitle": "Использовать заданную базовую ветку репозитория",
-      "editPreset": "Изменить {{name}}",
-      "fullCheckout": "Полная выгрузка",
-      "fullCheckoutSubtitle": "Использовать весь репозиторий",
-      "newPreset": "Новый набор настроек",
-      "noBranches": "Подходящих веток нет.",
-      "searchBranches": "Поиск веток",
-      "sparseCheckoutTitle": "Выборочная выгрузка"
     },
     "workspaceSshGate": {
       "authenticationFailed": "Ошибка аутентификации",
@@ -6056,107 +5583,9 @@
       "reconnectFailed": "Не удалось подключиться повторно",
       "reconnecting": "Повторное подключение"
     },
-    "workspaceTrustDrawers": {
-      "creating": "Создание…",
-      "directoriesLabel": "Каталоги",
-      "directories_few": "{{count}} каталога",
-      "directories_many": "{{count}} каталогов",
-      "directories_one": "{{count}} каталог",
-      "directories_other": "{{count}} каталога",
-      "editSparsePreset": "Изменить набор выборочной выгрузки",
-      "nameLabel": "Название",
-      "newSparsePreset": "Новый набор выборочной выгрузки",
-      "runSetupAndCreate": "Выполнить настройку и создать",
-      "setupSubtitle": "Перед созданием рабочего пространства для {{name}} выберите, запускать ли скрипт настройки.",
-      "setupTitle": "Запустить скрипт настройки?",
-      "skipSetupAndCreate": "Создать без настройки",
-      "trustFailed": "Не удалось добавить скрипт настройки в доверенные."
-    },
     "worktreeCreateRetry": {
       "createFailed": "Не удалось создать рабочее пространство",
       "hostBusy": "Сервер занят — повторите попытку чуть позже."
-    },
-    "filterSheet": {
-      "issueSource": "Источник задач",
-      "view": "Вид",
-      "showOnRows": "Показывать в строках",
-      "workspace": "Рабочее пространство",
-      "layout": "Макет",
-      "groupBy": "Группировать по",
-      "orderBy": "Упорядочить по",
-      "title": "Фильтр и отображение",
-      "done": "Готово",
-      "repositories": "Репозитории",
-      "sort": "Сортировка",
-      "project": "Проект",
-      "fields": "Поля",
-      "teams": "Команды",
-      "site": "Сайт",
-      "backToFilter": "Вернуться к фильтру",
-      "which": "Фильтр списка",
-      "show": "Показать",
-      "whichAfterSearch": "Фильтр списка (сначала очистите поиск)"
-    },
-    "itemComments": {
-      "noComments": "Комментариев пока нет",
-      "oneComment": "1 комментарий",
-      "commentCount": "Комментариев: {{commentCount}}"
-    },
-    "listState": {
-      "loading": "Загрузка задач…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "Подключитесь к серверу, чтобы загрузить задачи",
-      "noMatchingTasks": "Подходящих задач нет"
-    },
-    "runtimeHydration": {
-      "loadFailed": "Не удалось загрузить настройки задач"
-    },
-    "rerunUnsuccessful": "Повторить проверки",
-    "searchControl": {
-      "viewPlaceholder": "Поиск в этом представлении",
-      "pullRequestsPlaceholder": "Поиск пул-реквестов",
-      "issuesPlaceholder": "Поиск задач",
-      "sourcePlaceholder": "Поиск в {{provider}}",
-      "filter": "Фильтр"
-    },
-    "row": {
-      "draft": "Черновик",
-      "approved": "Одобрено"
-    },
-    "providerItemList": {
-      "results": "Результаты",
-      "assignedToYou": "Назначенные вам",
-      "openPullRequests": "Открытые пул-реквесты",
-      "yourPullRequests": "Ваши пул-реквесты",
-      "needsYourReview": "Ждут вашей проверки",
-      "openIssues": "Открытые задачи",
-      "todos": "Дела"
-    },
-    "itemDetailPage": {
-      "checkPassed": "Пройдена",
-      "checkFailed": "Не пройдена",
-      "checkSkipped": "Пропущена",
-      "checkPending": "В ожидании",
-      "checkNeutral": "Нейтральный результат"
-    },
-    "jiraConnect": {
-      "title": "Подключить Jira",
-      "siteUrl": "your-team.atlassian.net",
-      "email": "Почта Atlassian",
-      "apiToken": "API-токен",
-      "storageHint": "Токен хранится на этом хосте и шифруется, если ОС это поддерживает.",
-      "createToken": "Создать API-токен",
-      "failed": "Не удалось подключиться",
-      "serverNeedsUpdate": "Сначала обновите Orca на этом сервере. Или подключите Jira в Orca на компьютере."
-    },
-    "github": {
-      "needsNewerOrca": "Для изменения элементов GitHub нужна более новая версия.",
-      "repositoryServer": "сервере, где работает этот репозиторий"
-    },
-    "trackerAccount": {
-      "destinationChanged": "Компьютер для сохранения этого аккаунта изменился. Откройте настройку заново, чтобы подтвердить новое назначение.",
-      "destinationUnconfirmed": "Не удалось подтвердить, какой компьютер сохранит этот аккаунт. Переподключитесь и попробуйте снова."
     }
   },
   "terminal": {
@@ -6600,63 +6029,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "Показаны текстовые совпадения. Jira не удалось выполнить этот поиск как JQL."
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "Отменено"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "Слит",
-              "4f976d3450": "Закрыто",
-              "1f8eb81c0e": "Требуется одобрение",
-              "c606463dc2": "Запрошены изменения",
-              "7e8bbe3cd7": "Конфликты",
-              "b169f943e1": "Слить, когда будет готово",
-              "autoMergeOn": "Автослияние включено",
-              "039c072f94": "Отстаёт",
-              "bf5e4c6c92": "Заблокировано",
-              "87fa36ac83": "Проверки не пройдены",
-              "4e2507176b": "Проверки ожидаются",
-              "def355ff38": "Можно слить",
-              "f958920f3a": "Проверка"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "Слит",
-                  "88d044c42f": "Закрыто",
-                  "96b05e374c": "Конфликты",
-                  "5105b0e584": "Требуется одобрение",
-                  "893a999c8c": "Запрошены изменения",
-                  "01ab632a21": "Незакрытые обсуждения",
-                  "bf628700f6": "Проверки должны пройти",
-                  "65c847ad1e": "Проверки ожидаются",
-                  "382c70faeb": "Отстаёт",
-                  "195917574e": "Проверка",
-                  "4ecc0d90ee": "Заблокировано",
-                  "49ac4fec10": "Проверки не пройдены",
-                  "04a3015a12": "Слияние доступно"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Jira не смогла выполнить этот запрос JQL. Проверьте синтаксис и повторите попытку."
       },
       "status": {
         "bar": {
@@ -7151,22 +6523,6 @@
         "reports": "Здесь, когда вы попросите",
         "example1": "Черновик для 1.5: 4 новых, 9 исправлений, 2 изменения.",
         "example2": "Главное изменение: bots могут делиться навыками."
-      },
-      "issue-triage": {
-        "events": {
-          "issue-opened": {
-            "trigger": "Когда открыта задача",
-            "action": "Предложить метки и дубликаты"
-          }
-        },
-        "name": "Разбор задач GitHub",
-        "line": "Ставит метки новым задачам, находит дубликаты и запрашивает недостающие сведения.",
-        "firstChat": "Просматривает новые задачи за последнюю неделю в выбранном вами репозитории и предлагает здесь метки и дубликаты.",
-        "watches": "Новые задачи в выбранных вами репозиториях",
-        "does": "Для каждой новой задачи предлагает метки и дубликаты и перечисляет недостающие сведения.",
-        "reports": "Здесь, когда открывается задача",
-        "example1": "#2210: bug, windows, дубликат #2188.",
-        "example2": "В #2214 нет версии и шагов. Запросить их?"
       },
       "pr-review": {
         "name": "Проверка пул-реквестов",
@@ -7704,7 +7060,6 @@
         "checksFailing": "Проверки не проходят",
         "checksPending": "Проверки выполняются",
         "pr": "PR #{{number}}",
-        "issue": "Задача #{{number}}",
         "serverPr": "PR для серверной работы пока не показывается",
         "openInBrowser": "Открыть в браузере",
         "copyLink": "Скопировать ссылку",
@@ -8714,7 +8069,6 @@
         "reaction": "При реакции в Slack"
       },
       "github": {
-        "issueOpened": "Когда открыта задача",
         "prOpened": "Когда открыт пул-реквест",
         "prPushed": "При отправке в пул-реквест",
         "prMerged": "Когда пул-реквест слит",
@@ -8730,7 +8084,6 @@
         "prClosed": "Когда пул-реквест закрыт",
         "prReady": "Когда пул-реквест готов к проверке",
         "labeled": "Когда добавлена метка",
-        "issueClosed": "Когда задача закрыта",
         "deployFinished": "Когда завершён деплой",
         "securityAlert": "При оповещении безопасности",
         "workflowFinished": "Когда завершён запуск workflow"

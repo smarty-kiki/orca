@@ -21,7 +21,6 @@ import {
   moveStripActivity,
   reorderActivityOrders
 } from './activity-bar/activity-bar-arrangement'
-import { getActiveChecksStatus } from './checks-panel/status/active-checks-status'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import {
   RIGHT_SIDEBAR_MIN_WIDTH,
@@ -86,9 +85,8 @@ function RightSidebarInner(): React.JSX.Element {
   // Creation keeps the prior worktree active until handoff, so its panels would show that worktree.
   const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
   const pendingBot = useSharedBotPendingBot()
-  const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
-  )
+  // Provider review status is retired; activity tabs never surface check chips.
+  const checksStatus = null
   const activityBarPosition = useAppStore((s) => s.activityBarPosition)
   const setActivityBarPosition = useAppStore((s) => s.setActivityBarPosition)
   const [topActivityStripWidth, setTopActivityStripWidth] = useState<number | null>(null)

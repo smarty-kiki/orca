@@ -78,23 +78,8 @@ export function useSourceControlAiRecipeSaves({
     [saveActionRecipeForTarget]
   )
 
-  const handleSavePullRequestGenerationDefaults = useCallback(
-    (
-      target: SourceControlAiWriteTarget,
-      params: ResolvedSourceControlAiGenerationParams
-    ): Promise<void> =>
-      saveSourceControlTextGenerationDefaults({
-        saveActionRecipeForTarget,
-        target,
-        actionId: 'pullRequest',
-        params
-      }),
-    [saveActionRecipeForTarget]
-  )
-
   return {
     saveLaunchActionDefault,
-    handleSaveCommitMessageGenerationDefaults,
-    handleSavePullRequestGenerationDefaults
+    handleSaveCommitMessageGenerationDefaults
   }
 }

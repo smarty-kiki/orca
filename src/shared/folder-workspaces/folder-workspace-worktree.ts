@@ -97,10 +97,7 @@ export function folderWorkspaceToWorktree(folderWorkspace: FolderWorkspace): Wor
     ...(folderWorkspace.botOwner ? { botOwner: folderWorkspace.botOwner } : {}),
     displayName: folderWorkspace.name,
     comment: folderWorkspace.comment,
-    linkedIssue:
-      selectedTask?.provider === 'github' && selectedTask.type === 'issue'
-        ? selectedTask.number
-        : null,
+    linkedIssue: null,
     linkedPR: null,
     linkedLinearIssue:
       selectedTask?.provider === 'linear'

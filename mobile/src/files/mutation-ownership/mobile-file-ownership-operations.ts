@@ -1,5 +1,7 @@
 import { bindDeferredRpcOperation, defineRpcOperation } from '../../transport/rpc/rpc-operation'
 import { rpcResultVariant } from '../../transport/rpc/rpc-operation-result-reader'
+import { connectionHostStatusRead } from '../../query/host-status-query'
+import { hostStatusSchema } from '../../transport/hosts/host-status-reply-schema'
 import {
   fileOwnershipSshStateSchema,
   fileOwnershipWorktreeSchema
@@ -7,7 +9,18 @@ import {
 
 // All ownership reads must succeed before a write: refusal or malformed replies abort with a named error rather than risking the wrong host.
 
-// Reuse the Tasks runtime-status operation; this gate needs the same fields.
+// The runtime-status capability gate needs the host's status to succeed; refusal throws like the other legs.
+export const fileOwnershipRuntimeStatusRead = connectionHostStatusRead(
+  bindDeferredRpcOperation(
+    defineRpcOperation({
+      name: 'status.file-mutation-owner',
+      method: 'status.get',
+      acceptance: 'require-result-or-throw-message',
+      barrier: 'after-caller-barrier',
+      read: rpcResultVariant('runtime-status', hostStatusSchema)
+    })
+  )
+)
 
 export const fileOwnershipWorktreeRead = bindDeferredRpcOperation(
   defineRpcOperation({

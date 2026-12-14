@@ -9,19 +9,11 @@ import type {
   GitHubReactionContent,
   PRComment
 } from '../../../shared/github/comments/comment-types'
-import type {
-  GitHubPRRefreshCandidate,
-  GitHubPRRefreshEnqueueResult,
-  GitHubPRRefreshEvent,
-  GitHubPRRefreshReason,
-  PRSnapshotReply
-} from '../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../shared/github/repositories/repository-identity'
 import type {
   GitHubPRFile,
   GitHubPRFileContents,
-  GitHubViewer,
-  PRInfo
+  GitHubViewer
 } from '../../../shared/github/pull-requests/pull-request-types'
 import type { GetRateLimitResult } from '../../../shared/github/api/rate-limit-types'
 import type { GitHubRepoSelectorArgs } from './github-work-item-api'
@@ -36,35 +28,6 @@ export type GithubPullRequestApi = {
     repoPath: string
     repoId?: string
   }) => Promise<{ owner: string; repo: string; host?: string } | null>
-  prForBranch: (args: {
-    repoPath: string
-    repoId?: string
-    repoOwnerExecutionHostId?: string
-    branch: string
-    linkedPRNumber?: number | null
-    linkedPRUrl?: string
-    fallbackPRNumber?: number | null
-    acceptMergedFallbackPR?: boolean
-    currentHeadOid?: string | null
-    wakeWslDistro?: boolean
-    userRefresh?: boolean
-  }) => Promise<PRInfo | null>
-  refreshPRNow: (args: {
-    candidate: GitHubPRRefreshCandidate
-    reason?: GitHubPRRefreshReason
-    userRefresh?: boolean
-  }) => Promise<PRSnapshotReply>
-  enqueuePRRefresh: (args: {
-    candidate: GitHubPRRefreshCandidate
-    reason: GitHubPRRefreshReason
-    priority?: number
-  }) => Promise<GitHubPRRefreshEnqueueResult | false>
-  reportVisiblePRRefreshCandidates: (args: {
-    candidates: GitHubPRRefreshCandidate[]
-    generation: number
-  }) => Promise<boolean>
-  onPRRefreshBackendReady?: (listener: () => void) => () => void
-  onPRRefreshEvent: (callback: (event: GitHubPRRefreshEvent) => void) => () => void
   prFileContents: (
     args: GitHubRepoSelectorArgs & {
       prNumber: number
@@ -151,6 +114,14 @@ export type GithubPullRequestApi = {
     title: string
     prRepo?: GitHubOwnerRepo | null
   }) => Promise<boolean>
+  updatePR: (args: {
+    repoPath: string
+    repoId?: string | null
+    sourceContext?: TaskSourceContext | null
+    prNumber: number
+    updates: { title?: string; body?: string }
+    prRepo?: GitHubOwnerRepo | null
+  }) => Promise<{ ok: true } | { ok: false; error: string }>
   mergePR: (
     args: GitHubRepoSelectorArgs & {
       prNumber: number

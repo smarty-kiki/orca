@@ -38,7 +38,6 @@ export type WorkspaceSpaceDeleteReadiness = {
   liveTerminalCount: number
   browserTabCount: number
   reviewLabel: string | null
-  issueLabel: string | null
   linearIssueLabel: string | null
 }
 
@@ -254,7 +253,6 @@ export function isWorkspaceSpaceRowReadyToDelete(
     readiness.liveTerminalCount === 0 &&
     readiness.browserTabCount === 0 &&
     !readiness.reviewLabel &&
-    !readiness.issueLabel &&
     !readiness.linearIssueLabel
   )
 }

@@ -17,14 +17,14 @@ export const GITHUB_CACHE_BARRIER_BUSY_TIMEOUT_MS = 500
 
 // 2: rows moved to the shared keyed row layout; a version-1 cache rebuilds empty once.
 const GITHUB_CACHE_SCHEMA_VERSION = 2
-const KINDS: readonly GitHubCacheKind[] = ['pr', 'issue']
+const KINDS: readonly GitHubCacheKind[] = ['pr']
 
 export function getGithubCacheDatabaseFile(dataFile: string): string {
   return join(dirname(dataFile), 'orca-github-cache.db')
 }
 
 /**
- * Next-launch copy of the PR/issue caches, one row per entry, so a save rewrites only entries
+ * Next-launch copy of the PR cache, one row per entry, so a save rewrites only entries
  * whose content changed. Disposable: a corrupt or mismatched database rebuilds empty and the
  * next poll refills it. Saves run on the off-main writer, which passes `connection` to close
  * after every save so no handle outlives it (Windows profile moves).
@@ -58,7 +58,7 @@ export type StoredGitHubCache = {
  * saves nothing this session, so neither the rows nor an unread sidecar are lost.
  */
 export function readGitHubCacheDatabase(dataFile: string): StoredGitHubCache {
-  const cache: GitHubCache = { pr: {}, issue: {} }
+  const cache: GitHubCache = { pr: {} }
   const loaded = openGitHubCacheRows(dataFile).loadStreamed(parseGitHubCacheSidecar, (row) => {
     const separator = row.key.indexOf('\u0000')
     if (separator === -1) {
@@ -87,8 +87,7 @@ export function readGitHubCacheDatabase(dataFile: string): StoredGitHubCache {
       unavailable: false
     }
   }
-  const hasRows =
-    !loaded.rebuilt && Object.keys(cache.pr).length + Object.keys(cache.issue).length > 0
+  const hasRows = !loaded.rebuilt && Object.keys(cache.pr).length > 0
   return {
     cache: hasRows ? cache : null,
     fromSidecar: false,
@@ -113,11 +112,11 @@ export function githubCacheRowsOf(cache: GitHubCache): KeyedJsonRow[] {
 /** The shape check the sidecar reader always applied; unusable sidecars are rejected. */
 function parseGitHubCacheSidecar(text: string): GitHubCache | null {
   const parsed: unknown = JSON.parse(text)
-  if (!isRecord(parsed) || !isRecord(parsed.pr) || !isRecord(parsed.issue)) {
+  if (!isRecord(parsed) || !isRecord(parsed.pr)) {
     return null
   }
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: same shape check the sidecar reader always applied; entries stay opaque cache payloads.
-  return parsed as GitHubCache
+  return { pr: parsed.pr } as GitHubCache
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

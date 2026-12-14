@@ -267,9 +267,9 @@ export const MORNING_SUMMARY = existing(
     prompt: 'Summarize my open pull requests.'
   }
 )
-export const ISSUE_TRIAGE = existing('5d1c2a40-0000-4000-8000-000000000003', 'Issue triage', {
-  on: ['github.issue_opened'],
-  prompt: 'Triage the new issue: label it and say whether it is a bug.'
+export const PR_TRIAGE = existing('5d1c2a40-0000-4000-8000-000000000003', 'Pull request triage', {
+  on: ['github.pr_opened'],
+  prompt: 'Triage the new pull request: label it and say whether it is ready.'
 })
 
 function onlyUpdate(outcome: EvalOutcome, id: string): Record<string, unknown> | string {

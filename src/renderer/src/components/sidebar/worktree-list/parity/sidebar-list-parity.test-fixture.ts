@@ -233,9 +233,9 @@ export function feedDomainsFromWindowState(
           hostId,
           rows: rowsOf([...serverRows.values()], hostId)
         })),
-        state.prCache
+        {}
       ),
-      ...buildWorkspaceReviewFacts(worktrees, state.repos, state.prCache)
+      ...buildWorkspaceReviewFacts(worktrees, state.repos, {})
     })),
     domain('creations', () =>
       Object.fromEntries(

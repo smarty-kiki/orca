@@ -1,7 +1,6 @@
 import type { RuntimeGitHubReviewQueryCommands } from './runtime-github-review-query-commands'
 import type { RuntimeGitHubReviewMutationCommands } from './runtime-github-review-mutation-commands'
 import type { RuntimeGitHubIssueCommentCommands } from './runtime-github-issue-comment-commands'
-import type { RuntimeGitHubProjectCommands } from './runtime-github-project-commands'
 
 type ReviewQuerySurface = Pick<
   RuntimeGitHubReviewQueryCommands,
@@ -15,11 +14,6 @@ type IssueCommentSurface = Pick<
   RuntimeGitHubIssueCommentCommands,
   Exclude<keyof RuntimeGitHubIssueCommentCommands, 'constructor'>
 >
-type ProjectSurface = Pick<
-  RuntimeGitHubProjectCommands,
-  Exclude<keyof RuntimeGitHubProjectCommands, 'constructor'>
->
-
 export class LazyRuntimeGitHubReviewQueryCommands implements ReviewQuerySurface {
   private instancePromise: Promise<RuntimeGitHubReviewQueryCommands> | null = null
 
@@ -35,9 +29,6 @@ export class LazyRuntimeGitHubReviewQueryCommands implements ReviewQuerySurface 
         throw error
       }))
   }
-
-  getRepoIssue: ReviewQuerySurface['getRepoIssue'] = async (...args) =>
-    (await this.load()).getRepoIssue(...args)
 
   getRepoPRChecks: ReviewQuerySurface['getRepoPRChecks'] = async (...args) =>
     (await this.load()).getRepoPRChecks(...args)
@@ -124,9 +115,6 @@ export class LazyRuntimeGitHubIssueCommentCommands implements IssueCommentSurfac
       }))
   }
 
-  createRepoIssue: IssueCommentSurface['createRepoIssue'] = async (...args) =>
-    (await this.load()).createRepoIssue(...args)
-
   uploadGitHubAttachment: IssueCommentSurface['uploadGitHubAttachment'] = async (...args) =>
     (await this.load()).uploadGitHubAttachment(...args)
 
@@ -142,69 +130,10 @@ export class LazyRuntimeGitHubIssueCommentCommands implements IssueCommentSurfac
   addRepoPRReviewCommentReply: IssueCommentSurface['addRepoPRReviewCommentReply'] = async (
     ...args
   ) => (await this.load()).addRepoPRReviewCommentReply(...args)
-}
 
-export class LazyRuntimeGitHubProjectCommands implements ProjectSurface {
-  private instancePromise: Promise<RuntimeGitHubProjectCommands> | null = null
+  updateIssueCommentBySlug: IssueCommentSurface['updateIssueCommentBySlug'] = async (...args) =>
+    (await this.load()).updateIssueCommentBySlug(...args)
 
-  private load(): Promise<RuntimeGitHubProjectCommands> {
-    return (this.instancePromise ??= import('./runtime-github-project-commands')
-      .then(({ RuntimeGitHubProjectCommands: Ctor }) => new Ctor())
-      .catch((error: unknown) => {
-        this.instancePromise = null
-        throw error
-      }))
-  }
-
-  listGitHubProjects: ProjectSurface['listGitHubProjects'] = async (...args) =>
-    (await this.load()).listGitHubProjects(...args)
-
-  listGitHubLabelsBySlug: ProjectSurface['listGitHubLabelsBySlug'] = async (...args) =>
-    (await this.load()).listGitHubLabelsBySlug(...args)
-
-  listGitHubAssignableUsersBySlug: ProjectSurface['listGitHubAssignableUsersBySlug'] = async (
-    ...args
-  ) => (await this.load()).listGitHubAssignableUsersBySlug(...args)
-
-  listGitHubIssueTypesBySlug: ProjectSurface['listGitHubIssueTypesBySlug'] = async (...args) =>
-    (await this.load()).listGitHubIssueTypesBySlug(...args)
-
-  resolveGitHubProjectRef: ProjectSurface['resolveGitHubProjectRef'] = async (...args) =>
-    (await this.load()).resolveGitHubProjectRef(...args)
-
-  listGitHubProjectViews: ProjectSurface['listGitHubProjectViews'] = async (...args) =>
-    (await this.load()).listGitHubProjectViews(...args)
-
-  getGitHubProjectViewTable: ProjectSurface['getGitHubProjectViewTable'] = async (...args) =>
-    (await this.load()).getGitHubProjectViewTable(...args)
-
-  getGitHubProjectWorkItemDetailsBySlug: ProjectSurface['getGitHubProjectWorkItemDetailsBySlug'] =
-    async (...args) => (await this.load()).getGitHubProjectWorkItemDetailsBySlug(...args)
-
-  updateGitHubProjectItemField: ProjectSurface['updateGitHubProjectItemField'] = async (...args) =>
-    (await this.load()).updateGitHubProjectItemField(...args)
-
-  clearGitHubProjectItemField: ProjectSurface['clearGitHubProjectItemField'] = async (...args) =>
-    (await this.load()).clearGitHubProjectItemField(...args)
-
-  updateGitHubIssueBySlug: ProjectSurface['updateGitHubIssueBySlug'] = async (...args) =>
-    (await this.load()).updateGitHubIssueBySlug(...args)
-
-  updateGitHubPullRequestBySlug: ProjectSurface['updateGitHubPullRequestBySlug'] = async (
-    ...args
-  ) => (await this.load()).updateGitHubPullRequestBySlug(...args)
-
-  updateGitHubIssueTypeBySlug: ProjectSurface['updateGitHubIssueTypeBySlug'] = async (...args) =>
-    (await this.load()).updateGitHubIssueTypeBySlug(...args)
-
-  addGitHubIssueCommentBySlug: ProjectSurface['addGitHubIssueCommentBySlug'] = async (...args) =>
-    (await this.load()).addGitHubIssueCommentBySlug(...args)
-
-  updateGitHubIssueCommentBySlug: ProjectSurface['updateGitHubIssueCommentBySlug'] = async (
-    ...args
-  ) => (await this.load()).updateGitHubIssueCommentBySlug(...args)
-
-  deleteGitHubIssueCommentBySlug: ProjectSurface['deleteGitHubIssueCommentBySlug'] = async (
-    ...args
-  ) => (await this.load()).deleteGitHubIssueCommentBySlug(...args)
+  deleteIssueCommentBySlug: IssueCommentSurface['deleteIssueCommentBySlug'] = async (...args) =>
+    (await this.load()).deleteIssueCommentBySlug(...args)
 }

@@ -148,7 +148,7 @@ export function createFetchWorktrees(
               (!refresh.directSshAuthority || current.repos === missingOwnerRepos)
           ) ?? 'applied'
       } else {
-        const metadata = listingMetadataCoverage(current, repoId, hostId, refresh)
+        const metadata = listingMetadataCoverage(repoId, hostId, refresh)
         outcome = mergeFetchedWorktrees(set, get, {
           repoId,
           hostId,

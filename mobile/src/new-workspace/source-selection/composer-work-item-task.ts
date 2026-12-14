@@ -30,26 +30,19 @@ export function toTaskItem(
       }
     }
   }
-  if (item.provider === 'jira') {
+  if (item.provider === 'linear') {
     return {
-      provider: 'jira',
+      provider: 'linear',
       source: {
-        key: item.jiraIdentifier ?? '',
+        identifier: item.linearIdentifier ?? '',
         title: item.title,
-        url: item.url
+        url: item.url,
+        ...(item.linearWorkspaceId ? { workspaceId: item.linearWorkspaceId } : {}),
+        ...(item.linearOrganizationUrlKey
+          ? { organizationUrlKey: item.linearOrganizationUrlKey }
+          : {})
       }
     }
   }
-  return {
-    provider: 'linear',
-    source: {
-      identifier: item.linearIdentifier ?? '',
-      title: item.title,
-      url: item.url,
-      ...(item.linearWorkspaceId ? { workspaceId: item.linearWorkspaceId } : {}),
-      ...(item.linearOrganizationUrlKey
-        ? { organizationUrlKey: item.linearOrganizationUrlKey }
-        : {})
-    }
-  }
+  throw new Error('Unsupported workspace source')
 }

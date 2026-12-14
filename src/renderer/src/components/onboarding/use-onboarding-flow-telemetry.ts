@@ -19,8 +19,6 @@ type OnboardingTelemetryArgs = {
   paintedThemeRef: { current: GlobalSettings['theme'] }
   preflightStatus: AppState['preflightStatus']
   preflightStatusLoading: boolean
-  linearStatus: AppState['linearStatus']
-  linearStatusChecked: boolean
   /** A treatment remount waiting on settings shows a loading screen, not the step. */
   waitingForSettings: boolean
 }
@@ -32,8 +30,6 @@ export function useOnboardingFlowTelemetry({
   paintedThemeRef,
   preflightStatus,
   preflightStatusLoading,
-  linearStatus,
-  linearStatusChecked,
   waitingForSettings
 }: OnboardingTelemetryArgs) {
   const startedTrackedRef = useRef(false)
@@ -90,14 +86,14 @@ export function useOnboardingFlowTelemetry({
     ): void => {
       const payload: EventProps<'onboarding_task_sources_snapshot'> = {
         github_status: getGitHubTaskSourceStatus(preflightStatus, preflightStatusLoading),
-        linear_status: getLinearTaskSourceStatus(linearStatus, linearStatusChecked),
+        linear_status: getLinearTaskSourceStatus(),
         exit_action: exitAction,
         duration_ms: durationMs,
         advanced_via: advancedVia
       }
       track('onboarding_task_sources_snapshot', payload)
     },
-    [linearStatus, linearStatusChecked, preflightStatus, preflightStatusLoading]
+    [preflightStatus, preflightStatusLoading]
   )
 
   const trackCurrentStepCompleted = useCallback(

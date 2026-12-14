@@ -1,9 +1,7 @@
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
-import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { ProjectGroup } from '../../../../../shared/project/groups/project-group-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { SshConnectionState } from '../../../../../shared/remote-runtime/ssh/ssh-types'
-import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { UISlice } from '../../../store/slices/ui/ui-slice-contract'
 import type {
   WorkspaceStatus,
@@ -11,7 +9,6 @@ import type {
   Worktree
 } from '../../../../../shared/worktree/types'
 import type { ExecutionHostRegistryEntry } from '../../../../../shared/execution-host/execution-host-registry-entry'
-import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { ComposerDecisions } from '../composer-decisions'
 import type { ComposerStoreActions } from './composer-store-actions'
 import type { SparsePreset } from '../../../../../shared/worktree/create-types'
@@ -29,9 +26,6 @@ export type ComposerTargetStoreModel = {
   initialName: string
   initialNote: string
   initialPrompt: string
-  initialLinkedWorkItem: LinkedWorkItemSummary | null
-  initialGitHubWorkItem: GitHubWorkItem | null
-  initialTaskSourceContext: TaskSourceContext | null
   initialWorkspaceTarget: WorkspaceCreationTargetHint | null
   initialWorkspaceStatus: WorkspaceStatus | undefined
   initialBaseBranch: string | undefined
@@ -42,7 +36,6 @@ export type ComposerTargetStoreModel = {
   repoIdOverride: string | undefined
   onRepoIdOverrideChange: ((value: string) => void) | undefined
   telemetrySource: WorkspaceCreateTelemetrySource | undefined
-  enableIssueAutomation: boolean
   initialProjectGroupId: string | undefined
   decisions: ComposerDecisions
   actions: ComposerStoreActions
@@ -55,7 +48,6 @@ export type ComposerTargetStoreModel = {
   openSettingsTarget: ComposerStoreActions['openSettingsTarget']
   setActiveRuntimeEnvironmentPreference: ComposerStoreActions['setActiveRuntimeEnvironmentPreference']
   prefetchWorktreeCreateBase: ComposerStoreActions['prefetchWorktreeCreateBase']
-  prefetchWorkItems: ComposerStoreActions['prefetchWorkItems']
   fetchSparsePresets: ComposerStoreActions['fetchSparsePresets']
   repos: readonly Repo[]
   projects: readonly Project[]

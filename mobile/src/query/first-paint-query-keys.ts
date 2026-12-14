@@ -18,7 +18,6 @@ import type { MobileSessionTab } from '../session/tabs/mobile-session-tabs'
 import { activeSessionTabOf } from '../session/tabs/active-session-tab'
 import { storedTabChatTranscriptIdentity } from '../session/native-chat/transcript/persistence/mobile-native-chat-transcript-store'
 import { gitStatusQuery } from '../source-control/changes/mobile-git-status-query'
-import { firstPaintTaskKeys } from '../tasks/screen-state/task-query-storage'
 import { hostQueryKey } from './host-query-key'
 import { persistedHostQueryKey, type PersistedHostQueryKey } from './host-query-persistence'
 
@@ -41,9 +40,6 @@ export function firstPaintQueryKeys(hostId: string, route: URL): PersistedHostQu
   const [root, routeHost, screen, worktreeSegment] = route.pathname.split('/').filter(Boolean)
   if (root !== 'h' || routeSegment(routeHost) !== hostId) {
     return []
-  }
-  if (screen === 'tasks') {
-    return firstPaintTaskKeys(hostId)
   }
   if (screen === 'accounts') {
     return [persistedHostQueryKey(accountsSnapshotFamily, accountsSnapshotKey(hostId))].filter(

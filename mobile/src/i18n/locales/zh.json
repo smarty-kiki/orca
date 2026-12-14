@@ -1756,16 +1756,6 @@
       "title": "HTML 预览",
       "viewHtmlSource": "查看 HTML 源码"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "再次检查",
-      "connectHint": "请在 Orca 桌面端的“设置 → 集成”中添加 Jira 站点，然后再次检查",
-      "connectOnDesktop": "在桌面端连接 Jira",
-      "credentialUnreadable": "Jira 凭据已保存，但无法读取：{{credentialError}}",
-      "connectTitle": "连接你的 Jira 账户",
-      "connectMessage": "直接在“任务”中浏览分配给你的 Jira 问题并开始工作。",
-      "connect": "连接 Jira",
-      "needsNewerOrca": "Jira 需要较新的版本"
-    },
     "markdownBlocks": {
       "copyCode": "复制代码",
       "openImage": "打开图片",
@@ -1915,13 +1905,10 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "连接仓库以搜索来源",
-      "crossRepoMessage": "此事项位于 {{owner}}/{{repo}}",
-      "gitHubRemoteRequired": "此 SSH 仓库需要配置 GitHub 远程仓库，才能列出议题和 PR",
       "noResults": "未找到结果",
       "searchPlaceholder": "输入名称或搜索来源",
       "workspaceName": "工作区名称",
       "startFrom": "创建起点",
-      "switchRepo": "切换到 {{repoName}}",
       "typeWorkspaceName": "请在下方输入框中输入工作区名称"
     },
     "smartWorkspaceSourceField": {
@@ -2667,9 +2654,6 @@
       "needsNewerOrca": "自动化需要较新的版本",
       "loading": "正在加载自动化…"
     },
-    "listFooter": {
-      "openTasksOn": "选择打开任务的主机"
-    },
     "listHeader": {
       "computersHeading": "电脑"
     },
@@ -2683,9 +2667,6 @@
     },
     "bottomBar": {
       "newWorkspace": "新建工作区"
-    },
-    "sections": {
-      "tasks": "任务"
     },
     "stats": {
       "agentTime": "智能体时间",
@@ -2870,7 +2851,6 @@
       "reconnect": "重新连接",
       "offlineSince": "自 {{time}} 起离线",
       "notConnected": "未连接",
-      "tasks": "任务",
       "moreActions": "更多操作",
       "automations": "自动化",
       "sharedLinks": "分享链接",
@@ -2938,12 +2918,8 @@
       "compact": "紧凑",
       "detailed": "详细",
       "fullList": "完整列表",
-      "githubIssues": "GitHub 议题",
-      "githubTicket": "GitHub 票证",
       "host": "主机",
       "hover": "悬停",
-      "jiraIssue": "Jira 议题",
-      "jiraIssues": "Jira 议题",
       "linearIssue": "Linear 议题",
       "linearIssues": "Linear 议题",
       "manual": "手动",
@@ -2954,7 +2930,6 @@
       "notes": "笔记",
       "ports": "端口",
       "pr": "PR",
-      "prMrLink": "PR/MR链接",
       "project": "项目",
       "recent": "最近",
       "recentProjectOrderDescription": "最近的工作区活动",
@@ -3024,7 +2999,6 @@
       "host": "主机",
       "pullRequest": "PR",
       "sourceControl": "源代码控制",
-      "tasks": "任务",
       "terminal": "终端",
       "workspace": "工作区",
       "automations": "自动化",
@@ -4734,7 +4708,6 @@
       "checkoutBeforePublish": "请先检出分支再发布提交",
       "commitStagedChanges": "提交已暂存的更改",
       "committing": "正在提交",
-      "createPr": "创建PR",
       "enterCommitMessage": "请输入提交信息后再提交",
       "forcePushWithLease": "使用 lease 强制推送以更新远程分支",
       "forcePushing": "正在强制推送",
@@ -4742,7 +4715,6 @@
       "publishToOrigin": "将此分支发布到 origin",
       "pullCommits_one": "拉取 {{count}} 个提交",
       "pullCommits_other": "拉取 {{count}} 个提交",
-      "pushAndCreatePr": "推送并创建 PR",
       "pushCommits_one": "推送 {{count}} 个提交",
       "pushCommits_other": "推送 {{count}} 个提交",
       "pushLinkedReview": "将更新推送到关联的评审分支",
@@ -4836,7 +4808,6 @@
       "checkingStatus": "正在检查评审状态…",
       "createPullRequest": "创建PR",
       "createReview": "创建 {{titleLabel}}",
-      "providerUnavailable": "此提供商无法创建评审",
       "statusUnavailable": "评审状态不可用"
     },
     "dropdownCounts": {
@@ -5129,14 +5100,8 @@
       "commitMessageUnparseable": "无法解析生成的提交信息",
       "emptyCommitMessage": "{{label}} 返回了空消息",
       "emptyCommitMessageWithDetail": "{{label}} 返回了空消息。CLI 输出：{{detail}}",
-      "emptyJiraSummary": "{{label}} 返回的标题为空",
-      "emptyJiraSummaryWithDetail": "{{label}} 返回的标题为空。CLI 输出：{{detail}}",
       "emptyPullRequestDetails": "{{label}} 返回了空的详细信息",
       "emptyPullRequestDetailsWithDetail": "{{label}} 返回了空的详细信息。CLI 输出：{{detail}}",
-      "jiraAccountDisconnected": "请在此主机上重新连接所选的 Jira 账户",
-      "jiraDescriptionRequired": "描述为必填项",
-      "jiraSummaryBusyInOtherDraft": "另一个草稿中已在生成 Jira 标题",
-      "jiraSummaryEmptyAfterSanitization": "生成的标题在清理后为空",
       "kimiAgentChangeOnResume": "Kimi 无法在恢复会话时更改智能体。请修改生成预设或 CLI 参数，移除智能体覆盖设置或改为启动新会话",
       "kimiAgentOptionsConflict": "Kimi 收到了冲突或重复的智能体选项。请在生成预设或 CLI 参数中仅保留一个 --agent 或 --agent-file 选项，然后重试",
       "kimiAuthFailed": "Kimi 无法通过身份验证。请在执行主机上登录或修正提供者凭据，然后重试",
@@ -5291,508 +5256,20 @@
       "baseFailed": "无法解析基础分支",
       "forkPushWarning": "此 PR 未开启“允许维护者编辑”；向 fork 仓库推送可能会被 GitHub 拒绝"
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "添加评论",
-      "comments_one": "{{count}} 条评论",
-      "comments_other": "{{count}} 条评论",
-      "reopenThread": "重新打开话题",
-      "reply": "回复",
-      "resolveThread": "解决话题",
-      "resolvedCommentBy": "{{author}} 的评论（已解决）",
-      "resolvedThreadBy": "{{author}} 的话题（已解决）",
-      "sendComment": "发送评论",
-      "show": "显示"
-    },
-    "filterPickers": {
-      "allTeams": "所有团队",
-      "changeStatus": "更改状态",
-      "statesFailed": "无法加载状态，请重新打开后重试",
-      "linearIssue": "Linear 议题",
-      "loadingStates": "正在加载状态…",
-      "noStates": "无可用状态",
-      "switchWorkspaceFailed": "切换工作区失败",
-      "teams_one": "{{count}} 个团队",
-      "teams_other": "{{count}} 个团队"
-    },
-    "githubProjectList": {
-      "browseProjects": "浏览项目",
-      "chooseProject": "选择 GitHub 项目",
-      "emptyField": "空",
-      "issueSubtitle": "议题 · {{repository}}{{number}}",
-      "itemSubtitle": "项目事项 · {{repository}}{{number}}",
-      "items": "事项",
-      "moreFields_one": "+{{count}} 个字段",
-      "moreFields_other": "+{{count}} 个字段",
-      "loading": "正在加载项目…",
-      "noMatches": "没有匹配的事项",
-      "noItems": "此项目暂无事项",
-      "pullRequestSubtitle": "PR · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "另有 {{count}} 个"
-    },
-    "githubProjectPickers": {
-      "add": "添加",
-      "addByUrlHint": "使用“通过 URL 添加”来访问未列出的项目",
-      "addPlaceholder": "通过 URL 或 owner/number 添加",
-      "adding": "添加中…",
-      "browseAll": "浏览全部",
-      "browseLoading": "浏览全部（加载中…）",
-      "chooseView": "选择项目视图",
-      "loadFailed": "无法加载项目",
-      "noMatches": "没有匹配的项目",
-      "noMoreProjects": "没有更多项目",
-      "noProjects": "尚未加载任何项目",
-      "organizationsError": "组织：{{message}}",
-      "organizationsLoadFailed": "{{count}} 个组织未能加载",
-      "ownerLoadFailed": "无法加载 {{owner}} 的项目",
-      "pin": "固定",
-      "pinned": "已固定",
-      "recent": "最近",
-      "retryHint": "点按重试",
-      "searchProjects": "搜索项目",
-      "subtitle": "为“任务”页面选择项目视图",
-      "title": "GitHub 项目",
-      "unsupportedLayout": "Orca 暂不支持此 GitHub 项目布局",
-      "view": "项目视图"
-    },
-    "githubViewControls": {
-      "openView": "在 GitHub 中打开视图"
-    },
-    "hostedMerge": {
-      "confirmGitHubMerge": "合并 PR #{{number}}？",
-      "confirmGitHubSquash": "压缩提交并合并 PR #{{number}}？",
-      "confirmGitHubRebase": "变基并合并 PR #{{number}}？",
-      "confirmGitLabMerge": "要将合并请求 #{{number}} 合并吗？",
-      "confirmGitLabSquash": "要将合并请求 #{{number}} 的提交压缩后合并吗？",
-      "confirmGitLabRebase": "要将合并请求 #{{number}} 变基后合并吗？"
-    },
-    "itemActions": {
-      "changeStatus": "更改状态",
-      "copyLink": "复制链接",
-      "startWorkspace": "启动工作区",
-      "moreActions": "更多操作",
-      "mergeConflicts": "GitHub 报告存在合并冲突",
-      "mergeMergeRequest": "合并合并请求",
-      "mergePullRequest": "合并 PR"
-    },
-    "itemDetailContent": {
-      "checks": "检查项",
-      "description": "描述",
-      "discussion": "讨论",
-      "project": "项目",
-      "priority": "优先级",
-      "assignees": "负责人",
-      "loading": "正在加载详情…",
-      "checksFailing": "{{count}} 项失败",
-      "checksPending": "{{count}} 项待处理",
-      "checksPassed": "全部通过",
-      "labels": "标签",
-      "checksCancelled": "已取消",
-      "checksUnresolved": "未解决",
-      "subIssues": "子议题"
-    },
-    "itemFieldEditors": {
-      "addLabels": "添加标签，以英文逗号分隔",
-      "addUsernames": "添加用户名，以英文逗号分隔",
-      "assignees": "负责人",
-      "labels": "标签",
-      "loadingAssignees": "正在加载负责人…",
-      "loadingLabels": "正在加载标签…",
-      "noAssignableUsers": "未找到此仓库中可指派的用户",
-      "noLabels": "此仓库没有标签",
-      "none": "没有任何",
-      "removeLabels": "移除标签，以英文逗号分隔",
-      "removeUsernames": "移除用户名，以英文逗号分隔",
-      "saveTitle": "保存标题",
-      "title": "标题",
-      "updateAssignees": "更新负责人",
-      "updateLabels": "更新标签"
-    },
-    "itemReviewSections": {
-      "binaryFile": "二进制文件",
-      "changedFilesTitle": "已更改文件",
-      "descriptionPlaceholder": "描述",
-      "fileContentsUnavailable": "文件内容不可用",
-      "hideFile": "隐藏",
-      "loadingReviewers": "正在加载评审人…",
-      "markUnviewed": "标记未查看",
-      "markViewed": "标记已查看",
-      "noDescription": "没有描述",
-      "noReviewerSuggestions": "未找到推荐的评审人",
-      "noReviewersRequested": "未请求评审人",
-      "requestReview": "请求评审",
-      "reviewersPlaceholder": "邀请评审人",
-      "reviewersTitle": "评审人",
-      "saveDescription": "保存描述",
-      "viewFile": "查看"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "无法从 {{source}} 加载议题",
-      "mergeAction": "合并",
-      "mergeMethodTitle": "合并方式",
-      "mergePullRequestTitle": "合并 PR",
-      "mergeRequestMergeMessage": "请选择此合并请求的合并方式",
-      "mergeRequestTitle": "合并请求",
-      "pullRequestMergeMessage": "请选择此 PR 的合并方式",
-      "retryLoadingIssues": "重试从 {{source}} 加载议题",
-      "retrying": "正在重试…",
-      "sourceFallback": "{{repo}} 的首选议题来源 upstream 不可用，已改用 origin",
-      "subIssueDataUnavailable": "你的token无法获取子议题数据",
-      "updateItemTitle": "更新事项"
-    },
-    "linearList": {
-      "changeStatusFrom": "更改状态，当前为 {{status}}"
-    },
-    "listSurface": {
-      "connectLinearButton": "连接 Linear",
-      "needsNewerOrca": "任务需要较新的版本",
-      "connectLinearMessage": "直接在“任务”中浏览并开始处理分配给你的 Linear 议题",
-      "connectLinearTitle": "连接你的 Linear 账户",
-      "jiraStatusFailed": "读取 Jira 状态失败"
-    },
-    "options": {
-      "all": "全部",
-      "assignedToMe": "分配给我",
-      "assignee": "负责人",
-      "board": "看板",
-      "boardDescription": "按组分列显示",
-      "closedState": "已关闭",
-      "completedState": "已完成",
-      "createdState": "我创建的",
-      "githubAssignedIssuesDescription": "分配给你的开放议题",
-      "githubDescription": "议题和 PR",
-      "githubIssuesDescription": "GitHub 议题",
-      "githubOpenIssuesDescription": "开放的 GitHub 议题",
-      "githubProjectsDescription": "GitHub 项目视图",
-      "githubPullRequestsDescription": "GitHub PR",
-      "gitlabAllDescription": "所有 GitLab 状态",
-      "gitlabClosedDescription": "已关闭的议题和合并请求",
-      "gitlabDescription": "议题和合并请求",
-      "gitlabMergedDescription": "已合并的合并请求",
-      "gitlabOpenDescription": "开放的议题和合并请求",
-      "identifier": "标识符",
-      "issues": "议题",
-      "jiraDescription": "分配给你及由你报告的议题",
-      "labels": "标签",
-      "linearAllDescription": "所有已连接工作区中的开放议题",
-      "linearAssignedDescription": "分配给你的议题",
-      "linearCompletedDescription": "最近完成的议题",
-      "linearCreatedDescription": "你创建的议题",
-      "linearDescription": "分配给你的议题和团队议题",
-      "list": "列表",
-      "listDescription": "以紧凑行显示议题",
-      "mergedState": "已合并",
-      "mine": "我的",
-      "myIssues": "我的议题",
-      "myPullRequestsDescription": "你创建的 PR",
-      "myTodos": "我的待办事项",
-      "myTodosDescription": "待处理的 GitLab 待办事项",
-      "needsReview": "待评审",
-      "noGrouping": "没有分组",
-      "openPullRequestsDescription": "开放的 PR",
-      "openState": "开放",
-      "priority": "优先级",
-      "projectMergeRequests": "项目 MR",
-      "projectMergeRequestsDescription": "按仓库查看合并请求和议题",
-      "projects": "项目",
-      "repository": "仓库",
-      "repositorySortDescription": "按仓库分组，组内最新活动优先",
-      "pullRequestsKind": "拉取请求",
-      "reviewRequestsDescription": "分配给你的评审请求",
-      "status": "状态",
-      "team": "团队",
-      "updated": "已更新",
-      "updatedSortDescription": "最新活动优先"
-    },
-    "pagination": {
-      "pageUnreachable": "第 {{page}} 页超出了 GitHub 搜索可返回的范围",
-      "loadPageFailed": "无法从 GitHub 加载第 {{page}} 页"
-    },
-    "filterSheet": {
-      "issueSource": "议题来源",
-      "view": "视图",
-      "showOnRows": "在行中显示",
-      "workspace": "工作区",
-      "layout": "布局",
-      "groupBy": "分组依据",
-      "orderBy": "排序依据",
-      "title": "筛选和显示",
-      "done": "完成",
-      "repositories": "仓库",
-      "sort": "排序",
-      "project": "项目",
-      "fields": "字段",
-      "teams": "团队",
-      "site": "站点",
-      "backToFilter": "返回筛选",
-      "which": "范围",
-      "show": "显示",
-      "whichAfterSearch": "范围（清除搜索后可更改）"
-    },
-    "itemComments": {
-      "noComments": "暂无评论",
-      "oneComment": "1 条评论",
-      "commentCount": "{{commentCount}} 条评论"
-    },
-    "listState": {
-      "loading": "正在加载任务…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "连接主机后即可加载任务",
-      "noMatchingTasks": "没有匹配的任务"
-    },
-    "runtimeHydration": {
-      "loadFailed": "无法加载任务设置"
-    },
-    "rerunUnsuccessful": "重试检查",
-    "searchControl": {
-      "viewPlaceholder": "搜索此视图",
-      "pullRequestsPlaceholder": "搜索拉取请求",
-      "issuesPlaceholder": "搜索议题",
-      "sourcePlaceholder": "搜索 {{provider}}",
-      "filter": "筛选"
-    },
-    "row": {
-      "draft": "草稿",
-      "approved": "已批准"
-    },
-    "providerItemList": {
-      "results": "结果",
-      "assignedToYou": "分配给你的",
-      "openPullRequests": "开放的拉取请求",
-      "yourPullRequests": "你的拉取请求",
-      "needsYourReview": "需要你评审",
-      "openIssues": "未完成的议题",
-      "todos": "待办事项"
-    },
-    "itemDetailPage": {
-      "checkPassed": "已通过",
-      "checkFailed": "失败",
-      "checkSkipped": "已跳过",
-      "checkPending": "待处理",
-      "checkNeutral": "中性"
-    },
-    "pickerProjection": {
-      "allRepos": "所有仓库",
-      "allSites": "所有站点",
-      "currentlyAscending": "当前升序 · 点按切换为降序",
-      "currentlyDescending": "当前降序 · 点按切换为升序",
-      "fields": "字段",
-      "repos_one": "{{count}} 个仓库",
-      "repos_other": "{{count}} 个仓库",
-      "selectTarget": "选择目标",
-      "selectedFields": "{{selected}}/{{total}} 个字段",
-      "sortAscending": "升序排列",
-      "sources_one": "{{count}} 个来源",
-      "sources_other": "{{count}} 个来源",
-      "unsupportedLayout": "移动端不支持此布局",
-      "updatedSort": "已更新",
-      "usesFieldAscending": "按 {{field}} 升序排列",
-      "usesFieldDescending": "按 {{field}} 降序排列",
-      "usesGitHubRankOrder": "采用 GitHub 排列顺序",
-      "viewNumber": "视图 #{{number}}",
-      "viewOrder": "视图顺序"
-    },
-    "prFileDiff": {
-      "commentOnLine": "在第 {{line}} 行添加评论",
-      "commentPlaceholder": "添加评审评论",
-      "noTextChanges": "未发现文本更改",
-      "showingDiffLines": "显示前 {{limit}} 行差异，共 {{total}} 行"
-    },
-    "projectComments": {
-      "comments_one": "{{count}} 条评论",
-      "comments_other": "{{count}} 条评论",
-      "discussion": "讨论",
-      "editComment": "编辑评论",
-      "noComments": "暂无评论",
-      "reopenThread": "重新打开话题",
-      "reply": "回复",
-      "resolveThread": "解决话题",
-      "resolvedCommentBy": "{{author}} 的评论（已解决）",
-      "resolvedThreadBy": "{{author}} 发起的话题（已解决）",
-      "show": "显示"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} 尚未添加到 Orca。请在桌面应用中添加此仓库，然后刷新移动端的“任务”",
-      "clearType": "清除类型",
-      "closeItem": "关闭事项",
-      "copyGitHubLink": "复制 GitHub 链接",
-      "copyRepository": "复制仓库名",
-      "createWorkspace": "创建工作区",
-      "draftIssue": "草稿议题",
-      "issue": "议题",
-      "issueType": "议题类型",
-      "loadingIssueTypes": "正在加载议题类型…",
-      "mergePullRequest": "合并 PR",
-      "mergeRepositoryRequirement": "合并前需在 Orca 中添加此仓库",
-      "noIssueTypes": "此仓库未配置议题类型",
-      "noType": "无类型",
-      "openInGitHub": "在 GitHub 中打开",
-      "projectItem": "项目事项",
-      "projectSubtitle": "GitHub 项目 · {{repository}}{{itemNumber}}",
-      "pullRequest": "PR",
-      "reopenItem": "重新打开事项",
-      "repositoryNotInOrca": "仓库不在 Orca 中",
-      "status": "状态",
-      "type": "类型",
-      "workspaceCreationRequirement": "只能从 GitHub 议题和 PR 创建工作区",
-      "notInOrca": "不在 Orca 中",
-      "cloneTo": "克隆到 {{host}}",
-      "chooseItsFolder": "选择其文件夹…"
-    },
-    "projectFieldEditors": {
-      "clearField": "清空字段",
-      "completedIteration": "已完成 · {{startDate}} · {{duration}} 天",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "请按 YYYY-MM-DD 格式输入日期",
-      "invalidNumber": "请输入有效数字",
-      "noIterations": "暂无可用迭代",
-      "numberPlaceholder": "数字",
-      "projectFields": "项目字段",
-      "saveField": "保存字段",
-      "textPlaceholder": "文本",
-      "upcomingIteration": "当前及即将开始 · {{startDate}} · {{duration}} 天"
-    },
-    "projectMetadataEditors": {
-      "assignees": "负责人",
-      "description": "描述",
-      "labels": "标签",
-      "loadingAssignees": "正在加载负责人…",
-      "loadingLabels": "正在加载标签…",
-      "noAssignableUsers": "未找到此仓库中可设为负责人的用户",
-      "noDescription": "没有描述",
-      "noLabels": "此仓库中没有标签",
-      "none": "无",
-      "saveDescription": "保存描述",
-      "saveTitle": "保存标题",
-      "title": "标题"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "二进制文件",
-      "changedFiles": "已更改文件",
-      "checks": "检查项",
-      "fileUnavailable": "文件内容不可用",
-      "hideFile": "隐藏",
-      "loadingReviewers": "正在加载评审人…",
-      "markUnviewed": "标记未查看",
-      "markViewed": "标记已查看",
-      "noChecks": "未找到检查项",
-      "noReviewers": "未请求评审人",
-      "noSuggestions": "未找到推荐的评审人",
-      "requestReview": "请求评审",
-      "requestReviewers": "邀请评审人",
-      "rerunAll": "全部重新运行",
-      "reviewers": "评审人",
-      "viewFile": "查看"
-    },
-    "providerPickers": {
-      "allRepositories": "所有仓库",
-      "upstreamSource": "上游 · {{slug}}",
-      "originSource": "origin · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "全部",
-      "allSites": "所有站点",
-      "allTeams": "所有团队",
-      "allWorkspaces": "所有工作区",
-      "chooseProject": "选择项目",
-      "default": "默认",
-      "issues": "议题",
-      "openState": "开放",
-      "projects": "项目",
-      "pullRequests": "PR",
-      "teams_one": "{{count}} 个团队",
-      "teams_other": "{{count}} 个团队",
-      "workspace": "工作区"
-    },
-    "reviewerLinear": {
-      "issues": "议题",
-      "unassigned": "未分配"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "新的 GitHub 议题",
-      "newLinearIssue": "新建 Linear 议题",
-      "more": "更多",
-      "title": "任务"
+      "pullRequests": "PR"
     },
     "smartSourceModes": {
-      "allStates": "全部",
       "branch": "分支",
-      "closedState": "已关闭",
-      "mergedState": "已合并",
       "name": "名称",
-      "openState": "开放",
       "smart": "智能"
     },
     "sparsePresetDraft": {
       "directoryRequired": "添加至少一个目录",
       "repoRelativeDirectoriesRequired": "使用仓库相对目录，而不是根目录、绝对路径或父段"
     },
-    "taskViewOptions": {
-      "allSubtitle": "所选站点中未解决的议题",
-      "assignedSubtitle": "分配给你的未解决议题",
-      "doneSubtitle": "分配给你且最近已解决的议题",
-      "noGitHubTasks": "暂无 GitHub 任务",
-      "noGitLabTasks": "暂无 GitLab 任务",
-      "noJiraTasks": "暂无 Jira 任务",
-      "noLinearTasks": "暂无 Linear 任务",
-      "reportedSubtitle": "你报告的未解决议题"
-    },
-    "tasksCreateDrawers": {
-      "connect": "连接",
-      "createWorkspaceIn": "选择创建工作区的仓库",
-      "description": "描述",
-      "keySecurityHint": "密钥通过主机操作系统的钥匙串加密，并存储在本地",
-      "linearSettingsLink": "打开 Linear 设置",
-      "linearTeam": "Linear 团队",
-      "origin": "origin",
-      "personalApiKey": "个人API密钥",
-      "repository": "仓库",
-      "team": "团队",
-      "title": "标题",
-      "upstream": "上游",
-      "newIssue": "新建 Issue",
-      "create": "创建",
-      "fileInRow": "提交到",
-      "connectLinear": "连接 Linear"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "空白终端"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "创建 Linear 工作区前，请先添加 Git 仓库",
-      "advanced": "高级",
-      "agent": "智能体",
-      "connectFirst": "请先连接仓库",
-      "defaultBranch": "默认分支",
-      "detectingAgents": "正在检测智能体…",
-      "remoteRepository": "远程仓库",
-      "repository": "仓库",
-      "repositoryNotFound": "未找到仓库",
-      "selectRepository": "选择仓库",
-      "startFrom": "创建起点",
-      "createWorkspace": "创建工作区",
-      "nameSection": "工作区名称",
-      "connectRepositoryAction": "连接仓库"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "“{{name}}”已存在",
-      "nameRequired": "请输入名称",
-      "nameTooLong": "名称不能超过80个字符",
-      "openShell": "打开 shell"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "选择现有分支或引用",
-      "baseBranchTitle": "创建起点",
-      "branchName": "分支名称：{{name}}",
-      "defaultBranch": "默认分支",
-      "defaultBranchSubtitle": "使用此仓库配置的基础分支",
-      "editPreset": "编辑 {{name}}",
-      "fullCheckout": "完整检出",
-      "fullCheckoutSubtitle": "使用整个仓库",
-      "newPreset": "新预设",
-      "noBranches": "没有匹配的分支",
-      "searchBranches": "搜索分支",
-      "sparseCheckoutTitle": "稀疏检出"
     },
     "workspaceSshGate": {
       "authenticationFailed": "身份验证失败",
@@ -5804,41 +5281,9 @@
       "reconnectFailed": "重新连接失败",
       "reconnecting": "重新连接中"
     },
-    "workspaceTrustDrawers": {
-      "creating": "创建中…",
-      "directoriesLabel": "目录",
-      "directories_one": "{{count}} 个目录",
-      "directories_other": "{{count}} 个目录",
-      "editSparsePreset": "编辑稀疏检出预设",
-      "nameLabel": "名称",
-      "newSparsePreset": "新建稀疏检出预设",
-      "runSetupAndCreate": "运行设置脚本并创建",
-      "setupSubtitle": "创建此工作区前，请选择是否运行 {{name}} 的设置脚本",
-      "setupTitle": "运行设置脚本？",
-      "skipSetupAndCreate": "跳过设置并创建",
-      "trustFailed": "无法将设置脚本设为可信"
-    },
     "worktreeCreateRetry": {
       "createFailed": "创建工作区失败",
       "hostBusy": "此主机繁忙，请稍后重试"
-    },
-    "jiraConnect": {
-      "title": "连接 Jira",
-      "siteUrl": "your-team.atlassian.net",
-      "email": "Atlassian 邮箱",
-      "apiToken": "API 令牌",
-      "storageHint": "你的令牌存储在此主机上，并在其系统支持时加密。",
-      "createToken": "创建 API 令牌",
-      "failed": "连接失败",
-      "serverNeedsUpdate": "此服务器需要先更新 Orca。请改为在 Orca 桌面版中连接 Jira。"
-    },
-    "github": {
-      "needsNewerOrca": "编辑 GitHub 项目需要更新的版本。",
-      "repositoryServer": "运行此仓库的服务器"
-    },
-    "trackerAccount": {
-      "destinationChanged": "保存此账户的计算机已更改。请重新打开设置以确认新目标。",
-      "destinationUnconfirmed": "无法确认由哪台电脑保存此账户。请重新连接后再试。"
     }
   },
   "terminal": {
@@ -6272,63 +5717,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "正在显示文本匹配结果，Jira 无法将此搜索作为 JQL 运行"
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "已取消"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "已合并",
-              "4f976d3450": "已关闭",
-              "1f8eb81c0e": "需要批准",
-              "c606463dc2": "要求更改",
-              "7e8bbe3cd7": "冲突",
-              "b169f943e1": "准备好后合并",
-              "autoMergeOn": "自动合并已开启",
-              "039c072f94": "落后",
-              "bf5e4c6c92": "已阻塞",
-              "87fa36ac83": "检查失败",
-              "4e2507176b": "检查待处理",
-              "def355ff38": "可以合并",
-              "f958920f3a": "检查中"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "合并",
-                  "88d044c42f": "已关闭",
-                  "96b05e374c": "冲突",
-                  "5105b0e584": "需要批准",
-                  "893a999c8c": "已请求更改",
-                  "01ab632a21": "未解决的话题",
-                  "bf628700f6": "检查必须通过",
-                  "65c847ad1e": "检查待处理",
-                  "382c70faeb": "落后",
-                  "195917574e": "检查中",
-                  "4ecc0d90ee": "已阻止",
-                  "49ac4fec10": "检查失败",
-                  "04a3015a12": "可以合并"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Jira 无法执行此 JQL 查询。请检查语法后重试"
       },
       "status": {
         "bar": {
@@ -7035,22 +6423,6 @@
           }
         }
       },
-      "issue-triage": {
-        "name": "GitHub 议题分诊",
-        "line": "为新议题添加标签、找出重复项，并索取缺失的细节",
-        "firstChat": "浏览你选择的仓库中过去一周的新议题，并在这里提议标签和重复项",
-        "watches": "你所选仓库中的新议题",
-        "does": "为每个新议题提议标签和重复项，并列出缺失的细节",
-        "reports": "在这里，有新议题时",
-        "example1": "#2210：bug、windows，与 #2188 重复",
-        "example2": "#2214 没有版本号或步骤。要请对方补充吗？",
-        "events": {
-          "issue-opened": {
-            "trigger": "当有新议题时",
-            "action": "提议标签和重复项"
-          }
-        }
-      },
       "briefing": {
         "name": "项目简报",
         "line": "每周为你选择的项目撰写简报",
@@ -7397,7 +6769,6 @@
         "checksFailing": "检查失败",
         "checksPending": "检查进行中",
         "pr": "PR #{{number}}",
-        "issue": "议题 #{{number}}",
         "serverPr": "服务器上的工作暂不显示 PR",
         "openInBrowser": "在浏览器中打开",
         "copyLink": "复制链接",
@@ -8914,7 +8285,6 @@
         "reaction": "收到 Slack 表情回应时"
       },
       "github": {
-        "issueOpened": "议题创建时",
         "prOpened": "PR 创建时",
         "prPushed": "PR 有新推送时",
         "prMerged": "PR 合并时",
@@ -8930,7 +8300,6 @@
         "prClosed": "PR 关闭时",
         "prReady": "PR 标记为可评审时",
         "labeled": "添加标签时",
-        "issueClosed": "议题关闭时",
         "deployFinished": "部署完成时",
         "securityAlert": "出现安全警报时",
         "workflowFinished": "工作流运行完成时"

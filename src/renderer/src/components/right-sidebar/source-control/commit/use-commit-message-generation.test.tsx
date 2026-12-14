@@ -4,7 +4,7 @@ import { cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store/index'
 import type { ResolvedSourceControlAiGenerationParams } from '../../../../../../shared/source-control/ai/source-control-ai-operation-resolution'
-import { createRunningCommitMessageGenerationRecord } from '@/store/slices/hosted-review/generation/commit-message-generation'
+import { createRunningCommitMessageGenerationRecord } from '@/store/slices/source-control/commit-message-generation'
 import {
   getWorktreeOperationStore,
   writeWorktreeCommitDraft

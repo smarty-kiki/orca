@@ -122,9 +122,6 @@ function resolveLinkedTaskIdentifier(worktree: Worktree): string {
   if (item?.linearIdentifier) {
     return item.linearIdentifier
   }
-  if (item?.jiraIdentifier) {
-    return item.jiraIdentifier
-  }
   if (item && item.number > 0) {
     return `#${item.number}`
   }
@@ -229,17 +226,20 @@ export function buildWorktreePortEvidence(
 export function buildWorktreeAttachmentEvidence(
   item: WorkspaceAttachment
 ): PaletteComposedEvidence | null {
-  if (item.type !== 'issue' && item.provider !== 'linear' && item.provider !== 'jira') {
+  if (item.type !== 'issue' && item.provider !== 'linear') {
     return buildWorktreeReviewEvidence({
       provider: item.provider,
       number: item.number,
       title: item.title
     })
   }
-  if (item.provider === 'github' || item.provider === 'gitlab') {
+  if (item.provider === 'github') {
+    return null
+  }
+  if (item.provider === 'gitlab') {
     return buildWorktreeIssueEvidence(item)
   }
-  const identifier = item.identifier ?? item.linearIdentifier ?? item.jiraIdentifier ?? ''
+  const identifier = item.identifier ?? item.linearIdentifier ?? ''
   return composePaletteEvidence({
     id: `task:${identifier}`,
     kind: 'task',

@@ -6,10 +6,6 @@ import { getProjectIdentityKey } from '../../../../../src/shared/project/host-se
 import { shouldPreserveWorkspaceSourceOnRepoChange } from '../../../../../src/shared/new-workspace/workspace-source'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type { SmartModeAvailabilityInput } from '../../source-selection/mobile-smart-source-modes'
-import {
-  deriveRepoSlug,
-  type PasteRepoCandidate
-} from '../../source-selection/smart-source-paste-intent'
 import { useMobileComposerSource } from '../../source-selection/use-mobile-composer-source'
 import { useNewWorktreeRuntimeCapabilities } from '../worktree-create-capability'
 import { useWorktreeCreateBasePrefetch } from '../use-worktree-create-base-prefetch'
@@ -46,7 +42,7 @@ import {
 } from './use-new-worktree-drawer-navigation'
 import { useNewWorkspaceAddProject } from './use-new-workspace-add-project'
 import { groupRunTarget, useGroupWorkspaceCreate } from './use-new-workspace-group-target'
-import { resolveFormHost, serverOf } from './new-workspace-form-host'
+import { resolveFormHost } from './new-workspace-form-host'
 
 export function NewWorktreeModal(props: NewWorktreeModalProps) {
   // Remount fresh form before paint per committed opening. Use state, not render-mutated ref counter: react-freeze may discard opening renders.
@@ -244,27 +240,8 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
   })
   const sourceAvailability: SmartModeAvailabilityInput = {
     textOnly: group != null || (selectedRepo != null && !selectedRepoIsGit),
-    tasksSupported: repoRuntime.tasksSupported,
-    hasRepo: selectedRepo != null,
-    githubAvailable: runtime.availableProviders.includes('github'),
-    gitlabAvailable: runtime.availableProviders.includes('gitlab'),
-    linearAvailable: runtime.availableProviders.includes('linear'),
-    jiraAvailable: runtime.jiraConnection.connected && runtime.availableProviders.includes('jira')
+    hasRepo: selectedRepo != null
   }
-  // Why one client's: a source's repo switch is looked up through the picked repo's client.
-  const hostRepos = useMemo(
-    () => repos.filter((repo) => serverOf(repo) === repoServer),
-    [repoServer, repos]
-  )
-  const pasteRepos = useMemo<PasteRepoCandidate[]>(
-    () =>
-      hostRepos.map((repo) => ({
-        id: repo.id,
-        displayName: repo.displayName,
-        slug: deriveRepoSlug(repo)
-      })),
-    [hostRepos]
-  )
   const projectPickerItems = useMemo(
     () => buildNewWorkspaceProjectOptions(repos, desktopDefaultHost.preferredProjectHostId),
     [desktopDefaultHost.preferredProjectHostId, repos]
@@ -383,10 +360,6 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
         composer={composer}
         sourceAvailability={sourceAvailability}
         selectedRepo={selectedRepo}
-        repos={hostRepos}
-        pasteRepos={pasteRepos}
-        jiraSiteId={runtime.jiraConnection.selection}
-        jiraSites={runtime.jiraConnection.sites}
         sshReady={!executionTarget.sshGate.requiresConnection}
         projectPickerItems={projectPickerItems}
         groupPickerItems={groupPick.options}
@@ -396,7 +369,6 @@ function NewWorktreeModalContent(props: NewWorktreeModalProps) {
         selectedAgent={agentSelection.selectedAgent}
         setupTrustPrompt={createSubmit.setupTrustPrompt}
         creating={createSubmit.creating}
-        onSourceRepoChange={(repo) => selectRepo(repo, false)}
         onRepoChange={(repo) => selectRepo(repo, true)}
         onRunTargetChange={(repo) => {
           desktopDefaultHost.recordPickedRepo(repo)

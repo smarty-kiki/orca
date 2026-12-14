@@ -33,7 +33,7 @@ const legacyProfile = (settings: Record<string, unknown>, extra: Record<string, 
   worktreeMeta: {},
   settings,
   ui: {},
-  githubCache: { pr: {}, issue: {} },
+  githubCache: { pr: {} },
   workspaceSession: {},
   ...extra
 })

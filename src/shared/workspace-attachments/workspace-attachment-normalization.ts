@@ -9,7 +9,6 @@ import {
 } from '../work-items/task-source-context'
 import { normalizeWorkspaceLinkedItem } from './workspace-linked-item'
 import { getProvenWorkspaceReferenceIdentity } from './workspace-reference-identity'
-import { isWorkspaceLinkedItemSourceContextMatch } from './workspace-linked-item-source-context'
 
 function nonEmpty(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined
@@ -29,7 +28,6 @@ export function normalizeWorkspaceAttachment(value: unknown): WorkspaceAttachmen
     provider !== 'github' &&
     provider !== 'gitlab' &&
     provider !== 'linear' &&
-    provider !== 'jira' &&
     provider !== 'bitbucket' &&
     provider !== 'azure-devops' &&
     provider !== 'gitea'
@@ -40,7 +38,10 @@ export function normalizeWorkspaceAttachment(value: unknown): WorkspaceAttachmen
   if (type !== 'issue' && type !== 'pr' && type !== 'mr') {
     return null
   }
-  if ((provider === 'linear' || provider === 'jira') && type !== 'issue') {
+  if (provider === 'linear' && type !== 'issue') {
+    return null
+  }
+  if (provider === 'github' && type === 'issue') {
     return null
   }
   if (type === 'mr' && provider !== 'gitlab') {
@@ -49,9 +50,8 @@ export function normalizeWorkspaceAttachment(value: unknown): WorkspaceAttachmen
   if (typeof raw.number !== 'number' || !Number.isSafeInteger(raw.number) || raw.number < 0) {
     return null
   }
-  const identifier =
-    nonEmpty(raw.identifier) ?? nonEmpty(raw.linearIdentifier) ?? nonEmpty(raw.jiraIdentifier)
-  if (raw.number === 0 && (!identifier || (provider !== 'linear' && provider !== 'jira'))) {
+  const identifier = nonEmpty(raw.identifier) ?? nonEmpty(raw.linearIdentifier)
+  if (raw.number === 0 && (!identifier || provider !== 'linear')) {
     return null
   }
   if (raw.url !== undefined) {
@@ -76,7 +76,6 @@ export function normalizeWorkspaceAttachment(value: unknown): WorkspaceAttachmen
       : {}),
     ...(nonEmpty(raw.repoId) ? { repoId: nonEmpty(raw.repoId) } : {}),
     ...(nonEmpty(raw.linearIdentifier) ? { linearIdentifier: nonEmpty(raw.linearIdentifier) } : {}),
-    ...(nonEmpty(raw.jiraIdentifier) ? { jiraIdentifier: nonEmpty(raw.jiraIdentifier) } : {}),
     ...(nonEmpty(raw.linearWorkspaceId)
       ? { linearWorkspaceId: nonEmpty(raw.linearWorkspaceId) }
       : {}),
@@ -85,17 +84,7 @@ export function normalizeWorkspaceAttachment(value: unknown): WorkspaceAttachmen
       : {})
   }
   const context = normalizeStoredTaskSourceContext(raw.taskSourceContext)
-  const linkedItem = normalizeWorkspaceLinkedItem({
-    ...item,
-    title: item.title ?? identifier ?? String(item.number),
-    jiraIdentifier: item.jiraIdentifier ?? (provider === 'jira' ? identifier : undefined)
-  })
-  if (
-    context &&
-    context.provider === provider &&
-    (provider !== 'jira' ||
-      (linkedItem && isWorkspaceLinkedItemSourceContextMatch(linkedItem, context)))
-  ) {
+  if (context && context.provider === provider) {
     item.taskSourceContext = context
   }
   return item
@@ -105,8 +94,8 @@ function attachmentIdentity(item: WorkspaceAttachment): string {
   return JSON.stringify([
     item.provider,
     item.type,
-    item.provider === 'linear' || item.provider === 'jira'
-      ? (item.identifier ?? item.linearIdentifier ?? item.jiraIdentifier ?? item.number)
+    item.provider === 'linear'
+      ? (item.identifier ?? item.linearIdentifier ?? item.number)
       : item.number
   ])
 }
@@ -297,7 +286,6 @@ export function toWorkspaceLinkedItem(
   return normalizeWorkspaceLinkedItem({
     ...item,
     linearIdentifier:
-      item.linearIdentifier ?? (item.provider === 'linear' ? item.identifier : undefined),
-    jiraIdentifier: item.jiraIdentifier ?? (item.provider === 'jira' ? item.identifier : undefined)
+      item.linearIdentifier ?? (item.provider === 'linear' ? item.identifier : undefined)
   })
 }

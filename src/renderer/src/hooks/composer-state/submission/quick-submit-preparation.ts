@@ -2,8 +2,6 @@ import type { QuickSubmitPreparationInput } from './quick-submit-input-contract'
 
 import { useCallback } from 'react'
 import { settleComposerSubmit } from '@/lib/workspace/creation/composer-submit-cancellation'
-import { getWorkspaceSourceProvider } from '../../../../../shared/new-workspace/workspace-source'
-import { canUseIssueCommandForLinkedItemProvider } from '@/lib/workspace/creation/new-workspace'
 import { getSetupConfig } from '../../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import {
   deriveWorkspaceSetupState,
@@ -17,16 +15,15 @@ import { resolveFolderSetupSupported } from '@/lib/workspace/creation/setup/fold
 import { translate } from '@/i18n/i18n'
 import { resolveWorktreeCreateBaseBranch } from '@/runtime/source-control/worktree-creation/worktree-create-base'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
 
 export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
   const {
+    baseBranch,
     branchAutoNameRef,
     branchIntent,
     branchNameOverridePreservesNameEdits,
     checkedHooksContextKey,
     commitHookCheckIfCurrent,
-    enableIssueAutomation,
     isSubmissionCancelled,
     loadHookCheckForRepo,
     name,
@@ -43,35 +40,16 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
     setupConfig,
     setupSupport,
     setupDecision,
-    setupPolicy,
-    smartNameMode
+    setupPolicy
   } = input
 
   const prepareQuickSubmit = useCallback(
-    async (
-      smartGitHubResolution: PendingSmartGitHubSubmitResolution,
-      requestedAgent: TuiAgent | null,
-      workspaceNameSeed: string
-    ) => {
-      const source = prepareQuickSubmitSource(
-        smartGitHubResolution,
-        requestedAgent,
-        workspaceNameSeed
-      )
+    async (requestedAgent: TuiAgent | null, workspaceNameSeed: string) => {
+      const source = prepareQuickSubmitSource(requestedAgent, workspaceNameSeed)
       if (!source) {
         return null
       }
-      const {
-        submitLinkedWorkItem,
-        agent,
-        submitLinkedIssueNumber,
-        submitTitleName,
-        nameIsAutoManaged,
-        smartGitHubCreateNames,
-        workspaceName,
-        smartSubmitBaseBranch,
-        submitBranchNameOverride
-      } = source
+      const { agent, nameIsAutoManaged, workspaceName, submitBranchNameOverride } = source
 
       let submitSetupConfig = setupConfig
 
@@ -127,55 +105,20 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
 
       // Hosts that predate folder setup ignore the decision for folders.
       const effectiveSetupDecision: SetupDecision = submitResolvedSetupDecision ?? 'inherit'
-      const submitLinkedWorkItemProvider = submitLinkedWorkItem
-        ? getWorkspaceSourceProvider(submitLinkedWorkItem)
-        : null
-      // Setup trust applies to folder projects too; the issue command needs a Git repo.
       const hookPreparation: WorktreeCreationRequest['hookPreparation'] = {
-        executionHostId: selectedRepoExecutionHostId ?? undefined,
-        issueCommand:
-          selectedRepoIsGit &&
-          enableIssueAutomation &&
-          submitLinkedIssueNumber !== null &&
-          canUseIssueCommandForLinkedItemProvider(submitLinkedWorkItemProvider) &&
-          selectedRepoExecutionHostId &&
-          selectedRepoHookContextKey
-            ? {
-                provider: submitLinkedWorkItemProvider,
-                issueNumber: submitLinkedIssueNumber,
-                artifactUrl: submitLinkedWorkItem?.url ?? null
-              }
-            : undefined
+        executionHostId: selectedRepoExecutionHostId ?? undefined
       }
-
-      const linkedLinearIssue =
-        submitLinkedWorkItem && submitLinkedWorkItemProvider === 'linear'
-          ? submitLinkedWorkItem.linearIdentifier
-          : undefined
-
-      const linkedLinearIssueWorkspaceId =
-        submitLinkedWorkItem && submitLinkedWorkItemProvider === 'linear'
-          ? submitLinkedWorkItem.linearWorkspaceId
-          : undefined
-
-      const linkedLinearIssueOrganizationUrlKey =
-        submitLinkedWorkItem && submitLinkedWorkItemProvider === 'linear'
-          ? submitLinkedWorkItem.linearOrganizationUrlKey
-          : undefined
 
       const effectiveBranchNameOverride = resolveComposerBranchNameOverrideForCreate({
         branchNameOverride: submitBranchNameOverride,
         branchAutoName: branchAutoNameRef.current,
         workspaceName,
-        preserveWorkspaceNameEdits:
-          smartGitHubResolution.kind === 'pr-start-point' || branchNameOverridePreservesNameEdits,
-        createBranchFromWorkspaceName:
-          smartGitHubResolution.kind === 'none' && smartNameMode === 'branches'
+        preserveWorkspaceNameEdits: branchNameOverridePreservesNameEdits
       })
 
       const baseBranchSettlement = await settleComposerSubmit(
         selectedRepoIsGit
-          ? resolveWorktreeCreateBaseBranch({ explicitBaseBranch: smartSubmitBaseBranch })
+          ? resolveWorktreeCreateBaseBranch({ explicitBaseBranch: baseBranch })
           : Promise.resolve(undefined),
         isSubmissionCancelled
       )
@@ -186,11 +129,7 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
 
       const submitBaseBranch = baseBranchSettlement.value
 
-      const createDisplayName = !nameIsAutoManaged
-        ? workspaceName
-        : smartGitHubResolution.kind === 'none'
-          ? submitTitleName?.displayName
-          : smartGitHubCreateNames.displayName
+      const createDisplayName = !nameIsAutoManaged ? workspaceName : undefined
 
       // Why: quick create shares the blank-name flow; the card needs an explicit marker, not a guess from the title.
       const pendingFirstAgentMessageRename =
@@ -206,15 +145,9 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
       return Object.assign(source, {
         effectiveSetupDecision,
         hookPreparation,
-        linkedLinearIssue,
-        linkedLinearIssueWorkspaceId,
-        linkedLinearIssueOrganizationUrlKey,
         effectiveBranchNameOverride,
         branchIntent:
-          smartGitHubResolution.kind === 'none' &&
-          (effectiveBranchNameOverride || branchIntent === 'create-new')
-            ? branchIntent
-            : undefined,
+          effectiveBranchNameOverride || branchIntent === 'create-new' ? branchIntent : undefined,
         submitBaseBranch,
         createDisplayName,
         pendingFirstAgentMessageRename,
@@ -224,9 +157,9 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
     [
       branchNameOverridePreservesNameEdits,
       branchIntent,
+      baseBranch,
       checkedHooksContextKey,
       commitHookCheckIfCurrent,
-      enableIssueAutomation,
       isSubmissionCancelled,
       loadHookCheckForRepo,
       name,
@@ -244,7 +177,6 @@ export function useQuickSubmitPreparation(input: QuickSubmitPreparationInput) {
       setupSupport,
       setupDecision,
       setupPolicy,
-      smartNameMode,
       branchAutoNameRef
     ]
   )

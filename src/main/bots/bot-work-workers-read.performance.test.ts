@@ -103,7 +103,7 @@ describe('batched bot linked-worker reads & cache isolation contract', () => {
     const settledB = createWorkerChain(1)[0]
     const unrelated = createWorkerChain(1)[0]
     const runtime = createRuntime()
-    const join = new BotItemLinkJoin(runtime, () => ({ pr: {}, issue: {} }))
+    const join = new BotItemLinkJoin(runtime, () => ({ pr: {} }))
     db.workerStatusListener = (dispatchId, change) =>
       join.workersWritten(dispatchId === null ? [] : [dispatchId], change === 'deleted')
 

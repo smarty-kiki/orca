@@ -41,7 +41,7 @@ function SelectionIcon({ kind }: { kind: SmartNameSelection['kind'] }) {
   if (kind === 'gitlab-mr') {
     return <GitMerge size={18} color={colors.textSecondary} />
   }
-  if (kind === 'github-issue' || kind === 'gitlab-issue') {
+  if (kind === 'gitlab-issue') {
     return <CircleDot size={18} color={colors.textSecondary} />
   }
   if (kind === 'branch') {

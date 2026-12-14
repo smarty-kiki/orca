@@ -1,9 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { getReadonlyWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
-import type { IssueInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { LinearIssue } from '../../../../../../shared/linear/issue-types'
-import { getWorktreeCardJiraIssueDisplay } from '../review/worktree-card-jira-issue-display'
-import type { WorktreeCardIssueDisplay } from '../metadata/worktree-card-meta-types'
 import {
   coerceWorktreeCardVisibleTitle,
   getWorktreeCardTitleDisplay
@@ -21,43 +18,14 @@ export function useWorktreeCardLinkedDetails({
   newCardStyle,
   deleteState,
   branch,
-  issueEntry,
   linearIssueEntry,
-  linearIssueFallbackEntry,
-  prDisplay
+  linearIssueFallbackEntry
 }: Pick<WorktreeCardProps, 'worktree'> &
   Pick<Foundation, 'newCardStyle' | 'deleteState'> &
-  Pick<
-    ReviewDetails,
-    'branch' | 'issueEntry' | 'linearIssueEntry' | 'linearIssueFallbackEntry' | 'prDisplay'
-  >) {
+  Pick<ReviewDetails, 'branch' | 'linearIssueEntry' | 'linearIssueFallbackEntry'>) {
   const t = useTranslate()
-  const issue: IssueInfo | null | undefined = worktree.linkedIssue
-    ? issueEntry !== undefined
-      ? issueEntry.data
-      : undefined
-    : null
-  const issueDisplay: WorktreeCardIssueDisplay | null =
-    issue ??
-    (worktree.linkedIssue
-      ? {
-          number: worktree.linkedIssue,
-          // Why: linked metadata persists immediately but GitHub details arrive async; show the link number so it doesn't look unlinked.
-          title:
-            issue === null
-              ? t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.issueUnavailable',
-                  'Issue details unavailable'
-                )
-              : t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.loadingIssue',
-                  'Loading issue...'
-                )
-        }
-      : null)
-  const linearIssue: LinearIssue | null | undefined = worktree.linkedLinearIssue
-    ? (linearIssueEntry?.data ?? linearIssueFallbackEntry?.data)
-    : null
+  // The Linear issue cache and review lookup are retired; stored links show a fallback title.
+  const linearIssue: LinearIssue | null = null
 
   let linearIssueUrlFallback: string | undefined
   if (worktree.linkedLinearIssue && !linearIssue) {
@@ -81,41 +49,26 @@ export function useWorktreeCardLinkedDetails({
   }
 
   const linearIssueDisplay = worktree.linkedLinearIssue
-    ? linearIssue
-      ? {
-          identifier: linearIssue.identifier,
-          title: linearIssue.title,
-          url: linearIssue.url,
-          stateName: linearIssue.state?.name,
-          stateType: linearIssue.state?.type,
-          labels: linearIssue.labels
-        }
-      : {
-          identifier: worktree.linkedLinearIssue,
-          title:
-            linearIssueEntry || linearIssueFallbackEntry
-              ? t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.linearIssueUnavailable',
-                  'Linear issue details unavailable'
-                )
-              : t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.loadingLinearIssue',
-                  'Loading Linear issue...'
-                ),
-          url: linearIssueUrlFallback
-        }
+    ? {
+        identifier: worktree.linkedLinearIssue,
+        title:
+          linearIssueEntry || linearIssueFallbackEntry
+            ? t(
+                'auto.components.sidebar.useWorktreeCardLinkedDetails.linearIssueUnavailable',
+                'Linear issue details unavailable'
+              )
+            : t(
+                'auto.components.sidebar.useWorktreeCardLinkedDetails.loadingLinearIssue',
+                'Loading Linear issue...'
+              ),
+        url: linearIssueUrlFallback
+      }
     : null
-  const jiraIssueDisplay = getWorktreeCardJiraIssueDisplay(worktree)
   const visibleCardTitle = newCardStyle
     ? getWorktreeCardTitleDisplay({
         storedDisplayName: worktree.displayName,
         displayNameMode: worktree.displayNameMode,
-        branchName: branch,
-        // Fetched titles only: display fallbacks hold localized loading/unavailable placeholders.
-        linearIssueTitle: linearIssue?.title,
-        jiraIssueTitle: jiraIssueDisplay?.title,
-        issueTitle: issue?.title,
-        reviewTitle: prDisplay?.title
+        branchName: branch
       })
     : coerceWorktreeCardVisibleTitle(worktree.displayName)
   const isDeleting = deleteState?.isDeleting ?? false
@@ -128,10 +81,8 @@ export function useWorktreeCardLinkedDetails({
   const deleteModifierPressed = useWorkspaceDeleteModifierPressed()
 
   return {
-    issueDisplay,
     linearIssue,
     linearIssueDisplay,
-    jiraIssueDisplay,
     visibleCardTitle,
     isDeleting,
     isQueuedForDeletion,

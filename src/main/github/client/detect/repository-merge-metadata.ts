@@ -10,7 +10,7 @@ import { codeHostReadExecutionScope as githubReadExecutionScope } from '../../..
 import { runCoalescedProbe } from '../../../git/remotes/coalesced-probe'
 import { parseWslUncPath } from '../../../../shared/file-access/wsl-paths'
 import { extractExecError } from '../../../git/command-runner/process-capture/exec-error'
-import { extractGraphqlErrors } from '../../project-view/project-error-classification'
+import { extractGraphqlErrors } from '../graphql-errors'
 import type { GhExecOptions } from './../github-exec-scope'
 import {
   MERGE_QUEUE_CACHE_TTL_MS,

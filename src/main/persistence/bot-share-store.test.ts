@@ -48,7 +48,7 @@ describe("agents' shares", () => {
       worktreeMeta: {},
       settings: {},
       ui: {},
-      githubCache: { pr: {}, issue: {} },
+      githubCache: { pr: {} },
       workspaceSession: {},
       botsPermissionDefaultMigrated: true,
       bots: [
@@ -105,7 +105,7 @@ describe("agents' shares", () => {
       worktreeMeta: {},
       settings: {},
       ui: {},
-      githubCache: { pr: {}, issue: {} },
+      githubCache: { pr: {} },
       workspaceSession: {},
       botsPermissionDefaultMigrated: true,
       ...fields

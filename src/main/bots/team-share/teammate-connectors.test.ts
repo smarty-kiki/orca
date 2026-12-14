@@ -184,8 +184,6 @@ it('lists the host’s connectors and their status for a teammate as for the own
   expect(owners.map((row) => row.key)).toEqual([
     'slack:T1',
     'slack:T2',
-    'linear:L1',
-    'github:7',
     'google',
     'webhooks',
     'composio:c1',

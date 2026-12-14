@@ -85,7 +85,6 @@ export function mergeWorkspaceAttachmentMutation(
         'repoId',
         'identifier',
         'linearIdentifier',
-        'jiraIdentifier',
         'linearWorkspaceId',
         'linearOrganizationUrlKey',
         'taskSourceContext'

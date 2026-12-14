@@ -148,7 +148,7 @@ const twoLinks = [
 ]
 const manyLinks: BotItemLinkView[] = [
   ...twoLinks,
-  { kind: 'url', ref: 'https://github.com/acme/app/issues/41513' },
+  { kind: 'url', ref: 'https://github.com/acme/app/discussions/41513' },
   { kind: 'url', ref: 'https://acme.slack.com/archives/C0123/p1794857462511729' },
   { kind: 'file', ref: 'designs/small-panel/worker-spec.md' },
   ...Array.from({ length: 9 }, (_, index) =>

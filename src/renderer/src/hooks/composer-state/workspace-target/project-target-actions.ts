@@ -11,7 +11,6 @@ type ProjectTargetActionsInput = Pick<
   | 'handleRepoChange'
   | 'initialProjectGroupAppliedRef'
   | 'isProjectGroupTarget'
-  | 'linkedWorkItem'
   | 'projectGroups'
   | 'projectHostSetups'
   | 'projectOptions'
@@ -20,15 +19,7 @@ type ProjectTargetActionsInput = Pick<
   | 'setBaseBranch'
   | 'setBranchNameOverride'
   | 'setBranchNameOverridePreservesNameEdits'
-  | 'setForkPushWarning'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
-  | 'setLinkedIssue'
-  | 'setLinkedPR'
-  | 'setLinkedTaskSourceContext'
-  | 'setLinkedWorkItem'
   | 'setProjectError'
-  | 'setPushTarget'
   | 'setRepoId'
   | 'setReuseEligibleBranch'
   | 'setReuseSelectedBranch'
@@ -39,14 +30,12 @@ type ProjectTargetActionsInput = Pick<
   | 'setSparseEnabled'
   | 'setSparseSelectedPresetId'
   | 'setStartFromResetHint'
-  | 'smartSourceSelectionRef'
   | 'selectedWorkspaceTarget'
   | 'userSelectedHostRef'
   | 'workspaceHostScope'
 >
 
 import { useCallback } from 'react'
-import { shouldPreserveWorkspaceSourceOnRepoChange } from '../../../../../shared/new-workspace/workspace-source'
 import {
   getProjectGroupIdFromNewWorkspaceOptionId,
   getProjectRowHostSetups,
@@ -66,7 +55,6 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
     handleRepoChange,
     initialProjectGroupAppliedRef,
     isProjectGroupTarget,
-    linkedWorkItem,
     projectGroups,
     projectHostSetups,
     projectOptions,
@@ -75,15 +63,7 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
     setBaseBranch,
     setBranchNameOverride,
     setBranchNameOverridePreservesNameEdits,
-    setForkPushWarning,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
-    setLinkedIssue,
-    setLinkedPR,
-    setLinkedTaskSourceContext,
-    setLinkedWorkItem,
     setProjectError,
-    setPushTarget,
     setRepoId,
     setReuseEligibleBranch,
     setReuseSelectedBranch,
@@ -94,7 +74,6 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
     setSparseEnabled,
     setSparseSelectedPresetId,
     setStartFromResetHint,
-    smartSourceSelectionRef,
     selectedWorkspaceTarget,
     userSelectedHostRef,
     workspaceHostScope
@@ -107,54 +86,33 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
       sourceGroups: readonly ProjectGroup[]
     ): void => {
       const nextSourceRepo = getFolderSourceRepos(sourceRepos, sourceGroups, group)[0]
-      smartSourceSelectionRef.current = null
       setSelectedProjectGroupId(group.id)
       setProjectError(null)
       setRepoId(nextSourceRepo?.id ?? '')
-      setLinkedIssue('')
-      setLinkedPR(null)
-      setLinkedGitLabIssue(null)
-      setLinkedGitLabMR(null)
-      if (linkedWorkItem && !shouldPreserveWorkspaceSourceOnRepoChange(linkedWorkItem)) {
-        setLinkedWorkItem(null)
-        setLinkedTaskSourceContext(null)
-      }
       setSparseEnabled(false)
       setSparseDirectories('')
       setSparseSelectedPresetId(null)
       setBaseBranch(undefined)
-      setPushTarget(undefined)
       setBranchNameOverride(undefined)
       // Why (#5181): clear branch-scoped reuse state on a project switch too.
       setBranchNameOverridePreservesNameEdits(false)
       setReuseEligibleBranch(null)
       setReuseSelectedBranch(false)
-      setForkPushWarning(null)
       setStartFromResetHint(null)
     },
     [
-      linkedWorkItem,
       setRepoId,
       setSelectedProjectGroupId,
       setProjectError,
-      setLinkedIssue,
-      setLinkedPR,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
-      setLinkedWorkItem,
-      setLinkedTaskSourceContext,
       setSparseEnabled,
       setSparseDirectories,
       setSparseSelectedPresetId,
       setBaseBranch,
-      setPushTarget,
       setBranchNameOverride,
       setBranchNameOverridePreservesNameEdits,
       setReuseEligibleBranch,
       setReuseSelectedBranch,
-      setForkPushWarning,
-      setStartFromResetHint,
-      smartSourceSelectionRef
+      setStartFromResetHint
     ]
   )
 

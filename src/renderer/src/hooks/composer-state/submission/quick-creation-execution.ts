@@ -1,6 +1,5 @@
 import type { QuickCreationExecutionInput } from '../composer-model'
 
-import { resolveQuickCreateLinkedWorkItemPrompt } from '@/lib/work-items/linked-work-item-context'
 import { useCallback, useState } from 'react'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
@@ -17,7 +16,6 @@ import {
   getComposerMemberBaseBranches
 } from '@/components/new-workspace/branch-selection/composer-member-base-branches-draft'
 import { buildQuickCreationRequest, type QuickSubmitOptions } from './quick-creation-request'
-import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
 import { resolveAgentSessionLaunchRoute } from '@/lib/agent-session/launch/routing/agent-session-launch-plan'
 
 export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
@@ -28,8 +26,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     ephemeralVmRecipes,
     ephemeralVmsEnabled,
     isSubmissionCancelled,
-    linkedGitLabIssue,
-    linkedGitLabMR,
     normalizedSparseDirectories,
     onCreated,
     parentWorktreeId,
@@ -48,7 +44,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     selectedWorkspaceTarget,
     settings,
     sparseEnabled,
-    taskSourceContext,
     telemetrySource
   } = input
 
@@ -56,7 +51,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
 
   const executeQuickCreation = useCallback(
     async (
-      smartGitHubResolution: PendingSmartGitHubSubmitResolution,
       requestedAgent: TuiAgent | null,
       workspaceNameSeed: string,
       workspaceRunContext: WorktreeCreationRequest['workspaceRunContext'],
@@ -72,31 +66,19 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
           : null)
       const memberBaseBranches =
         preSnapshottedMemberBaseBranches ?? getComposerMemberBaseBranches(activeProjectId)
-      const prepared = await prepareQuickSubmit(
-        smartGitHubResolution,
-        requestedAgent,
-        workspaceNameSeed
-      )
+      const prepared = await prepareQuickSubmit(requestedAgent, workspaceNameSeed)
 
       if (!prepared) {
         return
       }
 
       const {
-        submitLinkedWorkItem,
         agent,
-        submitLinkedIssueNumber,
-        submitLinkedPR,
         workspaceName,
         nameWasGenerated,
         nameIsAutoManaged,
-        submitCompareBaseRef,
-        submitPushTarget,
         effectiveSetupDecision,
         hookPreparation,
-        linkedLinearIssue,
-        linkedLinearIssueWorkspaceId,
-        linkedLinearIssueOrganizationUrlKey,
         effectiveBranchNameOverride,
         branchIntent,
         submitBaseBranch,
@@ -105,10 +87,8 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         trimmedNote
       } = prepared
 
-      const promptLinkedWorkItem = agent === null ? null : submitLinkedWorkItem
-
-      const { prompt: quickPrompt, draftPrompt: quickDraftPrompt } =
-        resolveQuickCreateLinkedWorkItemPrompt(promptLinkedWorkItem, trimmedNote)
+      const quickPrompt = trimmedNote
+      const quickDraftPrompt = null
 
       const startupPolicySettlement = await settleComposerSubmit(
         persistSetupAgentStartupPolicy(),
@@ -165,7 +145,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
 
       const quickStartup = await prepareQuickComposerStartup({
         agent,
-        linkedWorkItem: submitLinkedWorkItem,
         note: trimmedNote,
         repoId,
         executionHostId: selectedRepoExecutionHostId,
@@ -192,8 +171,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         ephemeralVmRecipe,
         indeterminateProgress:
           Boolean(activeEphemeralVmRecipeId) || selectedRepoTarget?.kind === 'environment',
-        taskSourceContext,
-        linkedWorkItem: submitLinkedWorkItem,
         workspaceRunContext,
         workspaceName,
         nameWasGenerated,
@@ -202,22 +179,15 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         selectedRepoIsGit,
         baseBranch: submitBaseBranch,
         memberBaseBranches,
-        compareBaseRef: submitCompareBaseRef,
         setupDecision: effectiveSetupDecision,
         sparseDirectories: selectedRepoIsGit && sparseEnabled ? normalizedSparseDirectories : null,
         sparsePresetId: effectivePresetId,
         telemetrySource,
-        linkedIssue: submitLinkedIssueNumber,
-        linkedPR: submitLinkedPR,
-        pushTarget: submitPushTarget,
         agent,
         agentLaunchRoute,
         launchInputs: options?.launchInputs,
         legacyLaunchInputs: options?.legacyLaunchInputs,
         creationStartup: quickStartup.creationStartup,
-        linkedLinearIssue,
-        linkedLinearIssueWorkspaceId,
-        linkedLinearIssueOrganizationUrlKey,
         branchNameOverride: effectiveBranchNameOverride,
         branchIntent,
         parentWorktreeId,
@@ -235,9 +205,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
           )
             ? resolvedInitialWorkspaceStatus
             : undefined,
-        linkedGitLabMR,
-        linkedGitLabIssue,
-        includeGitLabLinks: smartGitHubResolution.kind === 'none',
         startup: structuredLaunch ? undefined : quickStartup.backendStartup,
         hookPreparation: ephemeralVmRecipe
           ? {
@@ -291,8 +258,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       ephemeralVmRecipes,
       ephemeralVmsEnabled,
       isSubmissionCancelled,
-      linkedGitLabIssue,
-      linkedGitLabMR,
       normalizedSparseDirectories,
       onCreated,
       onWorktreeCreated,
@@ -312,7 +277,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       selectedWorkspaceTarget,
       settings,
       sparseEnabled,
-      taskSourceContext,
       telemetrySource
     ]
   )

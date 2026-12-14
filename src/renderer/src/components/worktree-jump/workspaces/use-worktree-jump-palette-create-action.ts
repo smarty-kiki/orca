@@ -8,7 +8,6 @@ import type { useWorktreeJumpPaletteSelectionActions } from '../selection/use-wo
 import type { WorktreeJumpPaletteSelectionLifecycle } from '../selection/use-worktree-jump-palette-selection-lifecycle'
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
 import type { WorktreeJumpPaletteWorktrees } from './use-worktree-jump-palette-worktrees'
-import type { WorktreeJumpPaletteTaskUrl } from '../tasks/use-worktree-jump-palette-task-url'
 import { createWorktreeJumpPaletteWorktreeHandler } from './worktree-jump-palette-create-worktree'
 
 type WorktreeJumpPaletteCreateActionInput = WorktreeJumpPaletteStoreState &
@@ -18,7 +17,6 @@ type WorktreeJumpPaletteCreateActionInput = WorktreeJumpPaletteStoreState &
   WorktreeJumpPaletteSections &
   ReturnType<typeof useWorktreeJumpPaletteSelectionActions> &
   WorktreeJumpPaletteSelectionLifecycle &
-  WorktreeJumpPaletteTaskUrl &
   Pick<WorktreeJumpPaletteWorktrees, 'hasQuery'> & { revealResultsNow: () => void }
 
 export function useWorktreeJumpPaletteCreateAction({

@@ -4,7 +4,7 @@ import type { GitHubRepositoryIdentity } from '../../../../shared/github/reposit
 import { ghExecFileAsync } from '../../../git/command-runner/hosted-cli/gh-exec-file'
 import { extractExecError } from '../../../git/command-runner/process-capture/exec-error'
 import { noteRepositoryRateLimitSpend, repositoryRateLimitGuard } from '../../api/rate-limit'
-import { extractGraphqlErrors } from '../../project-view/project-error-classification'
+import { extractGraphqlErrors } from '../graphql-errors'
 import { githubHostExecOptions } from '../../repositories/github-repository-host'
 import {
   ghRepoExecOptions,

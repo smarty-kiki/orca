@@ -6,7 +6,7 @@ import { RuntimeClient } from '../runtime/client'
 // An empty selector used to read as "flag omitted": --parent created a root item, linear --workspace
 // wrote in whichever workspace held the issue, --worktree started the worker in the caller's workspace,
 // --on started it on this machine, --bot acted on the caller's bot, and bot item --for/--chat sent the
-// item to the wrong bot or chat, jira --site / --reference-site used the selected Jira site, and
+// item to the wrong bot or chat, and
 // orchestration task --deps dropped a dependency edge while --run/--status/--id widened the scope,
 // slack find --workspace / --search and slack read --before / --download / --out were dropped,
 // drive/docs/sheets --tab used the first tab and --folder put the file in My Drive's root, and
@@ -133,26 +133,6 @@ describe('empty selector flags', () => {
     ['emulator kill', 'device', ['emulator', 'kill'], []],
     ['emulator list', 'worktree', ['emulator', 'list'], []],
     ['emulator attach', 'device', ['emulator', 'attach'], []],
-    ['jira issue', 'site', ['jira', 'issue'], [['key', 'PROJ-1']]],
-    ['jira list', 'site', ['jira', 'list'], []],
-    [
-      'jira comment add',
-      'site',
-      ['jira', 'comment', 'add'],
-      [
-        ['key', 'PROJ-1'],
-        ['body', 'x']
-      ]
-    ],
-    [
-      'reference add',
-      'reference-site',
-      ['reference', 'add'],
-      [
-        ['url', 'PROJ-1'],
-        ['worktree', 'name:api']
-      ]
-    ],
     ['terminal create', 'command', ['terminal', 'create'], []],
     ['terminal create', 'shell', ['terminal', 'create'], []],
     ['terminal split', 'command', ['terminal', 'split'], []],

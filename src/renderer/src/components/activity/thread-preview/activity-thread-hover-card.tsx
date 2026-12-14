@@ -12,9 +12,6 @@ import {
   WorktreeCardDetailSection,
   WorktreeCardDetailSectionContent
 } from '../../sidebar/workspace-card/details/WorktreeCardDetailSection'
-import { WorktreeCardTaskDetailSection } from '../../sidebar/workspace-card/review/WorktreeCardTaskDetailSection'
-import { getWorktreeCardTaskActions } from '../../sidebar/workspace-card/review/worktree-card-task-actions'
-import { WorktreeCardReviewDetailSection } from '../../sidebar/workspace-card/review/WorktreeCardReviewDetailSection'
 import { WorktreeCardAutomationDetailSection } from '../../sidebar/workspace-card/details/WorktreeCardAutomationDetailSection'
 import { WorktreeCardCliDetailSection } from '../../sidebar/workspace-card/details/WorktreeCardCliDetailSection'
 import { WorktreeCardPortsDetails } from '../../sidebar/workspace-card/details/WorktreeCardPorts'
@@ -24,10 +21,7 @@ import { useWorktreeCardDetailsHoverControl } from '../../sidebar/workspace-card
 import { useWorktreeCardFoundation } from '../../sidebar/workspace-card/controller/use-worktree-card-foundation'
 import { useWorktreeCardReviewDetails } from '../../sidebar/workspace-card/details/use-worktree-card-review-details'
 import { useWorktreeCardLinkedDetails } from '../../sidebar/workspace-card/details/use-worktree-card-linked-details'
-import { useWorktreeCardLifecycleEffects } from '../../sidebar/workspace-card/controller/use-worktree-card-lifecycle-effects'
 import { useWorktreeCardSecondaryDetails } from '../../sidebar/workspace-card/details/use-worktree-card-secondary-details'
-import { useWorkspaceReferenceLinkActions } from '../../sidebar/workspace-card/review/use-workspace-reference-link-actions'
-import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
 import { ActivityThreadHoverCardSummary } from './activity-thread-hover-card-summary'
 import { ActivityThreadHoverCardRoot } from './activity-thread-hover-card-root'
 import type { AgentPaneThread } from '../threads/activity-thread-types'
@@ -61,8 +55,6 @@ export function ActivityThreadHoverCard({
       closeHover()
     }
   }, [suppressed, closeHover])
-  const { linkActionPopoverProps, onOpenLink, onAuxClickCapture } =
-    useWorkspaceReferenceLinkActions(thread.worktree.id, detailsHoverControl)
 
   return (
     <ActivityThreadHoverCardRoot
@@ -73,14 +65,9 @@ export function ActivityThreadHoverCard({
       enabled={!suppressed}
       trigger={children}
     >
-      <span className="contents" onClick={(event) => event.stopPropagation()}>
-        <LinkActionPopover {...linkActionPopoverProps} />
-      </span>
       {open ? (
         <ActivityThreadHoverCardContent
           thread={thread}
-          onOpenLink={onOpenLink}
-          onAuxClickCapture={onAuxClickCapture}
           detailsHoverControl={detailsHoverControl}
           onJumpToWorkspace={onJumpToWorkspace}
           canJumpToWorkspace={canJumpToWorkspace}
@@ -92,15 +79,11 @@ export function ActivityThreadHoverCard({
 
 function ActivityThreadHoverCardContent({
   thread,
-  onOpenLink,
-  onAuxClickCapture,
   detailsHoverControl,
   onJumpToWorkspace,
   canJumpToWorkspace
 }: {
   thread: AgentPaneThread
-  onOpenLink: (url: string, event: React.MouseEvent) => void
-  onAuxClickCapture: (event: React.MouseEvent) => void
   detailsHoverControl: ReturnType<typeof useWorktreeCardDetailsHoverControl>
   onJumpToWorkspace?: (thread: AgentPaneThread) => void
   canJumpToWorkspace?: boolean
@@ -121,74 +104,29 @@ function ActivityThreadHoverCardContent({
     newCardStyle: foundation.newCardStyle,
     deleteState: foundation.deleteState,
     branch: review.branch,
-    issueEntry: review.issueEntry,
     linearIssueEntry: review.linearIssueEntry,
-    linearIssueFallbackEntry: review.linearIssueFallbackEntry,
-    prDisplay: review.prDisplay
-  })
-
-  useWorktreeCardLifecycleEffects({
-    worktree,
-    repo: repo ?? undefined,
-    isFolder: review.isFolder,
-    hostedReviewCacheKey: review.hostedReviewCacheKey,
-    cachedBranchFallbackGitHubPRNumber: review.cachedBranchFallbackGitHubPRNumber,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
-    branch: review.branch,
-    fetchHostedReviewForBranch: foundation.fetchHostedReviewForBranch,
-    shouldRefreshHostedReview: false,
-    newCardStyle: true,
-    hoverDetailsOpen: detailsHoverControl.hoverOpen,
-    showIssue: true,
-    issueCacheKey: review.issueCacheKey,
-    fetchIssue: foundation.fetchIssue,
-    showLinearIssue: true,
-    fetchLinearIssue: foundation.fetchLinearIssue,
-    linearSourceContext: review.linearSourceContext,
-    linearWorkspaceId: review.linearWorkspaceId
+    linearIssueFallbackEntry: review.linearIssueFallbackEntry
   })
 
   const secondary = useWorktreeCardSecondaryDetails({
     worktree,
     repo: repo ?? undefined,
-    statusPrDisplay: null,
     showStatus: true,
-    showIssue: true,
     showLinearIssue: true,
-    showJiraIssue: true,
-    showPR: true,
     showAutomation: true,
     showCli: true,
     showComment: true,
     showPorts: true,
-    issueDisplay: linked.issueDisplay,
     linearIssue: linked.linearIssue,
     linearIssueDisplay: linked.linearIssueDisplay,
-    jiraIssueDisplay: linked.jiraIssueDisplay,
-    prDisplay: review.prDisplay,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
     newCardStyle: foundation.newCardStyle,
     newCardStyleV2: foundation.newCardStyleV2,
     compactCards: foundation.compactCards,
     cardDetails: foundation.cardDetails,
     agentActivityDisplayMode: foundation.agentActivityDisplayMode,
     workspacePorts: foundation.workspacePorts,
-    openTaskPage: foundation.openTaskPage,
     updateWorktreeMeta: foundation.updateWorktreeMeta,
     settings: foundation.settings
-  })
-
-  const taskActions = getWorktreeCardTaskActions(detailsHoverControl.closeHover, {
-    onEditIssue: foundation.handleEditIssue,
-    onOpenGitHubIssueInOrca: secondary.handleOpenGitHubIssueInOrca,
-    onOpenIssueInBrowser: secondary.handleOpenIssueInBrowser,
-    onOpenLinearIssueInOrca: secondary.handleOpenLinearIssueInOrca
   })
 
   const dismissAndRun = useCallback(
@@ -208,7 +146,6 @@ function ActivityThreadHoverCardContent({
       {...{ [WORKTREE_NATIVE_CONTEXT_MENU_ATTR]: '' }}
       onClick={(event) => event.stopPropagation()}
       onDoubleClick={(event) => event.stopPropagation()}
-      onAuxClickCapture={onAuxClickCapture}
     >
       <SelectedTextCopyMenu className="space-y-3">
         <ActivityThreadHoverCardSummary
@@ -219,28 +156,6 @@ function ActivityThreadHoverCardContent({
           }
           canJumpToWorkspace={canJumpToWorkspace}
         />
-        {/* Pull Request / Review */}
-        <WorktreeCardReviewDetailSection
-          review={secondary.hoverReview}
-          onManageLinks={dismissAndRun(foundation.handleManageLinks)}
-          reviewMenuOpen={detailsHoverControl.reviewMenuOpen}
-          onReviewMenuOpenChange={detailsHoverControl.handleReviewMenuOpenChange}
-          onOpenReviewInOrca={secondary.handleOpenReviewInOrca}
-          onOpenLink={onOpenLink}
-          onUnlinkReview={secondary.canUnlinkReview ? secondary.handleUnlinkReview : undefined}
-          closeHover={detailsHoverControl.closeHover}
-        />
-
-        <WorktreeCardTaskDetailSection
-          issue={secondary.hoverIssue}
-          linearIssue={secondary.hoverLinearIssue}
-          jiraIssue={secondary.hoverJiraIssue}
-          actions={taskActions}
-          onMenuOpenChange={detailsHoverControl.handleIssueMenuOpenChange}
-          onOpenLink={onOpenLink}
-          onManageLinks={dismissAndRun(foundation.handleManageLinks)}
-        />
-
         {/* Automation Provenance */}
         {secondary.metaAutomationProvenance && (
           <WorktreeCardAutomationDetailSection

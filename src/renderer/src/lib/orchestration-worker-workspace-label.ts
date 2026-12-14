@@ -1,5 +1,5 @@
 import type { AppState } from '@/store/types'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
+import { findWorktreeById } from '@/store/workspaces/catalog/worktree-lookup'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { getActivityThreadWorkspaceTitle } from './workspace/activity/activity-thread-display'
 import { parseWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'

@@ -176,8 +176,7 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
     },
     githubCache: isRecord(parsed.githubCache)
       ? {
-          pr: recordOrEmpty(parsed.githubCache.pr),
-          issue: recordOrEmpty(parsed.githubCache.issue)
+          pr: recordOrEmpty(parsed.githubCache.pr)
         }
       : defaults.githubCache,
     workspaceSession: isRecord(parsed.workspaceSession)

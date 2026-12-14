@@ -2,7 +2,6 @@ import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../sh
 import type { GitHubPRFile } from '../../../../shared/github/pull-requests/pull-request-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { LocalProjectGhExecOptions } from '../../../workspaces/execution-host/project-runtime-git-options'
-import { getIssue } from '../../../github/issues/issues'
 import { getPRCheckDetails } from '../../../github/client/check/get-pr-check-details'
 import { getPRChecks } from '../../../github/client/check/get-pr-checks'
 import { getPRComments } from '../../../github/client/fetch/get-pr-comments'
@@ -19,21 +18,6 @@ type RuntimeGitHubReviewQueryCommandsDeps = {
 
 export class RuntimeGitHubReviewQueryCommands {
   constructor(private readonly deps: RuntimeGitHubReviewQueryCommandsDeps) {}
-
-  async getRepoIssue(
-    repoSelector: string,
-    number: number,
-    ownerRepo?: GitHubOwnerRepo
-  ): Promise<Awaited<ReturnType<typeof getIssue>>> {
-    const repo = await this.deps.resolveRepo(repoSelector)
-    return getIssue(
-      repo.path,
-      number,
-      getRepoRoutingConnectionId(repo),
-      this.deps.getLocalGitArgs(repo)[0],
-      ownerRepo
-    )
-  }
 
   async getRepoPRChecks(
     repoSelector: string,

@@ -1,13 +1,5 @@
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 
-export const DirectWorkItemSetupDialog = lazyWithRetry(
-  () =>
-    import('../setup/DirectWorkItemSetupDialog').then((module) => ({
-      default: module.DirectWorkItemSetupDialog
-    })),
-  { reloadKey: 'composer-direct-work-item-setup' }
-)
-
 export const AgentSettingsDialog = lazyWithRetry(
   () => import('@/components/agent/AgentSettingsDialog'),
   { reloadKey: 'composer-agent-settings' }

@@ -35,11 +35,10 @@ import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 
 const ICON_SIZE = 16
 
-const PROVIDER_LABELS: Record<WorkspaceDetailLink['provider'], string> = {
+const PROVIDER_LABELS: Partial<Record<WorkspaceDetailLink['provider'], string>> = {
   github: 'GitHub',
   gitlab: 'GitLab',
   linear: 'Linear',
-  jira: 'Jira',
   bitbucket: 'Bitbucket',
   'azure-devops': 'Azure DevOps',
   gitea: 'Gitea'
@@ -145,7 +144,7 @@ function LinkIcon({ item }: { item: WorkspaceDetailLink }) {
   if (item.type !== 'issue') {
     return <ReviewIcon item={item} />
   }
-  if (item.provider === 'linear' || item.provider === 'jira') {
+  if (item.provider === 'linear') {
     return (
       <TaskProviderLogo provider={item.provider} size={ICON_SIZE} color={colors.textSecondary} />
     )

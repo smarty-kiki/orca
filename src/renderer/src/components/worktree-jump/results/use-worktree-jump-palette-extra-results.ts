@@ -20,9 +20,8 @@ export function useWorktreeJumpPaletteExtraResults({
   paletteSearchContext,
   visible,
   filterActive,
-  taskSourceUrl,
   scoped
-}: Pick<WorktreeJumpPaletteLocalState, 'paletteSearchQuery' | 'taskSourceUrl'> & {
+}: Pick<WorktreeJumpPaletteLocalState, 'paletteSearchQuery'> & {
   paletteSearchContext: PaletteSearchContext
   visible: boolean
   filterActive: boolean
@@ -40,9 +39,9 @@ export function useWorktreeJumpPaletteExtraResults({
       allSources.filter((source) =>
         scoped
           ? source.id === BOT_PALETTE_SOURCE_ID
-          : !taskSourceUrl && (!filterActive || source.id === BOT_PALETTE_SOURCE_ID)
+          : !filterActive || source.id === BOT_PALETTE_SOURCE_ID
       ),
-    [allSources, filterActive, scoped, taskSourceUrl]
+    [allSources, filterActive, scoped]
   )
   const hasQuery = paletteSearchQuery.length > 0
   const botSource = allSources.find((source) => source.id === BOT_PALETTE_SOURCE_ID)

@@ -2,11 +2,7 @@ import React, { Suspense, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { botTarget } from '@/lib/bot-hosts'
 import { toast } from 'sonner'
-import { readBotGitHub } from '@/lib/bot-github-state'
-import { addGitHubAccess, openGitHubInstall } from '@/lib/bot-github-install-record'
-import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
 import type { BotConnectorId } from './AddConnectorDialog'
-import { openGitHubInstallPage } from './github/github-install-page'
 import { refreshGoogle } from './google/google-connect-client'
 import {
   answerGoogleSetup,
@@ -20,11 +16,6 @@ import { openTelegramSetup } from './telegram/TelegramSetupMount'
 import type { Bot } from '../../../../shared/bot-types'
 import { googleBotConnectState } from '../../../../shared/google/google-bot-connect-state'
 
-const BotLinearSetupDialog = lazy(() =>
-  import('./linear/BotLinearSetupDialog').then((module) => ({
-    default: module.BotLinearSetupDialog
-  }))
-)
 const BotLarkSetupDialog = lazy(() =>
   import('./lark/BotLarkSetupDialog').then((module) => ({
     default: module.BotLarkSetupDialog
@@ -50,7 +41,11 @@ export function useConnectorSetup(bot: Bot): {
   const [setupOpen, setSetupOpen] = useState<BotConnectorId | 'google-accounts' | null>(null)
   const openSlackSetup = useOwnedSlackSetup(bot)
   const openDiscordSetup = useOwnedDiscordSetup(bot)
-  const start = (connector: BotConnectorId, options: { workspace?: string } = {}): void => {
+  const start = (connector: BotConnectorId): void => {
+    // GitHub and Linear connectors were retired; old cards may still ask to start one.
+    if (connector === 'github' || connector === 'linear') {
+      return
+    }
     if (handOffConnectorSetup(bot, connector)) {
       return
     }
@@ -77,23 +72,7 @@ export function useConnectorSetup(bot: Bot): {
       })
       return
     }
-    const github = readBotGitHub(bot.hostId)
-    // Another org: a GitHub sign-in reads what the login picked reaches, and GitHub's install page
-    // opens only for an org it can't. A paired web client can't start a sign-in: the page alone.
-    if (connector === 'github' && bot.github && github.status === 'ready') {
-      const installPage = () => void openGitHubInstallPage(bot, github.github.installUrl)
-      if (isPairedWebClientWindow()) {
-        installPage()
-      } else {
-        addGitHubAccess(bot, options.workspace, installPage)
-      }
-      return
-    }
     // Its own always-mounted dialog: minimized to the pill, it outlives this bot's page.
-    if (connector === 'github') {
-      openGitHubInstall(bot)
-      return
-    }
     if (connector === 'slack') {
       openSlackSetup()
       return
@@ -110,13 +89,6 @@ export function useConnectorSetup(bot: Bot): {
   }
   const dialogs = (
     <Suspense fallback={null}>
-      {setupOpen === 'linear' ? (
-        <BotLinearSetupDialog
-          bot={bot}
-          open
-          onOpenChange={(next) => setSetupOpen(next ? 'linear' : null)}
-        />
-      ) : null}
       {setupOpen === 'lark' ? (
         <BotLarkSetupDialog
           bot={bot}

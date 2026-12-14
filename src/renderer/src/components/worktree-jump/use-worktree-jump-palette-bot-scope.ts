@@ -1,6 +1,5 @@
 import { useCallback, useEffect } from 'react'
 import { useBotsEnabled } from '@/lib/bot-catalog'
-import { parseCmdJTaskSourceUrl } from '@/lib/workspace/search/worktrees/worktree-palette-task-url-match'
 import { advanceBotPaletteGeneration } from '@/components/bots/reveal-bot-sidebar-row'
 import { openBotTemplates } from '@/components/bots/templates/bot-templates-open'
 import type { BotScopeActionItem } from './worktree-jump-palette-model'
@@ -10,10 +9,9 @@ import type { WorktreeJumpPaletteSelectionLifecycle } from './selection/use-work
 // Typed into an empty field, either @ enters the bots-only scope; full-width ＠ is what CJK IMEs commit.
 const SCOPE_TRIGGERS = new Set(['@', '＠'])
 
-/** What "Search everything" puts back: a link as itself, so it opens as a link; other text with its @. */
+/** What "Search everything" puts back: the text with its @. */
 export function botScopeRecoveryText(text: string): string {
-  const trimmed = text.trim()
-  return parseCmdJTaskSourceUrl(trimmed) ? trimmed : `@${text}`
+  return `@${text}`
 }
 
 type Input = Pick<

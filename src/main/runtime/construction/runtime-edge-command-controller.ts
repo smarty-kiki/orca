@@ -8,10 +8,7 @@ import { EmulatorViewers } from '../emulator/emulator-viewers'
 import type { RuntimeBrowserScreencastController } from '../browser/screencast/runtime-browser-screencast-controller'
 import { createRuntimeBrowserCommands } from '../browser/installation/runtime-browser-commands-factory'
 import type { RpcBinarySender } from '../rpc/transports/rpc-binary-sender'
-import {
-  bindLazyAsyncMethods,
-  EMULATOR_COMMAND_NAMES
-} from './lazy-edge-command-bindings'
+import { bindLazyAsyncMethods, EMULATOR_COMMAND_NAMES } from './lazy-edge-command-bindings'
 
 type PublicMethods<T> = Pick<T, keyof T>
 type BrowserSurface = Omit<PublicMethods<RuntimeBrowserCommands>, 'browserScreencast'> & {

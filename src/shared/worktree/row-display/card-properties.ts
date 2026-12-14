@@ -4,10 +4,10 @@ import type { WorktreeCardMode, WorktreeCardProperty } from '../../ui-chrome/ui-
 
 const FIXED_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = ['status', 'unread']
 
-/** `issue`, `linear-issue`, `jira-issue` stay known for older profiles, but no longer default on. */
+/** `linear-issue` is known but no longer default on. */
 export const TASK_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = []
 
-/** `linear-issue` / `jira-issue` stay known for older profiles, but no longer default on (or render). */
+/** `linear-issue` is known but no longer default on (or render). */
 export const DEFAULT_WORKTREE_CARD_PROPERTIES: WorktreeCardProperty[] = [
   ...FIXED_WORKTREE_CARD_PROPERTIES,
   ...TASK_WORKTREE_CARD_PROPERTIES,
@@ -42,9 +42,7 @@ export const WORKTREE_CARD_PROPERTIES = [
   'unread',
   'ci',
   'branch',
-  'issue',
   'linear-issue',
-  'jira-issue',
   'pr',
   'automation',
   'cli',
@@ -133,9 +131,7 @@ export type WorktreeCardDetails = {
   metaRow: boolean
   /** The branch or folder path in the meta row; the new card style makes it the opt-in Branch property. */
   identity: boolean
-  issue: boolean
   linearIssue: boolean
-  jiraIssue: boolean
   pr: boolean
   automation: boolean
   cli: boolean
@@ -160,9 +156,7 @@ export function getWorktreeCardDetails(
     repoInTitle: settings.newCardStyle || compactCards,
     metaRow,
     identity: metaRow && (!settings.newCardStyle || shows('branch')),
-    issue: shows('issue'),
     linearIssue: shows('linear-issue'),
-    jiraIssue: shows('jira-issue'),
     // Orca no longer reviews pull/merge requests: a profile that still lists `pr` shows nothing.
     pr: false,
     automation: shows('automation'),

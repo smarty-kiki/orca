@@ -21,16 +21,15 @@ export const EVENT_WORDS: EventWords = {
     reaction: 'someone reacts to a message in a channel the bot is in'
   },
   github: {
-    issue_opened: 'an issue is opened',
     pr_opened: 'a pull request is opened',
     pr_pushed: 'new commits are pushed to an open pull request',
     pr_merged: 'a pull request is merged',
-    comment: 'someone comments on an issue or pull request',
+    comment: 'someone comments on a pull request',
     review_comment: "someone comments on a pull request's diff",
     review: 'a pull request review is submitted',
     mentioned: 'your owner is mentioned in a comment or review',
     review_requested: 'your review is requested',
-    assigned: "you're assigned an issue or pull request",
+    assigned: "you're assigned a pull request",
     ci_failed:
       "a check, commit status or workflow run finishes without passing: failed, cancelled, timed out or waiting for approval all count (once per commit, on the first; the event names it and how it ended). With subject=, on that pull request's latest commit; without, on any commit, a branch push's or a dispatched run's too",
     ci_passed:
@@ -40,8 +39,7 @@ export const EVENT_WORDS: EventWords = {
     pr_conflicted: 'a pull request gets merge conflicts with its base branch',
     pr_closed: 'a pull request is closed without merging',
     pr_ready: 'a draft pull request is marked ready for review',
-    labeled: 'an issue or pull request is given a label',
-    issue_closed: 'an issue is closed',
+    labeled: 'a pull request is given a label',
     deploy_finished: 'a deployment finishes (succeeds or fails)',
     security_alert: 'a Dependabot, code scanning or secret scanning alert is opened',
     workflow_finished:
@@ -80,6 +78,6 @@ export const PLACE_WORDS: Record<ConnectorEventSource, string> = {
 
 export const SUBJECT_WORDS: Record<ConnectorEventSource, string> = {
   slack: 'one thread: a pasted message link or a ref',
-  github: 'one issue or pull request: owner/name#482, a link or a ref',
+  github: 'one pull request: owner/name#482, a link or a ref',
   linear: 'one issue: ENG-123, a link or a ref'
 }

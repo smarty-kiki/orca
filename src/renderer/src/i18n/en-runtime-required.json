@@ -111,18 +111,6 @@
   },
   "auto": {
     "components": {
-      "GitHubItemDialog": {
-        "filesViewed_one": "{{viewed}} / {{count}} file viewed",
-        "filesViewed_other": "{{viewed}} / {{count}} files viewed",
-        "reactionCount_one": "{{count}} {{reaction}} reaction",
-        "reactionCount_other": "{{count}} {{reaction}} reactions"
-      },
-      "GitLabItemDialog": {
-        "approvalsRemainingOfRequired_one": "{{count}} approval remaining of {{required}} required",
-        "approvalsRemainingOfRequired_other": "{{count}} approvals remaining of {{required}} required",
-        "approvalsRemaining_one": "{{count}} approval remaining",
-        "approvalsRemaining_other": "{{count}} approvals remaining"
-      },
       "NativeChatResumeOnRestartModal": {
         "activityMonitorCount_one": "Monitoring {{count}} background task",
         "activityMonitorCount_other": "Monitoring {{count}} background tasks",
@@ -153,25 +141,9 @@
         "stoppedUpdate_one": "{{count}} agent stopped when Orca updated.",
         "stoppedUpdate_other": "{{count}} agents stopped when Orca updated."
       },
-      "PullRequestPage": {
-        "statusChecksFailing_one": "{{count}} check failing",
-        "statusChecksFailing_other": "{{count}} checks failing"
-      },
       "QuickOpen": {
         "filesFound_one": "{{count}} file found",
         "filesFound_other": "{{count}} files found"
-      },
-      "TaskPage": {
-        "changedFileCount_one": "{{count}} file",
-        "changedFileCount_other": "{{count}} files",
-        "labelCount_one": "{{count}} label",
-        "labelCount_other": "{{count}} labels",
-        "memberCount_one": "{{count}} member",
-        "memberCount_other": "{{count}} members",
-        "projectsFailedToLoad_one": "{{failed}} of {{count}} project failed to load",
-        "projectsFailedToLoad_other": "{{failed}} of {{count}} projects failed to load",
-        "shownCount_one": "{{count}} shown",
-        "shownCount_other": "{{count}} shown"
       },
       "WorktreeJumpPalette": {
         "itemsAvailable_one": "{{count}} item available.",
@@ -320,16 +292,6 @@
         }
       },
       "editor": {
-        "CheckRunJobs": {
-          "stepsFailedOfTotal_one": "{{failed}} / {{count}} steps failed",
-          "stepsFailedOfTotal_other": "{{failed}} / {{count}} steps failed",
-          "stepsPending_one": "{{count}} pending",
-          "stepsPending_other": "{{count}} pending",
-          "stepsSkipped_one": "{{count}} skipped",
-          "stepsSkipped_other": "{{count}} skipped",
-          "stepsSucceeded_one": "{{count}} succeeded",
-          "stepsSucceeded_other": "{{count}} succeeded"
-        },
         "CombinedDiffViewer": {
           "changedFilesIn_one": "{{count}} changed file in {{compareRef}}",
           "changedFilesIn_other": "{{count}} changed files in {{compareRef}}",
@@ -403,39 +365,9 @@
           }
         }
       },
-      "github": {
-        "PRFilterSections": {
-          "authorCount_one": "{{count}} author",
-          "authorCount_other": "{{count}} authors",
-          "labelCount_one": "{{count}} label",
-          "labelCount_other": "{{count}} labels"
-        },
-        "project": {
-          "ProjectPicker": {
-            "b787682111": "Browse all",
-            "ba0ab9a117": "Browse all (loading…)"
-          }
-        }
-      },
       "hostPicker": {
         "moreHosts_one": "{{count}} more host. Search by name to find it.",
         "moreHosts_other": "{{count}} more hosts. Search by name to find one."
-      },
-      "linear": {
-        "project": {
-          "view": {
-            "surfaces": {
-              "scopedIssueCount_one": "{{count}} scoped issue",
-              "scopedIssueCount_other": "{{count}} scoped issues"
-            }
-          }
-        },
-        "scope": {
-          "selector": {
-            "teamCount_one": "{{count}} team",
-            "teamCount_other": "{{count}} teams"
-          }
-        }
       },
       "onboarding": {
         "AgentStep": {
@@ -443,16 +375,6 @@
           "showMoreAgents_one": "Show {{count}} more agent →",
           "showMoreAgents_other": "Show {{count}} more agents →"
         }
-      },
-      "prCheckCounts": {
-        "checksFailing_one": "{{count}} check failing",
-        "checksFailing_other": "{{count}} checks failing",
-        "checksNeedAction_one": "{{count}} check needs action",
-        "checksNeedAction_other": "{{count}} checks need action",
-        "checksPassingOfTotal_one": "{{passing}} of {{count}} check passing",
-        "checksPassingOfTotal_other": "{{passing}} of {{count}} checks passing",
-        "checksPending_one": "{{count}} check pending",
-        "checksPending_other": "{{count}} checks pending"
       },
       "repo": {
         "NestedRepoScanLimitNotice": {
@@ -506,8 +428,6 @@
             "conflictCount_one": "{{count}} conflict",
             "conflictCount_other": "{{count}} conflicts",
             "conflictsSection": "Conflicts",
-            "createPrIntentConfigureAi": "Add a commit message or configure Source Control AI settings.",
-            "createPrIntentGenerateFailed": "Could not generate a commit message. Add one and retry.",
             "discardFailedSampleMore_one": "{{paths}}, +{{count}} more",
             "discardFailedSampleMore_other": "{{paths}}, +{{count}} more",
             "discardFailed_one": "Failed to discard {{count}} file",
@@ -519,131 +439,9 @@
             "scopeFileCount_one": "{{count}} file",
             "scopeFileCount_other": "{{count}} files"
           },
-          "checks": {
-            "panel": {
-              "content": {
-                "commitsBehind_one": "{{count}} commit behind",
-                "commitsBehind_other": "{{count}} commits behind",
-                "failingChecks_one": "{{count}} failing check",
-                "failingChecks_other": "{{count}} failing checks",
-                "failingCount_one": "{{count}} failing",
-                "failingCount_other": "{{count}} failing",
-                "passingCount_one": "{{count}} passing",
-                "passingCount_other": "{{count}} passing",
-                "pendingChecks_one": "{{count}} check pending",
-                "pendingChecks_other": "{{count}} checks pending",
-                "pendingCount_one": "{{count}} pending",
-                "pendingCount_other": "{{count}} pending",
-                "unresolvedChecks_one": "{{count}} check unresolved",
-                "unresolvedChecks_other": "{{count}} checks unresolved",
-                "unresolvedCount_one": "{{count}} unresolved",
-                "unresolvedCount_other": "{{count}} unresolved"
-              },
-              "review": {
-                "auth": {
-                  "body": "{{provider}} could not authenticate the credentials available in this environment. Check the {{provider}} login or environment token, then retry.",
-                  "title": "{{provider}} authentication failed"
-                },
-                "auth_required": {
-                  "body": "{{provider}} must be connected in this environment before Orca can create a {{reviewLabel}}.",
-                  "title": "Connect {{provider}}"
-                },
-                "base_missing": {
-                  "body": "This branch's base is not on the remote yet, so a {{reviewLabel}} cannot target it.",
-                  "title": "Base branch not on remote"
-                },
-                "cli": {
-                  "body": "Orca could not run {{provider}} CLI in this environment. Set it up here, then retry.",
-                  "title": "{{provider}} CLI unavailable"
-                },
-                "default_branch": {
-                  "body": "Switch to a feature branch before creating a {{reviewLabel}}.",
-                  "title": "On the default branch"
-                },
-                "detached": {
-                  "body": "Check out a branch before creating a {{reviewLabel}}.",
-                  "title": "No current branch"
-                },
-                "dirty": {
-                  "body": "Commit or stash your changes before creating a {{reviewLabel}}.",
-                  "title": "Commit changes first"
-                },
-                "fork": {
-                  "body": "Orca cannot create a {{reviewLabel}} from this fork head here.",
-                  "title": "Fork head unsupported"
-                },
-                "needs_sync": {
-                  "body": "Sync this branch with its upstream before creating a {{reviewLabel}}.",
-                  "title": "Branch needs to sync"
-                },
-                "no_upstream": {
-                  "body": "Publish this branch to set its upstream before creating a {{reviewLabel}}.",
-                  "title": "No upstream configured"
-                },
-                "permission": {
-                  "body": "The current {{provider}} credentials cannot read this repository's {{reviewLabel}}s. Check the account, token scopes, and repository access, then retry.",
-                  "title": "{{provider}} access denied"
-                },
-                "repo": {
-                  "body": "{{provider}} could not resolve or access the repository for the current remote and account. Check the remote and repository access, then retry.",
-                  "title": "{{provider}} repository unavailable"
-                },
-                "skipped": {
-                  "archived": {
-                    "body": "This repository is archived, so Orca is not refreshing {{reviewLabel}} status.",
-                    "title": "Repository archived"
-                  },
-                  "bare": {
-                    "body": "This repository is bare, so {{reviewLabel}} status is not available here.",
-                    "title": "Bare repository"
-                  },
-                  "disconnected": {
-                    "body": "This repository's execution host is disconnected, so Orca cannot refresh {{reviewLabel}} status.",
-                    "title": "Host disconnected"
-                  },
-                  "host_off": {
-                    "body": "Orca refreshes {{reviewLabel}} status through this project’s WSL host, which is off. Reconnect it to refresh.",
-                    "title": "WSL host is off"
-                  },
-                  "not_git": {
-                    "body": "Orca could not treat this folder as a Git repository for {{reviewLabel}} status.",
-                    "title": "Not a Git repository"
-                  },
-                  "remote": {
-                    "body": "Orca could not refresh {{reviewLabel}} status for this remote context. Retry after the host is available.",
-                    "title": "Remote-only context"
-                  }
-                },
-                "unsupported": {
-                  "body": "This repository provider does not support creating a {{reviewLabel}} from Orca.",
-                  "title": "{{reviewLabelCap}} not supported here"
-                }
-              }
-            }
-          },
           "fileExplorerMultiDrag": {
             "moreItems_one": "+{{count}} more",
             "moreItems_other": "+{{count}} more"
-          },
-          "github": {
-            "pr": {
-              "stack": {
-                "confirmation": {
-                  "mergeConfirm_one": "Merge {{count}} PR",
-                  "mergeConfirm_other": "Merge {{count}} PRs",
-                  "mergeDescription_one": "{{included}}GitHub will merge {{count}} pull request atomically using {{method}}. If it cannot merge, nothing will be merged.",
-                  "mergeDescription_other": "{{included}}GitHub will merge {{count}} pull requests atomically using {{method}}. If any cannot merge, none will.",
-                  "queueConfirm_one": "Queue {{count}} PR",
-                  "queueConfirm_other": "Queue {{count}} PRs",
-                  "queueDescription_one": "{{included}}GitHub will add {{count}} pull request to the merge queue together. The queue chooses the merge method and may merge them in separate groups.",
-                  "queueDescription_other": "{{included}}GitHub will add {{count}} pull requests to the merge queue together. The queue chooses the merge method and may merge them in separate groups."
-                },
-                "merge": {
-                  "mergeThroughLabel_one": "Merge through #{{pr}} · {{count}} PR",
-                  "mergeThroughLabel_other": "Merge through #{{pr}} · {{count}} PRs"
-                }
-              }
-            }
           },
           "pull": {
             "policy": {
@@ -706,14 +504,6 @@
         }
       },
       "rightSidebar": {
-        "FolderWorkspacePrChecksPanel": {
-          "failingCountLabel_one": "{{count}} failing",
-          "failingCountLabel_other": "{{count}} failing",
-          "pendingCountLabel_one": "{{count}} pending",
-          "pendingCountLabel_other": "{{count}} pending",
-          "worktreeCountLabel_one": "{{count}} worktree",
-          "worktreeCountLabel_other": "{{count}} worktrees"
-        },
         "FolderWorkspaceSourceControl": {
           "changeCount_one": "{{count}} change",
           "changeCount_other": "{{count}} changes"
@@ -933,18 +723,6 @@
           "olderTerminals": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect.",
           "olderTerminals_one": "{{count}} terminal started by an older version of Orca is still running on this host, and it doesn’t stop on its own. Close it in that version of Orca or end it on the host, then reconnect.",
           "olderTerminals_other": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect."
-        },
-        "task": {
-          "tracker": {
-            "integration": {
-              "cards": {
-                "connectedSitePlural": "{{count}} sites connected",
-                "connectedSiteSingular": "{{count}} site connected",
-                "connectedWorkspacePlural": "{{count}} workspaces connected",
-                "connectedWorkspaceSingular": "{{count}} workspace connected"
-              }
-            }
-          }
         },
         "token": {
           "source": {
@@ -1331,16 +1109,6 @@
           }
         }
       },
-      "taskSourceContextSummary": {
-        "projectCount_one": "{{count}} project",
-        "projectCount_other": "{{count}} projects",
-        "selectedProjectCount_one": "{{count}} selected project",
-        "selectedProjectCount_other": "{{count}} selected projects",
-        "sourceHostCount_one": "{{count}} source host",
-        "sourceHostCount_other": "{{count}} source hosts",
-        "unavailableCount_one": "{{count}} unavailable",
-        "unavailableCount_other": "{{count}} unavailable"
-      },
       "terminal": {
         "pane": {
           "TerminalErrorToast": {
@@ -1509,11 +1277,6 @@
           "wslCodexHomeUnavailable": "WSL Codex home unavailable for {{distro}}",
           "wslKimiHomeUnavailable": "WSL Kimi home unavailable for {{distro}}"
         }
-      }
-    },
-    "runtime": {
-      "githubCheckDetailsTimeout": {
-        "timedOut": "Timed out loading check details."
       }
     },
     "store": {
@@ -1859,18 +1622,6 @@
       "toolSourceManaged": "Orca manages this tool. Change it where you set it up.",
       "toolValueMissing": "Enter a value for each row, or remove the row.",
       "toolValuesUnmoved": "A tool still holds its saved values. Reopen the bot’s tools to move them."
-    },
-    "github": {
-      "pill": {
-        "addedRepositories_one": "Added {{count}} repository",
-        "addedRepositories_other": "Added {{count}} repositories"
-      },
-      "repositoryCount_one": "{{count}} repository in {{accounts}}",
-      "repositoryCount_other": "{{count}} repositories in {{accounts}}",
-      "setup": {
-        "repoCount_one": "{{count}} repo",
-        "repoCount_other": "{{count}} repos"
-      }
     },
     "groups": {
       "allBotsCount": "All bots · {{count}}",
@@ -2230,22 +1981,6 @@
         "name": "Incident notes",
         "reports": "Here, during and after an incident",
         "watches": "The incident channel you pick, and its threads"
-      },
-      "issue-triage": {
-        "does": "Proposes labels and duplicates, and lists missing details, for each new issue.",
-        "events": {
-          "issue-opened": {
-            "action": "Propose labels and duplicates",
-            "trigger": "When an issue is opened"
-          }
-        },
-        "example1": "#2210: bug, windows, duplicate of #2188.",
-        "example2": "#2214 has no version or steps. Ask for them?",
-        "firstChat": "Goes through the last week of new issues in a repo you pick and proposes labels and duplicates here.",
-        "line": "Labels new issues, finds duplicates and asks for missing details.",
-        "name": "GitHub issue triage",
-        "reports": "Here, when an issue is opened",
-        "watches": "New issues in the repos you pick"
       },
       "meeting-prep": {
         "does": "Before each meeting, lists the issues, pull requests and docs it is about.",
@@ -2721,8 +2456,6 @@
             "ci_passed": "CI passed",
             "comment": "Comment",
             "deploy_finished": "Deploy finished",
-            "issue_closed": "Issue closed",
-            "issue_opened": "Issue opened",
             "labeled": "Labeled",
             "mentioned": "Mention",
             "pr_closed": "Closed",
@@ -3107,10 +2840,6 @@
         "restartNotConnected": "Orca couldn't reconnect this chat after the restart, so it didn't ask the agent to continue.",
         "stoppedBeforeStart": "Stopped manually"
       },
-      "openedPullRequests": {
-        "many_one": "Opened {{count}} pull request",
-        "many_other": "Opened {{count}} pull requests"
-      },
       "providerFrame": {
         "byteCount_one": "{{count}} byte",
         "byteCount_other": "{{count}} bytes"
@@ -3435,10 +3164,10 @@
     "onboarding": {
       "integrations": {
         "capabilities": {
-          "browseIssues": "Browse GitHub issues and pull requests in the Tasks view without leaving Orca",
+          "browseIssues": "Browse GitHub pull requests and their review status without leaving Orca",
           "managePullRequests": "Read, comment on, and merge pull requests without leaving Orca",
           "reviewStatus": "See issue state, review status, and CI checks on every worktree",
-          "startWorkspaceFromIssue": "Start a workspace from any GitHub issue or pull request, prefilled with its title and context"
+          "startWorkspaceFromIssue": "Start a workspace from any GitHub pull request, prefilled with its title and context"
         }
       }
     },
@@ -3664,12 +3393,6 @@
       "label": "{{distro}} on {{machine}}"
     }
   },
-  "jira": {
-    "workspace": {
-      "linkedCount_one": "{{count}} workspace linked to {{key}}",
-      "linkedCount_other": "{{count}} workspaces linked to {{key}}"
-    }
-  },
   "languages": {
     "pluginsDisabledCount_one": "{{count}} community translation needs plugins turned on.",
     "pluginsDisabledCount_other": "{{count}} community translations need plugins turned on."
@@ -3739,12 +3462,6 @@
       "tb8aa98fc": "VS Code Default Themes for Orca",
       "tc86eed7d": "A reviewed starter lifecycle for disposable Multipass workspaces.",
       "tfc425a57": "Multipass VM Recipes"
-    }
-  },
-  "projectViews": {
-    "error": {
-      "tooLargeCount_one": "This view has {{count}} item — too large to render in Orca. Narrow the view's filter on GitHub.",
-      "tooLargeCount_other": "This view has {{count}} items — too large to render in Orca. Narrow the view's filter on GitHub."
     }
   },
   "resourceManager": {
@@ -4198,26 +3915,6 @@
       "dirty_one": "Commit or discard {{count}} changed file before switching branches.",
       "dirty_other": "Commit or discard {{count}} changed files before switching branches."
     },
-    "createReviewFailure": {
-      "stacked": {
-        "stackConflict": "The pull request already belongs to a different GitHub stack.",
-        "stackCreationUnconfirmed": "Pull request creation may have completed. Retry to finish stack registration.",
-        "stackExistingReviewOtherBase": "An open pull request already exists for this branch but does not target the selected parent branch.",
-        "stackGithubComOnly": "GitHub stacked pull requests are available only on GitHub.com.",
-        "stackGithubOnly": "Stacked pull request creation is available only for GitHub repositories.",
-        "stackHeadAmbiguous": "Orca found multiple open pull requests for the current branch {{head}}.",
-        "stackParentAmbiguous": "Orca found multiple open pull requests for the parent branch {{base}}.",
-        "stackParentClosed": "The selected parent belongs to a closed stack.",
-        "stackParentMultipleStacks": "The selected parent pull request belongs to multiple stacks.",
-        "stackParentNotTop": "Choose the top pull request in the stack as the base branch before adding another layer.",
-        "stackParentUnverified": "Orca could not verify the parent pull request. Retry in a moment.",
-        "stackParentWithoutReview": "The parent branch {{base}} does not have an open pull request. Create that pull request first.",
-        "stackRegistrationFailed": "The pull request was created, but GitHub could not add it to the stack. Retry to finish stack registration.",
-        "stackRegistrationUnavailable": "The pull request was created, but GitHub stacks are not available for this repository.",
-        "stackSameParent": "Choose a different parent branch before creating a stacked pull request.",
-        "stacksUnavailable": "GitHub stacked pull requests are not available for this repository."
-      }
-    },
     "discard": {
       "deleteUntrackedFilesDescription_one": "This will permanently delete {{count}} untracked file. This cannot be undone.",
       "deleteUntrackedFilesDescription_other": "This will permanently delete these {{count}} untracked files. This cannot be undone.",
@@ -4250,14 +3947,8 @@
         "commitMessageUnparseable": "Generated commit message could not be parsed.",
         "emptyCommitMessage": "{{label}} returned an empty message.",
         "emptyCommitMessageWithDetail": "{{label}} returned an empty message. CLI output: {{detail}}",
-        "emptyJiraSummary": "{{label}} returned an empty summary.",
-        "emptyJiraSummaryWithDetail": "{{label}} returned an empty summary. CLI output: {{detail}}",
         "emptyPullRequestDetails": "{{label}} returned an empty details.",
         "emptyPullRequestDetailsWithDetail": "{{label}} returned an empty details. CLI output: {{detail}}",
-        "jiraAccountDisconnected": "Reconnect the selected Jira account on this host.",
-        "jiraDescriptionRequired": "Description is required.",
-        "jiraSummaryBusyInOtherDraft": "A Jira title is already being generated in another draft.",
-        "jiraSummaryEmptyAfterSanitization": "Generated summary was empty after sanitization.",
         "kimiAgentChangeOnResume": "Kimi cannot change the agent when resuming a session. Remove the agent override or start a new session in the generation recipe or CLI arguments.",
         "kimiAgentOptionsConflict": "Kimi received conflicting or repeated agent options. Keep a single --agent or --agent-file option in the generation recipe or CLI arguments, then retry.",
         "kimiAuthFailed": "Kimi could not authenticate. Sign in or correct provider credentials on the execution host, then retry.",
@@ -4343,22 +4034,6 @@
         "grokFailed": "Grok could not name this chat. Try generating the name again.",
         "noAgentAvailable": "No chat-name agent can run in this workspace.",
         "noName": "The chat-name agent returned no name."
-      }
-    }
-  },
-  "taskProviders": {
-    "linear": {
-      "truncated": {
-        "issues_one": "Showing the first {{count}} issue. Search or open Linear for the full set.",
-        "issues_other": "Showing the first {{count}} issues. Search or open Linear for the full set.",
-        "projectIssues_one": "Showing the first {{count}} project issue. Search or open Linear for the full set.",
-        "projectIssues_other": "Showing the first {{count}} project issues. Search or open Linear for the full set.",
-        "projects_one": "Showing the first {{count}} project. Search or open Linear for the full set.",
-        "projects_other": "Showing the first {{count}} projects. Search or open Linear for the full set.",
-        "viewIssues_one": "Showing the first {{count}} view issue. Search or open Linear for the full set.",
-        "viewIssues_other": "Showing the first {{count}} view issues. Search or open Linear for the full set.",
-        "views_one": "Showing the first {{count}} view. Search or open Linear for the full set.",
-        "views_other": "Showing the first {{count}} views. Search or open Linear for the full set."
       }
     }
   },

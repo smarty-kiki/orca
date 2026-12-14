@@ -4,7 +4,7 @@ import { shellScreenRoute } from '../../../src/mobile-web-shell/routing/shell-sc
 import { PageRouteUnavailableScreen } from '../../../src/mobile-web-shell/presentation/PageRouteUnavailableScreen'
 import { firstParam } from '../../../src/navigation/route-param-reader'
 
-/** The shell route for the host's agent accounts, in `tasks.tsx`'s shape. */
+/** The shell route for the host's agent accounts. */
 export default function MobileAccountsRoute() {
   const params = useLocalSearchParams<{ hostId?: string | string[] }>()
   const hostId = firstParam(params.hostId)

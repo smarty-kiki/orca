@@ -1,11 +1,7 @@
-import type { MrStateFilter } from './mobile-composer-source-types'
 import type { SmartNameMode } from '../../../../src/shared/new-workspace/smart-workspace-source-results'
 import type { Translate } from '../../i18n/mobile-i18n'
 
-// Lucide has no brand icons; provider modes use TaskProviderLogo SVGs.
-export type SmartModeIcon =
-  | { type: 'lucide'; name: 'sparkles' | 'git-branch' | 'case-sensitive' }
-  | { type: 'provider'; provider: 'github' | 'gitlab' | 'linear' | 'jira' }
+export type SmartModeIcon = { type: 'lucide'; name: 'sparkles' | 'git-branch' | 'case-sensitive' }
 
 export type SmartModeOption = {
   id: SmartNameMode
@@ -19,10 +15,6 @@ export const SMART_MODE_OPTIONS: readonly SmartModeOption[] = [
     label: (t) => t('tasks.smartSourceModes.smart', 'Smart'),
     icon: { type: 'lucide', name: 'sparkles' }
   },
-  { id: 'github', label: () => 'GitHub', icon: { type: 'provider', provider: 'github' } },
-  { id: 'linear', label: () => 'Linear', icon: { type: 'provider', provider: 'linear' } },
-  { id: 'jira', label: () => 'Jira', icon: { type: 'provider', provider: 'jira' } },
-  { id: 'gitlab', label: () => 'GitLab', icon: { type: 'provider', provider: 'gitlab' } },
   {
     id: 'branches',
     label: (t) => t('tasks.smartSourceModes.branch', 'Branch'),
@@ -37,12 +29,7 @@ export const SMART_MODE_OPTIONS: readonly SmartModeOption[] = [
 
 export type SmartModeAvailabilityInput = {
   textOnly: boolean
-  tasksSupported: boolean
   hasRepo: boolean
-  githubAvailable: boolean
-  gitlabAvailable: boolean
-  linearAvailable: boolean
-  jiraAvailable: boolean
 }
 
 export function resolveAvailableSmartModes(input: SmartModeAvailabilityInput): SmartNameMode[] {
@@ -52,20 +39,15 @@ export function resolveAvailableSmartModes(input: SmartModeAvailabilityInput): S
   return SMART_MODE_OPTIONS.filter((option) => {
     switch (option.id) {
       case 'smart':
-        return input.tasksSupported
-      case 'github':
-        return input.tasksSupported && input.hasRepo && input.githubAvailable
-      case 'gitlab':
-        return input.tasksSupported && input.hasRepo && input.gitlabAvailable
-      case 'linear':
-        return input.tasksSupported && input.linearAvailable
-      case 'jira':
-        // Jira is not repo-scoped; it needs no selected repo.
-        return input.tasksSupported && input.jiraAvailable
+        return true
       case 'branches':
         return input.hasRepo
       case 'text':
         return true
+      case 'github':
+      case 'gitlab':
+      case 'linear':
+        return false
     }
   }).map((option) => option.id)
 }
@@ -85,26 +67,3 @@ export function normalizeSmartMode(
   const available = resolveAvailableSmartModes(input)
   return available.includes(mode) ? mode : resolveDefaultSmartMode(input)
 }
-
-export type MrStateFilterOption = { id: MrStateFilter; label: (t: Translate) => string }
-
-export const MR_STATE_FILTER_OPTIONS: readonly MrStateFilterOption[] = [
-  {
-    id: 'opened',
-    label: (t) => t('tasks.smartSourceModes.openState', 'Open')
-  },
-  {
-    id: 'merged',
-    label: (t) => t('tasks.smartSourceModes.mergedState', 'Merged')
-  },
-  {
-    id: 'closed',
-    label: (t) => t('tasks.smartSourceModes.closedState', 'Closed')
-  },
-  {
-    id: 'all',
-    label: (t) => t('tasks.smartSourceModes.allStates', 'All')
-  }
-]
-
-export const DEFAULT_MR_STATE_FILTER: MrStateFilter = 'opened'

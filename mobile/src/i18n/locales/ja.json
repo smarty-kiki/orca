@@ -1756,16 +1756,6 @@
       "title": "HTMLプレビュー",
       "viewHtmlSource": "HTML ソースを表示"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "再確認",
-      "connectHint": "デスクトップの Orca で「設定 → 連携」から Jira サイトを追加し、再確認してください。",
-      "connectOnDesktop": "デスクトップで Jira に接続",
-      "credentialUnreadable": "Jira の認証情報は保存されていますが、読み取れません：{{credentialError}}",
-      "connectTitle": "Jira アカウントを接続",
-      "connectMessage": "割り当てられた Jira 課題をタスクから直接閲覧して作業を始められます。",
-      "connect": "Jira を接続",
-      "needsNewerOrca": "Jira を使用するには Orca の更新が必要です。"
-    },
     "markdownBlocks": {
       "copyCode": "コードをコピーする",
       "openImage": "画像を開く",
@@ -1915,13 +1905,10 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "作成元を検索するには、リポジトリを接続してください。",
-      "crossRepoMessage": "この項目は {{owner}}/{{repo}} にあります。",
-      "gitHubRemoteRequired": "この SSH リポジトリで Issue と PR を一覧表示するには、GitHub リモートが必要です。",
       "noResults": "検索結果が見つかりませんでした。",
       "searchPlaceholder": "名前を入力、または作成元を検索",
       "workspaceName": "ワークスペース名",
       "startFrom": "作成元",
-      "switchRepo": "{{repoName}} に切り替え",
       "typeWorkspaceName": "下のフィールドにワークスペース名を入力してください。"
     },
     "smartWorkspaceSourceField": {
@@ -2667,9 +2654,6 @@
       "needsNewerOrca": "自動化を使うには、バージョンの更新が必要です。",
       "loading": "自動化を読み込み中…"
     },
-    "listFooter": {
-      "openTasksOn": "タスクを開くホスト"
-    },
     "listHeader": {
       "computersHeading": "デスクトップ"
     },
@@ -2683,9 +2667,6 @@
     },
     "bottomBar": {
       "newWorkspace": "新規ワークスペース"
-    },
-    "sections": {
-      "tasks": "タスク"
     },
     "stats": {
       "agentTime": "Agent 時間",
@@ -2870,7 +2851,6 @@
       "reconnect": "再接続",
       "offlineSince": "{{time}} からオフライン",
       "notConnected": "未接続",
-      "tasks": "タスク",
       "moreActions": "その他の操作",
       "automations": "自動化",
       "sharedLinks": "共有リンク",
@@ -2938,12 +2918,8 @@
       "compact": "コンパクト",
       "detailed": "詳細",
       "fullList": "完全なリスト",
-      "githubIssues": "GitHub Issue",
-      "githubTicket": "GitHub チケット",
       "host": "ホスト",
       "hover": "ホバー",
-      "jiraIssue": "Jira Issue",
-      "jiraIssues": "Jira Issue",
       "linearIssue": "Linear Issue",
       "linearIssues": "Linear Issue",
       "manual": "手動",
@@ -2954,7 +2930,6 @@
       "notes": "ノート",
       "ports": "ポート",
       "pr": "PR",
-      "prMrLink": "PR/MR リンク",
       "project": "プロジェクト",
       "recent": "最近",
       "recentProjectOrderDescription": "最新のワークスペースアクティビティ",
@@ -3024,7 +2999,6 @@
       "host": "ホスト",
       "pullRequest": "PR",
       "sourceControl": "ソース管理",
-      "tasks": "タスク",
       "terminal": "ターミナル",
       "workspace": "ワークスペース",
       "automations": "自動化",
@@ -4734,7 +4708,6 @@
       "checkoutBeforePublish": "コミットを公開する前にブランチをチェックアウトしてください。",
       "commitStagedChanges": "ステージ済みの変更をコミットします。",
       "committing": "コミット中です。",
-      "createPr": "PR を作成",
       "enterCommitMessage": "コミットするには、コミットメッセージを入力してください。",
       "forcePushWithLease": "lease 付きで強制プッシュしてリモートブランチを更新します。",
       "forcePushing": "強制プッシュ中です。",
@@ -4742,7 +4715,6 @@
       "publishToOrigin": "このブランチを origin に公開します。",
       "pullCommits_one": "{{count}} 件のコミットをプルします。",
       "pullCommits_other": "{{count}} 件のコミットをプルします。",
-      "pushAndCreatePr": "プッシュして PR を作成",
       "pushCommits_one": "{{count}} 件のコミットをプッシュします。",
       "pushCommits_other": "{{count}} 件のコミットをプッシュします。",
       "pushLinkedReview": "リンクされたレビューのブランチに更新をプッシュします。",
@@ -4836,7 +4808,6 @@
       "checkingStatus": "レビュー状態を確認中…",
       "createPullRequest": "PR の作成",
       "createReview": "{{titleLabel}} を作成",
-      "providerUnavailable": "このプロバイダーではレビューを作成できません",
       "statusUnavailable": "レビュー状態を取得できません"
     },
     "dropdownCounts": {
@@ -5129,14 +5100,8 @@
       "commitMessageUnparseable": "生成されたコミットメッセージを解析できませんでした。",
       "emptyCommitMessage": "{{label}} が空のメッセージを返しました。",
       "emptyCommitMessageWithDetail": "{{label}} が空のメッセージを返しました。CLI 出力: {{detail}}",
-      "emptyJiraSummary": "{{label}} が空の要約を返しました。",
-      "emptyJiraSummaryWithDetail": "{{label}} が空の要約を返しました。CLI 出力: {{detail}}",
       "emptyPullRequestDetails": "{{label}} が返した詳細は空でした。",
       "emptyPullRequestDetailsWithDetail": "{{label}} が返した詳細は空でした。CLI 出力: {{detail}}",
-      "jiraAccountDisconnected": "このホストで、選択した Jira アカウントを再接続してください。",
-      "jiraDescriptionRequired": "説明は必須です。",
-      "jiraSummaryBusyInOtherDraft": "別の下書きですでに Jira のタイトルを生成中です。",
-      "jiraSummaryEmptyAfterSanitization": "生成された要約はサニタイズ後に空になりました。",
       "kimiAgentChangeOnResume": "Kimi はセッションの再開時に Agent を変更できません。テキスト生成レシピまたは CLI 引数で Agent の上書き指定を削除するか、新しいセッションを開始してください。",
       "kimiAgentOptionsConflict": "Kimi に競合または重複する Agent オプションが渡されました。テキスト生成レシピまたは CLI 引数に --agent または --agent-file オプションを 1 つだけ残して、再試行してください。",
       "kimiAuthFailed": "Kimi で認証できませんでした。実行ホストでサインインするか、プロバイダーの認証情報を修正してから、再試行してください。",
@@ -5291,508 +5256,20 @@
       "baseFailed": "ベースブランチの特定に失敗しました。",
       "forkPushWarning": "この PR は「メンテナーによる編集を許可」がオフのため、フォークへのプッシュが GitHub に拒否される場合があります。"
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "コメントを追加",
-      "comments_one": "{{count}} 件のコメント",
-      "comments_other": "{{count}} 件のコメント",
-      "reopenThread": "スレッドを再開",
-      "reply": "返事",
-      "resolveThread": "スレッドを解決",
-      "resolvedCommentBy": "{{author}} の解決済みコメント",
-      "resolvedThreadBy": "{{author}} の解決済みスレッド",
-      "sendComment": "コメントを送信",
-      "show": "表示"
-    },
-    "filterPickers": {
-      "allTeams": "全チーム",
-      "changeStatus": "ステータスを変更",
-      "statesFailed": "状態を読み込めませんでした。開き直して再試行してください。",
-      "linearIssue": "Linear Issue",
-      "loadingStates": "ステータスを読み込み中…",
-      "noStates": "利用可能なステータスがありません。",
-      "switchWorkspaceFailed": "ワークスペースの切り替えに失敗しました",
-      "teams_one": "{{count}} チーム",
-      "teams_other": "{{count}} チーム"
-    },
-    "githubProjectList": {
-      "browseProjects": "プロジェクトを参照",
-      "chooseProject": "GitHub プロジェクトを選択",
-      "emptyField": "空欄",
-      "issueSubtitle": "Issue · {{repository}}{{number}}",
-      "itemSubtitle": "プロジェクトアイテム · {{repository}}{{number}}",
-      "items": "アイテム",
-      "moreFields_one": "+{{count}} フィールド",
-      "moreFields_other": "+{{count}} フィールド",
-      "loading": "プロジェクトを読み込み中…",
-      "noMatches": "一致するプロジェクトのアイテムはありません。",
-      "noItems": "プロジェクトのアイテムがありません。",
-      "pullRequestSubtitle": "PR · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "他{{count}}件"
-    },
-    "githubProjectPickers": {
-      "add": "追加",
-      "addByUrlHint": "表示されないプロジェクトは URL を入力して追加してください。",
-      "addPlaceholder": "URL または所有者/番号で追加",
-      "adding": "追加中…",
-      "browseAll": "すべて閲覧する",
-      "browseLoading": "すべて閲覧する（読み込み中…）",
-      "chooseView": "プロジェクトビューを選択",
-      "loadFailed": "プロジェクトのロードに失敗しました",
-      "noMatches": "一致するプロジェクトがありません。",
-      "noMoreProjects": "これ以上プロジェクトはありません。",
-      "noProjects": "読み込み済みのプロジェクトがありません。",
-      "organizationsError": "組織: {{message}}",
-      "organizationsLoadFailed": "一部の組織を読み込めませんでした（{{count}} 件）。",
-      "ownerLoadFailed": "{{owner}} のプロジェクトを読み込めませんでした。",
-      "pin": "ピン",
-      "pinned": "ピン留め済み",
-      "recent": "最近使用した項目",
-      "retryHint": "タップして再試行してください。",
-      "searchProjects": "プロジェクトを検索する",
-      "subtitle": "「タスク」ページで使うプロジェクトビューを選択してください。",
-      "title": "GitHub Projects",
-      "unsupportedLayout": "Orca はこの GitHub プロジェクトのレイアウトにまだ対応していません。",
-      "view": "プロジェクトビュー"
-    },
-    "githubViewControls": {
-      "openView": "GitHub でビューを開く"
-    },
-    "hostedMerge": {
-      "confirmGitHubMerge": "PR #{{number}} をマージしますか？",
-      "confirmGitHubSquash": "PR #{{number}} のコミットをまとめてマージしますか？",
-      "confirmGitHubRebase": "PR #{{number}} をリベースしてマージしますか？",
-      "confirmGitLabMerge": "マージリクエスト #{{number}} をマージしますか？",
-      "confirmGitLabSquash": "マージリクエスト #{{number}} のコミットをまとめてマージしますか？",
-      "confirmGitLabRebase": "マージリクエスト #{{number}} をリベースしてマージしますか？"
-    },
-    "itemActions": {
-      "changeStatus": "ステータスを変更",
-      "copyLink": "リンクをコピー",
-      "startWorkspace": "ワークスペースを開始",
-      "moreActions": "その他の操作",
-      "mergeConflicts": "GitHub でマージの競合が報告されています。",
-      "mergeMergeRequest": "MR をマージ",
-      "mergePullRequest": "PR をマージ"
-    },
-    "itemDetailContent": {
-      "checks": "チェック",
-      "description": "説明",
-      "discussion": "ディスカッション",
-      "project": "プロジェクト",
-      "priority": "優先度",
-      "assignees": "担当者",
-      "loading": "詳細を読み込み中…",
-      "checksFailing": "{{count}} 件失敗",
-      "checksPending": "{{count}} 件保留中",
-      "checksPassed": "すべて通過",
-      "labels": "ラベル",
-      "checksCancelled": "キャンセル済み",
-      "checksUnresolved": "未確定",
-      "subIssues": "サブ Issue"
-    },
-    "itemFieldEditors": {
-      "addLabels": "追加するラベル（カンマ区切り）",
-      "addUsernames": "追加するユーザー名（カンマ区切り）",
-      "assignees": "担当者",
-      "labels": "ラベル",
-      "loadingAssignees": "担当者を読み込み中…",
-      "loadingLabels": "ラベルを読み込み中…",
-      "noAssignableUsers": "このリポジトリで担当者に指定できるユーザーが見つかりませんでした。",
-      "noLabels": "このリポジトリにはラベルがありません。",
-      "none": "なし",
-      "removeLabels": "削除するラベル（カンマ区切り）",
-      "removeUsernames": "削除するユーザー名（カンマ区切り）",
-      "saveTitle": "タイトルを保存",
-      "title": "タイトル",
-      "updateAssignees": "担当者を更新",
-      "updateLabels": "ラベルを更新"
-    },
-    "itemReviewSections": {
-      "binaryFile": "バイナリファイルです。",
-      "changedFilesTitle": "変更済みファイル",
-      "descriptionPlaceholder": "説明",
-      "fileContentsUnavailable": "ファイルの内容を表示できません。",
-      "hideFile": "非表示",
-      "loadingReviewers": "レビュアーを読み込み中…",
-      "markUnviewed": "未閲覧としてマークする",
-      "markViewed": "閲覧済みとしてマークする",
-      "noDescription": "説明はありません。",
-      "noReviewerSuggestions": "レビュアーの候補が見つかりませんでした。",
-      "noReviewersRequested": "レビュアーはリクエストされていません。",
-      "requestReview": "レビューを依頼",
-      "reviewersPlaceholder": "依頼するレビュアー",
-      "reviewersTitle": "レビュアー",
-      "saveDescription": "説明を保存",
-      "viewFile": "表示"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "{{source}} から Issue を読み込めませんでした。",
-      "mergeAction": "マージ",
-      "mergeMethodTitle": "マージ方法",
-      "mergePullRequestTitle": "PR をマージ",
-      "mergeRequestMergeMessage": "この MR のマージ方法を選択してください。",
-      "mergeRequestTitle": "MR をマージ",
-      "pullRequestMergeMessage": "この PR のマージ方法を選択してください。",
-      "retryLoadingIssues": "{{source}} からの Issue の読み込みを再試行",
-      "retrying": "再試行中…",
-      "sourceFallback": "{{repo}} では優先する Issue ソースの upstream が利用できません。origin を使用します。",
-      "subIssueDataUnavailable": "トークンではサブ Issue データを利用できません。",
-      "updateItemTitle": "項目を更新"
-    },
-    "linearList": {
-      "changeStatusFrom": "状態を「{{status}}」から変更"
-    },
-    "listSurface": {
-      "connectLinearButton": "Linear に接続",
-      "needsNewerOrca": "タスクを使うには、バージョンの更新が必要です。",
-      "connectLinearMessage": "「タスク」から、担当する Linear の Issue を確認して作業を開始できます。",
-      "connectLinearTitle": "Linear アカウントを接続する",
-      "jiraStatusFailed": "Jira の状態の読み取りに失敗しました。"
-    },
-    "options": {
-      "all": "全て",
-      "assignedToMe": "私に割り当てられた Issue",
-      "assignee": "担当者",
-      "board": "ボード",
-      "boardDescription": "グループ別の列で表示",
-      "closedState": "クローズ",
-      "completedState": "完了",
-      "createdState": "自分が作成",
-      "githubAssignedIssuesDescription": "私に割り当てられたオープンな Issue",
-      "githubDescription": "Issue と PR",
-      "githubIssuesDescription": "GitHub Issue",
-      "githubOpenIssuesDescription": "オープンな GitHub Issue",
-      "githubProjectsDescription": "GitHub Projects のビュー",
-      "githubPullRequestsDescription": "GitHub PR",
-      "gitlabAllDescription": "GitLab の全ての状態",
-      "gitlabClosedDescription": "クローズした Issue と MR",
-      "gitlabDescription": "Issue と MR",
-      "gitlabMergedDescription": "マージ済みの MR",
-      "gitlabOpenDescription": "オープンな Issue と MR",
-      "identifier": "識別子",
-      "issues": "Issue",
-      "jiraDescription": "担当する Issue と報告した Issue",
-      "labels": "ラベル",
-      "linearAllDescription": "接続済みワークスペース全体のオープンな Issue",
-      "linearAssignedDescription": "自分が担当する Issue",
-      "linearCompletedDescription": "最近完了した Issue",
-      "linearCreatedDescription": "自分が作成した Issue",
-      "linearDescription": "担当する Issue とチームの Issue",
-      "list": "リスト",
-      "listDescription": "Issue をコンパクトに一覧表示",
-      "mergedState": "マージ済み",
-      "mine": "私の",
-      "myIssues": "自分の Issue",
-      "myPullRequestsDescription": "私が作成した PR",
-      "myTodos": "私の ToDo",
-      "myTodosDescription": "未処理の GitLab ToDo",
-      "needsReview": "レビュー待ち",
-      "noGrouping": "グループ化なし",
-      "openPullRequestsDescription": "オープンな PR",
-      "openState": "オープン",
-      "priority": "優先度",
-      "projectMergeRequests": "プロジェクトの MR",
-      "projectMergeRequestsDescription": "リポジトリ別の MR と Issue",
-      "projects": "プロジェクト",
-      "repository": "リポジトリ",
-      "repositorySortDescription": "リポジトリ別にグループ化し、アクティビティが新しい順に表示",
-      "pullRequestsKind": "PR",
-      "reviewRequestsDescription": "私に割り当てられたレビュー依頼",
-      "status": "状態",
-      "team": "チーム",
-      "updated": "更新日時",
-      "updatedSortDescription": "アクティビティが新しい順"
-    },
-    "pagination": {
-      "pageUnreachable": "ページ {{page}} は GitHub 検索で取得できる範囲を超えています。",
-      "loadPageFailed": "ページ {{page}} を GitHub から読み込めませんでした。"
-    },
-    "filterSheet": {
-      "issueSource": "Issue ソース",
-      "view": "表示",
-      "showOnRows": "行に表示",
-      "workspace": "ワークスペース",
-      "layout": "レイアウト",
-      "groupBy": "グループ化",
-      "orderBy": "並び順",
-      "title": "フィルターと表示",
-      "done": "完了",
-      "repositories": "リポジトリ",
-      "sort": "並べ替え",
-      "project": "プロジェクト",
-      "fields": "フィールド",
-      "teams": "チーム",
-      "site": "サイト",
-      "backToFilter": "フィルターに戻る",
-      "which": "対象",
-      "show": "表示",
-      "whichAfterSearch": "対象（変更するには検索をクリア）"
-    },
-    "itemComments": {
-      "noComments": "コメントはまだありません",
-      "oneComment": "コメント 1 件",
-      "commentCount": "コメント {{commentCount}} 件"
-    },
-    "listState": {
-      "loading": "タスクを読み込み中…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "タスクを読み込むにはホストに接続してください",
-      "noMatchingTasks": "一致するタスクはありません"
-    },
-    "runtimeHydration": {
-      "loadFailed": "「タスク」の設定を読み込めませんでした"
-    },
-    "rerunUnsuccessful": "チェックを再試行",
-    "searchControl": {
-      "viewPlaceholder": "このビューを検索",
-      "pullRequestsPlaceholder": "PR を検索",
-      "issuesPlaceholder": "Issue を検索",
-      "sourcePlaceholder": "{{provider}} を検索",
-      "filter": "フィルター"
-    },
-    "row": {
-      "draft": "下書き",
-      "approved": "承認済み"
-    },
-    "providerItemList": {
-      "results": "結果",
-      "assignedToYou": "自分の担当",
-      "openPullRequests": "オープンな PR",
-      "yourPullRequests": "自分の PR",
-      "needsYourReview": "自分のレビュー待ち",
-      "openIssues": "オープンな Issue",
-      "todos": "ToDo"
-    },
-    "itemDetailPage": {
-      "checkPassed": "通過",
-      "checkFailed": "失敗",
-      "checkSkipped": "スキップ済み",
-      "checkPending": "保留中",
-      "checkNeutral": "中立"
-    },
-    "pickerProjection": {
-      "allRepos": "すべてのリポジトリ",
-      "allSites": "すべてのサイト",
-      "currentlyAscending": "現在は昇順・タップで降順に変更",
-      "currentlyDescending": "現在は降順・タップで昇順に変更",
-      "fields": "フィールド",
-      "repos_one": "{{count}} 件のリポジトリ",
-      "repos_other": "{{count}} 件のリポジトリ",
-      "selectTarget": "作成先を選択",
-      "selectedFields": "{{selected}}/{{total}} フィールド",
-      "sortAscending": "昇順に並べ替え",
-      "sources_one": "{{count}} 件のソース",
-      "sources_other": "{{count}} 件のソース",
-      "unsupportedLayout": "モバイルでは未対応のレイアウト",
-      "updatedSort": "更新日時",
-      "usesFieldAscending": "{{field}} の昇順を使用",
-      "usesFieldDescending": "{{field}} の降順を使用",
-      "usesGitHubRankOrder": "GitHub のランク順を使用",
-      "viewNumber": "ビュー #{{number}}",
-      "viewOrder": "ビューの並び順"
-    },
-    "prFileDiff": {
-      "commentOnLine": "{{line}} 行目にコメント",
-      "commentPlaceholder": "レビューコメントを追加",
-      "noTextChanges": "テキストの変更はありません。",
-      "showingDiffLines": "差分の全 {{total}} 行中、先頭 {{limit}} 行を表示しています。"
-    },
-    "projectComments": {
-      "comments_one": "{{count}} 件のコメント",
-      "comments_other": "{{count}} 件のコメント",
-      "discussion": "ディスカッション",
-      "editComment": "コメントを編集",
-      "noComments": "コメントはありません。",
-      "reopenThread": "スレッドを再開",
-      "reply": "返事",
-      "resolveThread": "スレッドを解決",
-      "resolvedCommentBy": "{{author}} のコメント（解決済み）",
-      "resolvedThreadBy": "{{author}} のスレッド（解決済み）",
-      "show": "表示"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} は Orca に追加されていません。デスクトップアプリからこのリポジトリを追加し、モバイルの「タスク」を更新してください。",
-      "clearType": "種類をクリア",
-      "closeItem": "項目をクローズ",
-      "copyGitHubLink": "GitHub リンクをコピーする",
-      "copyRepository": "リポジトリ名をコピー",
-      "createWorkspace": "ワークスペースを作成",
-      "draftIssue": "下書きの Issue",
-      "issue": "Issue",
-      "issueType": "Issue の種類",
-      "loadingIssueTypes": "Issue の種類を読み込み中…",
-      "mergePullRequest": "PR をマージ",
-      "mergeRepositoryRequirement": "マージするには、このリポジトリを Orca に追加する必要があります。",
-      "noIssueTypes": "このリポジトリには Issue の種類が設定されていません。",
-      "noType": "種類なし",
-      "openInGitHub": "GitHub で開く",
-      "projectItem": "プロジェクト項目",
-      "projectSubtitle": "GitHub プロジェクト · {{repository}}{{itemNumber}}",
-      "pullRequest": "PR",
-      "reopenItem": "項目を再オープン",
-      "repositoryNotInOrca": "このリポジトリは Orca に登録されていません",
-      "status": "状態",
-      "type": "種類",
-      "workspaceCreationRequirement": "ワークスペースは GitHub の Issue と PR からのみ作成できます。",
-      "notInOrca": "Orca にありません",
-      "cloneTo": "{{host}} にクローン",
-      "chooseItsFolder": "フォルダーを選択…"
-    },
-    "projectFieldEditors": {
-      "clearField": "フィールドをクリア",
-      "completedIteration": "完了 · {{startDate}} · {{duration}} 日",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "日付は YYYY-MM-DD 形式で入力してください。",
-      "invalidNumber": "有効な数値を入力してください。",
-      "noIterations": "利用可能なイテレーションはありません。",
-      "numberPlaceholder": "数値",
-      "projectFields": "プロジェクトのフィールド",
-      "saveField": "フィールドを保存",
-      "textPlaceholder": "テキスト",
-      "upcomingIteration": "現在および今後の予定 · {{startDate}} · {{duration}} 日"
-    },
-    "projectMetadataEditors": {
-      "assignees": "担当者",
-      "description": "説明",
-      "labels": "ラベル",
-      "loadingAssignees": "担当者を読み込み中…",
-      "loadingLabels": "ラベルを読み込み中…",
-      "noAssignableUsers": "このリポジトリで割り当て可能なユーザーが見つかりません。",
-      "noDescription": "説明はありません。",
-      "noLabels": "このリポジトリにはラベルがありません。",
-      "none": "なし",
-      "saveDescription": "説明を保存",
-      "saveTitle": "タイトルを保存",
-      "title": "タイトル"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "バイナリファイルです。",
-      "changedFiles": "変更済みファイル",
-      "checks": "チェック",
-      "fileUnavailable": "ファイルの内容を表示できません。",
-      "hideFile": "非表示",
-      "loadingReviewers": "レビュアーを読み込み中…",
-      "markUnviewed": "未閲覧としてマークする",
-      "markViewed": "閲覧済みとしてマークする",
-      "noChecks": "チェックが見つかりません。",
-      "noReviewers": "レビュアーはリクエストされていません。",
-      "noSuggestions": "レビュアー候補が見つかりません。",
-      "requestReview": "レビューを依頼",
-      "requestReviewers": "レビューの依頼先",
-      "rerunAll": "すべて再実行",
-      "reviewers": "レビュアー",
-      "viewFile": "表示"
-    },
-    "providerPickers": {
-      "allRepositories": "すべてのリポジトリ",
-      "upstreamSource": "upstream · {{slug}}",
-      "originSource": "オリジン · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "全て",
-      "allSites": "すべてのサイト",
-      "allTeams": "全チーム",
-      "allWorkspaces": "すべてのワークスペース",
-      "chooseProject": "プロジェクトを選択",
-      "default": "デフォルト",
-      "issues": "Issue",
-      "openState": "オープン",
-      "projects": "プロジェクト",
-      "pullRequests": "PR",
-      "teams_one": "{{count}} チーム",
-      "teams_other": "{{count}} チーム",
-      "workspace": "ワークスペース"
-    },
-    "reviewerLinear": {
-      "issues": "Issue",
-      "unassigned": "未割り当て"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "GitHub の新規 Issue",
-      "newLinearIssue": "新規 Linear Issue",
-      "more": "その他",
-      "title": "タスク"
+      "pullRequests": "PR"
     },
     "smartSourceModes": {
-      "allStates": "全て",
       "branch": "ブランチ",
-      "closedState": "クローズ",
-      "mergedState": "マージ済み",
       "name": "名前",
-      "openState": "オープン",
       "smart": "スマート"
     },
     "sparsePresetDraft": {
       "directoryRequired": "少なくとも 1 つのディレクトリを追加してください。",
       "repoRelativeDirectoriesRequired": "ルート、絶対パス、親セグメントではなく、リポジトリ相対ディレクトリを使用してください。"
     },
-    "taskViewOptions": {
-      "allSubtitle": "選択したサイト全体の未解決の Issue",
-      "assignedSubtitle": "自分に割り当てられた未解決の Issue",
-      "doneSubtitle": "最近解決された自分の Issue",
-      "noGitHubTasks": "GitHub のタスクはありません。",
-      "noGitLabTasks": "GitLab のタスクはありません。",
-      "noJiraTasks": "Jira のタスクはありません。",
-      "noLinearTasks": "Linear のタスクはありません。",
-      "reportedSubtitle": "報告した未解決の Issue"
-    },
-    "tasksCreateDrawers": {
-      "connect": "接続",
-      "createWorkspaceIn": "ワークスペースの作成先リポジトリ",
-      "description": "説明",
-      "keySecurityHint": "キーはホスト OS のキーチェーンで暗号化され、ローカルに保存されます。",
-      "linearSettingsLink": "Linearの設定を開く",
-      "linearTeam": "Linear チーム",
-      "origin": "オリジン",
-      "personalApiKey": "個人用APIキー",
-      "repository": "リポジトリ",
-      "team": "チーム",
-      "title": "タイトル",
-      "upstream": "upstream",
-      "newIssue": "新しい Issue",
-      "create": "作成",
-      "fileInRow": "登録先",
-      "connectLinear": "Linear に接続"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "ブランクターミナル"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "Linear の Issue からワークスペースを作成する前に、Git リポジトリを追加してください。",
-      "advanced": "詳細設定",
-      "agent": "Agent",
-      "connectFirst": "先にリポジトリに接続",
-      "defaultBranch": "デフォルトブランチ",
-      "detectingAgents": "Agent を検出中…",
-      "remoteRepository": "リモートリポジトリ",
-      "repository": "リポジトリ",
-      "repositoryNotFound": "リポジトリが見つかりません。",
-      "selectRepository": "リポジトリを選択",
-      "startFrom": "作成元",
-      "createWorkspace": "ワークスペースを作成",
-      "nameSection": "ワークスペース名",
-      "connectRepositoryAction": "リポジトリに接続"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "「{{name}}」は既に存在します。",
-      "nameRequired": "名前を入力してください。",
-      "nameTooLong": "名前は80文字以内にしてください。",
-      "openShell": "シェルを開く"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "既存のブランチまたは参照を選択してください。",
-      "baseBranchTitle": "作成元",
-      "branchName": "ブランチ名: {{name}}",
-      "defaultBranch": "デフォルトブランチ",
-      "defaultBranchSubtitle": "このリポジトリに設定されたベースブランチを使用",
-      "editPreset": "{{name}} を編集",
-      "fullCheckout": "フルチェックアウト",
-      "fullCheckoutSubtitle": "リポジトリ全体を使用",
-      "newPreset": "新規プリセット",
-      "noBranches": "一致するブランチはありません。",
-      "searchBranches": "ブランチを検索",
-      "sparseCheckoutTitle": "スパースチェックアウト"
     },
     "workspaceSshGate": {
       "authenticationFailed": "認証に失敗しました",
@@ -5804,41 +5281,9 @@
       "reconnectFailed": "再接続に失敗しました",
       "reconnecting": "再接続中"
     },
-    "workspaceTrustDrawers": {
-      "creating": "作成中…",
-      "directoriesLabel": "ディレクトリ",
-      "directories_one": "{{count}} 個のディレクトリ",
-      "directories_other": "{{count}} 個のディレクトリ",
-      "editSparsePreset": "スパースプリセットを編集",
-      "nameLabel": "名前",
-      "newSparsePreset": "新しいスパースプリセット",
-      "runSetupAndCreate": "セットアップを実行して作成",
-      "setupSubtitle": "{{name}} でこのワークスペースを作成する前に、セットアップの実行有無を選択してください。",
-      "setupTitle": "セットアップスクリプトを実行しますか?",
-      "skipSetupAndCreate": "セットアップなしで作成",
-      "trustFailed": "セットアップスクリプトの信頼設定に失敗しました。"
-    },
     "worktreeCreateRetry": {
       "createFailed": "ワークスペースの作成に失敗しました",
       "hostBusy": "このホストは混み合っています。しばらくしてから、もう一度お試しください。"
-    },
-    "jiraConnect": {
-      "title": "Jira を接続",
-      "siteUrl": "your-team.atlassian.net",
-      "email": "Atlassian のメールアドレス",
-      "apiToken": "API トークン",
-      "storageHint": "トークンはこのホストに保存され、OS が対応していれば暗号化されます。",
-      "createToken": "API トークンを作成",
-      "failed": "接続に失敗しました",
-      "serverNeedsUpdate": "このサーバーは先に Orca の更新が必要です。代わりに Orca デスクトップで Jira を接続してください。"
-    },
-    "github": {
-      "needsNewerOrca": "GitHub の項目を編集するには新しいバージョンが必要です。",
-      "repositoryServer": "このリポジトリを実行しているサーバー"
-    },
-    "trackerAccount": {
-      "destinationChanged": "このアカウントを保存するコンピュータが変更されました。新しい保存先を確認するには設定をもう一度開いてください。",
-      "destinationUnconfirmed": "このアカウントを保存するコンピュータを確認できませんでした。再接続してからもう一度お試しください。"
     }
   },
   "terminal": {
@@ -6272,63 +5717,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "テキスト一致を表示しています。Jira はこの検索を JQL として実行できませんでした。"
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "キャンセル済み"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "マージ済み",
-              "4f976d3450": "クローズ",
-              "1f8eb81c0e": "承認が必要です",
-              "c606463dc2": "変更要求",
-              "7e8bbe3cd7": "競合",
-              "b169f943e1": "準備ができたらマージ",
-              "autoMergeOn": "自動マージ有効",
-              "039c072f94": "遅れ",
-              "bf5e4c6c92": "ブロック中",
-              "87fa36ac83": "チェックに失敗しました",
-              "4e2507176b": "保留中のチェック",
-              "def355ff38": "マージ可能",
-              "f958920f3a": "確認中"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "マージ済み",
-                  "88d044c42f": "クローズ",
-                  "96b05e374c": "競合",
-                  "5105b0e584": "承認が必要です",
-                  "893a999c8c": "変更要求",
-                  "01ab632a21": "未解決のスレッド",
-                  "bf628700f6": "チェックに合格する必要があります",
-                  "65c847ad1e": "保留中のチェック",
-                  "382c70faeb": "遅れ",
-                  "195917574e": "確認中",
-                  "4ecc0d90ee": "ブロック中",
-                  "49ac4fec10": "チェックに失敗しました",
-                  "04a3015a12": "マージ可能"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Jira がこの JQL クエリを実行できませんでした。構文を確認して再試行してください。"
       },
       "status": {
         "bar": {
@@ -7060,22 +6448,6 @@
           }
         }
       },
-      "issue-triage": {
-        "name": "GitHub Issue の振り分け",
-        "line": "新規 Issue にラベルを付け、重複を探し、不足している情報を尋ねます。",
-        "firstChat": "選んだリポジトリで過去 1 週間に追加された Issue を確認し、ラベルと重複候補をここに提案します。",
-        "watches": "選んだリポジトリの新規 Issue",
-        "does": "新規 Issue ごとにラベルや重複候補を提案し、不足している情報を一覧にします。",
-        "reports": "ここで、Issue が作成されたとき",
-        "example1": "#2210：bug、windows。#2188 と重複。",
-        "example2": "#2214 にバージョンと再現手順がありません。報告者に尋ねますか？",
-        "events": {
-          "issue-opened": {
-            "trigger": "Issue が作成されたとき",
-            "action": "ラベルと重複候補を提案"
-          }
-        }
-      },
       "briefing": {
         "name": "プロジェクト週報",
         "line": "選んだプロジェクトの週報を作成します。",
@@ -7411,7 +6783,6 @@
         "checksFailing": "チェック失敗",
         "checksPending": "保留中のチェック",
         "pr": "PR #{{number}}",
-        "issue": "Issue #{{number}}",
         "serverPr": "サーバーでの作業の PR はまだ表示されません",
         "openInBrowser": "ブラウザで開く",
         "copyLink": "リンクをコピー",
@@ -8075,7 +7446,6 @@
         "reaction": "Slack の絵文字による反応時"
       },
       "github": {
-        "issueOpened": "Issue が作成されたとき",
         "prOpened": "PR が作成されたとき",
         "prPushed": "PR へのプッシュ時",
         "prMerged": "PR がマージされたとき",
@@ -8091,7 +7461,6 @@
         "prClosed": "PR がクローズされたとき",
         "prReady": "PR がレビュー可能になったとき",
         "labeled": "ラベルが追加されたとき",
-        "issueClosed": "Issue がクローズされたとき",
         "deployFinished": "デプロイが完了したとき",
         "securityAlert": "セキュリティアラート発生時",
         "workflowFinished": "ワークフローの実行が完了したとき"

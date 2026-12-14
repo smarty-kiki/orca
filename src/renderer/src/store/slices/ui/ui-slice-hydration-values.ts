@@ -6,7 +6,6 @@ import type { ContextualTourId } from '../../../../../shared/feature-education/c
 import { normalizeFeatureInteractions } from '../../../../../shared/feature-education/interactions/feature-interactions'
 import { normalizeContextualTourIds } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 import type { UISlice } from './ui-slice-contract'
-import { isTaskViewPresetId } from '../../../../../shared/work-items/task-preset-query'
 
 const VALID_LINEAR_PRESETS = new Set<NonNullable<TaskResumeState['linearPreset']>>([
   'assigned',
@@ -20,12 +19,6 @@ const VALID_LINEAR_MODES = new Set<NonNullable<TaskResumeState['linearMode']>>([
   'views',
   'in-orca'
 ])
-const VALID_JIRA_PRESETS = new Set<NonNullable<TaskResumeState['jiraPreset']>>([
-  'assigned',
-  'reported',
-  'all',
-  'done'
-])
 
 export function sanitizeTaskResumeState(value: unknown): TaskResumeState | undefined {
   if (!value || typeof value !== 'object') {
@@ -33,17 +26,6 @@ export function sanitizeTaskResumeState(value: unknown): TaskResumeState | undef
   }
   const input = value as Record<string, unknown>
   const next: TaskResumeState = {}
-  if (input.githubMode === 'items' || input.githubMode === 'project') {
-    next.githubMode = input.githubMode
-  }
-  if (input.githubItemsPreset === null) {
-    next.githubItemsPreset = null
-  } else if (isTaskViewPresetId(input.githubItemsPreset)) {
-    next.githubItemsPreset = input.githubItemsPreset
-  }
-  if (typeof input.githubItemsQuery === 'string') {
-    next.githubItemsQuery = input.githubItemsQuery
-  }
   if (
     typeof input.linearPreset === 'string' &&
     VALID_LINEAR_PRESETS.has(input.linearPreset as NonNullable<TaskResumeState['linearPreset']>)
@@ -76,15 +58,6 @@ export function sanitizeTaskResumeState(value: unknown): TaskResumeState | undef
         model: context.model === 'issue' || context.model === 'project' ? context.model : undefined
       }
     }
-  }
-  if (
-    typeof input.jiraPreset === 'string' &&
-    VALID_JIRA_PRESETS.has(input.jiraPreset as NonNullable<TaskResumeState['jiraPreset']>)
-  ) {
-    next.jiraPreset = input.jiraPreset as NonNullable<TaskResumeState['jiraPreset']>
-  }
-  if (typeof input.jiraQuery === 'string') {
-    next.jiraQuery = input.jiraQuery
   }
   return Object.keys(next).length > 0 ? next : undefined
 }

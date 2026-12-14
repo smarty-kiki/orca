@@ -56,9 +56,9 @@ export async function openStoreWithSaveInFlight(heldSaves = 1) {
   const store = createSqliteTestStore(Store)
   // Past the routine interval, so this change starts an off-main save that stays in flight.
   vi.setSystemTime(Date.now() + 4 * 60_000)
-  store.setGitHubCache({ pr: { 'o/r#1': entry(1) }, issue: {} })
+  store.setGitHubCache({ pr: { 'o/r#1': entry(1) } })
   expect(writer).toHaveBeenCalledTimes(1)
-  store.setGitHubCache({ pr: { 'o/r#1': entry(2) }, issue: {} })
+  store.setGitHubCache({ pr: { 'o/r#1': entry(2) } })
   return { Store, store, writer, finishSave, failSaveAndDrain }
 }
 

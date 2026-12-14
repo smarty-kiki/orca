@@ -38,7 +38,6 @@ export const HOST_OPERATION_OWNERSHIP = {
   google: 'host',
   host: 'host',
   hostedReview: 'credential',
-  jira: 'scope-picked',
   layout: 'host',
   linear: 'scope-picked',
   linkPreview: 'host',
@@ -87,11 +86,7 @@ export const HOST_OPERATION_OWNERSHIP = {
 
 /** Method overrides for scope-picked forge reads and streams without a subscription name. */
 const HOST_OPERATION_METHOD_OWNERSHIP = {
-  'desktopBrowserBridge.attach': 'stream',
-  'github.project.listAccessible': 'scope-picked',
-  'github.project.listViews': 'scope-picked',
-  'github.project.resolveRef': 'scope-picked',
-  'github.project.viewTable': 'scope-picked'
+  'desktopBrowserBridge.attach': 'stream'
 } as const satisfies Record<string, HostOperationOwnership>
 
 const OWNERSHIP_BY_METHOD: ReadonlyMap<string, HostOperationOwnership> = new Map(

@@ -1,8 +1,5 @@
-import { useGitHubTextareaImages } from '@/components/github/use-github-textarea-images'
-import { useGitHubImagePending } from '@/components/github/use-github-image-uploads'
-import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { ImeTextarea } from '@/lib/text-input/ime/ime-text-field'
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { CornerDownLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useMountedRef } from '@/hooks/useMountedRef'
@@ -17,7 +14,6 @@ import { installOpenDraftAddReviewNoteGuard } from '../editor/commands/editor-sh
 export type DiffCommentDraftCardProps = {
   lineNumber: number
   startLine?: number
-  imageUploadAddress?: GitHubImageIntake['address']
   placeholder?: string
   submitLabel?: string
   submittingLabel?: string
@@ -38,7 +34,6 @@ function resizeDraftTextarea(textarea: HTMLTextAreaElement): boolean {
 export function DiffCommentDraftCard({
   lineNumber,
   startLine,
-  imageUploadAddress,
   placeholder,
   submitLabel,
   submittingLabel,
@@ -52,22 +47,12 @@ export function DiffCommentDraftCard({
   const [body, setBody] = useState(initialBody)
   const bodyRef = useRef(body)
   const [submitting, setSubmitting] = useState(false)
-  const imagePending = useGitHubImagePending()
   const mountedRef = useMountedRef()
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
-  const images = useGitHubTextareaImages(
-    textareaRef,
-    body,
-    (next) => {
-      setBody(next)
-      onBodyChange?.(next)
-    },
-    {
-      address: imageUploadAddress,
-      onPending: imagePending.onPending,
-      enabled: !!imageUploadAddress && !submitting
-    }
-  )
+  const setBodyAndNotify = (next: string): void => {
+    setBody(next)
+    onBodyChange?.(next)
+  }
   const cardRef = useRef<HTMLDivElement | null>(null)
   const onContentResizeRef = useRef(onContentResize)
 
@@ -90,20 +75,6 @@ export function DiffCommentDraftCard({
       : t('auto.components.diff.comments.DiffCommentPopover.e05063cfc1', 'Line {{value0}}', {
           value0: lineNumber
         })
-
-  const { attachDrop } = images
-  const hasImageUpload = !!imageUploadAddress
-  const focusTextareaRef = useCallback(
-    (textarea: HTMLTextAreaElement | null): void => {
-      if (hasImageUpload) {
-        attachDrop(textarea)
-      } else {
-        textareaRef.current = textarea
-      }
-      textarea?.focus()
-    },
-    [attachDrop, hasImageUpload]
-  )
 
   useEffect(() => {
     const focusTextarea = (): void => textareaRef.current?.focus()
@@ -161,7 +132,7 @@ export function DiffCommentDraftCard({
   }, [onCancel])
 
   const handleSubmit = async (): Promise<void> => {
-    if (submitting || imagePending.pendingRef.current) {
+    if (submitting) {
       return
     }
     const bodyState = getCommentBodySubmitState(body)
@@ -219,7 +190,7 @@ export function DiffCommentDraftCard({
     }
   }
 
-  const canSubmit = !imagePending.pending && !submitting && hasBoundedCommentBodyText(body)
+  const canSubmit = !submitting && hasBoundedCommentBodyText(body)
 
   return (
     <div
@@ -237,18 +208,16 @@ export function DiffCommentDraftCard({
 
         {/* Textarea */}
         <ImeTextarea
-          ref={focusTextareaRef}
+          ref={textareaRef}
           className="orca-diff-comment-popover-textarea"
           placeholder={
             placeholder ??
             t('auto.components.diff.comments.DiffCommentPopover.f6c449191e', 'Add note for the AI')
           }
-          value={images.value}
-          onPaste={images.onPaste}
-          onBeforeInput={images.onBeforeInput}
+          value={body}
           rows={3}
           onChange={(e) => {
-            images.change(e.target.value)
+            setBodyAndNotify(e.target.value)
             if (resizeDraftTextarea(e.currentTarget)) {
               onContentResizeRef.current?.()
             }

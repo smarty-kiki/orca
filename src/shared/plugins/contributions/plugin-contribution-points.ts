@@ -102,7 +102,7 @@ export const PLUGIN_PLANNED_CONTRIBUTION_POINTS: Readonly<
   Record<PluginReservedContributionPoint, string>
 > = {
   taskSources:
-    'Issue and task providers such as Asana, Linear or Jira, declared as data that a worker fills with tasks.',
+    'Issue and task providers such as Asana or Linear, declared as data that a worker fills with tasks.',
   connections:
     'Account providers with a host-run sign-in, so a plugin never handles credentials itself.',
   agentHarnesses:

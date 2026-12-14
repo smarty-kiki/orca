@@ -129,7 +129,6 @@ function ComposerDialogHarness({
         repoId={repo.id}
         selectedProjectId={repo.id}
         selectedRepoIsGit
-        repoBackedSourcesDisabled
         onRepoChange={() => {}}
         onProjectChange={() => {}}
         primaryActionLabel="Create worktree"
@@ -142,19 +141,9 @@ function ComposerDialogHarness({
         onParentWorktreeIdChange={setParentWorktreeId}
         selectedRepoExecutionHostId="local"
         selectedRepoProjectId={repo.id}
-        onSmartGitHubItemSelect={() => {}}
-        onSmartGitLabItemSelect={() => {}}
-        onSmartBranchSelect={() => {}}
-        onSmartLinearIssueSelect={() => {}}
-        smartNameSelection={null}
-        onClearSmartNameSelection={() => {}}
-        canReuseSelectedBranch={false}
-        reuseSelectedBranch={false}
-        onReuseSelectedBranchChange={() => {}}
         showCreateMultiple
         createMultiple={createMultiple}
         onCreateMultipleChange={setCreateMultiple}
-        forkPushWarning={null}
         detectedAgentIds={new Set()}
         onOpenAgentSettings={() => {}}
         advancedOpen={advancedOpen}

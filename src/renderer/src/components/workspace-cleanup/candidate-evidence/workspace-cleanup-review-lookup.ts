@@ -20,7 +20,7 @@ export type WorkspaceCleanupReviewInfo = {
 
 export type WorkspaceCleanupRendererStateInputs = Pick<
   AppState,
-  'worktreesByRepo' | 'hostedReviewCache' | 'repos' | 'settings'
+  'worktreesByRepo' | 'repos' | 'settings'
 >
 
 export type WorkspaceCleanupReviewLookup = {

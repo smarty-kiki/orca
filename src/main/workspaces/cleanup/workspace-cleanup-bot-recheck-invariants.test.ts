@@ -217,8 +217,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
     let githubCache: PersistedState['githubCache'] = {
       pr: {
         'repo-1::bot/closed-branch': { data: closedPr, fetchedAt: expiredAt }
-      },
-      issue: {}
+      }
     }
     const worktree = {
       branch: 'refs/heads/bot/closed-branch',
@@ -546,7 +545,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
       store: partialRuntimeStore({
         getRepos: () => [repo],
         getSettings: () => ({ workspaceCleanupPolicy: getDefaultWorkspaceCleanupRules() }),
-        getGitHubCache: () => ({ pr: {}, issue: {} })
+        getGitHubCache: () => ({ pr: {} })
       }),
       historyDirectory: historyDir
     })
@@ -683,7 +682,7 @@ describe('bot worktree auto-cleanup recheck and freshness invariants', () => {
           getSettings: () => ({ workspaceCleanupPolicy: globalPolicy }),
           getRepos: () => repos,
           getRepo: (id) => repos.find((r) => r.id === id),
-          getGitHubCache: () => ({ pr: prCache, issue: {} })
+          getGitHubCache: () => ({ pr: prCache })
         }),
         historyDirectory: root
       })

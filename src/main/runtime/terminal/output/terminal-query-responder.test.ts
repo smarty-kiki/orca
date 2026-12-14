@@ -20,6 +20,7 @@ import type {
   TerminalViewRgb
 } from '../../../../shared/terminal/protocol/queries/terminal-view-attributes'
 import type { TerminalInputKind } from '../../../../shared/terminal/input/terminal-input-kind'
+import type { RuntimeStore } from '../../construction/runtime-store-contract'
 
 const QUERY_BATCH = '\x1b[c\x1b]11;?\x07\x1b[?996n'
 
@@ -41,7 +42,7 @@ const store = {
   getRetiredWorktreeNameRegistry: () => ({ exhaustedTiers: 0, names: [] }),
   addRetiredWorktreeName: () => {},
   mergeRetiredWorktreeNames: () => false,
-  getGitHubCache: () => ({ pr: {}, issue: {} }) as never,
+  getGitHubCache: (): ReturnType<RuntimeStore['getGitHubCache']> => ({ pr: {} }),
   getSettings: () => ({
     workspaceDir: '/tmp/workspaces',
     nestWorkspaces: false,

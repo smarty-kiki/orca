@@ -1,4 +1,3 @@
-import type { AppState } from '@/store/types'
 import {
   getWorktreeExecutionHostId,
   type ExecutionHostId
@@ -35,7 +34,7 @@ export function getWorktreeRevealCollapsedGroupKeys(args: {
   collapsedGroups: ReadonlySet<string>
   groupBy: WorktreeGroupBy
   pinnedDisplayPolicy: PinnedWorktreeDisplayPolicy
-  prCache: AppState['prCache'] | null
+  prCache: null
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
   projectGroups: readonly ProjectGroup[]
   projectGrouping?: ProjectGroupingModel

@@ -41,8 +41,7 @@ describe('commitGitHubCacheRows', () => {
 
     expect(response).toEqual({ id: 7, ok: true })
     expect(readGitHubCacheDatabase(file).cache).toEqual({
-      pr: { 'o/r#1': { fetchedAt: 1 } },
-      issue: {}
+      pr: { 'o/r#1': { fetchedAt: 1 } }
     })
   })
 

@@ -45,14 +45,16 @@ describe('a reused event', () => {
     const placeFirst: SayAutomationRun = (key, params) =>
       key === 'whatOn'
         ? `${params?.where} の ${params?.what}`
-        : key === 'what.github.issue_opened'
+        : key === 'what.linear.issue_created'
           ? 'Issue 作成'
           : sayAutomationRunEnglish(key, params)
     const mention = reused({ source: 'linear', event: 'mentioned', place: 'ENG-123' })
-    const issue = reused({ source: 'github', event: 'issue_opened', place: 'Stablyai/Orca#1' })
+    const issue = reused({ source: 'linear', event: 'issue_created', place: 'ENG-1' })
     expect(automationRunFacts(mention, 0, wording(placeFirst))).toBe(
       'Reused event: ENG-123 の mention · from 10:30'
     )
-    expect(automationRunReason(issue, 'ran', 0, wording(placeFirst))).toBe('Reused Issue 作成 · #1')
+    expect(automationRunReason(issue, 'ran', 0, wording(placeFirst))).toBe(
+      'Reused Issue 作成 · ENG-1'
+    )
   })
 })

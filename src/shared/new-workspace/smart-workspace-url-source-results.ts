@@ -11,14 +11,7 @@ import {
 
 export type SmartWorkspaceGitLabUrlIntent = NonNullable<ReturnType<typeof parseGitLabIssueOrMRLink>>
 
-type SmartWorkspaceUrlSourceMode =
-  | 'smart'
-  | 'github'
-  | 'gitlab'
-  | 'branches'
-  | 'linear'
-  | 'jira'
-  | 'text'
+type SmartWorkspaceUrlSourceMode = 'smart' | 'github' | 'gitlab' | 'branches' | 'linear' | 'text'
 
 export type SmartWorkspaceUrlSourceRow =
   | { kind: 'use-name'; value: 'use-name'; name: string }
@@ -89,8 +82,11 @@ export function buildSmartWorkspaceUrlSourceRows({
 }): SmartWorkspaceUrlSourceRow[] | null {
   const trimmed = value.trim()
   if (githubUrlIntent && (mode === 'smart' || mode === 'github')) {
+    if (githubUrlIntent.type === 'issue') {
+      return null
+    }
     const rows = githubItems
-      .filter((item) => isGitHubLinkIntentMatch(githubUrlIntent, item))
+      .filter((item) => item.type === 'pr' && isGitHubLinkIntentMatch(githubUrlIntent, item))
       .map(toGitHubSourceRow)
       .slice(0, resultLimit)
     return withSmartNameFallback(mode, trimmed, rows)

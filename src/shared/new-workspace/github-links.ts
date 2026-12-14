@@ -14,7 +14,7 @@ export type GitHubLinkQuery = {
   tooLarge?: boolean
 }
 
-/** Resolve issue/PR numbers or GitHub URLs into search query and direct-number lookup. */
+/** Resolve PR numbers or GitHub PR URLs into search query and direct-number lookup. */
 export function normalizeGitHubLinkQuery(raw: string): GitHubLinkQuery {
   if (isWorkItemLinkQueryTooLarge(raw)) {
     return { query: '', directNumber: null, tooLarge: true }
@@ -30,7 +30,7 @@ export function normalizeGitHubLinkQuery(raw: string): GitHubLinkQuery {
   }
 
   const link = parseGitHubIssueOrPRLink(trimmed)
-  if (!link) {
+  if (!link || link.type !== 'pr') {
     return { query: trimmed, directNumber: null }
   }
 

@@ -9,9 +9,7 @@ export type WorkspaceCardShowOptions = {
   unread: boolean
   ci: boolean
   branch: boolean
-  issue: boolean
   linearIssue: boolean
-  jiraIssue: boolean
   pr: boolean
   automation: boolean
   cli: boolean
@@ -78,10 +76,7 @@ export type WorkspaceCardFacts = {
     nonReviewCount?: number
     /** True when a linked review attachment or detected PR/MR is present for TitlePrSlot. */
     hasReview?: boolean
-    /** A GitHub or GitLab issue is linked. */
-    issue: boolean
     linearIssue: boolean
-    jiraIssue: boolean
   }
   /** `bot`: a bot made or owns this workspace. */
   provenance: { automation: boolean; cli: boolean; bot: boolean }

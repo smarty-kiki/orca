@@ -530,23 +530,11 @@ import {
 } from './filesystem/files-terminal-artifact-params'
 import { BindableAccounts, ValidateAccountBinding } from './github/github-account-binding-params'
 import { UploadGitHubAttachment } from './github/github-attachment-params'
-import { CreateIssue, Issue, IssueComment, UpdateIssue } from './github/github-issue-params'
 import {
-  ClearProjectItemField,
-  GithubProjectListAccessibleParams,
-  ProjectItemField,
-  ProjectRef,
-  ProjectViewTable,
-  ProjectViews,
-  ProjectWorkItemDetailsBySlug,
-  SlugAssignableUsers,
-  SlugIssueComment,
-  SlugIssueCommentDelete,
-  SlugIssueCommentEdit,
-  SlugIssueTypeUpdate,
-  SlugIssueUpdate,
-  SlugPullRequestUpdate
-} from './github/github-project-params'
+  DeleteIssueCommentBySlug,
+  UpdateIssueCommentBySlug
+} from './github/github-comment-by-slug-params'
+import { IssueComment, UpdateIssue } from './github/github-issue-params'
 import {
   PRCommentReaction,
   PrForBranch,
@@ -576,16 +564,13 @@ import {
   RepoIssueCommandRead,
   RepoSelector,
   RepoWithGitHubAccountExpectation,
-  RepoWithHost,
-  SlugRepo
+  RepoWithHost
 } from './github/github-repo-target-params'
 import {
-  IssuesList,
   RateLimit,
   WorkItem,
   WorkItemByOwnerRepo,
   WorkItemDetails,
-  WorkItemsCount,
   WorkItemsList
 } from './github/github-repo-work-item-params'
 import {
@@ -670,7 +655,6 @@ import {
 import { RecipeVmWakeParams } from './host-management/recipe-vm-wake-params'
 import { ClientCapabilitiesUpdate } from './host-management/runtime-client-capabilities-params'
 import { StatusGetParams } from './host-management/status-params'
-import { Connect, IssueKey, ListIssues, SearchIssues } from './jira/jira-params'
 import {
   AgentIssueContext,
   AgentSearchIssues,
@@ -689,12 +673,9 @@ import {
   LinearTeamLookup,
   LinearWorkspaceRead
 } from './linear/linear-agent-access-params'
+import { ListIssues, McpListIssues } from './linear/linear-issue-list-params'
 import {
-  ListIssues as ListIssuesOfLinearIssueListParams,
-  McpListIssues
-} from './linear/linear-issue-list-params'
-import {
-  Connect as ConnectOfLinearParams,
+  Connect,
   CreateIssue as CreateIssueOfLinearParams,
   CustomViewContents,
   CustomViewId,
@@ -706,7 +687,7 @@ import {
   ListProjects,
   ProjectId,
   ProjectIssues,
-  SearchIssues as SearchIssuesOfLinearParams,
+  SearchIssues,
   SelectWorkspace,
   TeamId,
   WorkspaceSelection
@@ -972,10 +953,10 @@ import {
   AddIssueComment,
   AddMRComment,
   AddMRInlineComment,
-  CreateIssue as CreateIssueOfGitlabParams,
+  CreateIssue,
   EmptyParams,
   GitLabRateLimit,
-  IssuesList as IssuesListOfGitlabParams,
+  IssuesList,
   JobTrace,
   MergeMr,
   MergeRequestsList,
@@ -1231,12 +1212,6 @@ import { NetworkPortForwardAttachParams } from '../workspace/ports/port-forward-
 // matches the dispatcher. Clients must import it for types only — parsing a params
 // schema client-side runs the coercing transforms and rewrites the wire bytes.
 export const RPC_PARAMS_BY_METHOD = {
-  'jira.connect': Connect,
-  'jira.status': null,
-  'jira.listIssues': ListIssues,
-  'jira.searchIssues': SearchIssues,
-  'jira.getIssue': IssueKey,
-  'jira.issueComments': IssueKey,
   'accounts.addClaudeFromConfigDir': AddClaudeFromConfigDirParams,
   'accounts.addCodexFromHome': AddCodexFromHomeParams,
   'accounts.addDataFromHome': AddDataAccountParams,
@@ -1906,12 +1881,9 @@ export const RPC_PARAMS_BY_METHOD = {
   'github.addIssueComment': IssueComment,
   'github.addPRReviewComment': PRReviewComment,
   'github.addPRReviewCommentReply': PRReviewCommentReply,
-  'github.countWorkItems': WorkItemsCount,
-  'github.createIssue': CreateIssue,
-  'github.issue': Issue,
+  'github.deleteIssueCommentBySlug': DeleteIssueCommentBySlug,
   'github.listAssignableUsers': RepoWithGitHubAccountExpectation,
   'github.listBindableAccounts': BindableAccounts,
-  'github.listIssues': IssuesList,
   'github.listLabels': RepoWithGitHubAccountExpectation,
   'github.listWorkItems': WorkItemsList,
   'github.markPRDraft': MarkPrDraft,
@@ -1922,22 +1894,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'github.prComments': PullRequest,
   'github.prFileContents': PullRequestFileContents,
   'github.prForBranch': PrForBranch,
-  'github.project.addIssueCommentBySlug': SlugIssueComment,
-  'github.project.clearItemField': ClearProjectItemField,
-  'github.project.deleteIssueCommentBySlug': SlugIssueCommentDelete,
-  'github.project.listAccessible': GithubProjectListAccessibleParams,
-  'github.project.listAssignableUsersBySlug': SlugAssignableUsers,
-  'github.project.listIssueTypesBySlug': SlugRepo,
-  'github.project.listLabelsBySlug': SlugRepo,
-  'github.project.listViews': ProjectViews,
-  'github.project.resolveRef': ProjectRef,
-  'github.project.updateIssueBySlug': SlugIssueUpdate,
-  'github.project.updateIssueCommentBySlug': SlugIssueCommentEdit,
-  'github.project.updateIssueTypeBySlug': SlugIssueTypeUpdate,
-  'github.project.updateItemField': ProjectItemField,
-  'github.project.updatePullRequestBySlug': SlugPullRequestUpdate,
-  'github.project.viewTable': ProjectViewTable,
-  'github.project.workItemDetailsBySlug': ProjectWorkItemDetailsBySlug,
   'github.rateLimit': RateLimit,
   'github.removePRReviewers': RemovePrReviewers,
   'github.repoIssueSource': GitHubRepoIssueSource,
@@ -1950,6 +1906,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'github.setPRCommentReaction': PRCommentReaction,
   'github.setPRFileViewed': PullRequestFileViewed,
   'github.updateIssue': UpdateIssue,
+  'github.updateIssueCommentBySlug': UpdateIssueCommentBySlug,
   'github.updatePR': UpdatePr,
   'github.updatePRState': UpdatePrState,
   'github.updatePRTitle': UpdatePrTitle,
@@ -1961,11 +1918,11 @@ export const RPC_PARAMS_BY_METHOD = {
   'gitlab.addIssueComment': AddIssueComment,
   'gitlab.addMRComment': AddMRComment,
   'gitlab.addMRInlineComment': AddMRInlineComment,
-  'gitlab.createIssue': CreateIssueOfGitlabParams,
+  'gitlab.createIssue': CreateIssue,
   'gitlab.diagnoseAuth': EmptyParams,
   'gitlab.jobTrace': JobTrace,
   'gitlab.listAssignableUsers': RepoSelectorOfGitlabParams,
-  'gitlab.listIssues': IssuesListOfGitlabParams,
+  'gitlab.listIssues': IssuesList,
   'gitlab.listLabels': RepoSelectorOfGitlabParams,
   'gitlab.listMRs': MergeRequestsList,
   'gitlab.listWorkItems': WorkItemsListOfGitlabParams,
@@ -2054,7 +2011,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.agentTeamStates': LinearTeamLookup,
   'linear.commentDelete': LinearCommentDelete,
   'linear.commentEdit': LinearCommentEdit,
-  'linear.connect': ConnectOfLinearParams,
+  'linear.connect': Connect,
   'linear.createIssue': CreateIssueOfLinearParams,
   'linear.createProject': CreateProject,
   'linear.disconnect': WorkspaceSelection,
@@ -2072,14 +2029,14 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.listCustomViewIssues': CustomViewContents,
   'linear.listCustomViewProjects': CustomViewContents,
   'linear.listCustomViews': ListCustomViews,
-  'linear.listIssues': ListIssuesOfLinearIssueListParams,
+  'linear.listIssues': ListIssues,
   'linear.listProjectIssues': ProjectIssues,
   'linear.listProjects': ListProjects,
   'linear.listTeams': WorkspaceSelection,
   'linear.mcpListIssues': McpListIssues,
   'linear.resolveCurrentIssue': LinearCurrentContext,
   'linear.saveIssue': LinearSaveIssue,
-  'linear.searchIssues': SearchIssuesOfLinearParams,
+  'linear.searchIssues': SearchIssues,
   'linear.selectWorkspace': SelectWorkspace,
   'linear.status': null,
   'linear.teamLabels': TeamId,

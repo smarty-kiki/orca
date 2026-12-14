@@ -180,7 +180,6 @@ export function useWorktreeContextMenuCommands(args: {
       repoId: args.worktree.repoId,
       executionHostId: args.worktree.hostId,
       currentDisplayName: args.worktree.displayName,
-      currentIssue: args.worktree.linkedIssue,
       currentPR: args.worktree.linkedPR,
       currentComment: args.worktree.comment,
       focus: 'displayName'

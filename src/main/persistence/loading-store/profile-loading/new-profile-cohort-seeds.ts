@@ -46,7 +46,6 @@ export const ONE_SHOT_MIGRATION_MARKERS = {
     _sortBySmartMigrated: true,
     _inlineAgentsDefaultedForAllUsers: true,
     _expandedWorktreeCardPropertiesDefaulted: true,
-    _jiraIssueWorktreeCardPropertyDefaulted: true,
     _hostWorktreeCardPropertyDefaulted: true
   }
 } as const satisfies { settings: Partial<GlobalSettings>; ui: Partial<PersistedState['ui']> }

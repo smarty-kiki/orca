@@ -112,18 +112,6 @@ const COPY: Record<TextGenerationFailureCode, (values: CopyValues) => string> = 
       '{{label}} returned an empty details. CLI output: {{detail}}',
       values
     ),
-  emptyJiraSummary: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.emptyJiraSummary',
-      '{{label}} returned an empty summary.',
-      values
-    ),
-  emptyJiraSummaryWithDetail: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.emptyJiraSummaryWithDetail',
-      '{{label}} returned an empty summary. CLI output: {{detail}}',
-      values
-    ),
   commitMessageUnparseable: (values) =>
     translate(
       'sourceControl.textGenerationFailure.commitMessageUnparseable',
@@ -134,30 +122,6 @@ const COPY: Record<TextGenerationFailureCode, (values: CopyValues) => string> = 
     translate(
       'sourceControl.textGenerationFailure.pullRequestDetailsUnparseable',
       'Generated pull request details could not be parsed.',
-      values
-    ),
-  jiraSummaryEmptyAfterSanitization: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.jiraSummaryEmptyAfterSanitization',
-      'Generated summary was empty after sanitization.',
-      values
-    ),
-  jiraDescriptionRequired: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.jiraDescriptionRequired',
-      'Description is required.',
-      values
-    ),
-  jiraAccountDisconnected: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.jiraAccountDisconnected',
-      'Reconnect the selected Jira account on this host.',
-      values
-    ),
-  jiraSummaryBusyInOtherDraft: (values) =>
-    translate(
-      'sourceControl.textGenerationFailure.jiraSummaryBusyInOtherDraft',
-      'A Jira title is already being generated in another draft.',
       values
     ),
   stagedChangesReadFailed: (values) =>

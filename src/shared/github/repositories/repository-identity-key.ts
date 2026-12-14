@@ -5,6 +5,12 @@ export function isDefaultGitHubHost(host?: string): boolean {
   return !host?.trim() || host.trim().toLowerCase() === 'github.com'
 }
 
+/** Pin github.com explicitly so process-level GH_HOST cannot redirect a host-less request. */
+export function githubHostOrDefault(host?: string | null): string {
+  const trimmed = host?.trim()
+  return trimmed || 'github.com'
+}
+
 // Include GHES hosts to prevent same-name collisions; omit github.com to preserve legacy keys.
 export function githubRepoIdentityKey(repo: {
   owner: string

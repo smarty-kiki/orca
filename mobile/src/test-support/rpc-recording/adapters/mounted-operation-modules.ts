@@ -58,25 +58,6 @@ import {
   sourceControlScreenReadMountExposures
 } from './source-control/source-control-screen-read-mount-adapters'
 import { structuredAgentLaunchMountAdapters } from './agents/structured-agent-launch-mount-adapters'
-import { taskItemChecksStatusMountAdapters } from './tasks/task-item-checks-status-mount-adapters'
-import { taskItemConversationMountAdapters } from './tasks/task-item-conversation-mount-adapters'
-import { taskItemDetailMountAdapters } from './tasks/task-item-detail-mount-adapters'
-import { taskItemHostedMetadataMountAdapters } from './tasks/task-item-hosted-metadata-mount-adapters'
-import { taskItemMetadataMountAdapters } from './tasks/task-item-metadata-mount-adapters'
-import { tasksLinearWorkspaceMountAdapters } from './tasks/tasks-linear-workspace-mount-adapters'
-import { taskListMountAdapters } from './tasks/task-list-mount-adapters'
-import { taskMountAdapters } from './tasks/task-mount-adapters'
-import { taskProjectBoardLoadMountAdapters } from './tasks/task-project-board-load-mount-adapters'
-import { taskProjectRowCommentMountAdapters } from './tasks/task-project-row-comment-mount-adapters'
-import { taskProjectRowFieldMountAdapters } from './tasks/task-project-row-field-mount-adapters'
-import { taskProjectRowMergeMountAdapters } from './tasks/task-project-row-merge-mount-adapters'
-import { taskProjectRowReadMountAdapters } from './tasks/task-project-row-read-mount-adapters'
-import {
-  tasksRouteScreenMountAdapters,
-  tasksRouteScreenMountExposures
-} from './tasks/tasks-route-screen-mount-adapters'
-import { taskWorkspaceHookMountAdapters } from './tasks/task-workspace-hook-mount-adapters'
-import { taskWorkspaceSenderMountAdapters } from './tasks/task-workspace-sender-mount-adapters'
 import { terminalMountAdapters } from './sessions/terminal-mount-adapters'
 import { transportStatusMountAdapters } from './connectivity/transport-status-mount-adapters'
 import { workspaceSettingsMounts } from './workspaces-settings/workspace-settings-mounts'
@@ -201,56 +182,6 @@ export const MOUNTED_OPERATION_MODULES: readonly MountedOperationModule[] = [
   {
     source: 'agents/structured-agent-launch-mount-adapters.ts',
     mounts: structuredAgentLaunchMountAdapters
-  },
-  {
-    source: 'tasks/task-item-checks-status-mount-adapters.ts',
-    mounts: taskItemChecksStatusMountAdapters
-  },
-  {
-    source: 'tasks/task-item-conversation-mount-adapters.ts',
-    mounts: taskItemConversationMountAdapters
-  },
-  { source: 'tasks/task-item-detail-mount-adapters.ts', mounts: taskItemDetailMountAdapters },
-  {
-    source: 'tasks/task-item-hosted-metadata-mount-adapters.ts',
-    mounts: taskItemHostedMetadataMountAdapters
-  },
-  { source: 'tasks/task-item-metadata-mount-adapters.ts', mounts: taskItemMetadataMountAdapters },
-  { source: 'tasks/task-list-mount-adapters.ts', mounts: taskListMountAdapters },
-  {
-    source: 'tasks/tasks-linear-workspace-mount-adapters.ts',
-    mounts: tasksLinearWorkspaceMountAdapters
-  },
-  { source: 'tasks/task-mount-adapters.ts', mounts: taskMountAdapters },
-  {
-    source: 'tasks/task-project-board-load-mount-adapters.ts',
-    mounts: taskProjectBoardLoadMountAdapters
-  },
-  {
-    source: 'tasks/task-project-row-comment-mount-adapters.ts',
-    mounts: taskProjectRowCommentMountAdapters
-  },
-  {
-    source: 'tasks/task-project-row-field-mount-adapters.ts',
-    mounts: taskProjectRowFieldMountAdapters
-  },
-  {
-    source: 'tasks/task-project-row-merge-mount-adapters.ts',
-    mounts: taskProjectRowMergeMountAdapters
-  },
-  {
-    source: 'tasks/task-project-row-read-mount-adapters.ts',
-    mounts: taskProjectRowReadMountAdapters
-  },
-  {
-    source: 'tasks/tasks-route-screen-mount-adapters.ts',
-    mounts: tasksRouteScreenMountAdapters,
-    exposes: tasksRouteScreenMountExposures
-  },
-  { source: 'tasks/task-workspace-hook-mount-adapters.ts', mounts: taskWorkspaceHookMountAdapters },
-  {
-    source: 'tasks/task-workspace-sender-mount-adapters.ts',
-    mounts: taskWorkspaceSenderMountAdapters
   },
   { source: 'sessions/terminal-mount-adapters.ts', mounts: terminalMountAdapters },
   {

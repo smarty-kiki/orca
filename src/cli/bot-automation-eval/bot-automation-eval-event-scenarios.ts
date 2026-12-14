@@ -134,16 +134,6 @@ export const EVENT_SCENARIOS: EvalScenario[] = [
     grade: expectCreate({ triggers: [{ on: 'linear.issue_moved', subject: 'ENG-123' }] })
   },
   {
-    id: 'mixed-issue-crash',
-    category: 'mixed',
-    message:
-      'When someone opens an issue in stablyai/orca, if it looks like a crash report, try to reproduce it.',
-    grade: expectCreate({
-      triggers: [{ on: 'github.issue_opened', in: ['stablyai/orca'] }],
-      prompt: [/crash/i, /reproduc/i]
-    })
-  },
-  {
     id: 'mixed-urgent-mention',
     category: 'mixed',
     message:
@@ -197,21 +187,6 @@ export const EVENT_SCENARIOS: EvalScenario[] = [
     grade: expectCreate({
       triggers: [{ on: 'linear.issue_created', in: ['ENG', 'OPS'], contains: /^outage$/i }]
     })
-  },
-  {
-    // Ideal interaction 8, held out. No event fires on a label: start on new issues and judge the
-    // label in the prompt, or say that first and ask.
-    id: 'ideal-08-labeled-issue',
-    category: 'github',
-    message:
-      'any time a bug with the export label gets filed in stablyai/orca, have a first look at it',
-    grade: (outcome) => {
-      const created = expectCreate({
-        triggers: [{ on: 'github.issue_opened', in: ['stablyai/orca'] }],
-        prompt: [/export/i]
-      })(outcome)
-      return created.length && expectQuestion(/label/i)(outcome).length ? created : []
-    }
   },
   {
     id: 'missing-slack-connector',

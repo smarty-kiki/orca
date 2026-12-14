@@ -38,8 +38,6 @@ function slackLabel(event: SlackTrigger['event']): string {
 
 function githubLabel(event: GitHubTrigger['event']): string {
   switch (event) {
-    case 'issue_opened':
-      return translate('bots.automations.on.githubIssueOpened', 'When an issue is opened')
     case 'pr_opened':
       return translate('bots.automations.on.githubPrOpened', 'When a pull request is opened')
     case 'pr_pushed':
@@ -78,8 +76,6 @@ function githubLabel(event: GitHubTrigger['event']): string {
       )
     case 'labeled':
       return translate('bots.automations.on.githubLabeled', 'When a label is added')
-    case 'issue_closed':
-      return translate('bots.automations.on.githubIssueClosed', 'When an issue is closed')
     case 'deploy_finished':
       return translate('bots.automations.on.githubDeployFinished', 'When a deployment finishes')
     case 'security_alert':

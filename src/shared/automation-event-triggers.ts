@@ -18,7 +18,6 @@ import {
 export const AUTOMATION_EVENT_KINDS = {
   slack: ['mentioned', 'message', 'reaction'],
   github: [
-    'issue_opened',
     'pr_opened',
     'pr_pushed',
     'pr_merged',
@@ -35,7 +34,6 @@ export const AUTOMATION_EVENT_KINDS = {
     'pr_closed',
     'pr_ready',
     'labeled',
-    'issue_closed',
     'deploy_finished',
     'security_alert',
     'workflow_finished'

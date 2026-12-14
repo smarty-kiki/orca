@@ -2,7 +2,6 @@ import type { Repo } from '../../../../../shared/repository/repo-types'
 import { buildGitHubRepoUrl } from '../../../../../shared/github/repositories/links'
 import { normalizeGitRemoteUrl } from '../../../../../shared/git/remotes/git-remote-identity'
 import { getGitRemoteProviderIdentity } from '../../../../../shared/project/host-setup/project-host-setup-projection'
-import { parseRemoteRepo } from '../../right-sidebar/source-control/review/remote-repo'
 
 export type ProjectRemoteDisplay = {
   provider: 'github' | 'gitlab' | 'other'
@@ -17,6 +16,48 @@ export type ProjectRemoteDisplay = {
 }
 
 type RemoteRepo = Pick<Repo, 'gitRemoteIdentity' | 'upstream' | 'repoIcon'>
+
+function cleanRemotePath(path: string): string | null {
+  const parts = path
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '')
+    .replace(/\.git$/i, '')
+    .split('/')
+    .filter(Boolean)
+  return parts.length >= 2 ? parts.join('/') : null
+}
+
+/** Best-effort browse URL for a remote; the identity key alone can drop the scheme or port. */
+function buildRemoteWebUrl(remoteUrl: string): string | null {
+  const trimmed = remoteUrl.trim().replace(/^git\+/, '')
+  if (!trimmed) {
+    return null
+  }
+  const scpLike = !trimmed.includes('://')
+    ? trimmed.match(/^(?:[^@/:]+@)?([^:\s/]+):([^\s]+?)(?:\.git)?$/)
+    : null
+  if (scpLike) {
+    const path = cleanRemotePath(scpLike[2])
+    return path ? `https://${scpLike[1].toLowerCase()}/${path}` : null
+  }
+  try {
+    const url = new URL(trimmed)
+    if (!['git:', 'http:', 'https:', 'ssh:'].includes(url.protocol)) {
+      return null
+    }
+    const path = cleanRemotePath(url.pathname)
+    if (!path) {
+      return null
+    }
+    const origin =
+      url.protocol === 'http:' || url.protocol === 'https:'
+        ? `${url.protocol}//${url.host}`
+        : `https://${url.hostname.toLowerCase()}`
+    return `${origin.replace(/\/+$/, '')}/${path}`
+  } catch {
+    return null
+  }
+}
 
 // Repos registered before remote identities were recorded still carry the slug on their GitHub avatar.
 function githubIdentityFromAvatar(
@@ -59,6 +100,6 @@ export function getProjectRemoteDisplay(repo: RemoteRepo): ProjectRemoteDisplay 
     name: null,
     host: host === 'gitlab.com' ? null : host,
     // The identity key drops the scheme and port that self-hosted http(s) forges need.
-    webUrl: parseRemoteRepo(remoteUrl)?.webBaseUrl ?? `https://${normalized}`
+    webUrl: buildRemoteWebUrl(remoteUrl) ?? `https://${normalized}`
   }
 }

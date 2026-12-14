@@ -1,12 +1,9 @@
 import type { GitHubWorkItem } from '../github/work-items/work-item-types'
 import type { GitLabWorkItem } from '../gitlab/gitlab-types'
-import type { JiraIssue } from '../jira/jira-types'
 import type { LinearIssue } from '../linear/issue-types'
 import type { LinearCollectionResult } from '../linear/workspace-types'
 import type { BaseRefSearchResult } from '../repository/repo-types'
 import { branchRefLabel, branchRefLabels } from '../git/refs/branch-ref-label'
-import { parseJiraIssueUrl } from '../jira/jira-issue-url'
-import { buildJiraTextMatchJql } from '../jira/jira-search-input-jql'
 import type { GitHubIssueOrPRLink } from '../github/repositories/links'
 import {
   buildSmartWorkspaceUrlSourceRows,
@@ -19,7 +16,7 @@ export {
   isSmartWorkspaceSourceQueryWithinLimit
 } from './smart-workspace-source-query'
 
-export type SmartNameMode = 'smart' | 'github' | 'gitlab' | 'branches' | 'linear' | 'jira' | 'text'
+export type SmartNameMode = 'smart' | 'github' | 'gitlab' | 'branches' | 'linear' | 'text'
 
 export type SmartWorkspaceSourceRow =
   | { kind: 'use-name'; value: string; name: string }
@@ -28,34 +25,20 @@ export type SmartWorkspaceSourceRow =
   | { kind: 'gitlab'; value: string; item: GitLabWorkItem }
   | { kind: 'branch'; value: string; refName: string; localBranchName: string; label?: string }
   | { kind: 'linear'; value: string; issue: LinearIssue }
-  | { kind: 'jira'; value: string; issue: JiraIssue }
 
 type LinearIssueSourceInput = LinearIssue[] | LinearCollectionResult<LinearIssue> | null | undefined
 
 const EMPTY_HINT_BY_MODE: Record<SmartNameMode, string> = {
   smart: 'Start typing to create a name or find a source.',
-  github: 'Start typing to search GitHub PRs and issues.',
+  github: 'Start typing to search GitHub PRs.',
   gitlab: 'Start typing to search GitLab MRs and issues.',
   branches: 'No matching branches.',
   linear: 'Start typing to search Linear issues.',
-  jira: 'Start typing to search Jira issues, or paste an issue URL.',
   text: ''
 }
 
 export function getSmartWorkspaceEmptyHint(mode: SmartNameMode): string {
   return EMPTY_HINT_BY_MODE[mode]
-}
-
-/** The trimmed query when it is short enough and has words to search for; null otherwise. */
-export function getJiraIssueSearchQuery(query: string): string | null {
-  const trimmed = query.trim()
-  return isSmartWorkspaceSourceQueryWithinLimit(trimmed) && buildJiraTextMatchJql(trimmed)
-    ? trimmed
-    : null
-}
-
-export function isBlockingJiraUrlIntent(mode: SmartNameMode, value: string): boolean {
-  return (mode === 'smart' || mode === 'jira') && parseJiraIssueUrl(value) !== null
 }
 
 export function isBlockingTaskUrlResolution({
@@ -73,10 +56,6 @@ export function isBlockingTaskUrlResolution({
     return false
   }
   return isQueryStale || (sourceIntent === 'github' ? githubLoading : gitlabLoading)
-}
-
-function toJiraSourceRow(issue: JiraIssue): SmartWorkspaceSourceRow {
-  return { kind: 'jira', value: `jira-${issue.siteId ?? ''}-${issue.key}`, issue }
 }
 
 function toGitHubSourceRow(item: GitHubWorkItem): SmartWorkspaceSourceRow {
@@ -200,9 +179,6 @@ export function buildSmartWorkspaceSourceRows({
   gitlabAvailable,
   gitlabItems,
   gitlabUrlIntent,
-  jiraIntent = false,
-  jiraIssue,
-  jiraIssues = [],
   linearAvailable,
   linearIssues,
   linearUrlIntentOwnsResults = false,
@@ -216,9 +192,6 @@ export function buildSmartWorkspaceSourceRows({
   gitlabAvailable: boolean
   gitlabItems: GitLabWorkItem[]
   gitlabUrlIntent?: SmartWorkspaceGitLabUrlIntent | null
-  jiraIntent?: boolean
-  jiraIssue?: JiraIssue | null
-  jiraIssues?: JiraIssue[]
   linearAvailable: boolean
   linearIssues: LinearIssueSourceInput
   linearUrlIntentOwnsResults?: boolean
@@ -226,10 +199,6 @@ export function buildSmartWorkspaceSourceRows({
   resultLimit: number
   value: string
 }): SmartWorkspaceSourceRow[] {
-  // Why: a pasted issue URL resolves to exactly one issue — every other source is noise.
-  if (jiraIntent) {
-    return jiraIssue ? [toJiraSourceRow(jiraIssue)] : []
-  }
   if (!isSmartWorkspaceSourceQueryWithinLimit(value)) {
     return []
   }
@@ -265,7 +234,7 @@ export function buildSmartWorkspaceSourceRows({
     return nextRows
   }
   if (mode === 'smart' || mode === 'github') {
-    nextRows.push(...githubItems.map(toGitHubSourceRow))
+    nextRows.push(...githubItems.filter((item) => item.type === 'pr').map(toGitHubSourceRow))
   }
   if (gitlabAvailable && (mode === 'smart' || mode === 'gitlab')) {
     nextRows.push(
@@ -306,9 +275,6 @@ export function buildSmartWorkspaceSourceRows({
         issue
       }))
     )
-  }
-  if (mode === 'jira') {
-    nextRows.push(...jiraIssues.map(toJiraSourceRow))
   }
   return nextRows.slice(0, resultLimit + 1)
 }

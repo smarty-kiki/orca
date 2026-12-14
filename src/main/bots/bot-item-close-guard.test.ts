@@ -95,7 +95,7 @@ describe('bot item close guard', () => {
       refreshPr?: (ref: string) => Promise<LivePrCheckResult | null>
     } = {}
   ) {
-    let cache: PersistedState['githubCache'] = { pr: options.prCache ?? {}, issue: {} }
+    let cache: PersistedState['githubCache'] = { pr: options.prCache ?? {} }
     const automations = options.automations ?? []
     const refreshPr = vi.fn(options.refreshPr ?? (async () => null))
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: tests exercise real BotItemLinkJoin with in-memory DB.

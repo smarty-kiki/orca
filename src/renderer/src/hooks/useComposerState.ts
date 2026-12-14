@@ -1,22 +1,14 @@
 import type { RefObject } from 'react'
-import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
-import type { GitHubWorkItem } from '../../../shared/github/work-items/work-item-types'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
 import type { QuickSubmitOptions } from './composer-state/submission/quick-creation-request'
-import type { TaskSourceContext } from '../../../shared/work-items/task-source-context'
 import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../shared/workspace/creation/workspace-source'
 import type { WorkspaceStatus } from '../../../shared/worktree/types'
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
 import { buildComposerCardProps } from './composer-state/card-projection/composer-card-props'
 import {
-  canResolveFolderSmartGitHubSubmit,
   getInitialAutoManagedWorkspaceName,
-  getInitialGitHubPrStartPointSelection,
-  getMatchingLinkedTaskSourceContext,
   isExplicitWorkspaceNameInput,
   resolveInitialWorkspaceRunSeed,
-  resolveSmartGitHubCreateNames,
-  retargetGitHubPrStartPointSelection,
   type ComposerDecisions
 } from './composer-state/composer-decisions'
 import { useComposerTargetState } from './composer-state/composer-target-state'
@@ -36,9 +28,6 @@ export type UseComposerStateOptions = {
   initialName?: string
   initialPrompt?: string
   initialNote?: string
-  initialLinkedWorkItem?: LinkedWorkItemSummary | null
-  initialGitHubWorkItem?: GitHubWorkItem | null
-  initialTaskSourceContext?: TaskSourceContext | null
   initialWorkspaceTarget?: WorkspaceCreationTargetHint | null
   initialWorkspaceStatus?: WorkspaceStatus
   initialBaseBranch?: string
@@ -49,7 +38,6 @@ export type UseComposerStateOptions = {
   repoIdOverride?: string
   onRepoIdOverrideChange?: (value: string) => void
   telemetrySource?: WorkspaceCreateTelemetrySource
-  enableIssueAutomation?: boolean
 }
 
 export type ComposerCardProps = ComposerCardSourceProps & ComposerCardActionProps
@@ -67,14 +55,9 @@ export type UseComposerStateResult = {
 }
 
 const COMPOSER_DECISIONS: ComposerDecisions = {
-  canResolveFolderSmartGitHubSubmit,
   getInitialAutoManagedWorkspaceName,
-  getInitialGitHubPrStartPointSelection,
-  getMatchingLinkedTaskSourceContext,
   isExplicitWorkspaceNameInput,
-  resolveInitialWorkspaceRunSeed,
-  resolveSmartGitHubCreateNames,
-  retargetGitHubPrStartPointSelection
+  resolveInitialWorkspaceRunSeed
 }
 
 export function useComposerState(options: UseComposerStateOptions): UseComposerStateResult {

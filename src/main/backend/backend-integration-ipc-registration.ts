@@ -4,9 +4,7 @@ import {
 } from '../../shared/backend/backend-runtime-contract'
 import { setGitHubWorkItemMutationPort } from '../github/work-items/github-work-item-mutation-port'
 import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
-import { registerGitHubPRRefreshHandlers } from '../ipc/source-control/github-pr-refresh-handlers'
 import type { Store } from '../persistence/loading-store/store'
-import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { registerLazyBackendIpcGroup } from './backend-core-ipc-host'
 import type { BackendExposedCoreServices } from './core-runtime'
 
@@ -14,11 +12,7 @@ const channelsByPrefix = (prefix: string) =>
   BACKEND_CORE_IPC_INVOKE_CHANNELS.filter((c) => c.startsWith(prefix))
 
 const GITHUB_WORK_ITEM_CHANNELS = [
-  'gh:issue',
-  'gh:listIssues',
-  'gh:createIssue',
   'gh:listWorkItems',
-  'gh:countWorkItems',
   'gh:workItem',
   'gh:workItemByOwnerRepo',
   'gh:workItemDetails',
@@ -36,25 +30,6 @@ const GITHUB_PR_READ_CHANNELS = [
   'gh:resolveReviewThread'
 ] as const
 
-const GITHUB_PROJECT_VIEW_CHANNELS = [
-  'gh:listAccessibleProjects',
-  'gh:resolveProjectRef',
-  'gh:listProjectViews',
-  'gh:getProjectViewTable',
-  'gh:projectWorkItemDetailsBySlug',
-  'gh:updateProjectItemField',
-  'gh:clearProjectItemField',
-  'gh:updateIssueBySlug',
-  'gh:updatePullRequestBySlug',
-  'gh:addIssueCommentBySlug',
-  'gh:updateIssueCommentBySlug',
-  'gh:deleteIssueCommentBySlug',
-  'gh:listLabelsBySlug',
-  'gh:listAssignableUsersBySlug',
-  'gh:listIssueTypesBySlug',
-  'gh:updateIssueTypeBySlug'
-] as const
-
 const GITHUB_PR_REVIEW_CHANNELS = [
   'gh:setPRFileViewed',
   'gh:addPRReviewCommentReply',
@@ -63,6 +38,7 @@ const GITHUB_PR_REVIEW_CHANNELS = [
 
 const GITHUB_PR_MUTATION_CHANNELS = [
   'gh:updatePRTitle',
+  'gh:updatePR',
   'gh:mergePR',
   'gh:setPRAutoMerge',
   'gh:updatePRState',
@@ -75,6 +51,8 @@ const GITHUB_PR_MUTATION_CHANNELS = [
 const GITHUB_ISSUE_MUTATION_CHANNELS = [
   'gh:updateIssue',
   'gh:addIssueComment',
+  'gh:updateIssueCommentBySlug',
+  'gh:deleteIssueCommentBySlug',
   'gh:listLabels',
   'gh:listAssignableUsers'
 ] as const
@@ -91,11 +69,9 @@ const GITHUB_ACCOUNT_CHANNELS = [
 
 export type RegisterBackendIntegrationIpcOptions = {
   registrar: IpcHandleRegistrar
-  runtime: OrcaRuntimeService
   store: Store
   services: BackendExposedCoreServices
   hasLiveDesktopRenderer: () => boolean
-  hasLiveSender: (senderId: number) => boolean
   hostSend: (
     senderId: number | null,
     channel: BackendCoreIpcHostSendChannel,
@@ -103,25 +79,15 @@ export type RegisterBackendIntegrationIpcOptions = {
   ) => void
 }
 
-/** Registers Row 11a + 11b integration IPC groups (GitHub, hosted review, link preview, GitLab, Jira, Linear, Bitbucket) in the desktop backend. */
+/** Registers Row 11a + 11b integration IPC groups (GitHub, hosted review, link preview, GitLab, Linear, Bitbucket) in the desktop backend. */
 export function registerBackendIntegrationIpcHandlers(
   opts: RegisterBackendIntegrationIpcOptions
 ): void {
-  const { registrar, runtime, store, services, hasLiveDesktopRenderer, hasLiveSender, hostSend } =
-    opts
+  const { registrar, store, services, hasLiveDesktopRenderer, hostSend } = opts
 
   setGitHubWorkItemMutationPort((payload, senderId) => {
     if (hasLiveDesktopRenderer()) {
       hostSend(senderId ?? null, 'gh:workItemMutated', [payload])
-    }
-  })
-
-  registerGitHubPRRefreshHandlers(store, services.stats, runtime, registrar, {
-    isRendererOpen: hasLiveSender,
-    sendToTrustedUI: (channel, payload) => {
-      if (channel === 'gh:prRefreshEvent' && hasLiveDesktopRenderer()) {
-        hostSend(null, 'gh:prRefreshEvent', [payload])
-      }
     }
   })
 
@@ -134,11 +100,6 @@ export function registerBackendIntegrationIpcHandlers(
     const { registerGitHubPRReadHandlers } =
       await import('../ipc/source-control/github-pr-read-handlers')
     registerGitHubPRReadHandlers(store, ipc)
-  })
-  registerLazyBackendIpcGroup(registrar, GITHUB_PROJECT_VIEW_CHANNELS, async (ipc) => {
-    const { registerGitHubProjectViewHandlers } =
-      await import('../ipc/source-control/github-project-view-handlers')
-    registerGitHubProjectViewHandlers(ipc)
   })
   registerLazyBackendIpcGroup(registrar, GITHUB_PR_REVIEW_CHANNELS, async (ipc) => {
     const { registerGitHubPRReviewHandlers } =

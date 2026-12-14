@@ -61,10 +61,7 @@ const opensHoverCard = (node: Drawn): boolean =>
 
 const compiled = compileCardTemplate(DEFAULT_WORKSPACE_CARD_TEMPLATE, recordingRegistry())
 const allShown = Object.fromEntries(
-  ['status', 'branch', 'issue', 'linearIssue', 'jiraIssue', 'pr', 'comment', 'ports'].map((key) => [
-    key,
-    true
-  ])
+  ['status', 'branch', 'issue', 'linearIssue', 'pr', 'comment', 'ports'].map((key) => [key, true])
 )
 
 describe('default workspace card', () => {

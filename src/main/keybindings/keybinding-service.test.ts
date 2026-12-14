@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { getUnavailableKeybindingActionIds } from '../../shared/keybindings/keybinding-feature-gates'
+import { RETIRED_KEYBINDING_ACTION_IDS } from '../../shared/keybindings/retired-actions'
 import { resolveWindowShortcutAction } from '../../shared/keybindings/window-shortcut-policy'
 import { KeybindingService } from './keybinding-service'
 
@@ -77,15 +78,15 @@ describe('KeybindingService dispatch overrides', () => {
         experimentalAgentDashboardPopout: false,
         workspaceBoardAvailable: false
       })
-    ).toEqual(['dashboard.toggle', 'workspace.openBoard'])
+    ).toEqual(['dashboard.toggle', 'workspace.openBoard', ...RETIRED_KEYBINDING_ACTION_IDS])
     expect(
       getUnavailableKeybindingActionIds({
         experimentalAgentDashboardPopout: true,
         workspaceBoardAvailable: false
       })
-    ).toEqual(['workspace.openBoard'])
+    ).toEqual(['workspace.openBoard', ...RETIRED_KEYBINDING_ACTION_IDS])
     expect(getUnavailableKeybindingActionIds({ experimentalAgentDashboardPopout: true })).toEqual(
-      []
+      RETIRED_KEYBINDING_ACTION_IDS
     )
   })
 })

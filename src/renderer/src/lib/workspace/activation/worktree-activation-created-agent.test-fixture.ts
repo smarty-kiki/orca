@@ -61,8 +61,7 @@ function baseSeedState(worktree: Worktree, worktrees: Worktree[]): Partial<Store
     settings: {
       ...getDefaultSettings(''),
       agentCmdOverrides: {}
-    },
-    refreshGitHubForWorktreeIfStale: vi.fn()
+    }
   }
 }
 

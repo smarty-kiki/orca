@@ -10,7 +10,7 @@ function botItemLinkKind(row: BotItemLinkRow): BotItemLinkKind | null {
     case 'worker':
       return 'workers'
     case 'github':
-      return row.type === 'pr' ? 'prs' : null
+      return 'prs'
     case 'server-pr':
       return 'prs'
     case 'file':
@@ -41,7 +41,7 @@ function searchFields(row: BotItemLinkRow): (string | null | undefined)[] {
         row.link.report?.subject
       ]
     case 'github':
-      return [row.title, `#${row.number}`, `${row.repo}#${row.number}`, row.state, row.type]
+      return [row.title, `#${row.number}`, `${row.repo}#${row.number}`, row.state]
     case 'server-pr':
       return ['pr']
     case 'web':
@@ -53,7 +53,7 @@ function searchFields(row: BotItemLinkRow): (string | null | undefined)[] {
   }
 }
 
-/** Built once per list: name or title, PR or issue number, repo, file name and path, state words.
+/** Built once per list: name or title, PR number, repo, file name and path, state words.
  *  `words` adds what the row says in the UI's language, e.g. a worker's "Failed". */
 export function botItemLinkSearchIndex(
   rows: readonly BotItemLinkRow[],

@@ -7,9 +7,7 @@ import { getWorkspaceStatus } from '../../../../../shared/workspace/status/works
 import { DEFAULT_WORKSPACE_STATUSES } from '../../../../../shared/workspace/status/workspace-status-defaults'
 import type { Translate } from '@/i18n/use-translate'
 
-export type DashboardCardContextState = Partial<
-  Pick<AppState, 'hostedReviewCache' | 'prCache' | 'settings' | 'workspaceStatuses'>
->
+export type DashboardCardContextState = Partial<Pick<AppState, 'settings' | 'workspaceStatuses'>>
 
 export type DashboardCardContext = {
   workspaceStatus: WorkspaceStatusDefinition

@@ -18,7 +18,7 @@ const DAY = 86_400_000
 const atHour = (daysOut: number, hour: number, minute = 0): number =>
   new Date(now + daysOut * DAY).setHours(hour, minute, 0, 0)
 
-const sweep = automation('a-sweep', 'GitHub P0 issue sweep', 'FREQ=HOURLY;BYMINUTE=30', {
+const sweep = automation('a-sweep', 'GitHub P0 PR sweep', 'FREQ=HOURLY;BYMINUTE=30', {
   nextRunAt: now + 12 * MINUTE
 })
 const digest = automation('a-digest', 'Morning standup digest', 'FREQ=DAILY;BYHOUR=9;BYMINUTE=0', {
@@ -31,11 +31,11 @@ const linear: BotAutomationRow = {
   failing: true,
   latestRunId: 'r-linear'
 }
-const mentions = automation('a-mentions', 'Route new GitHub issues', '', {
+const mentions = automation('a-mentions', 'Route new GitHub pull requests', '', {
   dtstart: EVENT_ONLY_SCHEDULE.dtstart,
   rrule: EVENT_ONLY_SCHEDULE.rrule,
   nextRunAt: 0,
-  on: [{ id: 'e1', source: 'github', event: 'issue_opened' }]
+  on: [{ id: 'e1', source: 'github', event: 'pr_opened' }]
 })
 const metrics = automation(
   'a-metrics',
@@ -88,9 +88,9 @@ const activity = (
 const MIXED = activity([sweep, digest, linear, mentions, metrics])
 const LATER = activity([release, monthly, mentions], [merge])
 const LONG = activity([
-  longName(sweep, 'Sweep GitHub for new P0 issues and post a summary to #incidents'),
+  longName(sweep, 'Sweep GitHub for new P0 pull requests and post a summary to #incidents'),
   longName(linear, 'Label every new Linear bug and route it to the owning team'),
-  longName(mentions, 'Route each new GitHub issue to the team that owns its area'),
+  longName(mentions, 'Route each new GitHub pull request to the team that owns its area'),
   longName(metrics, 'Post the weekly growth metrics digest to #growth on Monday')
 ])
 
@@ -133,7 +133,7 @@ export const laterLong240 = panel(
 )
 export const longNames240 = panel(240, LONG)
 export const longNames420 = panel(420, LONG)
-export const focusedSweep340 = panel(340, MIXED, focusRow('GitHub P0 issue sweep'))
+export const focusedSweep340 = panel(340, MIXED, focusRow('GitHub P0 PR sweep'))
 export const focusedFailed240 = panel(240, MIXED, focusRow('Label new Linear bugs'))
 
 // Folded: only the failed row stays, still with its time.

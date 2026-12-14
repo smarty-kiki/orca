@@ -117,7 +117,7 @@ export function MobileBotGitHubSetup(props: {
       <MobileConnectorTryIt
         connector="github"
         subtitle={t('bots.github.setup.isOn', '{{name}} is on GitHub', { name: bot.name })}
-        heading={t('bots.github.setup.tryIt', 'Try it on any issue or PR')}
+        heading={t('bots.github.setup.tryIt', 'Try it on any pull request')}
         prompt={{
           text: `${command} ${t('bots.github.setup.preview.ask', 'review this PR')}`,
           copy: command

@@ -7,6 +7,14 @@ import type { TaskSourceContext } from '../../../shared/work-items/task-source-c
 import { addIssueComment } from '../../github/issues/issue-comment'
 import { listAssignableUsers, listLabels } from '../../github/issues/issue-field-options'
 import { updateIssue } from '../../github/issues/issue-update'
+import {
+  deleteIssueCommentBySlug,
+  updateIssueCommentBySlug
+} from '../../github/issues/pr-comment-by-slug'
+import type {
+  DeleteIssueCommentBySlugArgs,
+  UpdateIssueCommentBySlugArgs
+} from '../../../shared/rpc-contract/github/github-comment-by-slug-params'
 import type { Store } from '../../persistence/loading-store/store'
 import {
   assertRegisteredGitHubRepo,
@@ -174,5 +182,12 @@ export function registerGitHubIssueMutationHandlers(store: Store, ipc: IpcHandle
         ...localGitOptions
       )
     }
+  )
+
+  ipc.handle('gh:updateIssueCommentBySlug', (_event, args: UpdateIssueCommentBySlugArgs) =>
+    updateIssueCommentBySlug(args)
+  )
+  ipc.handle('gh:deleteIssueCommentBySlug', (_event, args: DeleteIssueCommentBySlugArgs) =>
+    deleteIssueCommentBySlug(args)
   )
 }

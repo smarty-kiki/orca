@@ -12,10 +12,10 @@ const workspace: Worktree = {
   cliProvenance: { kind: 'created-by-cli', createdAt: now },
   linkedItems: [
     {
-      provider: 'github',
+      provider: 'gitlab',
       type: 'issue',
       number: 123,
-      url: 'https://github.com/stablyai/orca/issues/123'
+      url: 'https://gitlab.com/stablyai/orca/-/issues/123'
     }
   ]
 }
@@ -27,15 +27,7 @@ const REMOTE_REPO = {
 }
 
 function fixture(
-  properties: WorktreeCardProperty[] = [
-    'status',
-    'branch',
-    'host',
-    'issue',
-    'comment',
-    'cli',
-    'ports'
-  ],
+  properties: WorktreeCardProperty[] = ['status', 'branch', 'host', 'comment', 'cli', 'ports'],
   {
     remote = false,
     hostContextLabel = 'Build server',
@@ -103,8 +95,8 @@ export const hostOnlyOnSecondRow = fixture(['status', 'host'], {
 })
 export const displayOptionsOff = fixture(['status'])
 // Nothing on Line 2: the indicators stay on the title line.
-export const shownIndicatorsOnly = fixture(['status', 'issue', 'comment', 'cli', 'ports'])
+export const shownIndicatorsOnly = fixture(['status', 'comment', 'cli', 'ports'])
 export const withConflict = defineFixture({
-  ...fixture(['status', 'issue', 'comment', 'cli', 'ports']),
+  ...fixture(['status', 'comment', 'cli', 'ports']),
   store: { gitConflictOperationByWorktree: { [workspace.id]: 'cherry-pick' } }
 })

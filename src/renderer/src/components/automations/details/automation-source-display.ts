@@ -46,17 +46,14 @@ export function getAutomationSourceDisplay(
   return { label, title }
 }
 
+const PROVIDER_LABELS: Partial<Record<TaskSourceContext['provider'], string>> = {
+  github: 'GitHub',
+  gitlab: 'GitLab',
+  linear: 'Linear'
+}
+
 function getProviderLabel(provider: TaskSourceContext['provider']): string {
-  switch (provider) {
-    case 'github':
-      return 'GitHub'
-    case 'gitlab':
-      return 'GitLab'
-    case 'linear':
-      return 'Linear'
-    case 'jira':
-      return 'Jira'
-  }
+  return PROVIDER_LABELS[provider] ?? provider.charAt(0).toUpperCase() + provider.slice(1)
 }
 
 function getSourceIdentityLabel(sourceContext: TaskSourceContext): string | null {
@@ -71,8 +68,6 @@ function getSourceIdentityLabel(sourceContext: TaskSourceContext): string | null
           : (identity.projectId ?? null)
       case 'linear':
         return identity.workspaceName ?? identity.workspaceId ?? null
-      case 'jira':
-        return identity.siteUrl ?? identity.siteId ?? null
     }
   }
   return sourceContext.accountLabel ?? sourceContext.repoId ?? null

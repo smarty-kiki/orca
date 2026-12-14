@@ -40,7 +40,7 @@ const now = Date.now()
 const home = folderWorkspaceKey(fixtureCos.folderWorkspaceId)
 const NAMES = [
   'Morning digest',
-  'Triage new issues',
+  'Triage new pull requests',
   'Weekly changelog',
   'Review stale branches',
   'Nightly cleanup',

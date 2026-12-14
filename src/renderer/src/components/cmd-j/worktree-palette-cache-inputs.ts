@@ -1,28 +1,19 @@
 import type { AppState } from '@/store/types'
 
 export type WorktreePaletteCacheInputs = {
-  prCache: AppState['prCache'] | null
-  issueCache: AppState['issueCache'] | null
-  hostedReviewCache: AppState['hostedReviewCache'] | null
+  prCache: null
+  hostedReviewCache: null
 }
 
 export const EMPTY_WORKTREE_PALETTE_CACHE_INPUTS: WorktreePaletteCacheInputs = Object.freeze({
   prCache: null,
-  issueCache: null,
   hostedReviewCache: null
 })
 
+// Pull-request/checks review caches are retired; keep the shape so callers can pass nulls through.
 export function selectWorktreePaletteCacheInputs(
-  state: Pick<AppState, 'prCache' | 'issueCache' | 'hostedReviewCache'>,
-  active: boolean
+  _state: Pick<AppState, 'settings'>,
+  _active: boolean
 ): WorktreePaletteCacheInputs {
-  // Closed palettes stay mounted; ignore Checks cache churn while their results are invisible.
-  if (!active) {
-    return EMPTY_WORKTREE_PALETTE_CACHE_INPUTS
-  }
-  return {
-    prCache: state.prCache,
-    issueCache: state.issueCache,
-    hostedReviewCache: state.hostedReviewCache
-  }
+  return EMPTY_WORKTREE_PALETTE_CACHE_INPUTS
 }

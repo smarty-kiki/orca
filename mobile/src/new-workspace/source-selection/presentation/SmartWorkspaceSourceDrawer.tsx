@@ -8,22 +8,17 @@ import {
   type TextInputInstance
 } from 'react-native'
 import type { RpcClient } from '../../../transport/rpc/rpc-client-contract'
-import type { JiraSite, JiraSiteSelection } from '../../../../../src/shared/jira/jira-types'
-import {
-  isBlockingJiraUrlIntent,
-  type SmartWorkspaceSourceRow as SourceRow,
-  type SmartNameMode
+import type {
+  SmartWorkspaceSourceRow as SourceRow,
+  SmartNameMode
 } from '../../../../../src/shared/new-workspace/smart-workspace-source-results'
 import {
-  MR_STATE_FILTER_OPTIONS,
   resolveAvailableSmartModes,
   resolveDefaultSmartMode,
   SMART_MODE_OPTIONS,
   type SmartModeAvailabilityInput,
   type SmartModeOption
 } from '../mobile-smart-source-modes'
-import type { MrStateFilter } from '../mobile-composer-source-types'
-import { lookupGitHubItemByOwnerRepo, type PasteRepoCandidate } from '../smart-source-paste-intent'
 import { useSmartWorkspaceSource } from '../use-smart-workspace-source'
 import type { MobileComposerSource } from '../use-mobile-composer-source'
 import { pressedStyle } from '../../../theme/mobile-theme'
@@ -47,16 +42,9 @@ type Props = {
   composer: MobileComposerSource
   availability: SmartModeAvailabilityInput
   repoId: string | null
-  repos: readonly PasteRepoCandidate[]
-  linearWorkspaceId?: string | null
-  jiraSiteId?: JiraSiteSelection | null
-  jiraSites?: readonly JiraSite[]
   sshReady: boolean
-  onRepoChange: (repoId: string) => void
   onClose: () => void
 }
-
-const NO_JIRA_SITES: readonly JiraSite[] = []
 
 export function SmartWorkspaceSourceDrawer({
   visible,
@@ -64,12 +52,7 @@ export function SmartWorkspaceSourceDrawer({
   composer,
   availability,
   repoId,
-  repos,
-  linearWorkspaceId,
-  jiraSiteId,
-  jiraSites = NO_JIRA_SITES,
   sshReady,
-  onRepoChange,
   onClose
 }: Props) {
   const styles = useThemedStyles(smartWorkspaceSourceDrawerStylesSheet)
@@ -77,7 +60,6 @@ export function SmartWorkspaceSourceDrawer({
   const t = useMobileTranslation()
   const availableModes = useMemo(() => resolveAvailableSmartModes(availability), [availability])
   const [mode, setMode] = useState<SmartNameMode>(() => resolveDefaultSmartMode(availability))
-  const [mrStateFilter, setMrStateFilter] = useState<MrStateFilter>('opened')
   const inputRef = useRef<TextInputInstance>(null)
   // Reseed only on open so a recreated availability object cannot reset the picked mode.
   const [wasVisible, setWasVisible] = useState(visible)
@@ -109,36 +91,15 @@ export function SmartWorkspaceSourceDrawer({
 
   const effectiveMode = availableModes.includes(mode) ? mode : (availableModes[0] ?? 'text')
 
-  // Keep pasted Jira URLs reachable in Smart mode without repo connection; resolving one issue does not touch repo.
-  const jiraUrlIntent =
-    availability.jiraAvailable && isBlockingJiraUrlIntent(effectiveMode, composer.name)
-  // Only Linear/Jira search works without repo; other provider/branch searches need connected repo-backed target.
-  const searchEnabled =
-    visible && (effectiveMode === 'linear' || effectiveMode === 'jira' || jiraUrlIntent || sshReady)
+  // Branch search needs an SSH-ready repo; name-only mode needs neither.
+  const searchEnabled = visible && effectiveMode !== 'text' && sshReady
 
-  const {
-    rows,
-    loading,
-    error,
-    needsGitHubRemote,
-    emptyHint,
-    crossRepoPrompt,
-    dismissCrossRepoPrompt
-  } = useSmartWorkspaceSource({
+  const { rows, loading, error, emptyHint } = useSmartWorkspaceSource({
     client,
     enabled: searchEnabled,
     mode: effectiveMode,
     query: composer.name,
-    repoId,
-    githubAvailable: availability.githubAvailable,
-    gitlabAvailable: availability.gitlabAvailable,
-    linearAvailable: availability.linearAvailable,
-    jiraAvailable: availability.jiraAvailable,
-    mrStateFilter,
-    linearWorkspaceId,
-    jiraSiteId,
-    jiraSites,
-    repos
+    repoId
   })
 
   function handleSelectRow(row: SourceRow): void {
@@ -161,38 +122,11 @@ export function SmartWorkspaceSourceDrawer({
       case 'linear':
         composer.handleSmartLinearIssueSelect(row.issue)
         break
-      case 'jira':
-        composer.handleSmartJiraIssueSelect(row.issue)
-        break
     }
     onClose()
   }
 
-  async function handleAcceptCrossRepo(): Promise<void> {
-    if (!client || !crossRepoPrompt) {
-      return
-    }
-    const { link, matchingRepo } = crossRepoPrompt
-    try {
-      const item = await lookupGitHubItemByOwnerRepo(
-        client,
-        matchingRepo.id,
-        link.slug,
-        link.number,
-        link.type
-      )
-      if (item) {
-        onRepoChange(matchingRepo.id)
-        composer.handleSmartGitHubItemSelect(item)
-        onClose()
-      }
-    } catch {
-      dismissCrossRepoPrompt()
-    }
-  }
-
-  const showEmpty =
-    !loading && !error && !needsGitHubRemote && effectiveMode !== 'text' && rows.length === 0
+  const showEmpty = !loading && !error && effectiveMode !== 'text' && rows.length === 0
 
   const modeTabs = SMART_MODE_OPTIONS.filter((option: SmartModeOption) =>
     availableModes.includes(option.id)
@@ -222,59 +156,11 @@ export function SmartWorkspaceSourceDrawer({
         </View>
 
         <View style={styles.results}>
-          {crossRepoPrompt ? (
-            <View style={styles.crossRepo}>
-              <Text style={styles.crossRepoText}>
-                {t(
-                  'components.smartWorkspaceSourceDrawer.crossRepoMessage',
-                  'This item lives in {{owner}}/{{repo}}.',
-                  {
-                    owner: crossRepoPrompt.link.slug.owner,
-                    repo: crossRepoPrompt.link.slug.repo
-                  }
-                )}
-              </Text>
-              <View style={styles.crossRepoActions}>
-                <Pressable
-                  style={({ pressed }) => [styles.crossRepoDismiss, pressed && pressedStyle]}
-                  onPress={dismissCrossRepoPrompt}
-                >
-                  <Text style={styles.crossRepoDismissText}>{t('common.cancel', 'Cancel')}</Text>
-                </Pressable>
-                <Pressable
-                  style={({ pressed }) => [styles.crossRepoSwitch, pressed && pressedStyle]}
-                  onPress={() => void handleAcceptCrossRepo()}
-                >
-                  <Text style={styles.crossRepoSwitchText}>
-                    {t(
-                      'components.smartWorkspaceSourceDrawer.switchRepo',
-                      'Switch to {{repoName}}',
-                      {
-                        repoName: crossRepoPrompt.matchingRepo.displayName
-                      }
-                    )}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-          ) : null}
-
-          {!sshReady &&
-          effectiveMode !== 'text' &&
-          effectiveMode !== 'linear' &&
-          effectiveMode !== 'jira' &&
-          !jiraUrlIntent ? (
+          {!sshReady && effectiveMode !== 'text' ? (
             <Text style={styles.notice}>
               {t(
                 'components.smartWorkspaceSourceDrawer.connectRepository',
                 'Connect the repository to search sources.'
-              )}
-            </Text>
-          ) : needsGitHubRemote ? (
-            <Text style={styles.notice}>
-              {t(
-                'components.smartWorkspaceSourceDrawer.gitHubRemoteRequired',
-                'This SSH repo needs a GitHub remote to list issues and PRs.'
               )}
             </Text>
           ) : error ? (
@@ -316,29 +202,6 @@ export function SmartWorkspaceSourceDrawer({
         </View>
 
         <View style={styles.dock}>
-          {effectiveMode === 'gitlab' ? (
-            <View style={styles.chipRow}>
-              {MR_STATE_FILTER_OPTIONS.map((option) => {
-                const selected = option.id === mrStateFilter
-                return (
-                  <Pressable
-                    key={option.id}
-                    style={({ pressed }) => [
-                      styles.chip,
-                      selected && styles.chipSelected,
-                      pressed && pressedStyle
-                    ]}
-                    onPress={() => setMrStateFilter(option.id)}
-                  >
-                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                      {option.label(t)}
-                    </Text>
-                  </Pressable>
-                )
-              })}
-            </View>
-          ) : null}
-
           <View style={styles.tabRow}>
             {modeTabs.map((option) => {
               const selected = option.id === effectiveMode

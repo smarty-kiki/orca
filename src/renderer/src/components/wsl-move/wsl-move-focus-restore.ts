@@ -12,7 +12,7 @@ import {
 } from '../../../../shared/workspace/identity/workspace-scope'
 import type { WslMoveProgressEvent } from '../../../../shared/wsl-move/wsl-move-driver-types'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
+import { findWorktreeById } from '@/store/workspaces/catalog/worktree-lookup'
 import { findFolderWorkspaceOwner } from '@/lib/workspace/ownership/folder-workspace-runtime-owner'
 import { wasLastSleptByUser } from '@/lib/workspace/sleep/workspace-sleep-cause'
 

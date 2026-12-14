@@ -4,8 +4,6 @@ import {
 } from './workspace-name-text-scanner'
 import { foldLatinAccents } from '../../text/latin-accent-folding'
 import { escapeRegex } from '../../text/regex-escaping'
-import type { JiraIssueKeyCasing } from '../../ui-chrome/ui-chrome-types'
-import { JIRA_ISSUE_KEY_PATTERN } from '../../jira/jira-issue-url'
 
 function normalizeApostrophes(input: string): string {
   return input.replace(/[\u2018\u2019]/g, "'")
@@ -48,35 +46,13 @@ export type WorkspaceIntentWorkItem = {
   type: 'issue' | 'pr' | 'mr'
   number: number
   title: string
-  provider?: 'github' | 'gitlab' | 'linear' | 'jira'
+  provider?: 'github' | 'gitlab' | 'linear'
   linearIdentifier?: string
-  jiraIdentifier?: string
 }
 
 export type WorkspaceIntentName = {
   displayName: string
   seedName: string
-}
-
-export type WorkspaceSeedNameOptions = {
-  jiraIssueKeyCasing?: JiraIssueKeyCasing
-}
-
-// Restore casing only for the leading Jira key in generated seeds.
-export function applyJiraIssueKeyCasing(
-  seedName: string,
-  jiraIdentifier: string | undefined,
-  casing: JiraIssueKeyCasing | undefined
-): string {
-  const key = jiraIdentifier?.trim().toUpperCase()
-  if (casing !== 'preserve' || !key || !JIRA_ISSUE_KEY_PATTERN.test(key)) {
-    return seedName
-  }
-  // Slugification preserves key characters, so restoring leading-key casing is lossless.
-  const lowerKey = key.toLowerCase()
-  return seedName === lowerKey || seedName.startsWith(`${lowerKey}-`)
-    ? `${key}${seedName.slice(key.length)}`
-    : seedName
 }
 
 const WORK_ITEM_REFERENCE_KEYWORDS = '(?:issue|pr|pull request|mr|merge request)'
@@ -163,7 +139,7 @@ function compactWords(input: string, maxWords = 4): string {
 }
 
 function compactWorkItemTitle(title: string, item: WorkspaceIntentWorkItem): string {
-  const identifier = item.linearIdentifier ?? item.jiraIdentifier
+  const identifier = item.linearIdentifier
   let subject =
     title
       .trim()
@@ -200,9 +176,6 @@ function workItemIdentity(item: WorkspaceIntentWorkItem): string {
   if (item.linearIdentifier) {
     return item.linearIdentifier.toUpperCase()
   }
-  if (item.jiraIdentifier) {
-    return item.jiraIdentifier.toUpperCase()
-  }
   if (item.type === 'pr') {
     return `PR ${item.number}`
   }
@@ -213,10 +186,9 @@ function workItemIdentity(item: WorkspaceIntentWorkItem): string {
 }
 
 export function getLinkedWorkItemWorkspaceName(
-  item: WorkspaceIntentWorkItem,
-  options: WorkspaceSeedNameOptions = {}
+  item: WorkspaceIntentWorkItem
 ): WorkspaceIntentName | null {
-  const identifier = item.linearIdentifier ?? item.jiraIdentifier
+  const identifier = item.linearIdentifier
   let subject = getLinkedWorkItemTitleSubject(item) || item.title.trim()
   if (identifier) {
     subject = subject
@@ -224,13 +196,7 @@ export function getLinkedWorkItemWorkspaceName(
       .trim()
   }
   const displayName = [identifier, subject].filter(Boolean).join(' ') || workItemIdentity(item)
-  const seedName = applyJiraIssueKeyCasing(
-    slugifyForWorkspaceName(displayName),
-    item.provider === 'jira' || (!item.provider && !item.linearIdentifier)
-      ? item.jiraIdentifier
-      : undefined,
-    options.jiraIssueKeyCasing
-  )
+  const seedName = slugifyForWorkspaceName(displayName)
   if (!seedName) {
     return null
   }

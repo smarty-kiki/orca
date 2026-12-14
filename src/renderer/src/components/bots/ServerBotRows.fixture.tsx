@@ -60,7 +60,7 @@ function bot(
 }
 
 const release = bot('release', 'Release manager', 'H1', 'local', 'codex')
-const triage = bot('triage', 'Issue triage bot', 'K2', M4)
+const triage = bot('triage', 'Pull request triage bot', 'K2', M4)
 const disk = bot('disk', 'Disk Space', 'D1', 'local')
 const builder = bot('builder', 'Builder bot 1', 'F1', LINUX)
 const docs = bot('docs', 'Docs bot', 'M1', M4, 'codex')
@@ -197,7 +197,13 @@ const WORKERS: Record<string, Line[]> = {
       agent: 'claude',
       state: 'working'
     },
-    { id: 'label', title: 'Label new issues', repo: REPOS.orcaHere, agent: 'claude', state: 'done' }
+    {
+      id: 'label',
+      title: 'Label new pull requests',
+      repo: REPOS.orcaHere,
+      agent: 'claude',
+      state: 'done'
+    }
   ],
   builder: [
     {
@@ -388,7 +394,7 @@ export const disconnected = scene(
 
 function triageRow(frame: HTMLElement): HTMLElement | undefined {
   return [...frame.querySelectorAll<HTMLElement>('[data-worktree-card-surface]')].find((element) =>
-    element.textContent?.includes('Issue triage bot')
+    element.textContent?.includes('Pull request triage bot')
   )
 }
 

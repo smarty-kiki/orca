@@ -7,14 +7,21 @@ import type { HostScreenController } from '../use-host-screen-controller'
 
 function workspaceOptionChoices<Id extends string>(
   choices: readonly WorkspaceViewChoice<Id>[],
-  labels: Record<Id, string>,
+  labels: Partial<Record<Id, string>>,
   descriptions: Partial<Record<Id, string>> = {}
 ): WorkspaceViewChoice<Id>[] {
-  return choices.map((choice) => ({
-    ...choice,
-    label: labels[choice.id],
-    description: descriptions[choice.id] ?? choice.description
-  }))
+  return choices.flatMap((choice) => {
+    const label = labels[choice.id]
+    return label === undefined
+      ? []
+      : [
+          {
+            ...choice,
+            label,
+            description: descriptions[choice.id] ?? choice.description
+          }
+        ]
+  })
 }
 
 export const groupByChoices = (t: Translate) =>
@@ -81,9 +88,7 @@ export const activityLayoutChoices = (t: Translate) =>
 export const cardPropertyChoices = (t: Translate) =>
   phoneCardPropertyChoices(
     workspaceOptionChoices(viewOptions.WORKSPACE_CARD_PROPERTY_CHOICES, {
-      issue: t('hostScreen.workspaceOptionControls.githubTicket', 'GitHub ticket'),
       'linear-issue': t('hostScreen.workspaceOptionControls.linearIssue', 'Linear issue'),
-      'jira-issue': t('hostScreen.workspaceOptionControls.jiraIssue', 'Jira issue'),
       automation: t('hostScreen.workspaceOptionControls.automation', 'Automation'),
       comment: t('hostScreen.workspaceOptionControls.notes', 'Notes'),
       ports: t('hostScreen.workspaceOptionControls.ports', 'Ports'),
@@ -102,9 +107,7 @@ export function cardDisplayChoices(
   )
   return phoneCardPropertyChoices(
     workspaceOptionChoices(viewOptions.WORKSPACE_CARD_DISPLAY_CHOICES, {
-      issue: t('hostScreen.workspaceOptionControls.githubIssues', 'GitHub issues'),
       'linear-issue': t('hostScreen.workspaceOptionControls.linearIssues', 'Linear issues'),
-      'jira-issue': t('hostScreen.workspaceOptionControls.jiraIssues', 'Jira issues'),
       comment: t('hostScreen.workspaceOptionControls.notes', 'Notes'),
       automation: t('hostScreen.workspaceOptionControls.automation', 'Automation'),
       cli: 'Orca CLI',

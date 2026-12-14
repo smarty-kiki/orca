@@ -28,7 +28,7 @@ export async function verifyHiddenPairedTerminalOutputSuppression(
   page: Page,
   terminals: HiddenPairedTerminal[]
 ): Promise<string[]> {
-  await page.evaluate(() => window.__store?.getState().setActiveView('tasks'))
+  await page.evaluate(() => window.__store?.getState().setActiveView('activity'))
   await expect
     .poll(
       () =>

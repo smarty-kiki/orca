@@ -555,20 +555,7 @@ test('Tasks switches provider controls within the same header and toolbar', asyn
       truncated: false
     }))
   })
-  await seedTaskProviders(orcaPage, [
-    {
-      id: 'workbench-jira-issue',
-      key: 'EXAMPLE-42',
-      title: 'Example Jira issue',
-      url: 'https://jira.example.invalid/browse/EXAMPLE-42',
-      project: { id: 'example', key: 'EXAMPLE', name: 'Example' },
-      issueType: { id: 'task', name: 'Task' },
-      status: { id: 'open', name: 'Example open', categoryKey: 'new', categoryName: 'To Do' },
-      labels: [],
-      updatedAt: '2026-01-02T00:00:00Z',
-      createdAt: '2026-01-02T00:00:00Z'
-    }
-  ])
+  await seedTaskProviders(orcaPage)
   const { header, toolbar } = await enter(orcaPage, 'tasks', 'Tasks', {
     width: 1280,
     theme: 'light'

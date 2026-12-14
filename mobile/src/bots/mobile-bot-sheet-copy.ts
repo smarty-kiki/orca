@@ -27,7 +27,6 @@ const EVENT_LABELS: Partial<Record<string, Partial<Record<string, (t: Translate)
     reaction: (t) => t('bots.events.slack.reaction', 'On a Slack reaction')
   },
   github: {
-    issue_opened: (t) => t('bots.events.github.issueOpened', 'When an issue is opened'),
     pr_opened: (t) => t('bots.events.github.prOpened', 'When a pull request is opened'),
     pr_pushed: (t) => t('bots.events.github.prPushed', 'On a push to a pull request'),
     pr_merged: (t) => t('bots.events.github.prMerged', 'When a pull request merges'),
@@ -43,7 +42,6 @@ const EVENT_LABELS: Partial<Record<string, Partial<Record<string, (t: Translate)
     pr_closed: (t) => t('bots.events.github.prClosed', 'When a pull request is closed'),
     pr_ready: (t) => t('bots.events.github.prReady', 'When a pull request is ready for review'),
     labeled: (t) => t('bots.events.github.labeled', 'When a label is added'),
-    issue_closed: (t) => t('bots.events.github.issueClosed', 'When an issue is closed'),
     deploy_finished: (t) => t('bots.events.github.deployFinished', 'When a deployment finishes'),
     security_alert: (t) => t('bots.events.github.securityAlert', 'On a security alert'),
     workflow_finished: (t) =>

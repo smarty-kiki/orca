@@ -38,7 +38,7 @@ export type BotItemsHostDeps = {
   /** The bots DB worker the store's SQL runs in. */
   db: Pick<BotsDbWorkerClient, 'items' | 'dispose'>
   bots: () => readonly Bot[]
-  /** The host's GitHub PR and issue caches: the desktop's, read on use, never a GitHub call. */
+  /** The host's GitHub PR cache: the desktop's, read on use, never a GitHub call. */
   githubCache: BotItemGitHubCache
   automations: BotItemAutomations
   chatTitle: (chatId: string) => string | null

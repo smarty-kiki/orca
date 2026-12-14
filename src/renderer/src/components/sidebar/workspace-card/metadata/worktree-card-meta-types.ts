@@ -1,4 +1,3 @@
-import type { IssueInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type {
   Worktree,
   WorkspaceAttachment,
@@ -11,16 +10,6 @@ import type { WorkspaceReferenceDetailsMap } from '../review/workspace-reference
 import type { Bot } from '../../../../../../shared/bot-types'
 import type { AutoNameFailure } from '../identity/use-auto-name-failure'
 
-export type WorktreeCardIssueDisplay =
-  | IssueInfo
-  | {
-      number: number
-      title: string
-      state?: IssueInfo['state']
-      url?: string
-      labels?: string[]
-    }
-
 export type WorktreeCardLinearIssueDisplay = {
   identifier: string
   title: string
@@ -30,19 +19,11 @@ export type WorktreeCardLinearIssueDisplay = {
   labels?: string[]
 }
 
-export type WorktreeCardJiraIssueDisplay = {
-  identifier: string
-  title: string
-  url: string
-}
-
 export type WorktreeCardMetaBadgesProps = {
   referenceItems?: readonly WorkspaceAttachment[]
   referenceDetails?: WorkspaceReferenceDetailsMap
   linkedItemCount?: number
-  issue: WorktreeCardIssueDisplay | null
   linearIssue: WorktreeCardLinearIssueDisplay | null
-  jiraIssue?: WorktreeCardJiraIssueDisplay | null
   review: WorktreeCardPrDisplay | null
   comment: string | null
   automationProvenance?: AutomationWorkspaceProvenance | null
@@ -58,7 +39,7 @@ export type WorktreeCardMetaBadgesRootProps = WorktreeCardMetaBadgesProps &
       badge: React.ReactElement<React.HTMLAttributes<HTMLElement>>,
       item: WorkspaceAttachment | null
     ) => React.ReactNode
-    /** Wraps a task reference stack (e.g. multiple Linear/Jira/GitHub issues) in its details hover. */
+    /** Wraps a task reference stack (e.g. multiple Linear issues) in its details hover. */
     wrapTaskStack?: (
       badge: React.ReactElement<React.HTMLAttributes<HTMLElement>>
     ) => React.ReactNode
@@ -79,9 +60,7 @@ export type WorktreeCardDetailsHoverProps = WorktreeCardMetaBadgesProps & {
   closeDelay?: number
   onRenameWorkspaceTitle?: (displayName: string) => Promise<void> | void
   onWorkspaceTitleEditingChange?: (editing: boolean) => void
-  onEditIssue?: (event: React.MouseEvent) => void
   onEditComment?: (event: React.MouseEvent) => void
-  onOpenGitHubIssueInOrca?: (event: React.MouseEvent) => void
   onOpenIssueInBrowser?: (url: string) => void
   onOpenLinearIssueInOrca?: (event: React.MouseEvent) => void
   onOpenReviewInOrca?: (event: React.MouseEvent, review?: WorktreeCardPrDisplay) => void

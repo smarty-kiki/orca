@@ -161,7 +161,7 @@ describe('bot_work open-row storm performance contract', () => {
     const runtime = {
       linkStore: () => ({
         getRepos: () => [{ id: 'repo-a', path: repoPath }],
-        getGitHubCache: () => ({ pr: {}, issue: {} })
+        getGitHubCache: () => ({ pr: {} })
       }),
       showManagedTerminalWorkspace: async (): Promise<
         Pick<Worktree, 'displayName' | 'branch' | 'head' | 'linkedPR' | 'suppressedGitHubPR'>
@@ -303,8 +303,7 @@ describe('bot_work open-row storm performance contract', () => {
           pr: {
             'repo-main::feat-pr': makePr(42, 'merged'),
             'repo-main::main-pr': makePr(99, 'open')
-          },
-          issue: {}
+          }
         }),
         peekWorktreeMetaForHost: (id: string) => metaById.get(id),
         getAllWorktreeMetaForHost: () => Object.fromEntries(metaById)
@@ -624,7 +623,7 @@ describe('bot_work open-row storm performance contract', () => {
     const runtime = {
       linkStore: () => ({
         getRepos: () => [{ id: 'repo-vol', path: repoPath }],
-        getGitHubCache: () => ({ pr: {}, issue: {} })
+        getGitHubCache: () => ({ pr: {} })
       }),
       showManagedTerminalWorkspace: async (): Promise<
         Pick<Worktree, 'displayName' | 'branch' | 'head' | 'linkedPR' | 'suppressedGitHubPR'>

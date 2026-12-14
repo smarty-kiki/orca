@@ -65,7 +65,6 @@ export function IntegrationsPane({
             <GiteaIntegrationCard />
           </ProviderRow>
         </SettingsGroup>
-
       </div>
     </IntegrationCardPresentationProvider>
   )

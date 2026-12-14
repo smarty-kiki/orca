@@ -20,15 +20,6 @@ export class PRRefreshPacing {
   private readonly activeStartsByScope = new Map<string, number[]>()
   private lastBackgroundStartAt = 0
 
-  clearActiveBurstWindow(windowId: number): void {
-    const windowPrefix = `${windowId}::`
-    for (const scope of Array.from(this.activeStartsByScope.keys())) {
-      if (scope.startsWith(windowPrefix)) {
-        this.activeStartsByScope.delete(scope)
-      }
-    }
-  }
-
   noteBackgroundStart(): void {
     const now = Date.now()
     this.lastBackgroundStartAt = now

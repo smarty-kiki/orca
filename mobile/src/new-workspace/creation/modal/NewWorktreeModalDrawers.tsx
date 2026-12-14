@@ -2,7 +2,6 @@ import { View } from 'react-native'
 import { getRepoExecutionHostId } from '../../../../../src/shared/execution-host/execution-host'
 import { useMobileTranslation } from '../../../i18n/use-mobile-translation'
 import type { SmartModeAvailabilityInput } from '../../source-selection/mobile-smart-source-modes'
-import type { PasteRepoCandidate } from '../../source-selection/smart-source-paste-intent'
 import type { useMobileComposerSource } from '../../source-selection/use-mobile-composer-source'
 import { HostKindIcon } from '../../../components/icons/HostKindIcon'
 import { MobileAgentIcon } from '../../../components/icons/MobileAgentIcon'
@@ -20,7 +19,6 @@ import {
   type OrcaHookTrustPrompt
 } from '../../../components/hook-trust/OrcaHookTrustDrawer'
 import { SmartWorkspaceSourceDrawer } from '../../source-selection/presentation/SmartWorkspaceSourceDrawer'
-import type { JiraSite, JiraSiteSelection } from '../../../../../src/shared/jira/jira-types'
 import type { NewWorktreeDrawerView } from './use-new-worktree-drawer-navigation'
 import { useThemedStyles } from '../../../theme/themed-styles'
 import { useMobileColors } from '../../../theme/use-mobile-color-scheme'
@@ -36,11 +34,6 @@ export function NewWorktreeModalDrawers(props: {
   composer: Composer
   sourceAvailability: SmartModeAvailabilityInput
   selectedRepo: MobileWorkspaceRepo | null
-  /** The picked repo's host's repos: a source can switch repos only within that host. */
-  repos: MobileWorkspaceRepo[]
-  pasteRepos: PasteRepoCandidate[]
-  jiraSiteId: JiraSiteSelection | null
-  jiraSites: readonly JiraSite[]
   sshReady: boolean
   projectPickerItems: NewWorkspaceProjectOption<MobileWorkspaceRepo>[]
   /** Folder-backed groups, after the projects: picking one makes a folder workspace over the group. */
@@ -51,7 +44,6 @@ export function NewWorktreeModalDrawers(props: {
   selectedAgent: NewWorktreeAgentOption
   setupTrustPrompt: OrcaHookTrustPrompt | null
   creating: boolean
-  onSourceRepoChange: (repo: MobileWorkspaceRepo) => void
   onRepoChange: (repo: MobileWorkspaceRepo) => void
   onRunTargetChange?: (repo: MobileWorkspaceRepo) => void
   onGroupChange: (group: NewWorkspaceGroupOption['group']) => void
@@ -74,16 +66,7 @@ export function NewWorktreeModalDrawers(props: {
         composer={props.composer}
         availability={props.sourceAvailability}
         repoId={props.selectedRepo?.id ?? null}
-        repos={props.pasteRepos}
-        jiraSiteId={props.jiraSiteId}
-        jiraSites={props.jiraSites}
         sshReady={props.sshReady}
-        onRepoChange={(repoId) => {
-          const nextRepo = props.repos.find((repo) => repo.id === repoId)
-          if (nextRepo) {
-            props.onSourceRepoChange(nextRepo)
-          }
-        }}
         onClose={props.onTransitionToForm}
       />
 

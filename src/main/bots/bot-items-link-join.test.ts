@@ -35,7 +35,7 @@ function newJoin(): BotItemLinkJoin {
     getOrchestrationDb: () => db,
     getOrchestrationFleetAgentStatusSnapshot: () => []
   } as unknown as BotWorkRuntime
-  const join = new BotItemLinkJoin(runtime, () => ({ pr: {}, issue: {} }))
+  const join = new BotItemLinkJoin(runtime, () => ({ pr: {} }))
   db.workerStatusListener = (dispatchId, change) =>
     join.workersWritten(dispatchId === null ? [] : [dispatchId], change === 'deleted')
   return join
@@ -156,7 +156,7 @@ describe('an automation link', () => {
     const runtime = {} as unknown as BotWorkRuntime
     const join = new BotItemLinkJoin(
       runtime,
-      () => ({ pr: {}, issue: {} }),
+      () => ({ pr: {} }),
       () => [
         {
           id: 'a1',
@@ -185,7 +185,7 @@ describe('an automation link', () => {
     const nextRun = 1_765_100_000_000
     const join = new BotItemLinkJoin(
       runtime,
-      () => ({ pr: {}, issue: {} }),
+      () => ({ pr: {} }),
       () => [
         {
           id: 'reminder',

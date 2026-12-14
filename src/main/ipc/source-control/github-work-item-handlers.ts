@@ -3,11 +3,6 @@ import { OptionalGhAccountExpectation } from '../../../shared/rpc-contract/githu
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../shared/github/repositories/repository-identity'
 import type { GitHubPRFile } from '../../../shared/github/pull-requests/pull-request-types'
-import type { GitHubCreateIssueFields } from '../../../shared/work-items/issue-mutation-types'
-import type { TaskSourceContext } from '../../../shared/work-items/task-source-context'
-import { countWorkItems } from '../../github/client/list/count-work-items'
-import { createIssue } from '../../github/issues/issue-create'
-import { getIssue, listIssues } from '../../github/issues/issues'
 import { getWorkItem, getWorkItemByOwnerRepo } from '../../github/client/fetch/get-work-item'
 import { listWorkItems } from '../../github/client/list/list-work-items'
 import { getPRFileContents } from '../../github/pull-requests/files/pull-request-file-contents'
@@ -18,79 +13,11 @@ import {
   assertRegisteredGitHubRepo,
   getGitHubLocalGitOptionArgs,
   getGitHubRepoConnectionId,
-  readGitHubRepoUnlessWslStopped,
-  type GitHubRepoScopedArgs
+  readGitHubRepoUnlessWslStopped
 } from './github-repo-routing'
 import { broadcastGitHubWorkItemMutation } from '../../github/work-items/github-work-item-mutation-port'
 
-// A sidebar card's issue retry is a background read too, so the refusal can't promise one.
-const NO_WAKING_RETRY = { retryStartsIt: false }
-
 export function registerGitHubWorkItemHandlers(store: Store, ipc: IpcHandleRegistrar): void {
-  ipc.handle(
-    'gh:issue',
-    (
-      _event,
-      args: {
-        repoPath: string
-        repoId?: string | null
-        sourceContext?: TaskSourceContext | null
-        number: number
-        ownerRepo?: GitHubOwnerRepo
-      }
-    ) => {
-      const repo = assertRegisteredGitHubRepo(args, store)
-      // Polled per sidebar card with a linked issue.
-      return readGitHubRepoUnlessWslStopped(
-        store,
-        repo,
-        () =>
-          getIssue(
-            repo.path,
-            args.number,
-            getGitHubRepoConnectionId(repo),
-            getGitHubLocalGitOptionArgs(store, repo)[0],
-            args.ownerRepo
-          ),
-        NO_WAKING_RETRY
-      )
-    }
-  )
-
-  ipc.handle('gh:listIssues', (_event, args: { repoPath: string; limit?: number }) => {
-    const repo = assertRegisteredGitHubRepo(args, store)
-    return listIssues(
-      repo.path,
-      args.limit,
-      repo.issueSourcePreference,
-      getGitHubRepoConnectionId(repo),
-      ...getGitHubLocalGitOptionArgs(store, repo)
-    ).then((result) => result.items)
-  })
-
-  ipc.handle(
-    'gh:createIssue',
-    (
-      _event,
-      args: GitHubRepoScopedArgs & { title: string; body: string } & GitHubCreateIssueFields
-    ) => {
-      const repo = assertRegisteredGitHubRepo(args, store)
-      const fields =
-        args.labels !== undefined || args.assignees !== undefined
-          ? { labels: args.labels, assignees: args.assignees }
-          : undefined
-      return createIssue(
-        repo.path,
-        args.title,
-        args.body,
-        repo.issueSourcePreference,
-        getGitHubRepoConnectionId(repo),
-        fields,
-        ...getGitHubLocalGitOptionArgs(store, repo)
-      )
-    }
-  )
-
   ipc.handle(
     'gh:listWorkItems',
     (
@@ -120,26 +47,6 @@ export function registerGitHubWorkItemHandlers(store: Store, ipc: IpcHandleRegis
             repo.issueSourcePreference,
             getGitHubRepoConnectionId(repo),
             args.noCache,
-            ...getGitHubLocalGitOptionArgs(store, repo)
-          ),
-        { wake: args.wakeWslDistro === true }
-      )
-    }
-  )
-
-  ipc.handle(
-    'gh:countWorkItems',
-    (_event, args: { repoPath: string; query?: string; wakeWslDistro?: boolean }) => {
-      const repo = assertRegisteredGitHubRepo(args, store)
-      return readGitHubRepoUnlessWslStopped(
-        store,
-        repo,
-        () =>
-          countWorkItems(
-            repo.path,
-            args.query,
-            repo.issueSourcePreference,
-            getGitHubRepoConnectionId(repo),
             ...getGitHubLocalGitOptionArgs(store, repo)
           ),
         { wake: args.wakeWslDistro === true }

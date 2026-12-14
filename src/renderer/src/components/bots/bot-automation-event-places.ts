@@ -158,7 +158,7 @@ export function subjectPhrase(rule: Rule): string | null {
     subject:
       name ??
       (rule.source === 'github'
-        ? translate('automations.botEvents.unnamed.githubSubject', 'an issue or pull request')
+        ? translate('automations.botEvents.unnamed.githubSubject', 'a pull request')
         : translate('automations.botEvents.unnamed.linearSubject', 'a Linear issue'))
   })
 }

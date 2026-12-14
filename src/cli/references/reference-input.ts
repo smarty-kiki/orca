@@ -1,18 +1,14 @@
 import type { WorkspaceAttachment } from '../../shared/worktree/types'
 import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { JIRA_ISSUE_KEY_PATTERN } from '../../shared/jira/jira-issue-url'
 import { WORKTREE_LINKED_ITEMS_DELTA_RUNTIME_CAPABILITY } from '../../shared/workspace-attachments/workspace-attachment-capabilities'
 import {
   getWorkspaceReferenceIdentity,
   parseWorkspaceReferenceUrl
 } from '../../shared/workspace-attachments/workspace-reference-identity'
 
-import type { HandlerContext } from '../dispatch/dispatch'
 import type { RuntimeClient } from '../runtime/client'
 import { RuntimeClientError } from '../runtime/connection/types'
-import { getOptionalStringFlag, getRepeatedStringFlag } from '../arguments/flags'
-
-type ReferenceInput = { key: string } | { item: WorkspaceAttachment }
+import { getRepeatedStringFlag } from '../arguments/flags'
 
 export function parseReferenceUrls(urls: string[]): WorkspaceAttachment[] {
   try {
@@ -28,29 +24,11 @@ export function parseReferenceUrls(urls: string[]): WorkspaceAttachment[] {
   }
 }
 
-export function parseReferenceInputs(values: string[]): ReferenceInput[] {
-  return values.map((value) =>
-    JIRA_ISSUE_KEY_PATTERN.test(value.trim())
-      ? { key: value.trim().toUpperCase() }
-      : { item: parseReferenceUrls([value])[0] }
-  )
-}
-
-export async function resolveReferenceInputs(
-  context: HandlerContext,
-  inputs: ReferenceInput[]
-): Promise<WorkspaceAttachment[]> {
-  getOptionalStringFlag(context.flags, 'reference-site')
+export function parseReferenceInputs(values: string[]): WorkspaceAttachment[] {
   const references = new Map<string, WorkspaceAttachment>()
-  for (const input of inputs) {
-    if ('key' in input) {
-      throw new RuntimeClientError(
-        'invalid_argument',
-        'Jira issue keys are no longer supported; pass a full issue or review URL.'
-      )
-    }
-    const identity = getWorkspaceReferenceIdentity(input.item)
-    references.set(identity, { ...references.get(identity), ...input.item })
+  for (const item of parseReferenceUrls(values)) {
+    const identity = getWorkspaceReferenceIdentity(item)
+    references.set(identity, { ...references.get(identity), ...item })
   }
   return [...references.values()]
 }
@@ -67,11 +45,8 @@ export async function assertReferenceWritesSupported(client: RuntimeClient): Pro
 
 export function getCreateReferenceInputs(
   flags: Map<string, string | boolean>
-): ReferenceInput[] | undefined {
+): WorkspaceAttachment[] | undefined {
   if (!flags.has('reference')) {
-    if (flags.has('reference-site')) {
-      throw new RuntimeClientError('invalid_argument', '--reference-site requires --reference.')
-    }
     return undefined
   }
   const legacy = ['issue', 'pr', 'linear-issue', 'gitlab-issue', 'gitlab-mr'].find((name) =>
@@ -84,9 +59,8 @@ export function getCreateReferenceInputs(
   if (urls.length === 0) {
     throw new RuntimeClientError(
       'invalid_argument',
-      '--reference requires a full issue or review URL, or a Jira issue key.'
+      '--reference requires a full issue or review URL.'
     )
   }
-  getOptionalStringFlag(flags, 'reference-site')
   return parseReferenceInputs(urls)
 }

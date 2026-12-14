@@ -19,10 +19,6 @@ export const HOST_STACK_SCREENS = [
     title: (t: Translate) => t('navigation.hostStackScreens.mcpServers', 'MCP servers')
   },
   {
-    name: '[hostId]/tasks',
-    title: (t: Translate) => t('navigation.hostStackScreens.tasks', 'Tasks')
-  },
-  {
     name: '[hostId]/automations',
     title: (t: Translate) => t('navigation.hostStackScreens.automations', 'Automations')
   },

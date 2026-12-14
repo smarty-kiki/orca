@@ -1,10 +1,8 @@
 // One of an item's links as a phone row, in the desktop's rows (shared botItemLinkRows): workers as the chats
-// tree draws them, PRs and issues with live state, web links, files. What the desktop's hover tooltip says
+// tree draws them, PRs with live state, web links, files. What the desktop's hover tooltip says
 // (state, checks, repo) is the row's accessibility label and its long-press sheet's message.
 import {
   Check,
-  CircleCheck,
-  CircleDot,
   FileText,
   GitMerge,
   GitPullRequest,
@@ -69,12 +67,7 @@ function gitHubStateLine(row: BotItemGitHubRow, t: Translate): string {
 }
 
 function gitHubTitle(row: BotItemGitHubRow, t: Translate): string {
-  return (
-    row.title ??
-    (row.type === 'pr'
-      ? t('bots.items.link.pr', 'PR #{{number}}', { number: row.number })
-      : t('bots.items.link.issue', 'Issue #{{number}}', { number: row.number }))
-  )
+  return row.title ?? t('bots.items.link.pr', 'PR #{{number}}', { number: row.number })
 }
 
 function serverPrTitle(t: Translate): string {
@@ -95,18 +88,7 @@ function automationStatusLine(t: Translate): string {
 function GitHubIcon({ row }: { row: BotItemGitHubRow }) {
   const colors = useMobileColors()
   if (!row.state) {
-    return row.type === 'pr' ? (
-      <GitPullRequest size={ICON} color={colors.textMuted} />
-    ) : (
-      <CircleDot size={ICON} color={colors.textMuted} />
-    )
-  }
-  if (row.type === 'issue') {
-    return row.state === 'closed' ? (
-      <CircleCheck size={ICON} color={prStateColor('merged', colors)} />
-    ) : (
-      <CircleDot size={ICON} color={prStateColor('open', colors)} />
-    )
+    return <GitPullRequest size={ICON} color={colors.textMuted} />
   }
   const color = prStateColor(row.state, colors)
   switch (row.state) {
@@ -125,7 +107,6 @@ function GitHubIcon({ row }: { row: BotItemGitHubRow }) {
 function CiMark({ row }: { row: BotItemGitHubRow }) {
   const colors = useMobileColors()
   if (
-    row.type !== 'pr' ||
     (row.state !== 'open' && row.state !== 'draft') ||
     (row.checks !== 'success' && row.checks !== 'failure')
   ) {

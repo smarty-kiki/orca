@@ -4,8 +4,6 @@ import { translate } from '@/i18n/i18n'
 import { BOT_SLACK_SIGN_IN_OFF } from '../../../../shared/connector-bot-slack-contract'
 import type { ConnectorConnectSource } from '../../../../shared/connectors/connector-cloud-contract'
 import { botDiscordErrorMessage } from './discord/bot-discord-copy'
-import { botGitHubErrorMessage } from './github/bot-github-copy'
-import { botLinearErrorMessage } from './linear/bot-linear-copy'
 import { botSlackErrorMessage } from './slack/bot-slack-copy'
 
 /** Sign in with Slack's own trip codes; the rest are Slack setup's. */
@@ -28,12 +26,17 @@ function slackTripErrorMessage(code: string, hostName: string | null): string {
   }
 }
 
+/** The GitHub and Linear connectors were retired; a trip that still returns says so. */
+function retiredConnectorErrorMessage(): string {
+  return translate('bots.connectors.retired', 'This connector is no longer available.')
+}
+
 const TRIP_ERRORS: Record<
   ConnectorConnectSource,
   (code: string, hostName: string | null) => string
 > = {
-  linear: botLinearErrorMessage,
-  github: botGitHubErrorMessage,
+  linear: retiredConnectorErrorMessage,
+  github: retiredConnectorErrorMessage,
   slack: slackTripErrorMessage,
   discord: botDiscordErrorMessage
 }

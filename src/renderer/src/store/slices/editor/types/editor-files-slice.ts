@@ -1,11 +1,9 @@
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
-import type { CheckRunDetailsTabPatch } from '@/components/editor/check-details/actions/check-run-details-tab'
 import type {
   CombinedDiffAlternate,
   ConflictReviewEntry,
-  ConflictReviewState,
-  OpenCheckRunDetailsState
+  ConflictReviewState
 } from '../../../../../../shared/editor/views/editor-tab-view-types'
 import type {
   GitBranchChangeEntry,
@@ -234,19 +232,6 @@ export type EditorFilesSlice = {
     source: ConflictReviewState['source'],
     options?: EditorOpenTargetOptions
   ) => void
-  openCheckRunDetails: (
-    worktreeId: string,
-    contextKey: string,
-    check: OpenCheckRunDetailsState['check'],
-    state: CheckRunDetailsTabPatch
-  ) => void
-  patchOpenCheckRunDetails: (
-    worktreeId: string,
-    contextKey: string,
-    check: OpenCheckRunDetailsState['check'],
-    state: CheckRunDetailsTabPatch
-  ) => void
-  reloadOpenCheckRunDetailsTab: (fileId: string) => Promise<void>
   openBranchAllDiffs: (
     worktreeId: string,
     worktreePath: string,

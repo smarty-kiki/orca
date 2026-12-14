@@ -94,7 +94,6 @@ export function useWorkspaceCleanupFacetRows({
   const sources = useAppStore(
     useShallow((s) => ({
       worktreesByRepo: selectWorktreesByRepo(s),
-      hostedReviewCache: s.hostedReviewCache,
       repos: s.repos,
       settings: s.settings,
       // Statuses are a top-level UI-slice field, not part of GlobalSettings.
@@ -107,7 +106,7 @@ export function useWorkspaceCleanupFacetRows({
       spaceMeasurements: s.workspaceSpaceMeasurements
     }))
   )
-  const { hostedReviewCache, repos, settings, worktreesByRepo } = sources
+  const { repos, settings, worktreesByRepo } = sources
   const candidateIdCounts = useMemo(
     () => countWorkspaceCleanupCandidateIds(candidates),
     [candidates]
@@ -115,11 +114,11 @@ export function useWorkspaceCleanupFacetRows({
   // Own caches in useMemo with invalidation dependencies; content-addressed/idempotent fills are safe across concurrent render replay, unlike ref mutation.
   const reviewContext = useMemo(
     () => ({
-      sources: { hostedReviewCache, repos, settings, worktreesByRepo },
+      sources: { repos, settings, worktreesByRepo },
       lookup: buildWorkspaceCleanupReviewLookup({ repos, worktreesByRepo }),
       cache: createWorkspaceCleanupReviewInfoCache()
     }),
-    [hostedReviewCache, repos, settings, worktreesByRepo]
+    [repos, settings, worktreesByRepo]
   )
   const facetContext = useMemo(
     () => ({

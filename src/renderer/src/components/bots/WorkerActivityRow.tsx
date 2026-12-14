@@ -19,7 +19,7 @@ import {
   sessionWorkerRestingLabel,
   type SessionWorkerLook
 } from '@/lib/orchestration-session-worker-status'
-import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
+import { findKnownWorktreeById } from '@/store/slices/worktrees/listing/detected-worktree-meta'
 import { useAppStore } from '@/store'
 import { formatNativeChatDuration } from '../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
 import {
@@ -274,7 +274,7 @@ export function WorkerActivityDetails({
     workspaceId ? selectOrchestrationWorkerWorkspaceLabel(state, workspaceId) : null
   )
   const branch = useAppStore((state) =>
-    workspaceId ? (findWorktreeById(state, workspaceId)?.branch ?? null) : null
+    workspaceId ? (findKnownWorktreeById(state, workspaceId)?.branch ?? null) : null
   )
   const agent = agentId && isTuiAgent(agentId) ? getAgentLabel(agentId) : null
   return (

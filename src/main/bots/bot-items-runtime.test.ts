@@ -21,7 +21,7 @@ function hostWith(deps: Partial<BotItemsHostDeps>): BotItemsHost {
     workRuntime: {},
     db: { items: vi.fn(), dispose: vi.fn() },
     bots: () => [],
-    githubCache: () => ({ pr: {}, issue: {} }),
+    githubCache: () => ({ pr: {} }),
     automations: () => [],
     chatTitle: () => null,
     chatExists: () => true,

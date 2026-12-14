@@ -1,5 +1,5 @@
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
-import { hostedReviewRepoOwnerTarget } from '@/store/slices/hosted-review/hosted-review-cache-state'
+import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import { getRepoExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type {
   HostedReviewForBranchArgs,
@@ -15,7 +15,7 @@ export function readHostedReviewForRepo(
   >
 ): Promise<HostedReviewInfo | null> {
   const args = { ...query, repoPath: repo.path, repoId: repo.id }
-  const target = hostedReviewRepoOwnerTarget(repo)
+  const target = ipcOrRuntimeTargetForHostId(getRepoExecutionHostId(repo)) ?? { kind: 'local' }
   return target.kind === 'environment'
     ? callRuntimeRpc<HostedReviewInfo | null>(
         target,

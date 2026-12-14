@@ -18,19 +18,9 @@ export type ComposerCardSourceProps = Pick<
   | 'parentWorktreeId'
   | 'selectedRepoExecutionHostId'
   | 'selectedRepoProjectId'
-  | 'smartNameSelection'
-  | 'smartNameMode'
-  | 'reuseSelectedBranch'
   | 'createMultiple'
   | 'agentPrompt'
   | 'attachmentPaths'
-  | 'linkedWorkItem'
-  | 'linkPopoverOpen'
-  | 'linkQuery'
-  | 'filteredLinkItems'
-  | 'linkItemsLoading'
-  | 'linkDirectLoading'
-  | 'normalizedLinkQuery'
   | 'tuiAgent'
   | 'detectedAgentIds'
   | 'advancedOpen'
@@ -46,7 +36,6 @@ export type ComposerCardSourceProps = Pick<
   | 'selectedRepoConnectInProgress'
   | 'onConnectSelectedRepo'
   | 'startFromResetHint'
-  | 'forkPushWarning'
   | 'setupConfig'
   | 'requiresExplicitSetupChoice'
   | 'setupDecision'
@@ -65,40 +54,9 @@ export type ComposerCardActionProps = {
   onProjectChange: ComposerModel['handleProjectChange']
   onProjectHostSetupChange: ComposerModel['handleProjectHostSetupChange']
   onEphemeralVmRecipeChange: ComposerModel['setSelectedEphemeralVmRecipeId']
-  repoBackedSearchRepos?: ComposerModel['eligibleRepos']
-  repoBackedSourcesDisabled?: boolean
-  allowSmartNameAddProject?: boolean
-  smartNameRepoSwitchTarget?: 'project' | 'task-source'
   onNameValueChange: ComposerModel['handleNameValueChange']
   onBranchNameOverrideChange: ComposerModel['handleBranchNameOverrideChange']
   onParentWorktreeIdChange: ComposerModel['setParentWorktreeId']
-  onSmartGitHubItemSelect: ComposerModel['handleSmartGitHubItemSelect']
-  onSmartGitLabItemSelect: ComposerModel['handleSmartGitLabItemSelect']
-  onSmartBranchSelect: ComposerModel['handleSmartBranchSelect']
-  onSmartNameModeChange?: ComposerModel['setSmartNameMode']
-  onSmartLinearIssueSelect: ComposerModel['handleSmartLinearIssueSelect']
-  onSmartJiraIssueSelect: ComposerModel['handleSmartJiraIssueSelect']
-  onOpenJiraSettings: ComposerModel['handleOpenJiraSettings']
-  smartNameGitHubSourceContext?: ComposerModel['selectedRepoGitHubSourceContext']
-  smartNameJiraSourceContext?: ComposerModel['smartNameJiraSourceContext']
-  onBaseBranchMrSelect?: ComposerModel['handleBaseBranchMrSelect']
-  onClearSmartNameSelection: ComposerModel['handleClearSmartNameSelection']
-  reuseEligibleBranch?: ComposerModel['reuseEligibleBranch']
-  canReuseSelectedBranch: boolean
-  onOpenSelectedBranchWorkspace?: () => void
-  onReuseSelectedBranchChange: ComposerModel['handleReuseSelectedBranchChange']
-  showCreateMultiple: boolean
-  onCreateMultipleChange: ComposerModel['setCreateMultiple']
-  onAgentPromptChange: ComposerModel['setAgentPrompt']
-  linkedOnlyTemplatePreview: string | null
-  getAttachmentLabel: (pathValue: string) => string
-  onNativeFileDrop?: ComposerModel['applyNativeDrop']
-  onAddAttachment: () => void
-  onRemoveAttachment: (pathValue: string) => void
-  onRemoveLinkedWorkItem: ComposerModel['handleRemoveLinkedWorkItem']
-  onLinkPopoverOpenChange: ComposerModel['handleLinkPopoverChange']
-  onLinkQueryChange: ComposerModel['setLinkQuery']
-  onSelectLinkedItem: ComposerModel['handleSelectLinkedItem']
   onTuiAgentChange: ComposerModel['setTuiAgent']
   onOpenAgentSettings: ComposerModel['handleOpenAgentSettings']
   onToggleAdvanced: () => void
@@ -106,8 +64,6 @@ export type ComposerCardActionProps = {
   createDisabled: boolean
   onNoteChange: ComposerModel['setNote']
   onBaseBranchChange: ComposerModel['handleBaseBranchChange']
-  onBaseBranchPrSelect: ComposerModel['handleBaseBranchPrSelect']
-  baseBranchLinkedPrNumber: number | null
   branchesEnabled?: boolean
   setupControlsEnabled?: boolean
   defaultSetupDecision?: 'run' | 'skip' | null
@@ -117,4 +73,11 @@ export type ComposerCardActionProps = {
   selectedRepoPath: string | null
   onSparseSelectPreset: ComposerModel['handleSparseSelectPreset']
   sparseControlsEnabled?: boolean
+  showCreateMultiple: boolean
+  onCreateMultipleChange: ComposerModel['setCreateMultiple']
+  onAgentPromptChange: ComposerModel['setAgentPrompt']
+  getAttachmentLabel: (pathValue: string) => string
+  onNativeFileDrop?: ComposerModel['applyNativeDrop']
+  onAddAttachment: () => void
+  onRemoveAttachment: (pathValue: string) => void
 }

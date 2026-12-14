@@ -106,7 +106,7 @@ function makePR(overrides: Partial<PRInfo> = {}): PRInfo {
 }
 
 function makeMemoryStore(initial: PersistedState['githubCache']['pr']) {
-  let cache: PersistedState['githubCache'] = { pr: initial, issue: {} }
+  let cache: PersistedState['githubCache'] = { pr: initial }
   return {
     getGitHubCache: () => cache,
     setGitHubCache: (next: PersistedState['githubCache']) => {
@@ -172,8 +172,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     const { repo, worktree, headOid } = createRepoWithFeatureWorktree()
     const now = Date.now()
     let cache: PersistedState['githubCache'] = {
-      pr: { 'repo-1::feat/linked-pr': { data: null, fetchedAt: now - 5_000 } },
-      issue: {}
+      pr: { 'repo-1::feat/linked-pr': { data: null, fetchedAt: now - 5_000 } }
     }
     const store = partialRuntimeStore({
       getRepos: () => [repo],
@@ -251,8 +250,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     const { repo, worktree, headOid } = createRepoWithFeatureWorktree()
     const now = Date.now()
     let cache: PersistedState['githubCache'] = {
-      pr: { 'repo-1::feat/linked-pr': { data: null, fetchedAt: now - 5_000 } },
-      issue: {}
+      pr: { 'repo-1::feat/linked-pr': { data: null, fetchedAt: now - 5_000 } }
     }
     const store = partialRuntimeStore({
       getRepos: () => [repo],
@@ -419,15 +417,14 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     )
     await backfill.backfill({ wait: true })
 
-    const staleSave = { pr: { 'repo-1::shrimp': { data: null, fetchedAt: 1 } }, issue: {} }
+    const staleSave = { pr: { 'repo-1::shrimp': { data: null, fetchedAt: 1 } } }
     // Store A keeps its newer backfilled entry even long after the backfill TTL.
     const keptA = keepMainRecordedPREntries(storeA, staleSave, storeA.getGitHubCache())
     expect(keptA.pr['repo-1::shrimp']?.data?.state).toBe('merged')
 
     // An echo at the same fetchedAt from one window must not drop protection against another stale window.
     const echoedSave = {
-      pr: { 'repo-1::shrimp': { data: makePR({ headSha: row.head }), fetchedAt: NOW } },
-      issue: {}
+      pr: { 'repo-1::shrimp': { data: makePR({ headSha: row.head }), fetchedAt: NOW } }
     }
     storeA.setGitHubCache(keepMainRecordedPREntries(storeA, echoedSave, storeA.getGitHubCache()))
     const keptAfterEcho = keepMainRecordedPREntries(storeA, staleSave, storeA.getGitHubCache())
@@ -437,7 +434,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
     expect(keepMainRecordedPREntries(storeB, staleSave, storeB.getGitHubCache())).toBe(staleSave)
 
     // Once the renderer sends a strictly newer entry, it replaces main's entry cleanly.
-    const newerSave = { pr: { 'repo-1::shrimp': { data: null, fetchedAt: NOW + 5 } }, issue: {} }
+    const newerSave = { pr: { 'repo-1::shrimp': { data: null, fetchedAt: NOW + 5 } } }
     expect(keepMainRecordedPREntries(storeA, newerSave, storeA.getGitHubCache())).toBe(newerSave)
   })
 
@@ -544,8 +541,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
               }
             : undefined,
         getGitHubCache: () => ({
-          pr: { 'repo-1::feat/linked-pr': { data: pr, fetchedAt: now } },
-          issue: {}
+          pr: { 'repo-1::feat/linked-pr': { data: pr, fetchedAt: now } }
         })
       })
       const runtimeStub = {
@@ -646,8 +642,7 @@ describe('workspace cleanup linked-PR backfill and merge safety', () => {
           data: makePR({ number: 2219, state: 'open', headSha: headOid }),
           fetchedAt: 0
         }
-      },
-      issue: {}
+      }
     }
     const store = partialRuntimeStore({
       getRepos: () => [repo],

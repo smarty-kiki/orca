@@ -13,7 +13,7 @@ import { BrowserFavicon } from '@/components/browser-pane/describe-page/browser-
 import type { BrowserHistoryEntry } from '../../../../../shared/browser/workspaces/browser-workspace-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../shared/worktree/types'
-import type { WorkspaceLinkedItemRow } from '../../sidebar/workspace-card/review/workspace-hover-attachments'
+import type { WorkspaceLinkedItemRow } from '@/lib/workspace/attachments/workspace-linked-item-rows'
 import { BrowserNewTabTile } from './browser-new-tab-tile'
 import { useBrowserNewTabLinkedItems } from './use-browser-new-tab-linked-items'
 import { useBrowserNewTabServers, type BrowserNewTabServers } from './use-browser-new-tab-servers'

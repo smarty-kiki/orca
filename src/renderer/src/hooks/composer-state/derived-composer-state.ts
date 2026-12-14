@@ -7,19 +7,7 @@ import {
   normalizeSparseDirectoryLines,
   sparseDirectoriesMatch
 } from '../../../../shared/worktree/creation/sparse-directory-paths'
-import {
-  parseGitHubIssueOrPRNumber,
-  parseGitHubIssueOrPRLink
-} from '../../../../shared/github/repositories/links'
-import { normalizeGitHubLinkQuery } from '../../../../shared/new-workspace/github-links'
-import { githubRepoIdentityKey } from '../../../../shared/github/repositories/repository-identity-key'
-import { getWorkspaceSourceProvider } from '../../../../shared/new-workspace/workspace-source'
-import {
-  canUseIssueCommandForLinkedItemProvider,
-  getWorkspaceSeedName,
-  DEFAULT_ISSUE_COMMAND_TEMPLATE,
-  renderIssueCommandTemplate
-} from '@/lib/workspace/creation/new-workspace'
+import { getWorkspaceSeedName } from '@/lib/workspace/creation/new-workspace'
 import { getSetupConfig } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import { deriveWorkspaceSetupState } from '@/lib/workspace/creation/setup/workspace-setup-preparation'
 import type { SparsePreset } from '../../../../shared/worktree/create-types'
@@ -33,21 +21,11 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     isProjectGroupTarget,
     agentPrompt,
     checkedHooksContextKey,
-    enableIssueAutomation,
-    hasLoadedIssueCommand,
-    issueCommandTemplate,
-    linkDebouncedQuery,
-    linkDirectItem,
-    linkItems,
-    linkedIssue,
-    linkedPR,
-    linkedWorkItem,
     name,
     repoId,
     selectedRepo,
     selectedRepoHookContextKey,
     selectedRepoIsGit,
-    selectedRepoSlug,
     setupDecision,
     sparseDirectories,
     sparseEnabled,
@@ -103,29 +81,6 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     return null
   }, [normalizedSparseDirectories, selectedRepo?.connectionId, selectedRepoIsGit, sparseEnabled])
 
-  const parsedLinkedIssueNumber = useMemo(
-    () => (linkedIssue.trim() ? parseGitHubIssueOrPRNumber(linkedIssue) : null),
-    [linkedIssue]
-  )
-
-  // Recover pasted PR numbers when no picker populated linkedPR.
-  const effectiveLinkedPR = useMemo<number | null>(() => {
-    if (linkedPR !== null) {
-      return linkedPR
-    }
-    const fromName = parseGitHubIssueOrPRLink(name)
-    if (fromName && fromName.type === 'pr') {
-      // Require the resolved selected-repo slug to match, preventing links to a foreign same-numbered PR.
-      if (
-        selectedRepoSlug &&
-        githubRepoIdentityKey(fromName.slug) === githubRepoIdentityKey(selectedRepoSlug)
-      ) {
-        return fromName.number
-      }
-    }
-    return null
-  }, [linkedPR, name, selectedRepoSlug])
-
   const currentYamlHooks = checkedHooksContextKey === selectedRepoHookContextKey ? yamlHooks : null
 
   const setupSupport = useFolderSetupSupport(selectedRepo)
@@ -152,7 +107,6 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     setupSupport !== 'unsupported',
     isSetupCheckPending
   )
-  const linkedWorkItemProvider = linkedWorkItem ? getWorkspaceSourceProvider(linkedWorkItem) : null
 
   // Blank unseeded names need globally unique creature names; exclude retired paths too.
   const retiredNamesRefreshKey = useMemo(
@@ -176,71 +130,10 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
       getWorkspaceSeedName({
         explicitName: name,
         prompt: agentPrompt,
-        linkedIssueNumber: parsedLinkedIssueNumber,
-        linkedPR,
         fallbackName: fallbackCreatureName
       }),
-    [agentPrompt, fallbackCreatureName, linkedPR, name, parsedLinkedIssueNumber]
+    [agentPrompt, fallbackCreatureName, name]
   )
-
-  // Why: Jira/Linear use sentinel numbers that are invalid in legacy {{issue}} templates.
-  const shouldApplyLinkedOnlyTemplate =
-    enableIssueAutomation &&
-    !agentPrompt.trim() &&
-    Boolean(linkedWorkItem) &&
-    hasLoadedIssueCommand &&
-    canUseIssueCommandForLinkedItemProvider(linkedWorkItemProvider)
-
-  const linkedOnlyTemplatePrompt = useMemo(() => {
-    if (!shouldApplyLinkedOnlyTemplate || !linkedWorkItem) {
-      return ''
-    }
-    const template = issueCommandTemplate.trim() || DEFAULT_ISSUE_COMMAND_TEMPLATE
-    return renderIssueCommandTemplate(template, {
-      issueNumber: linkedWorkItem.type === 'issue' ? linkedWorkItem.number : null,
-      artifactUrl: linkedWorkItem.url
-    })
-  }, [issueCommandTemplate, linkedWorkItem, shouldApplyLinkedOnlyTemplate])
-
-  const normalizedLinkQuery = useMemo(
-    () => normalizeGitHubLinkQuery(linkDebouncedQuery),
-    [linkDebouncedQuery]
-  )
-
-  const filteredLinkItems = useMemo(() => {
-    if (normalizedLinkQuery.tooLarge) {
-      return []
-    }
-    if (normalizedLinkQuery.directNumber !== null) {
-      return linkDirectItem ? [linkDirectItem] : []
-    }
-
-    const query = normalizedLinkQuery.query.trim().toLowerCase()
-    if (!query) {
-      return linkItems
-    }
-
-    return linkItems.filter((item) => {
-      const text = [
-        item.type,
-        item.number,
-        item.title,
-        item.author ?? '',
-        item.labels.join(' '),
-        item.branchName ?? '',
-        item.baseRefName ?? ''
-      ]
-        .join(' ')
-        .toLowerCase()
-      return text.includes(query)
-    })
-  }, [
-    linkDirectItem,
-    linkItems,
-    normalizedLinkQuery.directNumber,
-    normalizedLinkQuery.query,
-    normalizedLinkQuery.tooLarge
-  ])
 
   return {
     groupSetup,
@@ -249,13 +142,10 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     normalizedSparseDirectories,
     effectivePresetId,
     sparseError,
-    parsedLinkedIssueNumber,
-    effectiveLinkedPR,
     currentYamlHooks,
     setupConfig,
     setupSupport,
     setupPolicy,
-    linkedWorkItemProvider,
     requiresExplicitSetupChoice,
     resolvedSetupDecision,
     isSetupCheckPending,
@@ -263,10 +153,6 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     retiredNamesRefreshKey,
     retiredWorktreeNames,
     fallbackCreatureName,
-    workspaceSeedName,
-    shouldApplyLinkedOnlyTemplate,
-    linkedOnlyTemplatePrompt,
-    normalizedLinkQuery,
-    filteredLinkItems
+    workspaceSeedName
   }
 }

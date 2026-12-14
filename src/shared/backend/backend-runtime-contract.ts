@@ -93,7 +93,6 @@ export type BackendCoreIpcInvokeChannel = (typeof BACKEND_CORE_IPC_INVOKE_CHANNE
 export const BACKEND_CORE_IPC_HOST_SEND_CHANNELS = [
   'aiVault:scanProgress',
   'aiVault:scanPartialSessions',
-  'gh:prRefreshEvent',
   'gh:workItemMutated'
 ] as const
 

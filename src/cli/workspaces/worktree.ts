@@ -62,8 +62,7 @@ import {
 import { assertGitLabLinkFlagProjectsMatch } from './worktree-gitlab-link-context'
 import {
   assertReferenceWritesSupported,
-  getCreateReferenceInputs,
-  resolveReferenceInputs
+  getCreateReferenceInputs
 } from '../references/reference-input'
 
 function getOptionalStartupAgent(flags: Map<string, string | boolean>): TuiAgent | undefined {
@@ -157,8 +156,6 @@ export const WORKTREE_HANDLERS: Record<string, CommandHandler> = {
       : await getCreateRepoTarget(flags, undefined, client, explicitParentWorkspace)
     await assertGitLabLinkFlagProjectsMatch(flags, client, repoTarget)
     const linkedItems = referenceInputs
-      ? await resolveReferenceInputs(context, referenceInputs)
-      : undefined
     if (linkedItems) {
       await assertReferenceWritesSupported(client)
     }

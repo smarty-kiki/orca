@@ -1760,16 +1760,6 @@
       "title": "HTML önizlemesi",
       "viewHtmlSource": "HTML kaynak kodunu görüntüle"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "Yeniden kontrol et",
-      "connectHint": "Orca masaüstü uygulamasında Ayarlar → Entegrasyonlar bölümüne Jira sitenizi ekleyin, ardından yeniden kontrol edin.",
-      "connectOnDesktop": "Bilgisayarınızda Jira'yı bağlayın",
-      "credentialUnreadable": "Jira bağlantısı kayıtlı ancak okunamıyor: {{credentialError}}",
-      "connectTitle": "Jira hesabını bağla",
-      "connectMessage": "Sana atanan Jira kayıtlarına göz at ve doğrudan Görevler’den çalışmaya başla.",
-      "connect": "Jira’yı bağla",
-      "needsNewerOrca": "Jira için daha yeni bir sürüm gerekiyor."
-    },
     "markdownBlocks": {
       "copyCode": "Kodu kopyala",
       "openImage": "Görseli aç",
@@ -1919,11 +1909,8 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "Kaynakları aramak için repository'yi bağlayın.",
-      "crossRepoMessage": "Bu öğe {{owner}}/{{repo}} reposunda bulunuyor.",
-      "gitHubRemoteRequired": "Bu SSH reposunda sorunları ve PR'ları listelemek için bir GitHub remote'u gerekir.",
       "noResults": "Sonuç bulunamadı.",
       "searchPlaceholder": "Bir ad yazın veya kaynak arayın",
-      "switchRepo": "{{repoName}} reposuna geç",
       "typeWorkspaceName": "Aşağıdaki alana bir çalışma alanı adı yazın.",
       "workspaceName": "Çalışma alanı adı",
       "startFrom": "Başlangıç noktası"
@@ -2671,9 +2658,6 @@
       "needsNewerOrca": "Otomasyonlar için daha yeni bir sürüm gerekiyor.",
       "loading": "Otomasyonlar yükleniyor…"
     },
-    "listFooter": {
-      "openTasksOn": "Görevlerin Açılacağı Sunucu"
-    },
     "listHeader": {
       "computersHeading": "Masaüstleri"
     },
@@ -2716,9 +2700,6 @@
     },
     "bottomBar": {
       "newWorkspace": "Yeni çalışma alanı"
-    },
-    "sections": {
-      "tasks": "Görevler"
     },
     "activeAgents": {
       "heading": "Etkin",
@@ -2874,7 +2855,6 @@
       "reconnect": "Yeniden bağlan",
       "offlineSince": "{{time}} tarihinden beri çevrimdışı",
       "notConnected": "Bağlı değil",
-      "tasks": "Görevler",
       "automations": "Otomasyonlar",
       "moreActions": "Diğer işlemler",
       "sharedLinks": "Paylaşılan bağlantılar",
@@ -2928,12 +2908,8 @@
       "compact": "Kompakt",
       "detailed": "Ayrıntılı",
       "fullList": "Tam liste",
-      "githubIssues": "GitHub sorunları",
-      "githubTicket": "GitHub sorunu",
       "host": "Sunucu",
       "hover": "Üzerine gelme",
-      "jiraIssue": "Jira sorunu",
-      "jiraIssues": "Jira sorunları",
       "linearIssue": "Linear sorunu",
       "linearIssues": "Linear sorunları",
       "manual": "Manuel",
@@ -2944,7 +2920,6 @@
       "notes": "Notlar",
       "ports": "Portlar",
       "pr": "PR",
-      "prMrLink": "PR/MR bağlantısı",
       "project": "Proje",
       "recent": "Son",
       "recentProjectOrderDescription": "En son çalışma alanı etkinliği",
@@ -3028,7 +3003,6 @@
       "host": "Sunucu",
       "pullRequest": "Pull Request",
       "sourceControl": "Kaynak Kontrolü",
-      "tasks": "Görevler",
       "terminal": "Terminal",
       "workspace": "Çalışma Alanı",
       "automations": "Otomasyonlar",
@@ -4738,7 +4712,6 @@
       "checkoutBeforePublish": "Commit'leri yayınlamadan önce bir branch'i checkout edin.",
       "commitStagedChanges": "Stage edilmiş değişiklikleri commit'leyin.",
       "committing": "Commit işlemi sürüyor.",
-      "createPr": "PR Oluştur",
       "enterCommitMessage": "Commit'lemek için bir commit mesajı girin.",
       "forcePushWithLease": "Remote branch'i güncellemek için lease korumasıyla force push edin.",
       "forcePushing": "Force push işlemi sürüyor.",
@@ -4746,7 +4719,6 @@
       "publishToOrigin": "Bu branch'i origin'e yayınlayın.",
       "pullCommits_one": "{{count}} commit pull edin.",
       "pullCommits_other": "{{count}} commit pull edin.",
-      "pushAndCreatePr": "Push Et ve PR Oluştur",
       "pushCommits_one": "{{count}} commit push edin.",
       "pushCommits_other": "{{count}} commit push edin.",
       "pushLinkedReview": "Güncellemeleri bağlantılı inceleme branch'ine push edin.",
@@ -4840,7 +4812,6 @@
       "checkingStatus": "İnceleme durumu kontrol ediliyor…",
       "createPullRequest": "Pull Request Oluştur",
       "createReview": "{{titleLabel}} oluştur",
-      "providerUnavailable": "Bu sağlayıcıda inceleme oluşturulamıyor",
       "statusUnavailable": "İnceleme durumu kullanılamıyor"
     },
     "dropdownCounts": {
@@ -5117,14 +5088,8 @@
       "commitMessageUnparseable": "Oluşturulan commit mesajı ayrıştırılamadı.",
       "emptyCommitMessage": "{{label}} boş bir mesaj döndürdü.",
       "emptyCommitMessageWithDetail": "{{label}} boş bir mesaj döndürdü. CLI çıktısı: {{detail}}",
-      "emptyJiraSummary": "{{label}} boş bir özet döndürdü.",
-      "emptyJiraSummaryWithDetail": "{{label}} boş bir özet döndürdü. CLI çıktısı: {{detail}}",
       "emptyPullRequestDetails": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü.",
       "emptyPullRequestDetailsWithDetail": "{{label}} pull request ayrıntıları için boş bir yanıt döndürdü. CLI çıktısı: {{detail}}",
-      "jiraAccountDisconnected": "Bu ana makinede seçili Jira hesabını yeniden bağlayın.",
-      "jiraDescriptionRequired": "Açıklama zorunludur.",
-      "jiraSummaryBusyInOtherDraft": "Başka bir taslakta zaten bir Jira başlığı oluşturuluyor.",
-      "jiraSummaryEmptyAfterSanitization": "Oluşturulan özet temizleme sonrasında boş kaldı.",
       "kimiAgentChangeOnResume": "Kimi bir oturumu sürdürürken ajanı değiştiremez. Ajanı değiştiren ayarı kaldırın veya metin oluşturma tarifinde ya da CLI argümanlarında yeni bir oturum başlatın.",
       "kimiAgentOptionsConflict": "Kimi çakışan veya yinelenen ajan seçenekleri aldı. Metin oluşturma tarifinde veya CLI argümanlarında yalnızca tek bir --agent veya --agent-file seçeneği bırakıp yeniden deneyin.",
       "kimiAuthFailed": "Kimi'de kimlik doğrulanamadı. Çalıştırma sunucusunda oturum açın veya sağlayıcı kimlik bilgilerini düzeltin, ardından yeniden deneyin.",
@@ -5291,448 +5256,24 @@
     }
   },
   "tasks": {
-    "hostedMerge": {
-      "confirmGitHubMerge": "PR #{{number}} birleştirilsin mi?",
-      "confirmGitHubSquash": "PR #{{number}} commit’leri squash edilerek birleştirilsin mi?",
-      "confirmGitHubRebase": "PR #{{number}} yeniden temellendirilip birleştirilsin mi?",
-      "confirmGitLabMerge": "Birleştirme isteği #{{number}} birleştirilsin mi?",
-      "confirmGitLabSquash": "Birleştirme isteği #{{number}} commit’leri squash edilerek birleştirilsin mi?",
-      "confirmGitLabRebase": "Birleştirme isteği #{{number}} yeniden temellendirilip birleştirilsin mi?"
-    },
-    "pagination": {
-      "pageUnreachable": "{{page}}. sayfa GitHub aramasının döndürebileceği aralığın dışında.",
-      "loadPageFailed": "{{page}}. sayfa GitHub’dan yüklenemedi."
-    },
     "composerSource": {
       "baseFailed": "Temel branch çözümlenemedi.",
       "forkPushWarning": "Bu PR'da “Allow edits from maintainers” kapalı; fork'a push işlemi GitHub tarafından reddedilebilir."
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "Bir yorum ekleyin",
-      "comments_one": "{{count}} yorum",
-      "comments_other": "{{count}} yorum",
-      "reopenThread": "Yorum dizisini yeniden aç",
-      "reply": "Yanıtla",
-      "resolveThread": "Yorum dizisini çöz",
-      "resolvedCommentBy": "Çözülmüş yorum · {{author}}",
-      "resolvedThreadBy": "Çözülmüş yorum dizisi · {{author}}",
-      "sendComment": "Yorumu gönder",
-      "show": "Göster"
-    },
-    "filterPickers": {
-      "allTeams": "Tüm takımlar",
-      "changeStatus": "Durumu Değiştir",
-      "linearIssue": "Linear sorunu",
-      "loadingStates": "Durumlar yükleniyor…",
-      "noStates": "Kullanılabilir durum yok",
-      "switchWorkspaceFailed": "Çalışma alanı değiştirilemedi",
-      "teams_one": "{{count}} takım",
-      "teams_other": "{{count}} takım",
-      "statesFailed": "Durumlar yüklenemedi. Yeniden denemek için kapatıp açın."
-    },
-    "githubProjectList": {
-      "browseProjects": "Projelere göz at",
-      "chooseProject": "Bir GitHub projesi seçin",
-      "emptyField": "Boş",
-      "issueSubtitle": "Sorun · {{repository}}{{number}}",
-      "itemSubtitle": "Proje öğesi · {{repository}}{{number}}",
-      "items": "Öğeler",
-      "moreFields_one": "+{{count}} alan",
-      "moreFields_other": "+{{count}} alan",
-      "noItems": "Proje öğesi yok",
-      "pullRequestSubtitle": "Pull request · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "+{{count}} tane daha",
-      "loading": "Proje yükleniyor…",
-      "noMatches": "Eşleşen proje öğesi yok."
-    },
-    "githubProjectPickers": {
-      "add": "Ekle",
-      "addByUrlHint": "Eksik projelere erişmek için URL ile ekleme alanını kullanın.",
-      "addPlaceholder": "URL veya sahip/numara ile ekle",
-      "adding": "Ekleniyor…",
-      "browseAll": "Tümüne göz at",
-      "browseLoading": "Tümüne göz at (yükleniyor…)",
-      "chooseView": "Proje Görünümü Seç",
-      "loadFailed": "Projeler yüklenemedi",
-      "noMatches": "Eşleşen proje yok.",
-      "noMoreProjects": "Başka proje yok.",
-      "noProjects": "Yüklenmiş proje yok",
-      "organizationsError": "kuruluşlar: {{message}}",
-      "organizationsLoadFailed": "Bazı kuruluşlar yüklenemedi ({{count}}).",
-      "ownerLoadFailed": "{{owner}} hesabının projeleri yüklenemedi.",
-      "pin": "Sabitle",
-      "pinned": "Sabitlenenler",
-      "recent": "Son Kullanılanlar",
-      "retryHint": "Yeniden denemek için dokunun.",
-      "searchProjects": "Proje ara",
-      "subtitle": "Görevler sayfası için bir proje görünümü seçin.",
-      "title": "GitHub Projects",
-      "unsupportedLayout": "Orca bu GitHub Projects düzenini henüz desteklemiyor.",
-      "view": "Proje Görünümü"
-    },
-    "githubViewControls": {
-      "openView": "Görünümü GitHub'da aç"
-    },
-    "itemActions": {
-      "changeStatus": "Durumu değiştir",
-      "mergeConflicts": "GitHub merge çakışmaları olduğunu bildiriyor.",
-      "mergeMergeRequest": "Merge request'i merge et",
-      "mergePullRequest": "Pull request'i merge et",
-      "copyLink": "Bağlantıyı kopyala",
-      "startWorkspace": "Çalışma alanını başlat",
-      "moreActions": "Diğer işlemler"
-    },
-    "itemDetailContent": {
-      "checks": "Kontroller",
-      "description": "Açıklama",
-      "discussion": "Tartışma",
-      "subIssues": "Alt sorunlar",
-      "project": "Proje",
-      "priority": "Öncelik",
-      "assignees": "Atanan kişiler",
-      "loading": "Ayrıntılar yükleniyor…",
-      "checksFailing": "{{count}} başarısız",
-      "checksPending": "{{count}} bekleyen",
-      "checksPassed": "Tümü geçti",
-      "labels": "Etiketler",
-      "checksCancelled": "İptal edildi",
-      "checksUnresolved": "Çözülmedi"
-    },
-    "itemFieldEditors": {
-      "addLabels": "Eklenecek etiketleri virgülle ayırın",
-      "addUsernames": "Eklenecek kullanıcı adlarını virgülle ayırın",
-      "assignees": "Atananlar",
-      "labels": "Etiketler",
-      "loadingAssignees": "Atananlar yükleniyor…",
-      "loadingLabels": "Etiketler yükleniyor…",
-      "noAssignableUsers": "Bu repo için atanabilecek kullanıcı bulunamadı.",
-      "noLabels": "Bu repoda etiket yok.",
-      "none": "Yok",
-      "removeLabels": "Kaldırılacak etiketleri virgülle ayırın",
-      "removeUsernames": "Kaldırılacak kullanıcı adlarını virgülle ayırın",
-      "saveTitle": "Başlığı kaydet",
-      "title": "Başlık",
-      "updateAssignees": "Atananları güncelle",
-      "updateLabels": "Etiketleri güncelle"
-    },
-    "itemReviewSections": {
-      "binaryFile": "İkili dosya.",
-      "changedFilesTitle": "Değiştirilen dosyalar",
-      "descriptionPlaceholder": "Açıklama",
-      "fileContentsUnavailable": "Dosya içeriğine erişilemiyor.",
-      "hideFile": "Gizle",
-      "loadingReviewers": "İnceleyenler yükleniyor…",
-      "markUnviewed": "Görülmedi olarak işaretle",
-      "markViewed": "Görüldü olarak işaretle",
-      "noDescription": "Açıklama yok.",
-      "noReviewerSuggestions": "İnceleyen önerisi bulunamadı.",
-      "noReviewersRequested": "Kimseden inceleme istenmedi.",
-      "requestReview": "İnceleme iste",
-      "reviewersPlaceholder": "İnceleme istenecek kişiler",
-      "reviewersTitle": "İnceleyenler",
-      "saveDescription": "Açıklamayı kaydet",
-      "viewFile": "Görüntüle"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "{{source}} kaynağından sorunlar yüklenemedi.",
-      "mergeAction": "Merge et",
-      "mergeMethodTitle": "Merge yöntemi",
-      "mergePullRequestTitle": "Pull Request'i Merge Et",
-      "mergeRequestMergeMessage": "Bu merge request'in nasıl merge edileceğini seçin.",
-      "mergeRequestTitle": "Merge Request",
-      "pullRequestMergeMessage": "Bu pull request'in nasıl merge edileceğini seçin.",
-      "retryLoadingIssues": "{{source}} kaynağından sorunları yüklemeyi yeniden dene",
-      "retrying": "Yeniden deneniyor…",
-      "sourceFallback": "{{repo}} için tercih edilen sorun kaynağı upstream kullanılamıyor. origin kullanılıyor.",
-      "subIssueDataUnavailable": "Belirtecinizle alt sorun verilerine erişilemiyor.",
-      "updateItemTitle": "Öğeyi Güncelle"
-    },
-    "linearList": {
-      "changeStatusFrom": "Durumu değiştir (şu an: {{status}})"
-    },
-    "listSurface": {
-      "connectLinearButton": "Linear'ı bağla",
-      "needsNewerOrca": "Görevler için daha yeni bir sürüm gerekiyor.",
-      "connectLinearMessage": "Doğrudan Görevler bölümünden size atanan Linear sorunlarına göz atın ve üzerlerinde çalışmaya başlayın.",
-      "connectLinearTitle": "Linear hesabınızı bağlayın",
-      "jiraStatusFailed": "Jira durumu okunamadı"
-    },
-    "options": {
-      "all": "Tümü",
-      "assignedToMe": "Bana atananlar",
-      "assignee": "Atanan kişi",
-      "board": "Pano",
-      "boardDescription": "Gruplandırılmış sütunlar",
-      "closedState": "Kapalı",
-      "completedState": "Tamamlandı",
-      "createdState": "Oluşturduklarım",
-      "githubAssignedIssuesDescription": "Size atanan açık sorunlar",
-      "githubDescription": "Sorunlar ve pull request'ler",
-      "githubIssuesDescription": "GitHub sorunları",
-      "githubOpenIssuesDescription": "Açık GitHub sorunları",
-      "githubProjectsDescription": "GitHub Projects görünümleri",
-      "githubPullRequestsDescription": "GitHub pull request'leri",
-      "gitlabAllDescription": "Tüm GitLab durumları",
-      "gitlabClosedDescription": "Kapatılan sorunlar ve merge request'ler",
-      "gitlabDescription": "Sorunlar ve merge request'ler",
-      "gitlabMergedDescription": "Merge edilen merge request'ler",
-      "gitlabOpenDescription": "Açık sorunlar ve merge request'ler",
-      "identifier": "Tanımlayıcı",
-      "issues": "Sorunlar",
-      "jiraDescription": "Atanan ve bildirilen sorunlar",
-      "labels": "Etiketler",
-      "linearAllDescription": "Bağlı çalışma alanlarındaki açık sorunlar",
-      "linearAssignedDescription": "Size atanan sorunlar",
-      "linearCompletedDescription": "Yakın zamanda tamamlanan sorunlar",
-      "linearCreatedDescription": "Oluşturduğunuz sorunlar",
-      "linearDescription": "Atanan sorunlar ve takım sorunları",
-      "list": "Liste",
-      "listDescription": "Kompakt sorun satırları",
-      "mergedState": "Merge edildi",
-      "mine": "Benimkiler",
-      "myIssues": "Sorunlarım",
-      "myPullRequestsDescription": "Oluşturduğunuz pull request'ler",
-      "myTodos": "Yapılacaklarım",
-      "myTodosDescription": "GitLab'da bekleyen yapılacaklar",
-      "needsReview": "İnceleme gerekiyor",
-      "noGrouping": "Gruplama yok",
-      "openPullRequestsDescription": "Açık pull request'ler",
-      "openState": "Açık",
-      "priority": "Öncelik",
-      "projectMergeRequests": "Proje MR'ları",
-      "projectMergeRequestsDescription": "Repository'ye göre merge request'ler ve sorunlar",
-      "projects": "Projeler",
-      "repository": "Repository",
-      "repositorySortDescription": "Repository'ye göre gruplama, en yeni etkinlik önce",
-      "reviewRequestsDescription": "Size atanan inceleme istekleri",
-      "status": "Durum",
-      "team": "Takım",
-      "updated": "Güncellenme",
-      "updatedSortDescription": "En yeni etkinlik önce",
-      "pullRequestsKind": "Pull request'ler"
-    },
-    "pickerProjection": {
-      "allRepos": "Tüm repolar",
-      "allSites": "Tüm siteler",
-      "currentlyAscending": "Artan sıra · azalan sıraya geçmek için dokunun",
-      "currentlyDescending": "Azalan sıra · artan sıraya geçmek için dokunun",
-      "fields": "Alanlar",
-      "repos_one": "{{count}} repo",
-      "repos_other": "{{count}} repo",
-      "selectTarget": "Hedef seç",
-      "selectedFields": "{{selected}}/{{total}} alan",
-      "sortAscending": "Artan düzende sırala",
-      "sources_one": "{{count}} kaynak",
-      "sources_other": "{{count}} kaynak",
-      "unsupportedLayout": "Bu düzen mobilde desteklenmiyor",
-      "updatedSort": "Son güncelleme",
-      "usesFieldAscending": "{{field}} için artan sıralama kullanır",
-      "usesFieldDescending": "{{field}} için azalan sıralama kullanır",
-      "usesGitHubRankOrder": "GitHub sırasını kullanır",
-      "viewNumber": "Görünüm #{{number}}",
-      "viewOrder": "Görünüm sırası"
-    },
-    "prFileDiff": {
-      "commentOnLine": "{{line}}. satıra yorum ekle",
-      "commentPlaceholder": "İnceleme yorumu ekleyin",
-      "noTextChanges": "Metin değişikliği bulunamadı.",
-      "showingDiffLines": "{{total}} diff satırından ilk {{limit}} satır gösteriliyor."
-    },
-    "projectComments": {
-      "comments_one": "{{count}} yorum",
-      "comments_other": "{{count}} yorum",
-      "discussion": "Tartışma",
-      "editComment": "Yorumu düzenle",
-      "noComments": "Yorum yok.",
-      "reopenThread": "Yorum dizisini yeniden aç",
-      "reply": "Yanıtla",
-      "resolveThread": "Yorum dizisini çöz",
-      "resolvedCommentBy": "Çözülmüş yorum · {{author}}",
-      "resolvedThreadBy": "Çözülmüş yorum dizisi · {{author}}",
-      "show": "Göster"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} Orca'ya eklenmemiş. Bu repository'yi masaüstü uygulamasından ekleyin, ardından mobilde Görevler bölümünü yenileyin.",
-      "clearType": "Türü temizle",
-      "closeItem": "Öğeyi kapat",
-      "copyGitHubLink": "GitHub bağlantısını kopyala",
-      "copyRepository": "Repository'yi kopyala",
-      "createWorkspace": "Çalışma Alanı Oluştur",
-      "draftIssue": "Taslak sorun",
-      "issue": "Sorun",
-      "issueType": "Sorun türü",
-      "loadingIssueTypes": "Sorun türleri yükleniyor…",
-      "mergePullRequest": "Pull request'i merge et",
-      "mergeRepositoryRequirement": "Merge için bu repository'nin Orca'da olması gerekir.",
-      "noIssueTypes": "Bu repository için sorun türü yapılandırılmamış.",
-      "noType": "Tür yok",
-      "openInGitHub": "GitHub'da aç",
-      "projectItem": "Proje öğesi",
-      "projectSubtitle": "GitHub Projesi · {{repository}}{{itemNumber}}",
-      "pullRequest": "Pull request",
-      "reopenItem": "Öğeyi yeniden aç",
-      "repositoryNotInOrca": "Repository Orca'da değil",
-      "status": "Durum",
-      "type": "Tür",
-      "workspaceCreationRequirement": "Çalışma alanları yalnızca GitHub sorunlarından ve pull request'lerinden oluşturulabilir.",
-      "notInOrca": "Orca'da değil",
-      "cloneTo": "{{host}} üzerine klonla",
-      "chooseItsFolder": "Klasörünü seç…"
-    },
-    "projectFieldEditors": {
-      "clearField": "Alanı temizle",
-      "completedIteration": "Tamamlandı · {{startDate}} · {{duration}} gün",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "YYYY-MM-DD biçiminde bir tarih girin.",
-      "invalidNumber": "Geçerli bir sayı girin.",
-      "noIterations": "Kullanılabilir yineleme yok.",
-      "numberPlaceholder": "Sayı",
-      "projectFields": "Proje alanları",
-      "saveField": "Alanı kaydet",
-      "textPlaceholder": "Metin",
-      "upcomingIteration": "Mevcut ve yaklaşan · {{startDate}} · {{duration}} gün"
-    },
-    "projectMetadataEditors": {
-      "assignees": "Atanan kişiler",
-      "description": "Açıklama",
-      "labels": "Etiketler",
-      "loadingAssignees": "Atanan kişiler yükleniyor…",
-      "loadingLabels": "Etiketler yükleniyor…",
-      "noAssignableUsers": "Bu repository için atanabilecek kullanıcı bulunamadı.",
-      "noDescription": "Açıklama yok.",
-      "noLabels": "Bu repository'de etiket yok.",
-      "none": "Yok",
-      "saveDescription": "Açıklamayı kaydet",
-      "saveTitle": "Başlığı kaydet",
-      "title": "Başlık"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "İkili dosya.",
-      "changedFiles": "Değiştirilen dosyalar",
-      "checks": "Kontroller",
-      "fileUnavailable": "Dosya içeriği kullanılamıyor.",
-      "hideFile": "Gizle",
-      "loadingReviewers": "İnceleyenler yükleniyor…",
-      "markUnviewed": "Görülmedi olarak işaretle",
-      "markViewed": "Görüldü olarak işaretle",
-      "noChecks": "Kontrol bulunamadı.",
-      "noReviewers": "Kimseden inceleme istenmedi.",
-      "noSuggestions": "İnceleyen önerisi bulunamadı.",
-      "requestReview": "İnceleme iste",
-      "requestReviewers": "İnceleme istenecek kişiler",
-      "rerunAll": "Tümünü yeniden çalıştır",
-      "reviewers": "İnceleyenler",
-      "viewFile": "Görüntüle"
-    },
-    "providerPickers": {
-      "allRepositories": "Tüm repository'ler",
-      "upstreamSource": "Upstream · {{slug}}",
-      "originSource": "Origin · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "Tümü",
-      "allSites": "Tüm siteler",
-      "allTeams": "Tüm takımlar",
-      "allWorkspaces": "Tüm çalışma alanları",
-      "chooseProject": "Proje seç",
-      "default": "Varsayılan",
-      "issues": "Sorunlar",
-      "openState": "Açık",
-      "projects": "Projeler",
-      "pullRequests": "PR'lar",
-      "teams_one": "{{count}} takım",
-      "teams_other": "{{count}} takım",
-      "workspace": "Çalışma Alanı"
-    },
-    "reviewerLinear": {
-      "issues": "Sorunlar",
-      "unassigned": "Atanmamış"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "Yeni GitHub sorunu",
-      "newLinearIssue": "Yeni Linear sorunu",
-      "title": "Görevler",
-      "more": "Daha fazla"
+      "pullRequests": "PR'lar"
     },
     "smartSourceModes": {
-      "allStates": "Tümü",
       "branch": "Branch",
-      "closedState": "Kapalı",
-      "mergedState": "Merge edildi",
       "name": "Ad",
-      "openState": "Açık",
       "smart": "Akıllı"
     },
     "sparsePresetDraft": {
       "directoryRequired": "En az bir dizin ekleyin.",
       "repoRelativeDirectoriesRequired": "Kök, mutlak yollar veya üst dizin segmentleri yerine repository'ye göreli dizinler kullanın."
     },
-    "taskViewOptions": {
-      "allSubtitle": "Seçili sitelerdeki çözülmemiş sorunlar",
-      "assignedSubtitle": "Size atanmış çözülmemiş sorunlar",
-      "doneSubtitle": "Yakın zamanda çözülen sorunlarınız",
-      "noGitHubTasks": "GitHub görevi yok",
-      "noGitLabTasks": "GitLab görevi yok",
-      "noJiraTasks": "Jira görevi yok",
-      "noLinearTasks": "Linear görevi yok",
-      "reportedSubtitle": "Bildirdiğiniz çözülmemiş sorunlar"
-    },
-    "tasksCreateDrawers": {
-      "connect": "Bağlan",
-      "createWorkspaceIn": "Çalışma Alanı İçin Repo",
-      "description": "Açıklama",
-      "keySecurityHint": "Anahtarınız, sunucunun işletim sistemi anahtar zinciriyle şifrelenir ve yerel olarak saklanır.",
-      "linearSettingsLink": "Linear ayarlarını aç",
-      "linearTeam": "Linear Takımı",
-      "origin": "Origin",
-      "personalApiKey": "Kişisel API anahtarı",
-      "repository": "Repository",
-      "team": "Takım",
-      "title": "Başlık",
-      "upstream": "Upstream",
-      "newIssue": "Yeni sorun",
-      "create": "Oluştur",
-      "fileInRow": "Şuraya aç",
-      "connectLinear": "Linear’ı bağla"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "Boş Terminal"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "Linear çalışma alanı oluşturmadan önce bir Git repository'si ekleyin.",
-      "advanced": "Gelişmiş",
-      "agent": "Ajan",
-      "connectFirst": "Önce repository'ye bağlanın",
-      "defaultBranch": "Varsayılan branch",
-      "detectingAgents": "Ajanlar algılanıyor…",
-      "remoteRepository": "Uzak repository",
-      "repository": "Repository",
-      "repositoryNotFound": "Repository bulunamadı.",
-      "selectRepository": "Bir repository seçin",
-      "startFrom": "Başlangıç noktası",
-      "createWorkspace": "Çalışma Alanı Oluştur",
-      "nameSection": "Çalışma Alanı Adı",
-      "connectRepositoryAction": "Repository'ye Bağlan"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "“{{name}}” zaten var.",
-      "nameRequired": "Ad gereklidir.",
-      "nameTooLong": "Ad en fazla 80 karakter olmalıdır.",
-      "openShell": "Bir kabuk aç"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "Mevcut bir branch veya ref seçin.",
-      "baseBranchTitle": "Başlangıç Noktası",
-      "branchName": "Branch adı: {{name}}",
-      "defaultBranch": "Varsayılan branch",
-      "defaultBranchSubtitle": "Bu repository için ayarlanan temel branch'i kullanın",
-      "editPreset": "{{name}} ön ayarını düzenle",
-      "fullCheckout": "Tam checkout",
-      "fullCheckoutSubtitle": "Repository'nin tamamını kullanın",
-      "newPreset": "Yeni ön ayar",
-      "noBranches": "Eşleşen branch yok.",
-      "searchBranches": "Branch'lerde ara",
-      "sparseCheckoutTitle": "Sparse Checkout"
     },
     "workspaceSshGate": {
       "authenticationFailed": "Kimlik doğrulanamadı",
@@ -5744,105 +5285,9 @@
       "reconnectFailed": "Yeniden bağlanılamadı",
       "reconnecting": "Yeniden bağlanılıyor"
     },
-    "workspaceTrustDrawers": {
-      "creating": "Oluşturuluyor…",
-      "directoriesLabel": "Dizinler",
-      "directories_one": "{{count}} dizin",
-      "directories_other": "{{count}} dizin",
-      "editSparsePreset": "Sparse Ön Ayarını Düzenle",
-      "nameLabel": "Ad",
-      "newSparsePreset": "Yeni Sparse Ön Ayarı",
-      "runSetupAndCreate": "Kurulumu çalıştır ve oluştur",
-      "setupSubtitle": "Bu çalışma alanını oluşturmadan önce {{name}} için bir kurulum seçeneği belirlemeniz gerekiyor.",
-      "setupTitle": "Kurulum Betiği Çalıştırılsın mı?",
-      "skipSetupAndCreate": "Kurulum yapmadan oluştur",
-      "trustFailed": "Kurulum betiği güvenilir olarak işaretlenemedi."
-    },
     "worktreeCreateRetry": {
       "createFailed": "Çalışma alanı oluşturulamadı",
       "hostBusy": "Bu sunucu meşgul. Biraz sonra tekrar deneyin."
-    },
-    "filterSheet": {
-      "issueSource": "Sorun kaynağı",
-      "view": "Görüntüle",
-      "showOnRows": "Satırlarda göster",
-      "workspace": "Çalışma alanı",
-      "layout": "Düzen",
-      "groupBy": "Gruplama ölçütü",
-      "orderBy": "Sıralama ölçütü",
-      "title": "Filtrele ve göster",
-      "done": "Tamam",
-      "repositories": "Repository'ler",
-      "sort": "Sırala",
-      "project": "Proje",
-      "fields": "Alanlar",
-      "teams": "Takımlar",
-      "site": "Site",
-      "backToFilter": "Filtreye dön",
-      "which": "Hangisi",
-      "show": "Göster",
-      "whichAfterSearch": "Hangisi (değiştirmek için aramayı temizleyin)"
-    },
-    "itemComments": {
-      "noComments": "Henüz yorum yok",
-      "oneComment": "1 yorum",
-      "commentCount": "{{commentCount}} yorum"
-    },
-    "listState": {
-      "loading": "Görevler yükleniyor…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "Görevleri yüklemek için bir ana bilgisayara bağlanın",
-      "noMatchingTasks": "Eşleşen görev yok"
-    },
-    "runtimeHydration": {
-      "loadFailed": "Görev ayarları yüklenemedi"
-    },
-    "rerunUnsuccessful": "Denetimleri yeniden çalıştır",
-    "searchControl": {
-      "viewPlaceholder": "Bu görünümde ara",
-      "pullRequestsPlaceholder": "Pull request ara",
-      "issuesPlaceholder": "Sorun ara",
-      "sourcePlaceholder": "{{provider}} içinde ara",
-      "filter": "Filtre"
-    },
-    "row": {
-      "draft": "Taslak",
-      "approved": "Onaylandı"
-    },
-    "providerItemList": {
-      "results": "Sonuçlar",
-      "assignedToYou": "Size atananlar",
-      "openPullRequests": "Açık pull request'ler",
-      "yourPullRequests": "Pull request'leriniz",
-      "needsYourReview": "İncelemenizi bekliyor",
-      "openIssues": "Açık sorunlar",
-      "todos": "Yapılacaklar"
-    },
-    "itemDetailPage": {
-      "checkPassed": "Geçti",
-      "checkFailed": "Başarısız",
-      "checkSkipped": "Atlandı",
-      "checkPending": "Beklemede",
-      "checkNeutral": "Nötr"
-    },
-    "jiraConnect": {
-      "title": "Jira’yı bağla",
-      "siteUrl": "ekibin.atlassian.net",
-      "email": "Atlassian e-postası",
-      "apiToken": "API belirteci",
-      "storageHint": "Belirtecin bu ana bilgisayarda saklanır, işletim sistemi destekliyorsa şifrelenir.",
-      "createToken": "API belirteci oluştur",
-      "failed": "Bağlantı başarısız",
-      "serverNeedsUpdate": "Bu sunucunun önce Orca güncellemesi alması gerekiyor. Bunun yerine Jira’yı Orca masaüstünden bağla."
-    },
-    "github": {
-      "needsNewerOrca": "GitHub öğelerini düzenlemek için daha yeni bir sürüm gerekiyor.",
-      "repositoryServer": "bu depoyu çalıştıran sunucu"
-    },
-    "trackerAccount": {
-      "destinationChanged": "Bu hesabı kaydeden bilgisayar değişti. Yeni hedefi onaylamak için kurulumu yeniden açın.",
-      "destinationUnconfirmed": "Bu hesabı hangi bilgisayarın kaydedeceği doğrulanamadı. Yeniden bağlan, sonra tekrar dene."
     }
   },
   "terminal": {
@@ -6276,63 +5721,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "Metin eşleşmeleri gösteriliyor. Jira bu aramayı JQL olarak çalıştıramadı."
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "İptal Edildi"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "Merge Edildi",
-              "4f976d3450": "Kapatıldı",
-              "1f8eb81c0e": "Onay gerekli",
-              "c606463dc2": "Değişiklik istendi",
-              "7e8bbe3cd7": "Conflict'ler",
-              "b169f943e1": "Hazır olunca merge et",
-              "autoMergeOn": "Otomatik merge açık",
-              "039c072f94": "Geride",
-              "bf5e4c6c92": "Engellendi",
-              "87fa36ac83": "Kontroller başarısız oldu",
-              "4e2507176b": "Kontroller bekliyor",
-              "def355ff38": "Merge edilebilir",
-              "f958920f3a": "Kontrol ediliyor"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "Merge edildi",
-                  "88d044c42f": "Kapatıldı",
-                  "96b05e374c": "Conflict'ler",
-                  "5105b0e584": "Onay gerekiyor",
-                  "893a999c8c": "Değişiklik istendi",
-                  "01ab632a21": "Çözülmemiş konular",
-                  "bf628700f6": "Kontroller geçmeli",
-                  "65c847ad1e": "Kontroller bekliyor",
-                  "382c70faeb": "Geride",
-                  "195917574e": "Kontrol ediliyor",
-                  "4ecc0d90ee": "Engellendi",
-                  "49ac4fec10": "Kontroller başarısız",
-                  "04a3015a12": "Merge edilebilir"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Bu JQL sorgusu Jira'da çalıştırılamadı. Sözdizimini kontrol edip yeniden deneyin."
       },
       "status": {
         "bar": {
@@ -7581,22 +6969,6 @@
           }
         }
       },
-      "issue-triage": {
-        "name": "GitHub sorunlarını sınıflandırma",
-        "line": "Yeni sorunları etiketler, yinelenenleri bulur ve eksik bilgileri ister.",
-        "firstChat": "Seçtiğiniz repoda son bir haftada açılan sorunları inceler. Etiket önerilerini ve olası yinelenen kayıtları burada gösterir.",
-        "watches": "Seçtiğiniz repolardaki yeni sorunlar",
-        "does": "Her yeni sorun için etiket önerir, olası yinelenen kayıtları belirtir ve eksik bilgileri listeler.",
-        "reports": "Bir sorun açıldığında, burada",
-        "example1": "#2210: hata, Windows, #2188 ile aynı sorun.",
-        "example2": "#2214 için sürüm ve yeniden üretme adımları belirtilmemiş. Bu bilgiler istensin mi?",
-        "events": {
-          "issue-opened": {
-            "trigger": "Bir sorun açıldığında",
-            "action": "Etiket öner ve olası yinelenen kayıtları göster"
-          }
-        }
-      },
       "briefing": {
         "name": "Proje özeti",
         "line": "Seçtiğiniz projeler hakkında haftalık kısa bir özet.",
@@ -7951,7 +7323,6 @@
         "checksFailing": "Kontroller başarısız",
         "checksPending": "Denetimler bekleniyor",
         "pr": "PR #{{number}}",
-        "issue": "Sorun #{{number}}",
         "serverPr": "Sunucuda yürütülen işler için PR henüz gösterilmiyor",
         "openInBrowser": "Tarayıcıda aç",
         "copyLink": "Bağlantıyı kopyala",
@@ -8947,7 +8318,6 @@
         "reaction": "Slack’te tepki eklendiğinde"
       },
       "github": {
-        "issueOpened": "Bir sorun açıldığında",
         "prOpened": "Bir pull request açıldığında",
         "prPushed": "Bir pull request'e push yapıldığında",
         "prMerged": "Bir pull request merge edildiğinde",
@@ -8963,7 +8333,6 @@
         "prClosed": "Bir pull request kapatıldığında",
         "prReady": "Bir pull request incelemeye hazır olduğunda",
         "labeled": "Etiket eklendiğinde",
-        "issueClosed": "Bir sorun kapatıldığında",
         "deployFinished": "Dağıtım tamamlandığında",
         "securityAlert": "Güvenlik uyarısı geldiğinde",
         "workflowFinished": "İş akışının çalışması sona erdiğinde"

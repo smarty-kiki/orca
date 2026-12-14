@@ -11,7 +11,7 @@ import { EMPTY_ORCA_HOOK_CONTENT_HASH } from '../../../../src/shared/hashing/orc
 import type { SetupHooksCreateSource } from '../../../../src/shared/worktree/setup-hooks-create-source'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import type { OrcaHookTrustPrompt } from '../../components/hook-trust/OrcaHookTrustDrawer'
-import { taskUiStateWrite } from '../../tasks/screen-state/mobile-task-runtime-operations'
+import { newWorkspaceUiStateWrite } from './runtime/new-workspace-operations'
 import { repoSetupHooksRead } from './mobile-workspace-source-operations'
 
 export type SetupHookTrust = {
@@ -142,8 +142,8 @@ export async function persistOrcaHookTrustApproval(
     : args.trust
   const next = args.alwaysTrust ? withOrcaHookRepoAlwaysTrusted(confirmed, args.repoId) : confirmed
   if (next !== args.trust) {
-    taskUiStateWrite.interpret(
-      await taskUiStateWrite.request(args.client, { trustedOrcaHooks: next })
+    newWorkspaceUiStateWrite.interpret(
+      await newWorkspaceUiStateWrite.request(args.client, { trustedOrcaHooks: next })
     )
   }
   return next

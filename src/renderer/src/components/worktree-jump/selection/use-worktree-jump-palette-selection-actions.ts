@@ -1,8 +1,6 @@
 import { advanceBotPaletteGeneration } from '@/components/bots/reveal-bot-sidebar-row'
 import type { WorktreeJumpPaletteBotScope } from '../use-worktree-jump-palette-bot-scope'
 import { skipPaletteExitAnimation } from './worktree-jump-palette-exit-animation'
-import { useWorktreeJumpPaletteTaskSelection } from '../tasks/use-worktree-jump-palette-task-selection'
-import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
 import { useCallback } from 'react'
 import { toast } from 'sonner'
 import { activateBrowserPagePaletteResult } from '@/lib/browser/palette/browser-page-palette-activation'
@@ -29,7 +27,6 @@ import type { WorktreeJumpPaletteSelectionLifecycle } from './use-worktree-jump-
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
 
 type WorktreeJumpPaletteSelectionActionsInput = WorktreeJumpPaletteStoreState &
-  Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   WorktreeJumpPaletteLocalState &
   Pick<WorktreeJumpPaletteQuickActions, 'buildQuickActionContext'> &
   Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface' | 'requestBrowserFocus'> & {
@@ -37,9 +34,6 @@ type WorktreeJumpPaletteSelectionActionsInput = WorktreeJumpPaletteStoreState &
   }
 
 export function useWorktreeJumpPaletteSelectionActions({
-  visible,
-  taskItems,
-  workspaces,
   closeModal,
   recordFeatureInteraction,
   skipRestoreFocusRef,
@@ -251,15 +245,6 @@ export function useWorktreeJumpPaletteSelectionActions({
       skipRestoreFocusRef
     ]
   )
-  const handleSelectTask = useWorktreeJumpPaletteTaskSelection({
-    visible,
-    taskItems,
-    workspaces,
-    handleSelectWorktree,
-    recordFeatureInteraction,
-    skipRestoreFocusRef,
-    setSelectedItemId
-  })
   const handleSelectItem = useCallback(
     (item: PaletteItem) => {
       // Any selection supersedes a bot reveal still waiting from an earlier one.
@@ -274,8 +259,6 @@ export function useWorktreeJumpPaletteSelectionActions({
         handleSelectSimulatorTab(item.result)
       } else if (item.type === 'workspace-tab') {
         handleSelectWorkspaceTab(item.result)
-      } else if (item.type === 'task') {
-        handleSelectTask(item.result)
       } else if (item.type === 'settings') {
         handleSelectSettings(item.result)
       } else if (item.type === 'bot-scope-action') {
@@ -290,7 +273,6 @@ export function useWorktreeJumpPaletteSelectionActions({
     [
       botScope,
       dismissForSelection,
-      handleSelectTask,
       handleSelectBrowserPage,
       handleSelectProjectTarget,
       handleSelectQuickAction,
@@ -300,5 +282,5 @@ export function useWorktreeJumpPaletteSelectionActions({
       handleSelectWorktree
     ]
   )
-  return { handleSelectItem, handleSelectTask }
+  return { handleSelectItem }
 }

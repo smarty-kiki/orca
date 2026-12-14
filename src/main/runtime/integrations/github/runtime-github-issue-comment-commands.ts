@@ -1,8 +1,5 @@
 import '../../../github/api/rate-limit'
-import type {
-  GitHubCreateIssueFields,
-  GitHubIssueUpdate
-} from '../../../../shared/work-items/issue-mutation-types'
+import type { GitHubIssueUpdate } from '../../../../shared/work-items/issue-mutation-types'
 import type { GitHubRepositoryIdentity as GitHubOwnerRepo } from '../../../../shared/github/repositories/repository-identity'
 import type { GitHubPRReviewCommentInput } from '../../../../shared/github/comments/comment-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -12,8 +9,16 @@ import {
   addPRReviewComment,
   addPRReviewCommentReply
 } from '../../../github/client/create/add-pr-review-comment'
-import { createIssue } from '../../../github/issues/issue-create'
 import { updateIssue } from '../../../github/issues/issue-update'
+import {
+  deleteIssueCommentBySlug,
+  updateIssueCommentBySlug
+} from '../../../github/issues/pr-comment-by-slug'
+import type {
+  DeleteIssueCommentBySlugArgs,
+  IssueCommentBySlugResult,
+  UpdateIssueCommentBySlugArgs
+} from '../../../../shared/rpc-contract/github/github-comment-by-slug-params'
 import { getRepoRoutingConnectionId } from '../../../../shared/execution-host/execution-host'
 import type { GitHubAttachmentTarget } from '../../../../shared/rpc-contract/github/github-attachment-params'
 import { uploadGitHubImage } from '../../../github/attachments/image-attachment-upload'
@@ -21,7 +26,6 @@ import {
   resolveGitHubRepoExecution,
   resolveIssueGitHubApiRepositorySource
 } from '../../../github/repositories/github-api-repository'
-import { projectGhExecOptions } from '../../../github/project-view/project-host-execution'
 import { runAsDefaultWslCliUserAct } from '../../../git/command-runner/hosted-cli/default-wsl-cli-fallback'
 
 type LocalGitArgs = [] | [LocalProjectGhExecOptions]
@@ -53,7 +57,7 @@ export class RuntimeGitHubIssueCommentCommands {
           if (target.kind === 'slug') {
             return {
               ownerRepo: target,
-              ghOptions: { ...projectGhExecOptions(target.host), signal: uploadSignal }
+              ghOptions: { host: target.host?.trim() || 'github.com', signal: uploadSignal }
             }
           }
           const { repo, repoPath } = await this.deps.resolveTarget({
@@ -84,24 +88,6 @@ export class RuntimeGitHubIssueCommentCommands {
     return target.kind === 'slug' && target.wakeWslDistro
       ? runAsDefaultWslCliUserAct(upload)
       : upload()
-  }
-
-  async createRepoIssue(
-    repoSelector: string,
-    title: string,
-    body: string,
-    fields?: GitHubCreateIssueFields
-  ): Promise<Awaited<ReturnType<typeof createIssue>>> {
-    const repo = await this.deps.resolveRepo(repoSelector)
-    return createIssue(
-      repo.path,
-      title,
-      body,
-      repo.issueSourcePreference,
-      getRepoRoutingConnectionId(repo),
-      fields,
-      ...this.deps.getLocalGitArgs(repo)
-    )
   }
 
   async updateRepoIssue(
@@ -180,5 +166,17 @@ export class RuntimeGitHubIssueCommentCommands {
       args.prRepo ?? null,
       ...this.deps.getLocalGitArgs(repo)
     )
+  }
+
+  async updateIssueCommentBySlug(
+    args: UpdateIssueCommentBySlugArgs
+  ): Promise<IssueCommentBySlugResult> {
+    return updateIssueCommentBySlug(args)
+  }
+
+  async deleteIssueCommentBySlug(
+    args: DeleteIssueCommentBySlugArgs
+  ): Promise<IssueCommentBySlugResult> {
+    return deleteIssueCommentBySlug(args)
   }
 }

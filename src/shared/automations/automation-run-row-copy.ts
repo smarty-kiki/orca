@@ -73,7 +73,6 @@ export const AUTOMATION_RUN_COPY = {
   couldNotFinish: "Couldn't finish",
   rowAccessibleName: '{{label}}: {{name}}. {{details}}',
   // What happened, by source and event.
-  'what.github.issue_opened': 'Issue opened',
   'what.github.pr_opened': 'Pull request opened',
   'what.github.pr_pushed': 'Push',
   'what.github.pr_merged': 'Merged',
@@ -90,7 +89,6 @@ export const AUTOMATION_RUN_COPY = {
   'what.github.pr_closed': 'Closed',
   'what.github.pr_ready': 'Ready for review',
   'what.github.labeled': 'Labeled',
-  'what.github.issue_closed': 'Issue closed',
   'what.github.deploy_finished': 'Deploy finished',
   'what.github.security_alert': 'Security alert',
   'what.github.workflow_finished': 'Workflow run finished',

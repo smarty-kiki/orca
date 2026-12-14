@@ -181,8 +181,7 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithBotSessi
       gitLabMutations: this.gitLabMutationCommands,
       gitHubReviewQueries: this.gitHubReviewQueries,
       gitHubReviewMutations: this.gitHubReviewMutations,
-      gitHubIssueComments: this.gitHubIssueComments,
-      gitHubProjects: this.gitHubProjectCommands
+      gitHubIssueComments: this.gitHubIssueComments
     })
     installRuntimeServiceCommandSurface(this, {
       aiVault: this.aiVault,

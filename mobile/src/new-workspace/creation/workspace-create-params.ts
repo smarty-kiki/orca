@@ -5,10 +5,7 @@ import type {
 } from '../../../../src/shared/worktree/create-types'
 import type { GitPushTarget as WorkspaceCreateGitPushTarget } from '../../../../src/shared/worktree/types'
 import type { RpcSendParams } from '../../../../src/shared/rpc-contract/rpc-send-params'
-import {
-  buildJiraWorkspaceSource,
-  getWorkspaceSourceName
-} from '../../../../src/shared/new-workspace/workspace-source'
+import { getWorkspaceSourceName } from '../../../../src/shared/new-workspace/workspace-source'
 import { resolveWorkspaceCreateName } from '../../../../src/shared/workspace/naming/workspace-name'
 import type { WorkspaceAgentChoice } from './workspace-agent-selection'
 
@@ -50,20 +47,10 @@ type WorkspaceCreateLinearItem = {
   }
 }
 
-type WorkspaceCreateJiraItem = {
-  provider: 'jira'
-  source: {
-    key: string
-    title: string
-    url: string
-  }
-}
-
 export type WorkspaceCreateTaskItem =
   | WorkspaceCreateGitHubItem
   | WorkspaceCreateGitLabItem
   | WorkspaceCreateLinearItem
-  | WorkspaceCreateJiraItem
 
 export type WorkspaceCreateParams = RpcSendParams<'worktree.create'>
 
@@ -124,9 +111,7 @@ export function buildTaskWorkspaceCreateParams(args: {
           url: item.source.url,
           linearIdentifier: item.source.identifier
         })
-      : item.provider === 'jira'
-        ? getWorkspaceSourceName(buildJiraWorkspaceSource(item.source))
-        : getWorkspaceSourceName({ provider: item.provider, ...item.source })
+      : getWorkspaceSourceName({ provider: item.provider, ...item.source })
   const displayName = nameIsAutoManaged
     ? { displayName: sourceName.displayName, displayNameKind: 'generated' as const }
     : workspaceName?.trim()
@@ -168,19 +153,6 @@ export function buildTaskWorkspaceCreateParams(args: {
       ...(item.source.type === 'issue'
         ? { linkedGitLabIssue: item.source.number }
         : { linkedGitLabMR: item.source.number })
-    }
-  }
-
-  if (item.provider === 'jira') {
-    return {
-      repo: `id:${targetRepoId}`,
-      name: resolveWorkspaceCreateName({
-        draft: workspaceName,
-        fallback: item.source.key.toLowerCase()
-      }),
-      ...displayName,
-      linkedWorkItem: buildJiraWorkspaceSource(item.source),
-      ...common
     }
   }
 

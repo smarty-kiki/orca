@@ -1,14 +1,9 @@
-// An item's links as the rows its Links section draws, in order: workers, PRs and issues, other links,
-// files. A worker's PR is listed once with the PRs, beside any link to the same PR.
+// An item's links as the rows its Links section draws, in order: workers, PRs, other links, files. A
+// worker's PR is listed once with the PRs, beside any link to the same PR.
 import { shownRowCount, visibleWithOverflow } from '../list-overflow'
 import type { AutomationLabelTrigger } from '../automations/automation-wait-label'
 import type { BotChatTreeWorker } from './bot-chat-tree'
-import type {
-  BotItemIssue,
-  BotItemLinkView,
-  BotItemPullRequest,
-  BotItemWorkerState
-} from './bot-items'
+import type { BotItemLinkView, BotItemPullRequest, BotItemWorkerState } from './bot-items'
 import { botItemLinksOnePerChain, botItemPrRefOfUrl, botItemPrUrl } from './bot-items'
 import {
   botItemFileName,
@@ -33,7 +28,7 @@ export type BotItemLinkRow =
       title: string
       /** The hover tooltip: the domain. */
       tip: string
-      /** A Linear issue's identifier: listed with the PRs and issues, titled when Orca has read it. */
+      /** A Linear issue's identifier: listed with the PRs, titled when Orca has read it. */
       linear: string | null
     }
   | { kind: 'file'; key: string; path: string; name: string }
@@ -46,11 +41,10 @@ export type BotItemLinkRow =
       on?: AutomationLabelTrigger[]
     }
 
-/** A GitHub PR or issue on one line; `title` and `state` are null until the host's cache has read it. */
+/** A GitHub PR on one line; `title` and `state` are null until the host's cache has read it. */
 export type BotItemGitHubRow = {
   kind: 'github'
   key: string
-  type: 'pr' | 'issue'
   url: string
   repo: string
   number: number
@@ -71,21 +65,20 @@ const BRAND_HOSTS: readonly [RegExp, BotItemLinkBrand][] = [
   [/(^|\.)slack\.com$/, 'slack']
 ]
 
-function githubRow(url: string, issue: BotItemIssue | undefined): BotItemGitHubRow | null {
+function githubRow(url: string): BotItemGitHubRow | null {
   const ref = botItemGitHubRefOfUrl(url)
   if (!ref) {
     return null
   }
-  const { type, repo, number } = ref
+  const { repo, number } = ref
   return {
     kind: 'github',
     key: `url:${url}`,
-    type,
     url,
     repo,
     number,
-    title: (type === 'issue' && issue?.title) || null,
-    state: type === 'issue' ? (issue?.state ?? null) : null,
+    title: null,
+    state: null,
     checks: null,
     checkedAt: null,
     worktreeId: null,
@@ -97,7 +90,6 @@ function prRow(pr: Extract<BotItemPullRequest, { shown: true }>): BotItemGitHubR
   return {
     kind: 'github',
     key: `pr:${prKey(pr.ref)}`,
-    type: 'pr',
     url: pr.url,
     repo: pr.ref.split('#')[0] ?? pr.ref,
     number: pr.number,
@@ -249,7 +241,7 @@ export function botItemLinkRowsWithRecency(links: readonly BotItemLinkView[]): {
         if (pr) {
           addUnread(pr, index)
         } else {
-          push(githubRow(link.ref, link.issue) ?? webRow(link.ref), index)
+          push(githubRow(link.ref) ?? webRow(link.ref), index)
         }
         break
       }
@@ -280,7 +272,7 @@ export function botItemLinkRowsWithRecency(links: readonly BotItemLinkView[]): {
     // A PR the cache has not read yet: a link to it, unless another link already shows its state.
     if (!prs.has(key)) {
       const url = botItemPrUrl(ref)
-      const row = url ? githubRow(url, undefined) : null
+      const row = url ? githubRow(url) : null
       push(row ? { ...row, key: `pr:${key}` } : webRow(ref), prAt.get(key) ?? -1)
     }
   }

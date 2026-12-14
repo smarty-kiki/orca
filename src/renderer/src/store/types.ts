@@ -6,11 +6,7 @@ import type { TabsSlice } from './slices/tabs/tabs-slice-contract'
 import type { UISlice } from './slices/ui/ui-slice-contract'
 import type { SettingsSlice } from './slices/settings/create-settings-slice'
 import type { KeybindingsSlice } from './slices/keybindings/keybindings'
-import type { GitHubSlice } from './github/github-slice-contract'
-import type { HostedReviewSlice } from './slices/hosted-review/hosted-review'
-import type { LinearSlice } from './slices/linear/linear-slice-contract'
 import type { PreflightSlice } from './slices/preflight/preflight'
-import type { JiraSlice } from './slices/jira/jira-slice-contract'
 import type { EditorSlice } from './slices/editor/types/editor-slice'
 import type { StatsSlice } from './slices/process-stats/stats'
 import type { MemorySlice } from './slices/process-stats/memory'
@@ -36,15 +32,12 @@ import type { DictationSlice } from './slices/dictation/dictation'
 import type { WorkspaceCleanupSlice } from './slices/workspace-cleanup/create-workspace-cleanup-slice'
 import type { WorkspaceCleanupBrowseSlice } from './slices/workspace-cleanup/workspace-cleanup-browse'
 import type { RuntimeStatusSlice } from './slices/runtime-status/runtime-status-types'
-import type { PullRequestGenerationSlice } from './slices/hosted-review/generation/pull-request-generation-state'
-import type { CommitMessageGenerationSlice } from './slices/hosted-review/generation/commit-message-generation'
+import type { CommitMessageGenerationSlice } from './slices/source-control/commit-message-generation'
 import type { PinnedTabCloseConfirmSlice } from './slices/tabs/pinned-tab-close-confirm'
 import type { RecentlyClosedTerminalTabsSlice } from './terminals/tabs/recently-closed-terminal-tabs'
 import type { RecentlyClosedTabsSlice } from './slices/tabs/recently-closed-tabs'
 import type { OrcaProfilesSlice } from './slices/orca-profiles/create-orca-profiles-slice'
-import type { NewIssueDraftSlice } from './slices/task-creation/new-issue-draft'
 import type { FeedbackDraftSlice } from './slices/feedback/feedback-draft'
-import type { TaskCreationDraftsSlice } from './slices/task-creation/task-creation-drafts'
 import type { RemoteServerUpdatesSlice } from './slices/runtime-host-updates/remote-server-updates'
 import type { AgentCliUpdatesSlice } from './slices/runtime-host-updates/agent-cli-updates'
 import type { TerminalQuickCommandHostsSlice } from './terminals/quick-commands/terminal-quick-command-hosts'
@@ -63,11 +56,7 @@ export type AppState = RepoSlice &
   UISlice &
   SettingsSlice &
   KeybindingsSlice &
-  GitHubSlice &
-  HostedReviewSlice &
-  LinearSlice &
   PreflightSlice &
-  JiraSlice &
   EditorSlice &
   StatsSlice &
   MemorySlice &
@@ -91,15 +80,12 @@ export type AppState = RepoSlice &
   WorkspaceCleanupSlice &
   WorkspaceCleanupBrowseSlice &
   RuntimeStatusSlice &
-  PullRequestGenerationSlice &
   CommitMessageGenerationSlice &
   PinnedTabCloseConfirmSlice &
   RecentlyClosedTerminalTabsSlice &
   RecentlyClosedTabsSlice &
   OrcaProfilesSlice &
-  NewIssueDraftSlice &
   FeedbackDraftSlice &
-  TaskCreationDraftsSlice &
   RemoteServerUpdatesSlice &
   AgentCliUpdatesSlice &
   TerminalQuickCommandHostsSlice &

@@ -2,11 +2,13 @@ import { defineMethod } from '../../../core'
 import { UploadGitHubAttachment } from '../../../../../../shared/rpc-contract/github/github-attachment-params'
 import { claimClipboardImageUpload } from '../../clipboard/clipboard'
 import {
-  CreateIssue,
-  Issue,
   IssueComment,
   UpdateIssue
 } from '../../../../../../shared/rpc-contract/github/github-issue-params'
+import {
+  DeleteIssueCommentBySlug,
+  UpdateIssueCommentBySlug
+} from '../../../../../../shared/rpc-contract/github/github-comment-by-slug-params'
 
 export const GITHUB_ISSUE_METHODS = [
   defineMethod({
@@ -20,29 +22,6 @@ export const GITHUB_ISSUE_METHODS = [
         claimClipboardImageUpload(params.uploadId, ctx),
         ctx.signal
       )
-  }),
-  defineMethod({
-    name: 'github.issue',
-    permission: 'workspace',
-    share: 'not-shared',
-    params: Issue,
-    handler: async (params, { runtime }) =>
-      runtime.getRepoIssue(params.repo, params.number, params.ownerRepo)
-  }),
-  defineMethod({
-    name: 'github.createIssue',
-    permission: 'workspace',
-    share: 'not-shared',
-    params: CreateIssue,
-    handler: async (params, { runtime }) => {
-      const fields =
-        params.labels !== undefined || params.assignees !== undefined
-          ? { labels: params.labels, assignees: params.assignees }
-          : undefined
-      return fields
-        ? runtime.createRepoIssue(params.repo, params.title, params.body, fields)
-        : runtime.createRepoIssue(params.repo, params.title, params.body)
-    }
   }),
   defineMethod({
     name: 'github.updateIssue',
@@ -77,5 +56,19 @@ export const GITHUB_ISSUE_METHODS = [
             params.body,
             params.prRepo ?? null
           )
+  }),
+  defineMethod({
+    name: 'github.updateIssueCommentBySlug',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: UpdateIssueCommentBySlug,
+    handler: async (params, { runtime }) => runtime.updateIssueCommentBySlug(params)
+  }),
+  defineMethod({
+    name: 'github.deleteIssueCommentBySlug',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: DeleteIssueCommentBySlug,
+    handler: async (params, { runtime }) => runtime.deleteIssueCommentBySlug(params)
   })
 ]

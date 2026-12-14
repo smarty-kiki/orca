@@ -20,9 +20,7 @@ function showOptions(cardProps: readonly WorktreeCardProperty[]): WorkspaceCardS
     unread: has('unread'),
     ci: has('ci'),
     branch: has('branch'),
-    issue: has('issue'),
     linearIssue: has('linear-issue'),
-    jiraIssue: has('jira-issue'),
     pr: has('pr'),
     automation: has('automation'),
     cli: has('cli'),
@@ -37,7 +35,7 @@ function showOptions(cardProps: readonly WorktreeCardProperty[]): WorkspaceCardS
 
 /** Projects the card controller into the documented fact model a template reads. */
 export function buildWorkspaceCardFacts(card: WorktreeCardController): WorkspaceCardFacts {
-  const { worktree, repo, hoverReview } = card
+  const { worktree, repo } = card
   const attachments = getReadonlyWorkspaceAttachments(worktree)
   let nonReviewCount = 0
   let reviewAttachmentCount = 0
@@ -88,16 +86,8 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
         : null,
       cacheTimerActive: card.cacheStartedAt != null
     },
-    review: hoverReview
-      ? {
-          provider: hoverReview.provider,
-          number: hoverReview.number,
-          title: hoverReview.title,
-          state: hoverReview.state ?? null,
-          status: hoverReview.status ?? null,
-          url: hoverReview.url ?? null
-        }
-      : null,
+    // Live review display is retired; stored links are summarized by `links`.
+    review: null,
     checks: {
       total: card.reviewChecks.total,
       passing: card.reviewChecks.passed,
@@ -108,9 +98,7 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
       count: attachments.length,
       nonReviewCount,
       hasReview: reviewAttachmentCount > 0 || card.statusLaneReview != null,
-      issue: Boolean(card.hoverIssue),
-      linearIssue: Boolean(card.hoverLinearIssue),
-      jiraIssue: Boolean(card.hoverJiraIssue)
+      linearIssue: Boolean(card.hoverLinearIssue)
     },
     provenance: {
       automation: Boolean(worktree.automationProvenance),

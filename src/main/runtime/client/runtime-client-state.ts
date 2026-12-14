@@ -330,7 +330,7 @@ export abstract class OrcaRuntimeWithPtyForegroundProcessReads extends OrcaRunti
     return this.clientSettings.getTerminalQuickCommands()
   }
 
-  /** The "New projects open on" host, which desktop's Linear and Jira pages read from. */
+  /** The "New projects open on" host, which desktop's Linear page reads from. */
   getClientDefaultScopeHost(): ExecutionHostId {
     return getSettingsFocusedExecutionHostId(this.store?.getSettings?.())
   }

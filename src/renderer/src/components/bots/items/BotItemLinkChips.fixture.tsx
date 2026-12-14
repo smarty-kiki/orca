@@ -40,14 +40,6 @@ export const hoverMergedPr = defineFixture({
   interact: (frame) => hover(frame, '#41188')
 })
 
-export const hoverIssue = defineFixture({
-  width: 720,
-  store,
-  setup: signedIn(),
-  render: () => header(),
-  interact: (frame) => hover(frame, '#41201')
-})
-
 /** Tab onto a chip: the same card opens. */
 export const keyboardFocus = defineFixture({
   width: 720,

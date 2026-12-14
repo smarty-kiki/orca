@@ -1,7 +1,6 @@
 import type * as UsePrBotAuthorOverridesModule from '../../../../source-control/review/pull-request/comments/use-pr-bot-author-overrides'
 import type * as UseNewWorkspaceRuntimeContextModule from '../../../../new-workspace/creation/runtime/use-new-workspace-runtime-context'
 import type * as UseHostRepoMetadataModule from '../../../../host-screen/catalog/use-host-repo-metadata'
-import type * as UseMobileTasksRuntimeHydrationModule from '../../../../tasks/screen-state/use-mobile-tasks-runtime-hydration'
 import { notifyManager, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import type * as HostListQueries from '../../../../host-screen/catalog/host-list-queries'
 import type * as ResumeMetadata from '../../../../agent-history/mobile-agent-history-resume-metadata'
@@ -82,8 +81,7 @@ export function settingsMountAdapters(
         },
         state: () => ({
           settings: state?.runtimeSettings,
-          trust: state?.trustedOrcaHooks,
-          providers: state?.availableProviders
+          trust: state?.trustedOrcaHooks
         }),
         dispose: hook.unmount
       }
@@ -163,54 +161,6 @@ export function settingsMountAdapters(
           projectObservable(
             Object.fromEntries(Object.entries(state).filter(([key]) => !key.endsWith('Ref')))
           ),
-        dispose: async () => {
-          await hook.unmount()
-          notifyManager.setScheduler(scheduleNotify)
-        }
-      }
-    },
-    'settings.task-hydration': (context) => {
-      const useHydration = modules.load<typeof UseMobileTasksRuntimeHydrationModule>(
-        'mobile/src/tasks/screen-state/use-mobile-tasks-runtime-hydration.tsx'
-      ).useMobileTasksRuntimeHydration
-      const model = observableModel(context, {
-        client: context.client,
-        connState: 'connected',
-        hostId: 'host-1',
-        jiraStatusRequestIdRef: { current: 0 },
-        defaultLinearTeamSelectionRef: { current: null },
-        taskResumeRef: { current: {} },
-        runtimeTaskSettings: {},
-        taskStateHydrated: false,
-        provider: 'github',
-        repoList: { state: { status: 'loading' } },
-        repos: [],
-        requestedTaskSource: undefined,
-        resetGitHubItemsState: () => context.effect('reset-items', null),
-        resetWorkspaceCreateState: () => context.effect('reset-workspace', null),
-        visibleProviders: ['github']
-      })
-      // Hydration reads through the query cache; as in settings.repo-metadata, a fault schedule's last read must not leave a notify timer.
-      notifyManager.setScheduler(queueMicrotask)
-      const hook = hookMount(() => {
-        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the recorder supplies only the members the hook reads.
-        useHydration(model as unknown as Parameters<typeof useHydration>[0])
-      })
-      return {
-        action(name) {
-          if (name === 'mount' || name === 'remount') {
-            return hook.mount()
-          }
-          if (name === 'unmount') {
-            return hook.unmount()
-          }
-          throw new Error(`Unknown hydration action: ${name}`)
-        },
-        state: () =>
-          projectObservable({
-            settings: model.runtimeTaskSettings,
-            hydrated: model.taskStateHydrated
-          }),
         dispose: async () => {
           await hook.unmount()
           notifyManager.setScheduler(scheduleNotify)

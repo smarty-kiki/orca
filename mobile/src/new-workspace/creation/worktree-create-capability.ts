@@ -7,7 +7,6 @@ import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { isLogicalClientCutoverError } from '../../transport/connection/logical-client-cutover-error'
 import { readMobileRuntimeHostPlatform } from '../../transport/connection/mobile-runtime-host-platform'
 import { worktreeCreateCapabilityRead } from './mobile-workspace-create-operations'
-import { MOBILE_TASKS_CAPABILITY } from '../../tasks/screen-state/mobile-tasks-capability'
 import {
   WORKTREE_CREATE_REPLAY_ONLY_RUNTIME_CAPABILITY,
   WORKTREE_OPEN_EXISTING_BRANCH_V2_RUNTIME_CAPABILITY,
@@ -25,7 +24,6 @@ export const MOBILE_WORKTREE_CREATE_IDEMPOTENCY_CAPABILITY = 'worktree.create-id
 const STATUS_CUTOVER_MAX_RETRIES = 5
 
 export type NewWorktreeRuntimeCapabilities = {
-  tasksSupported: boolean
   worktreeCreateIdempotency: WorktreeCreateIdempotencySupport | false
   agentLaunch: AgentLaunchSupport | false
   branchIntentV2: boolean
@@ -67,7 +65,6 @@ export async function readNewWorktreeRuntimeCapabilities(
               )
             : { dedupeTtlMs: 0 }
       return {
-        tasksSupported: capabilities.includes(MOBILE_TASKS_CAPABILITY),
         agentLaunch: readAgentLaunchSupport(capabilities),
         branchIntentV2: capabilities.includes(WORKTREE_OPEN_EXISTING_BRANCH_V2_RUNTIME_CAPABILITY),
         branchIntentV2Request: capabilities.includes(
@@ -92,7 +89,6 @@ export function useNewWorktreeRuntimeCapabilities(
   client: RpcClient | null,
   enabled: boolean
 ): {
-  tasksSupported: boolean
   hostPlatform: NodeJS.Platform | null
   getWorktreeCreateCutoverSupport: () => Promise<WorktreeCreateIdempotencySupport | false>
   getAgentLaunchSupport: () => Promise<AgentLaunchSupport | false>
@@ -229,7 +225,6 @@ export function useNewWorktreeRuntimeCapabilities(
       ? capabilityState?.capabilities
       : null
   return {
-    tasksSupported: capabilities?.tasksSupported ?? false,
     hostPlatform: capabilities?.hostPlatform ?? null,
     getWorktreeCreateCutoverSupport,
     getAgentLaunchSupport,

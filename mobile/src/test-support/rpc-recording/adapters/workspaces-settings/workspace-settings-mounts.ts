@@ -1,4 +1,3 @@
-import type * as UseMobileTasksWorkspaceCreateActionsModule from '../../../../tasks/workspace-creation/use-mobile-tasks-workspace-create-actions'
 import type * as UseNewWorkspaceCreateSubmitModule from '../../../../new-workspace/creation/runtime/use-new-workspace-create-submit'
 import type { MountAdapter } from '../../scenarios/recording-scenario'
 import { hookMount, performHookAction } from '../../react-mounting/hook-mount'
@@ -8,72 +7,6 @@ import type { operationModuleLoader } from '../../module-mounting/operation-modu
 export function workspaceSettingsMounts(
   modules: ReturnType<typeof operationModuleLoader>
 ): Record<string, MountAdapter> {
-  // Resolve setup in a second registration so the matrix reaches worktree.create instead of stopping at the prompt.
-  function taskWorkspaceAdapter(setupResolution: {
-    kind: string
-    command?: string
-    source?: string
-    decision?: string
-  }): MountAdapter {
-    return (context) => {
-      const useCreate = modules.load<typeof UseMobileTasksWorkspaceCreateActionsModule>(
-        'mobile/src/tasks/workspace-creation/use-mobile-tasks-workspace-create-actions.tsx'
-      ).useMobileTasksWorkspaceCreateActions
-      const model = observableModel(context, {
-        client: context.client,
-        hostId: 'host-1',
-        repos: [],
-        tasksSupported: true,
-        taskStateHydrated: true,
-        runtimeTaskSettings: { disabledTuiAgents: ['claude'] },
-        trustedOrcaHooks: {},
-        workspaceDetectedAgentIds: new Set(['codex']),
-        workspaceLastAutoName: '',
-        ensureWorkspaceSshReady: async () => {},
-        getWorkspaceTargetRepo: () => ({
-          id: 'repo-1',
-          displayName: 'Repo',
-          connectionId: 'ssh-1'
-        }),
-        resolveCreateSetupDecision: async () => setupResolution,
-        router: { push: (value: unknown) => context.effect('navigation', value) }
-      })
-      let actions: ReturnType<typeof useCreate>
-      const hook = hookMount(() => {
-        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the recorder supplies only the members the hook reads.
-        actions = useCreate(model as unknown as Parameters<typeof useCreate>[0])
-      })
-      return {
-        action(name, args) {
-          if (name === 'mount') {
-            return hook.mount()
-          }
-          if (name === 'submit') {
-            return actions.createWorkspace(
-              // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the scenario supplies the action item as JSON, not as a typed model.
-              (args.item ?? {
-                key: 'linear:1',
-                provider: 'linear',
-                source: { id: 'issue-1' }
-              }) as Parameters<typeof actions.createWorkspace>[0],
-              undefined,
-              undefined,
-              'claude'
-            )
-          }
-          throw new Error(`Unknown task workspace action: ${name}`)
-        },
-        state: () =>
-          projectObservable({
-            settings: model.runtimeTaskSettings,
-            error: model.error,
-            creating: model.creatingKey
-          }),
-        dispose: hook.unmount
-      }
-    }
-  }
-
   return {
     'settings.workspace-submit': (context) => {
       const useSubmit = modules.load<typeof UseNewWorkspaceCreateSubmitModule>(
@@ -129,15 +62,6 @@ export function workspaceSettingsMounts(
           }),
         dispose: hook.unmount
       }
-    },
-    'settings.task-workspace': taskWorkspaceAdapter({
-      kind: 'prompt',
-      command: 'setup',
-      source: 'repo'
-    }),
-    'settings.task-workspace-create': taskWorkspaceAdapter({
-      kind: 'decision',
-      decision: 'inherit'
-    })
+    }
   }
 }

@@ -142,15 +142,15 @@ describe('desktop secrets host channel and async Store hydration', () => {
       const backend = await prepareDesktopBackendSecrets((method, params, signal) =>
         pair.backendRpc.call(method, params, signal)
       )
-      await writeEncryptedCredential('Jira', path, 'backend-fixture')
+      await writeEncryptedCredential('Linear', path, 'backend-fixture')
       setSecretStore(new ElectronSecretStore())
-      await expect(readStoredCredentialToken('Jira', await readFile(path))).resolves.toBe(
+      await expect(readStoredCredentialToken('Linear', await readFile(path))).resolves.toBe(
         'backend-fixture'
       )
 
-      await writeEncryptedCredential('Jira', path, 'main-fixture')
+      await writeEncryptedCredential('Linear', path, 'main-fixture')
       setSecretStore(backend)
-      await expect(readStoredCredentialToken('Jira', await readFile(path))).resolves.toBe(
+      await expect(readStoredCredentialToken('Linear', await readFile(path))).resolves.toBe(
         'main-fixture'
       )
     } finally {

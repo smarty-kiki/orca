@@ -77,7 +77,7 @@ export function createFetchAllWorktrees(
           if (refresh.status !== 'admitted') {
             return failed
           }
-          const metadata = listingMetadataCoverage(get(), repo.id, hostId, refresh)
+          const metadata = listingMetadataCoverage(repo.id, hostId, refresh)
           const outcome = mergeFetchedWorktrees(set, get, {
             repoId: repo.id,
             hostId,

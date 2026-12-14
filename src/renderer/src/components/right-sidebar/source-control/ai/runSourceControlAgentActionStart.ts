@@ -5,7 +5,6 @@ import {
   canLaunchSourceControlSectionAgentInPlace,
   showSourceControlAgentStartedIn
 } from './section-agent-placement'
-import type { DirectWorkItemLaunchResult } from '@/lib/workspace/creation/work-item/direct-work-item-setup'
 import {
   sourceControlActionRecipeEntry,
   type SelectedSourceControlActionRecipe
@@ -35,6 +34,8 @@ import { sourceControlActionRecipeSaveMatchesTarget } from './source-control-act
 import { resolveSourceControlAgentSaveTarget } from './source-control-agent-action-dialog-support'
 import { projectSelectedSourceControlActionLaunch } from '../../../../../../shared/source-control/ai/recipes/source-control-action-launch-preferences'
 import { admitSourceControlRecovery } from './source-control-recovery-admission'
+
+type DirectWorkItemLaunchResult = boolean | 'cancelled'
 
 export type RunSourceControlAgentActionStartArgs = {
   selectedAgent: TuiAgent

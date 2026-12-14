@@ -1,16 +1,42 @@
 import { getProviderChecksOutcome } from '../../../../../../shared/source-control/checks/provider-check-summary'
 import React from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { getReviewChecksTone } from '@/components/github/review-state-presentation'
 import { Badge } from '@/components/ui/badge'
 import { CircleCheck, CircleDot, CircleX, Clock, GitMerge } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import '../activity/worktree-card-empty-inputs'
 import { PullRequestIcon } from '../identity/worktree-card-glyphs'
-import { checksLabel } from '../review/workspace-review-check-label'
 import type { WorktreeCardPrDisplay } from '../review/worktree-card-pr-display'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+
+// Why: the live checks-panel label helper was retired with the review surface; keep the same copy.
+function checksLabel(status: string, t: Translate): string {
+  switch (status) {
+    case 'cancelled':
+      return t('workspace.links.checksCancelled', 'Cancelled')
+    case 'failure':
+      return t('workspace.links.checksFailed', 'Failed')
+    case 'pending':
+      return t('workspace.links.checksPending', 'Pending')
+    case 'success':
+      return t('workspace.links.checksPassing', 'Passing')
+    case 'unknown':
+      return t('workspace.links.checksUnknown', 'Unknown')
+    default:
+      return t('workspace.links.checksNeutral', 'Neutral')
+  }
+}
+
+function checksTone(status: string): string {
+  if (status === 'success') {
+    return 'text-emerald-600 dark:text-emerald-300'
+  }
+  if (status === 'failure') {
+    return 'text-rose-600 dark:text-rose-300'
+  }
+  return 'text-muted-foreground'
+}
 
 function MetadataStatusBadge({
   label,
@@ -154,7 +180,7 @@ export function ReviewChecksBadge({
 }
 
 export function reviewStateLabel(
-  state: WorktreeCardPrDisplay['state'],
+  state: WorktreeCardPrDisplay['state'] | undefined,
   label: 'MR' | 'PR',
   t: Translate = translate
 ): string {
@@ -210,7 +236,7 @@ export function ReviewChecksIndicator({
           aria-label={label}
           className={cn(
             'inline-flex shrink-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            getReviewChecksTone(status)
+            checksTone(status)
           )}
         >
           <Icon className="size-2.5" aria-hidden />

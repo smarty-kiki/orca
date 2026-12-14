@@ -51,17 +51,13 @@ export function useWorktreeCardFoundation({
   // Static store actions never trigger re-renders; read once without registering 12 per-card subscriptions.
   const {
     openModal,
-    openTaskPage,
     openAutomationsPage,
     setPendingAutomationRunNavigation,
     updateWorktreeMeta,
     setWorkspaceUnreadByUser,
     deleteFolderWorkspace,
     setActiveWorktree,
-    setRenamingWorktreeId,
-    fetchHostedReviewForBranch,
-    fetchIssue,
-    fetchLinearIssue
+    setRenamingWorktreeId
   } = getAppStoreState()
   const shouldBeginRename = useAppStore((s) =>
     shouldBeginWorktreeRename(s.renamingWorktreeId, worktree.id, renameRowKey)
@@ -82,23 +78,6 @@ export function useWorktreeCardFoundation({
     [cardProps, compactWorktreeCards, newCardStyle]
   )
   const { compactCards } = cardDetails
-  const handleEditIssue = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation()
-      openModal('edit-meta', {
-        worktreeId: worktree.id,
-        // Qualify the owner because the same workspace ID may exist on multiple hosts.
-        repoId: worktree.repoId,
-        executionHostId: worktree.hostId,
-        currentDisplayName: worktree.displayName,
-        currentIssue: worktree.linkedIssue,
-        currentPR: worktree.linkedPR,
-        currentComment: worktree.comment,
-        focus: 'issue'
-      })
-    },
-    [worktree, openModal]
-  )
 
   const handleManageLinks = useCallback(
     (event: React.MouseEvent) => {
@@ -123,7 +102,6 @@ export function useWorktreeCardFoundation({
         repoId: worktree.repoId,
         executionHostId: worktree.hostId,
         currentDisplayName: worktree.displayName,
-        currentIssue: worktree.linkedIssue,
         currentPR: worktree.linkedPR,
         currentComment: worktree.comment,
         focus: 'comment'
@@ -248,17 +226,13 @@ export function useWorktreeCardFoundation({
 
   return {
     openModal,
-    openTaskPage,
     updateWorktreeMeta,
     setWorkspaceUnreadByUser,
     deleteFolderWorkspace,
     setActiveWorktree,
     shouldBeginRename,
     setRenamingWorktreeId,
-    fetchHostedReviewForBranch,
     settings,
-    fetchIssue,
-    fetchLinearIssue,
     cardProps,
     agentActivityDisplayMode,
     hasProjectGroups,
@@ -266,7 +240,6 @@ export function useWorktreeCardFoundation({
     newCardStyleV2,
     compactCards,
     cardDetails,
-    handleEditIssue,
     handleManageLinks,
     handleEditComment,
     handleOpenAutomation,

@@ -8,7 +8,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
-import { getReviewStateTone } from '@/components/github/review-state-presentation'
+import { getTaskPageGitHubWorkItemStateTone } from '@/components/github/work-item-status'
 import {
   WorkspaceCleanupMetadataChip,
   WorkspaceCleanupMetadataText
@@ -62,7 +62,11 @@ export function WorkspaceCleanupReasonChip({
       icon={REASON_ICONS[reason] ?? Clock}
       label={label}
       value={label}
-      toneClassName={reason === 'merged' ? getReviewStateTone('merged') : undefined}
+      toneClassName={
+        reason === 'merged'
+          ? getTaskPageGitHubWorkItemStateTone({ type: 'pr', state: 'merged' })
+          : undefined
+      }
       wrap={wrap}
     />
   )

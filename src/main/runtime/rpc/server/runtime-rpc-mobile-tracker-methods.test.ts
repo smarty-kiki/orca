@@ -8,7 +8,7 @@ const relayDown = { relayReady: async () => false }
 
 describe('withDefaultScopeServer', () => {
   // A typed token must reach the default server or fail; it may never be stored on this desktop instead.
-  it.each(['jira.connect', 'linear.connect', 'linear.selectWorkspace'])(
+  it.each(['linear.connect', 'linear.selectWorkspace'])(
     'pins %s to the default server even when its relay is down',
     async (method) => {
       await expect(withDefaultScopeServer({ method }, runtime, relayDown)).resolves.toEqual({
@@ -20,7 +20,7 @@ describe('withDefaultScopeServer', () => {
 
   it('lets reads fall back to this desktop when the relay is down', async () => {
     await expect(
-      withDefaultScopeServer({ method: 'jira.status' }, runtime, relayDown)
-    ).resolves.toEqual({ method: 'jira.status' })
+      withDefaultScopeServer({ method: 'linear.status' }, runtime, relayDown)
+    ).resolves.toEqual({ method: 'linear.status' })
   })
 })

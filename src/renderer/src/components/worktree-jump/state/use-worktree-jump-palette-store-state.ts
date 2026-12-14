@@ -121,7 +121,7 @@ export function useWorktreeJumpPaletteStoreState({
   const { ptyIdsByTabId, terminalLayoutsByTabId, tabsByWorktree } = useAppStore(
     useShallow((state) => selectPaletteStatusInputs(state, paletteStatusInputsActive))
   )
-  const { prCache, issueCache, hostedReviewCache } = useAppStore(
+  const { prCache, hostedReviewCache } = useAppStore(
     useShallow((state) => selectWorktreePaletteCacheInputs(state, paletteStatusInputsActive))
   )
   const migrationUnsupportedByPtyId = useAppStore((state) => state.migrationUnsupportedByPtyId)
@@ -232,7 +232,6 @@ export function useWorktreeJumpPaletteStoreState({
     terminalLayoutsByTabId,
     tabsByWorktree,
     prCache,
-    issueCache,
     hostedReviewCache,
     migrationUnsupportedByPtyId,
     activeView,

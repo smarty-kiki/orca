@@ -67,55 +67,7 @@ function Offers({ sources }: { sources: ConnectorOffer['source'][] }): React.JSX
 export const offers = defineFixture({
   width: 640,
   setup: () => stubBots(),
-  render: () => <Offers sources={['github', 'linear', 'slack']} />
-})
-
-export const offersNarrow = defineFixture({
-  width: 380,
-  setup: () => stubBots(),
-  render: () => <Offers sources={['github', 'linear']} />
-})
-
-// The owner pressed Dismiss: Connect stays.
-export const notNow = defineFixture({
-  width: 640,
-  setup: () => stubBots({ ...scout, offerAnswers: [{ cardId: 'offer-github', dismissed: true }] }),
-  render: () => <Offers sources={['github', 'linear']} />
-})
-
-// GitHub already connected: the card still adds repositories or organizations.
-export const githubConnected = defineFixture({
-  width: 640,
-  setup: () => stubBots({ ...scout, github: {} }),
-  render: () => <Offers sources={['github']} />
-})
-
-// gh signed out on the bot's computer: still Connected, with one line on what to run there.
-export const githubConnectedGhSignedOut = defineFixture({
-  width: 560,
-  setup: () => {
-    stubBots({ ...scout, github: {} })
-    Reflect.set(window.api, 'botGitHub', {
-      state: async () => ({
-        ok: true,
-        value: {
-          installUrl: 'https://github.com/apps/orca-ide/installations/new',
-          account: { userId: '42', login: 'cos-orca' },
-          installations: [{ installationId: '1', accountLogin: 'stablyai', repositories: null }],
-          defaultBotId: null,
-          gh: 'signed-out'
-        }
-      }),
-      members: notAnswered
-    })
-  },
-  render: () => <Offers sources={['github']} />
-})
-
-export const githubConnectedNarrow = defineFixture({
-  width: 380,
-  setup: () => stubBots({ ...scout, github: {} }),
-  render: () => <Offers sources={['github']} />
+  render: () => <Offers sources={['slack']} />
 })
 
 // Google: this computer already has the app and a signed-in account; Nora can also ask the bot.

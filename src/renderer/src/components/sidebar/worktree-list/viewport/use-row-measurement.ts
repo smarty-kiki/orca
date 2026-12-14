@@ -1,6 +1,5 @@
 import { useCallback, useLayoutEffect } from 'react'
 import type React from 'react'
-import { useAppStore } from '@/store'
 import { observeOffscreenRow } from '@/lib/window-activity/offscreen-animation-pause'
 import {
   useVirtualizedScrollAnchor,
@@ -50,8 +49,6 @@ export function useVirtualRowMeasurementSync(args: {
     shouldSkipScrollAnchorRestore
   } = args
   const { virtualizer, isCurrentVirtualRowElement } = virtualization
-  const prCacheLen = useAppStore((s) => countRecordKeysByReference(s.prCache))
-  const issueCacheLen = useAppStore((s) => countRecordKeysByReference(s.issueCache))
   const { rowIndexByKey } = virtualization
   const totalSize = virtualizer.getTotalSize()
   const virtualItems = virtualizer.getVirtualItems()
@@ -101,14 +98,7 @@ export function useVirtualRowMeasurementSync(args: {
     measureMountedRows()
     const frameId = window.requestAnimationFrame(measureMountedRows)
     return () => window.cancelAnimationFrame(frameId)
-  }, [
-    rowIndexByKey,
-    prCacheLen,
-    issueCacheLen,
-    measureMountedRows,
-    virtualizer,
-    virtualization.smoothScrollRevision
-  ])
+  }, [rowIndexByKey, measureMountedRows, virtualizer, virtualization.smoothScrollRevision])
 
   useVirtualizedScrollAnchor({
     anchorRef: scrollAnchorRef,

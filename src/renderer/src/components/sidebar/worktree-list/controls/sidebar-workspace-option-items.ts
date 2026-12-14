@@ -38,6 +38,11 @@ function localizeChoices<Id extends string>(
 
 type ChoiceId<T extends readonly WorkspaceViewChoice<string>[]> = T[number]['id']
 
+type CardPropertyChoiceId = ChoiceId<typeof WORKSPACE_CARD_PROPERTY_CHOICES>
+type VisibleCardPropertyChoiceId = CardPropertyChoiceId
+type CardDisplayChoiceId = ChoiceId<typeof WORKSPACE_CARD_DISPLAY_CHOICES>
+type VisibleCardDisplayChoiceId = CardDisplayChoiceId
+
 const projectLabel = (): string =>
   translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.2170d553cf', 'Project')
 const manualLabel = (): string =>
@@ -119,15 +124,11 @@ export const AGENT_ACTIVITY_DISPLAY_OPTIONS = localizeChoices<
     translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.2a81e07366', 'Full list')
 })
 
-export const PROPERTY_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_CARD_PROPERTY_CHOICES>>(
+export const PROPERTY_OPTIONS = localizeChoices<VisibleCardPropertyChoiceId>(
   WORKSPACE_CARD_PROPERTY_CHOICES,
   {
-    issue: () =>
-      translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.91dfc653e8', 'GitHub ticket'),
     'linear-issue': () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.ca4d3c522e', 'Linear issue'),
-    'jira-issue': () =>
-      translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.jiraIssue', 'Jira issue'),
     automation: () =>
       translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.automation', 'Automation'),
     comment: () =>
@@ -141,15 +142,11 @@ export const PROPERTY_OPTIONS = localizeChoices<ChoiceId<typeof WORKSPACE_CARD_P
 )
 
 const CARD_DISPLAY_LABELS: Record<
-  ChoiceId<typeof WORKSPACE_CARD_DISPLAY_CHOICES>,
+  VisibleCardDisplayChoiceId,
   (identityScope: WorktreeCardIdentityScope) => string
 > = {
-  issue: () =>
-    translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.bdd23b4e07', 'GitHub issues'),
   'linear-issue': () =>
     translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.44713a5d04', 'Linear issues'),
-  'jira-issue': () =>
-    translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.jiraIssues', 'Jira issues'),
   comment: () =>
     translate('auto.components.sidebar.SidebarWorkspaceOptionsMenu.8d62c68b35', 'Notes'),
   automation: () =>

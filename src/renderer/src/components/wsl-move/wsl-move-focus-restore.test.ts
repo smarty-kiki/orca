@@ -18,7 +18,7 @@ const { state, activateAndRevealWorkspace, findWorktreeById, findFolderWorkspace
 
 vi.mock('@/store', () => ({ useAppStore: { getState: () => state } }))
 vi.mock('@/lib/workspace/activation/worktree-activation', () => ({ activateAndRevealWorkspace }))
-vi.mock('@/store/github/refresh/worktree-refresh', () => ({ findWorktreeById }))
+vi.mock('@/store/workspaces/catalog/worktree-lookup', () => ({ findWorktreeById }))
 vi.mock('@/lib/workspace/ownership/folder-workspace-runtime-owner', () => ({
   findFolderWorkspaceOwner
 }))

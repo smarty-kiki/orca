@@ -101,7 +101,7 @@ export function getDefaultPersistedState(homedir: string): PersistedState {
     workspaceLineageByChildKey: {},
     settings: getDefaultSettings(homedir),
     ui: getDefaultUIState(),
-    githubCache: { pr: {}, issue: {} },
+    githubCache: { pr: {} },
     workspaceSession: getDefaultWorkspaceSession(),
     workspaceSessionsByHostId: {},
     sshTargets: [],

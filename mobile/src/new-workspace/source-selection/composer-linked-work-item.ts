@@ -1,16 +1,13 @@
 import { getLinearIssueWorkspaceName } from '../../../../src/shared/workspace/naming/workspace-name'
-import type { JiraIssue } from '../../../../src/shared/jira/jira-types'
 import {
   buildGitHubWorkspaceSource,
   buildGitLabWorkspaceSource,
-  buildJiraWorkspaceSource,
   buildLinearWorkspaceSource,
   buildWorkspaceSourceSelection,
   getWorkspaceSourceName,
   shouldApplyWorkspaceSourceAutoName
 } from '../../../../src/shared/new-workspace/workspace-source'
 
-type JiraIssueSource = Pick<JiraIssue, 'key' | 'title' | 'url'>
 import { resolveComposerBranchPick as resolveSharedComposerBranchPick } from '../../../../src/shared/new-workspace/composer-branch-selection'
 import type {
   MobileComposerCreateSelection,
@@ -70,14 +67,6 @@ export function resolveWorkItemAutoName(item: {
 
 export function resolveLinearAutoName(issue: { identifier: string; title: string }): string {
   return getLinearIssueWorkspaceName(issue)
-}
-
-export function buildJiraLinkedWorkItem(issue: JiraIssueSource): MobileLinkedWorkItem {
-  return buildJiraWorkspaceSource(issue)
-}
-
-export function resolveJiraAutoName(issue: JiraIssueSource): string {
-  return getWorkspaceSourceName(buildJiraWorkspaceSource(issue)).seedName
 }
 
 export function buildSmartNameSelection(args: {

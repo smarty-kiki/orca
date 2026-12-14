@@ -42,14 +42,10 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
     handleBulkStage,
     handleBulkUnstage,
     handleCopyDiffComments,
-    handleCreatePrHeaderClick,
     handleOpenComment,
-    handleRelinkSuppressedGitHubPR,
     handleSourceControlKeyDown,
     handleToggleSourceControlViewMode,
-    hostedReview,
     isExecutingBulk,
-    openHostedReviewInChecks,
     isGitHistoryVisible,
     refreshBranchCompare,
     resolveSplitTargetGroupId,
@@ -62,9 +58,7 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
     setPendingDiffCommentsClear,
     setSourceControlRoot,
     settings,
-    sourceControlViewMode,
-    suppressedGitHubPRState,
-    visibleCreatePrHeaderAction
+    sourceControlViewMode
   } = model
   // One probe per panel: the header Graph button and the scope menu's Graph item share it.
   const graphSupport = useGitGraphSupport(currentWorktreeId, isGitHistoryVisible)
@@ -143,14 +137,6 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
             ) : undefined
           }
           {...filter}
-          visibleCreatePrHeaderAction={visibleCreatePrHeaderAction}
-          hostedReview={hostedReview}
-          onCreatePrHeaderClick={handleCreatePrHeaderClick}
-          onOpenHostedReviewInChecks={openHostedReviewInChecks}
-          suppressedGitHubPRNumber={
-            suppressedGitHubPRState?.status === 'matched' ? suppressedGitHubPRState.number : null
-          }
-          onRelinkSuppressedGitHubPR={handleRelinkSuppressedGitHubPR}
           panelActions={panelActions}
           onRefreshBranchCompare={panelActions.onRefreshBranchCompare}
           branchSummary={branchSummary}

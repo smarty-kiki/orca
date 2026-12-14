@@ -19,40 +19,6 @@ export const OPERATION_MUTATIONS = {
 `,
     after: ''
   },
-  // Loosen the schema so null reaches result.ok and reproduces the unchecked property-read failure.
-  acceptance: {
-    file: 'task-project-board-reply-schema.ts',
-    before: `export const taskProjectMutationStatusSchema = z.looseObject({
-  ok: optionalOk,
-  error: optionalProjectError
-})`,
-    after: `export const taskProjectMutationStatusSchema = z.unknown()`
-  },
-  // Interpret before the barrier so an issue refusal abandons sibling comments out of order.
-  order: {
-    file: 'use-mobile-tasks-item-detail-loading.tsx',
-    before: `        linearIssueRead.request(
-          client,
-          {
-            id: actionItem.source.id,
-            workspaceId: actionItem.source.workspaceId
-          },
-          { timeoutMs: 30_000 }
-        ),`,
-    after: `        linearIssueRead
-          .request(
-            client,
-            {
-              id: actionItem.source.id,
-              workspaceId: actionItem.source.workspaceId
-            },
-            { timeoutMs: 30_000 }
-          )
-          .then((response) => {
-            linearIssueRead.interpret(response)
-            return response
-          }),`
-  },
   // Offset-zero chunk writes preserve length; digest and decoded-byte observations must detect corruption.
   'mobile-web-bundle-chunk-placement': {
     file: 'mobile-web-bundle-fetch.ts',
@@ -72,21 +38,6 @@ export const OPERATION_MUTATIONS = {
     before: 'const result = delivered.value',
     after: 'const result = reply as unknown as typeof delivered.value'
   },
-  // Publishes the repo reply's payload instead of the member the reader took off it.
-  'task-screen-repo-envelope': {
-    file: 'use-mobile-tasks-route-and-item-state.tsx',
-    before: 'return newTabRepoListRead.interpret(reply) as RepoSummary[]',
-    after: 'return (reply as { result?: unknown }).result as RepoSummary[]'
-  },
-  // Drops the context reload the workspace switch chains off its send, so the sheet keeps showing
-  // the previous workspace's teams after the host accepted the change.
-  'linear-workspace-context-reload': {
-    file: 'mobile-tasks-filter-selection.ts',
-    before: `    .then((target) => linearWorkspaceSelect.request(target, { workspaceId }))
-    .then(() => loadLinearContext())`,
-    after: `    .then((target) => linearWorkspaceSelect.request(target, { workspaceId }))
-    .then(() => undefined)`
-  },
   // Reads the overrides one level above the settings envelope.
   'bot-overrides-envelope': {
     file: 'settings-read-operations.ts',
@@ -96,10 +47,8 @@ export const OPERATION_MUTATIONS = {
   // Publishes the settings envelope instead of the accepted operation value.
   'workspace-context-envelope': {
     file: 'use-new-workspace-runtime-context.ts',
-    before:
-      '(settingsResult.value as NewWorktreeRuntimeSettings & { visibleTaskProviders?: unknown })',
-    after:
-      '(settingsRes.value.result as NewWorktreeRuntimeSettings & { visibleTaskProviders?: unknown })'
+    before: '(settingsResult.value as NewWorktreeRuntimeSettings)',
+    after: '(settingsRes.value.result as NewWorktreeRuntimeSettings)'
   },
   // Read the wrong host-platform field so rows display an unreported platform.
   'repo-metadata-platform': {
@@ -111,24 +60,6 @@ export const OPERATION_MUTATIONS = {
     hostPlatform: salvagedOptional('hostPlatform', z.enum(NODE_PLATFORM_NAMES))
   })
   .transform((reply) => reply.hostPlatform ?? null)`
-  },
-  // Hydrates the runtime task settings from the envelope rather than the accepted value.
-  'task-hydration-envelope': {
-    file: 'use-mobile-tasks-runtime-hydration.tsx',
-    before: '((settingsResult.value ?? {}) as RuntimeTaskSettings)',
-    after: '((settingsResponse.result ?? {}) as RuntimeTaskSettings)'
-  },
-  // Gate the optimistic write on an unusable client so the displayed preset never follows the tap.
-  'task-preferences-optimistic': {
-    file: 'use-mobile-tasks-client-settings-actions.tsx',
-    before: `      setDefaultGitHubPreset(preset)
-      if (!client || !taskUiReady) {
-        return
-      }`,
-    after: `      if (!client || !taskUiReady) {
-        setDefaultGitHubPreset(preset)
-        return
-      }`
   },
   // Publishes the settings envelope as the refreshed workspace runtime settings.
   'workspace-submit-envelope': {
@@ -216,20 +147,6 @@ export const OPERATION_MUTATIONS = {
     file: 'use-mobile-session-startup.ts',
     before: '      void ensureSessionTabs().catch(() => null)',
     after: '      await ensureSessionTabs()'
-  },
-  // Collapse explicit avatarUrl:null to absence; picker rendering alone cannot distinguish them.
-  'assignable-user-avatar-null-collapse': {
-    file: 'task-provider-entity-reply-schema.ts',
-    before: `  name: prNullableText('name'),
-  avatarUrl: prNullableText('avatarUrl')`,
-    after: `  name: prNullableText('name'),
-  avatarUrl: prText('avatarUrl')`
-  },
-  // Publishes the settings envelope as the refreshed task runtime settings.
-  'task-workspace-envelope': {
-    file: 'use-mobile-tasks-workspace-create-actions.tsx',
-    before: 'latestRuntimeTaskSettings = (settingsResult.value ?? {}) as RuntimeTaskSettings',
-    after: 'latestRuntimeTaskSettings = (settingsReply.result ?? {}) as RuntimeTaskSettings'
   }
 } as const satisfies Record<string, Omit<OperationMutation, 'name'>>
 

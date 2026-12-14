@@ -79,20 +79,7 @@ const ITEMS: Record<number, Omit<GitHubWorkItem, 'repoId'>> = {
     1,
     author.alex,
     [40, 9]
-  ),
-  41201: {
-    id: 'issue-41201',
-    type: 'issue',
-    number: 41201,
-    title: 'Share links open as editable for viewers',
-    state: 'open',
-    url: 'https://github.com/acme/app/issues/41201',
-    labels: ['bug', 'sharing', 'needs-design-review-before-the-next-release-train-cutoff-window'],
-    updatedAt: new Date(now - 5 * hour).toISOString(),
-    author: 'robin-qa',
-    authorAvatarUrl: avatar('#d97706'),
-    commentCount: 4
-  }
+  )
 }
 
 export const pr = (
@@ -120,11 +107,6 @@ export const pr = (
 export const LINKS: BotItemLinkView[] = [
   pr(41230, 'open', 'failure', 'Share dialog: view-only links by default'),
   pr(41188, 'merged', 'success', 'Share dialog scaffolding'),
-  {
-    kind: 'url',
-    ref: 'https://github.com/acme/app/issues/41201',
-    issue: { title: 'Share links open as editable for viewers', state: 'open' }
-  },
   { kind: 'file', ref: 'notes/share-dialog-mock.html' }
 ]
 

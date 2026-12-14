@@ -22,7 +22,7 @@ export type WorkspaceAttachmentOrigin = {
 }
 
 export type WorkspaceAttachment = {
-  provider: 'github' | 'gitlab' | 'linear' | 'jira' | 'bitbucket' | 'azure-devops' | 'gitea'
+  provider: 'github' | 'gitlab' | 'linear' | 'bitbucket' | 'azure-devops' | 'gitea'
   type: 'issue' | 'pr' | 'mr'
   number: number
   identifier?: string
@@ -30,7 +30,6 @@ export type WorkspaceAttachment = {
   url?: string
   repoId?: string
   linearIdentifier?: string
-  jiraIdentifier?: string
   linearWorkspaceId?: string
   linearOrganizationUrlKey?: string
   taskSourceContext?: TaskSourceContext
@@ -38,13 +37,12 @@ export type WorkspaceAttachment = {
 }
 
 export type WorkspaceLinkedItem = {
-  provider: 'github' | 'gitlab' | 'linear' | 'jira'
+  provider: 'github' | 'gitlab' | 'linear'
   type: 'issue' | 'pr' | 'mr'
   number: number
   title: string
   url: string
   linearIdentifier?: string
-  jiraIdentifier?: string
   repoId?: string
 }
 

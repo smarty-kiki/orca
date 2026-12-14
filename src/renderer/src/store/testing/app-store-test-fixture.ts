@@ -10,11 +10,7 @@ import { createTabsSlice } from '../slices/tabs/create-tabs-slice'
 import { createUISlice } from '../slices/ui/create-ui-slice'
 import { createSettingsSlice } from '../slices/settings/create-settings-slice'
 import { createKeybindingsSlice } from '../slices/keybindings/keybindings'
-import { createGitHubSlice } from '../github/github'
-import { createHostedReviewSlice } from '../slices/hosted-review/hosted-review'
-import { createLinearSlice } from '../slices/linear/linear'
 import { createPreflightSlice } from '../slices/preflight/preflight'
-import { createJiraSlice } from '../slices/jira/jira'
 import { createEditorSlice } from '../slices/editor/create-editor-slice'
 import { createStatsSlice } from '../slices/process-stats/stats'
 import { createMemorySlice } from '../slices/process-stats/memory'
@@ -40,15 +36,12 @@ import { createDictationSlice } from '../slices/dictation/dictation'
 import { createWorkspaceCleanupSlice } from '../slices/workspace-cleanup/create-workspace-cleanup-slice'
 import { createWorkspaceCleanupBrowseSlice } from '../slices/workspace-cleanup/workspace-cleanup-browse'
 import { createRuntimeStatusSlice } from '../slices/runtime-status/create-runtime-status-slice'
-import { createPullRequestGenerationSlice } from '../slices/hosted-review/generation/pull-request-generation'
-import { createCommitMessageGenerationSlice } from '../slices/hosted-review/generation/commit-message-generation'
+import { createCommitMessageGenerationSlice } from '../slices/source-control/commit-message-generation'
 import { createPinnedTabCloseConfirmSlice } from '../slices/tabs/pinned-tab-close-confirm'
 import { createRecentlyClosedTerminalTabsSlice } from '../terminals/tabs/recently-closed-terminal-tabs'
 import { createRecentlyClosedTabsSlice } from '../slices/tabs/recently-closed-tabs'
 import { createOrcaProfilesSlice } from '../slices/orca-profiles/create-orca-profiles-slice'
-import { createNewIssueDraftSlice } from '../slices/task-creation/new-issue-draft'
 import { createFeedbackDraftSlice } from '../slices/feedback/feedback-draft'
-import { createTaskCreationDraftsSlice } from '../slices/task-creation/task-creation-drafts'
 import { createRemoteServerUpdatesSlice } from '../slices/runtime-host-updates/remote-server-updates'
 import { createAgentCliUpdatesSlice } from '../slices/runtime-host-updates/agent-cli-updates'
 import { createTerminalQuickCommandHostsSlice } from '../terminals/quick-commands/terminal-quick-command-hosts'
@@ -85,11 +78,7 @@ export function createTestStore(
         ...createUISlice(...a),
         ...createSettingsSlice(...a),
         ...createKeybindingsSlice(...a),
-        ...createGitHubSlice(...a),
-        ...createHostedReviewSlice(...a),
-        ...createLinearSlice(...a),
         ...createPreflightSlice(...a),
-        ...createJiraSlice(...a),
         ...createEditorSlice(...a),
         ...createStatsSlice(...a),
         ...createMemorySlice(...a),
@@ -113,15 +102,12 @@ export function createTestStore(
         ...createWorkspaceCleanupSlice(...a),
         ...createWorkspaceCleanupBrowseSlice(...a),
         ...createRuntimeStatusSlice(...a),
-        ...createPullRequestGenerationSlice(...a),
         ...createCommitMessageGenerationSlice(...a),
         ...createPinnedTabCloseConfirmSlice(...a),
         ...createRecentlyClosedTerminalTabsSlice(...a),
         ...createRecentlyClosedTabsSlice(...a),
         ...createOrcaProfilesSlice(...a),
-        ...createNewIssueDraftSlice(...a),
         ...createFeedbackDraftSlice(...a),
-        ...createTaskCreationDraftsSlice(...a),
         ...createRemoteServerUpdatesSlice(...a),
         ...createAgentCliUpdatesSlice(...a),
         ...createTerminalQuickCommandHostsSlice(...a),

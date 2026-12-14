@@ -6,16 +6,13 @@ import { resolveComposerManualBranchNameChange } from '../../../../src/shared/ne
 import { resolveGitHubWorkItemIdentity } from '../../../../src/shared/new-workspace/github-work-item-identity'
 import { getForkPushWarning } from '../../../../src/shared/new-workspace/fork-push-warning'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
-import type { JiraIssue } from '../../../../src/shared/jira/jira-types'
 import {
   buildGitHubLinkedWorkItem,
   buildGitLabLinkedWorkItem,
-  buildJiraLinkedWorkItem,
   buildLinearLinkedWorkItem,
   buildSmartNameSelection,
   resolveComposerBranchPick,
   resolveComposerCreateSelection,
-  resolveJiraAutoName,
   resolveLinearAutoName,
   resolveWorkItemAutoName
 } from './composer-linked-work-item'
@@ -199,16 +196,6 @@ export function useMobileComposerSource(args: UseMobileComposerSourceArgs) {
     [selectIdentifiedIssue]
   )
 
-  const handleSmartJiraIssueSelect = useCallback(
-    (issue: JiraIssue) =>
-      selectIdentifiedIssue({
-        linked: buildJiraLinkedWorkItem(issue),
-        suggested: resolveJiraAutoName(issue),
-        identifier: issue.key
-      }),
-    [selectIdentifiedIssue]
-  )
-
   const handleSmartBranchSelect = useCallback(
     (refName: string, localBranchName: string) => {
       resolveTokenRef.current += 1
@@ -314,7 +301,6 @@ export function useMobileComposerSource(args: UseMobileComposerSourceArgs) {
     handleSmartGitHubItemSelect,
     handleSmartGitLabItemSelect,
     handleSmartLinearIssueSelect,
-    handleSmartJiraIssueSelect,
     handleSmartBranchSelect,
     handleSmartCreateBranch,
     handleClearSmartNameSelection

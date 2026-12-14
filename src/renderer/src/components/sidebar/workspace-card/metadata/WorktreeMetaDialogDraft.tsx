@@ -204,7 +204,7 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
           event.preventDefault()
           if (focusField === 'displayName') {
             displayNameInputRef.current?.focus()
-          } else if (focusField === 'issue' || focusField === 'pr' || focusField === 'links') {
+          } else if (focusField === 'pr' || focusField === 'links') {
             linkInputRef.current?.focus()
           } else {
             textareaRef.current?.focus()
@@ -258,7 +258,7 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
                 ? modalData.reviewProvider === 'gitlab'
                   ? 'gitlab-mr'
                   : 'github-pr'
-                : 'github-issue'
+                : 'github-pr'
             }
             disabled={saving}
           />

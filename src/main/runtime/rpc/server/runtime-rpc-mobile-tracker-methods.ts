@@ -1,15 +1,7 @@
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 
-/** Linear and Jira have no workspace; untagged phone calls use the desktop's "New projects open on" host, as its Tasks page does. */
+/** Linear has no workspace; untagged phone calls use the desktop's "New projects open on" host, as its Tasks page does. */
 export const DEFAULT_SCOPE_HOST_METHODS = [
-  'jira.attachmentImage',
-  // A phone's Jira setup sheet stores a site token on the tracker host, as linear.connect does.
-  'jira.connect',
-  'jira.getIssue',
-  'jira.issueComments',
-  'jira.listIssues',
-  'jira.searchIssues',
-  'jira.status',
   'linear.addIssueComment',
   'linear.agentSearchIssues',
   'linear.connect',
@@ -39,11 +31,7 @@ export const DEFAULT_SCOPE_HOST_METHODS = [
 
 /** Untagged calls (older phones) that store the tracker account: they must not move hosts when the relay flips.
  *  Newer phones tag these with the host they bound when setup started. */
-const ACCOUNT_SETUP_METHODS: readonly string[] = [
-  'jira.connect',
-  'linear.connect',
-  'linear.selectWorkspace'
-]
+const ACCOUNT_SETUP_METHODS: readonly string[] = ['linear.connect', 'linear.selectWorkspace']
 
 // Structural, not RpcRequest: the CLI typecheck reaches this file, and core.ts would pull in all of main.
 type TrackerCall = { method: string; executionHost?: unknown }

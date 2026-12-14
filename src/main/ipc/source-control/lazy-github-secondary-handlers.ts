@@ -2,25 +2,6 @@ import { ipcMain } from 'electron'
 import type { Store } from '../../persistence/loading-store/store'
 import { registerLazyIpcHandleGroup } from '../lazy-ipc-handle-group'
 
-const GITHUB_PROJECT_VIEW_CHANNELS = [
-  'gh:listAccessibleProjects',
-  'gh:resolveProjectRef',
-  'gh:listProjectViews',
-  'gh:getProjectViewTable',
-  'gh:projectWorkItemDetailsBySlug',
-  'gh:updateProjectItemField',
-  'gh:clearProjectItemField',
-  'gh:updateIssueBySlug',
-  'gh:updatePullRequestBySlug',
-  'gh:addIssueCommentBySlug',
-  'gh:updateIssueCommentBySlug',
-  'gh:deleteIssueCommentBySlug',
-  'gh:listLabelsBySlug',
-  'gh:listAssignableUsersBySlug',
-  'gh:listIssueTypesBySlug',
-  'gh:updateIssueTypeBySlug'
-] as const
-
 const GITHUB_PR_REVIEW_CHANNELS = [
   'gh:setPRFileViewed',
   'gh:addPRReviewCommentReply',
@@ -29,6 +10,7 @@ const GITHUB_PR_REVIEW_CHANNELS = [
 
 const GITHUB_PR_MUTATION_CHANNELS = [
   'gh:updatePRTitle',
+  'gh:updatePR',
   'gh:mergePR',
   'gh:setPRAutoMerge',
   'gh:updatePRState',
@@ -41,6 +23,8 @@ const GITHUB_PR_MUTATION_CHANNELS = [
 const GITHUB_ISSUE_MUTATION_CHANNELS = [
   'gh:updateIssue',
   'gh:addIssueComment',
+  'gh:updateIssueCommentBySlug',
+  'gh:deleteIssueCommentBySlug',
   'gh:listLabels',
   'gh:listAssignableUsers'
 ] as const
@@ -62,12 +46,6 @@ function clearChannels(channels: readonly string[]): void {
 }
 
 export function registerLazyGitHubSecondaryHandlers(store: Store): void {
-  clearChannels(GITHUB_PROJECT_VIEW_CHANNELS)
-  registerLazyIpcHandleGroup(GITHUB_PROJECT_VIEW_CHANNELS, async (ipc) => {
-    const { registerGitHubProjectViewHandlers } = await import('./github-project-view-handlers')
-    registerGitHubProjectViewHandlers(ipc)
-  })
-
   clearChannels(GITHUB_PR_REVIEW_CHANNELS)
   registerLazyIpcHandleGroup(GITHUB_PR_REVIEW_CHANNELS, async (ipc) => {
     const { registerGitHubPRReviewHandlers } = await import('./github-pr-review-handlers')

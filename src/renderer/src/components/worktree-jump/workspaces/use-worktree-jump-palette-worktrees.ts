@@ -66,7 +66,6 @@ export function useWorktreeJumpPaletteWorktrees({
   prCache,
   hostedReviewCache,
   settings,
-  issueCache,
   workspacePortScan
 }: WorktreeJumpPaletteWorktreesInput) {
   const hasQuery = paletteSearchQuery.length > 0
@@ -243,7 +242,6 @@ export function useWorktreeJumpPaletteWorktrees({
         hostOptions,
         hostFilterActive,
         prCache,
-        issueCache,
         workspacePortScan,
         checksReviewByWorktree
       }),
@@ -252,7 +250,6 @@ export function useWorktreeJumpPaletteWorktrees({
       checksReviewByWorktree,
       hostFilterActive,
       hostOptions,
-      issueCache,
       prCache,
       repoByHostIdentity,
       repoMap,

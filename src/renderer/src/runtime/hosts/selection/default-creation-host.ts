@@ -1,9 +1,7 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import { getSettingsFocusedExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-import { taskSourceRuntimeTarget } from '../../../lib/work-items/task-source-runtime-target'
 
 type DefaultHostSettings = Pick<GlobalSettings, 'activeRuntimeEnvironmentId'> | null | undefined
 
@@ -22,7 +20,7 @@ export function defaultCreationHost(settings: DefaultHostSettings): RuntimeClien
 }
 
 /**
- * Initial host of a row-less source (Linear, Jira) or a settings scope, until the page's own host
+ * Initial host of a row-less source (Linear) or a settings scope, until the page's own host
  * picker overrides it.
  */
 export function defaultScopeHost(settings: DefaultHostSettings): RuntimeClientTarget {
@@ -36,12 +34,9 @@ export function defaultScopeSource(settings: DefaultHostSettings): DefaultScopeS
   return { kind: 'default-scope', settings }
 }
 
-/** A row-less source: its task-source context, an explicit host, or the default scope host. */
-export type RowLessSource = TaskSourceContext | RuntimeClientTarget | DefaultScopeSource
+/** A row-less source: an explicit host or the default scope host. */
+export type RowLessSource = RuntimeClientTarget | DefaultScopeSource
 
 export function rowLessSourceTarget(source: RowLessSource): RuntimeClientTarget {
-  if (source.kind === 'task-source') {
-    return taskSourceRuntimeTarget(source)
-  }
   return source.kind === 'default-scope' ? readDefaultHost(source.settings) : source
 }

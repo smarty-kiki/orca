@@ -108,7 +108,7 @@ export function MobileBotAddConnector(props: {
     },
     github: {
       name: BOT_CONNECTOR_NAMES.github,
-      line: t('bots.apps.line.github', 'Mentions and events on issues and PRs'),
+      line: t('bots.apps.line.github', 'Mentions and events on pull requests'),
       icon: <MobileConnectorLogo source="github" size={ICON} />
     },
     linear: {

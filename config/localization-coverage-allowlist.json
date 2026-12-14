@@ -468,5 +468,21 @@
     "dynamic": false,
     "count": 1,
     "reason": "Shape of a Telegram bot token, not prose."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/accounts/orca/LinkedAccountsList.tsx",
+    "kind": "object-property:label",
+    "text": "GitHub",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Product brand name for a retired connector; rendered exactly as the service spells it."
+  },
+  {
+    "filePath": "src/renderer/src/components/settings/accounts/orca/LinkedAccountsList.tsx",
+    "kind": "object-property:label",
+    "text": "Linear",
+    "dynamic": false,
+    "count": 1,
+    "reason": "Product brand name for a retired connector; rendered exactly as the service spells it."
   }
 ]

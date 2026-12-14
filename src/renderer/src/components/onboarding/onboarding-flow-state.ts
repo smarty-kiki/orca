@@ -68,14 +68,9 @@ export function getGitHubTaskSourceStatus(
   return status.gh.authenticated ? 'connected' : 'not_authenticated'
 }
 
-export function getLinearTaskSourceStatus(
-  status: AppState['linearStatus'],
-  checked: boolean
-): TaskSourcesLinearStatus {
-  if (status.connected) {
-    return 'connected'
-  }
-  return checked ? 'not_connected' : 'checking'
+/** Linear tasks were retired, so no Linear key is checked during onboarding. */
+export function getLinearTaskSourceStatus(): TaskSourcesLinearStatus {
+  return 'not_connected'
 }
 
 type OnboardingStepId = (typeof STEPS)[number]['id']

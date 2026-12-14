@@ -24,8 +24,7 @@ export const REQUIRED_SCHEDULES = [
 // The sibling timeout (their default 30-second deadline, as the goldens record), the disconnect and the client
 // cutover all end these before their replies arrive.
 const SIBLING_INTERRUPTION_LATE_REPLIES: Readonly<Record<string, readonly string[]>> = {
-  'settings-workspace-context-fulfilled': ['preflight.check#1', 'linear.status#1', 'jira.status#1'],
-  'settings-task-hydration-fulfilled': ['preflight.check#1', 'linear.status#1', 'jira.status#1']
+  'settings-workspace-context-fulfilled': []
 }
 
 export function siblingSchedules(

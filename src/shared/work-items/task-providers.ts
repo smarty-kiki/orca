@@ -1,16 +1,11 @@
-/** All providers stay in the type for reading older profiles, but only GitLab remains a browsable task source. */
-export type TaskProvider = 'github' | 'gitlab' | 'linear' | 'jira'
+/** Source-context providers, including retired GitHub browsing that PR work items still cache under. */
+export type TaskProvider = 'github' | 'gitlab' | 'linear'
 
 export const TASK_PROVIDERS: readonly TaskProvider[] = []
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 /** Every provider a persisted profile may still name, selectable or not. */
-const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([
-  ...TASK_PROVIDERS,
-  'github',
-  'linear',
-  'jira'
-])
+const KNOWN_TASK_PROVIDER_SET = new Set<TaskProvider>([...TASK_PROVIDERS, 'github', 'linear'])
 
 export function isTaskProvider(value: unknown): value is TaskProvider {
   return TASK_PROVIDER_SET.has(value as TaskProvider)
@@ -107,12 +102,6 @@ function isTaskProviderAvailable(
   }
   if (provider === 'gitlab') {
     return availability.gitlabInstalled
-  }
-  if (provider === 'jira') {
-    return false
-  }
-  if (provider === 'linear') {
-    return false
   }
   return availability.linearConnected
 }

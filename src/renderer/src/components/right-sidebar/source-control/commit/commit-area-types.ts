@@ -2,19 +2,13 @@ import type {
   DropdownActionKind,
   DropdownEntry
 } from '../../../../../../shared/source-control/dropdown/source-control-dropdown-item-types'
-import type { PrimaryAction, RemoteOpKind } from '../review/source-control-primary-action-types'
+import type { PrimaryAction, RemoteOpKind } from '../primary-action-types'
 import type { SourceControlPushRecovery } from '../sync/push-recovery'
 import type {
   SourceControlActionRecipe,
   SourceControlLaunchActionId
 } from '../../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
 import type { SourceControlAiWriteTarget } from '../../../../../../shared/source-control/ai/settings/source-control-ai-recipe-save'
-
-export type CreatePrIntentNotice = {
-  message: string
-  tone: 'muted' | 'destructive'
-  action?: 'settings'
-}
 
 export type CommitAreaProps = {
   worktreeId: string | null
@@ -27,12 +21,9 @@ export type CommitAreaProps = {
   commitFailureRecoveryPrompt: string | null
   pushRecovery: SourceControlPushRecovery | null
   remoteActionError: string | null
-  createPrIntentNotice?: CreatePrIntentNotice | null
   isCommitting: boolean
   isFixingCommitFailureWithAI: boolean
   isFixingPushFailureWithAI: boolean
-  isCreatingPr?: boolean
-  isCreatePrIntentInFlight?: boolean
   showComposer?: boolean
   sourceControlAiActionsVisible: boolean
   aiAgentConfigured: boolean
@@ -74,7 +65,6 @@ export type CommitNoticesProps = Pick<
   | 'commitFailureRecoveryPrompt'
   | 'pushRecovery'
   | 'remoteActionError'
-  | 'createPrIntentNotice'
   | 'generateError'
   | 'sourceControlAiActionsVisible'
   | 'isFixingCommitFailureWithAI'

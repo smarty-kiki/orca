@@ -2,21 +2,12 @@ import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
-import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { WorkspaceMetadataCursor } from '../../../../../../shared/worktree/metadata/workspace-metadata-set'
-import {
-  getReadonlyWorkspaceAttachments,
-  hasWorkspaceAttachments
-} from '../../../../../../shared/workspace-attachments/workspace-attachments'
-import { getWorkspaceReferenceIdentity } from '../../../../../../shared/workspace-attachments/workspace-reference-identity'
 import {
   getRuntimeEnvironmentRevision,
   onRuntimeEnvironmentsRetired
 } from '../../../../runtime/rpc/environment-revisions/runtime-environment-revision'
 import { getRuntimeEnvironmentConnectionGeneration } from '../../runtime-status/runtime-status-connection-generation'
-import type { AppState } from '../../../types'
-import { selectWorktreesByRepo } from '../../../workspaces/catalog/workspace-record-fields'
-import { worktreeHostMatchOptions, worktreeMatchesHost } from './worktree-host-ownership'
 import type { AdmittedDetectedWorktreeRefresh } from './worktree-slice-types'
 import type { WorktreeFetchOptions } from './worktree-fetch-options'
 import { requestWorkspaceMetadataRecovery } from './workspace-metadata-recovery'
@@ -152,76 +143,6 @@ export function workspaceMetadataListingCoverage(
   return stamp.seq >= projection.latest ? 'covered' : 'stale'
 }
 
-/**
- * A listing that read metadata before a published write must not erase what that write already showed:
- * keep the current rows' issue titles on the same, still-untitled links. Never adds or restores a link.
- */
-function keepPublishedLinkTitles<T extends Worktree>(
-  incoming: T[],
-  current: readonly Worktree[]
-): T[] {
-  if (incoming.length === 0 || current.length === 0) {
-    return incoming
-  }
-  const currentById = new Map<string, Worktree>()
-  for (let i = 0; i < current.length; i += 1) {
-    const row = current[i]
-    currentById.set(row.id, row)
-  }
-  let result: T[] | null = null
-  for (let i = 0; i < incoming.length; i += 1) {
-    const row = incoming[i]
-    const previous = currentById.get(row.id)
-    if (!previous || !hasWorkspaceAttachments(previous)) {
-      if (result) {
-        result.push(row)
-      }
-      continue
-    }
-    let titles: Map<string, string> | undefined
-    const previousAttachments = getReadonlyWorkspaceAttachments(previous)
-    for (let j = 0; j < previousAttachments.length; j += 1) {
-      const item = previousAttachments[j]
-      const title = item.title?.trim()
-      if (item.provider === 'github' && item.type === 'issue' && title) {
-        ;(titles ??= new Map<string, string>()).set(getWorkspaceReferenceIdentity(item), title)
-      }
-    }
-    if (!titles) {
-      if (result) {
-        result.push(row)
-      }
-      continue
-    }
-    let kept = false
-    const rowAttachments = getReadonlyWorkspaceAttachments(row)
-    const linkedItems = rowAttachments.map((item) => {
-      const title = item.title?.trim() ? undefined : titles.get(getWorkspaceReferenceIdentity(item))
-      if (!title) {
-        return item
-      }
-      kept = true
-      return { ...item, title }
-    })
-    if (kept) {
-      if (!result) {
-        result = incoming.slice(0, i)
-      }
-      result.push({ ...row, linkedItems })
-    } else if (result) {
-      result.push(row)
-    }
-  }
-  return result ?? incoming
-}
-
-function currentRows(state: AppState, repoId: string, hostId: ExecutionHostId): Worktree[] {
-  const matchOptions = worktreeHostMatchOptions(state, repoId, hostId)
-  return (selectWorktreesByRepo(state)[repoId] ?? []).filter((row) =>
-    worktreeMatchesHost(row, hostId, matchOptions)
-  )
-}
-
 type FetchWorktrees = (repoId: string, options: WorktreeFetchOptions) => Promise<unknown>
 
 /**
@@ -229,7 +150,6 @@ type FetchWorktrees = (repoId: string, options: WorktreeFetchOptions) => Promise
  * merged: a stale listing keeps already-shown titles and, once applied, asks for a fresh listing.
  */
 export function listingMetadataCoverage(
-  state: AppState,
   repoId: string,
   hostId: ExecutionHostId,
   refresh: AdmittedDetectedWorktreeRefresh
@@ -241,22 +161,8 @@ export function listingMetadataCoverage(
     hostId,
     refresh.result.workspaceMetadata
   )
-  // Keeping titles already shown is always safe (it never adds or restores a link), so any listing that
-  // can't prove it includes the newest record keeps them.
-  const keep = coverage === 'stale' || coverage === 'unstamped'
   return {
-    refresh: keep
-      ? {
-          ...refresh,
-          result: {
-            ...refresh.result,
-            worktrees: keepPublishedLinkTitles(
-              refresh.result.worktrees,
-              currentRows(state, repoId, hostId)
-            )
-          }
-        }
-      : refresh,
+    refresh,
     settle: (fetchWorktrees) => {
       // Whatever the stale listing dropped (a newer link, say), a listing begun now includes.
       if (coverage === 'stale') {

@@ -174,8 +174,7 @@ export async function runCleanupScenario(args: {
     getRepos: () => [repo],
     getWorktreeMeta: () => undefined,
     getGitHubCache: () => ({
-      pr: { [`${repo.id}::${args.branch}`]: { data: prData, fetchedAt: NOW - 1_000 } },
-      issue: {}
+      pr: { [`${repo.id}::${args.branch}`]: { data: prData, fetchedAt: NOW - 1_000 } }
     })
   })
   const scenarioTerminals = args.terminals ?? []

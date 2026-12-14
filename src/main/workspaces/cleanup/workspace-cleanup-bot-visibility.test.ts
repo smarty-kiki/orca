@@ -119,7 +119,7 @@ describe('PR 5 manual bot holds and kept-reason receipt visibility', () => {
       const store = partialRuntimeStore({
         getRepos: () => [repo],
         getSettings: () => ({ workspaceCleanupPolicy: rules }),
-        getGitHubCache: () => ({ pr: {}, issue: {} }),
+        getGitHubCache: () => ({ pr: {} }),
         listAutomations: () => [auto],
         listAutomationRuns: listRunsSpy
       })

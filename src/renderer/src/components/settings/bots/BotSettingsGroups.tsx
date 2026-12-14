@@ -13,10 +13,8 @@ import { ComposioKeyControl } from '@/components/bots/composio/ComposioKeyContro
 import { useComposioEventsHolder } from '@/components/bots/composio/composio-key-client'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
 import { DiscordAccountSettings } from '@/components/bots/discord/DiscordAccountSettings'
-import { GitHubAccountSettings } from '@/components/bots/github/GitHubAccountSettings'
 import { GoogleAccountSettings } from '@/components/bots/google/GoogleAccountSettings'
 import { useGoogleHost } from '@/components/bots/google/google-connect-client'
-import { LinearAccountSettings } from '@/components/bots/linear/LinearAccountSettings'
 import {
   slackWorkspaces,
   SlackWorkspacesSettings
@@ -118,13 +116,11 @@ export function BotAccountGroup({ account }: { account: BotSettingsAccount }): R
         botHostIds={account.hostIds}
         account={account.email}
       />
-      <LinearAccountSettings hostId={account.hostId} hostName={account.hostName} />
       <DiscordAccountSettings
         hostId={account.hostId}
         botHostIds={account.hostIds}
         hostName={account.hostName}
       />
-      <GitHubAccountSettings hostId={account.hostId} hostName={account.hostName} />
     </SettingsGroup>
   )
 }

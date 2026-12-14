@@ -1,32 +1,13 @@
-import type { WorktreeJumpPaletteFilter } from '../results/use-worktree-jump-palette-filter'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
-import type { WorktreeJumpPaletteQuickActions } from './use-worktree-jump-palette-quick-actions'
-import type { WorktreeJumpPaletteSelectionLifecycle } from '../selection/use-worktree-jump-palette-selection-lifecycle'
 import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-palette-store-state'
-import type { WorktreeJumpPaletteTaskUrl } from '../tasks/use-worktree-jump-palette-task-url'
+import type { WorktreeJumpPaletteQuickActions } from './use-worktree-jump-palette-quick-actions'
 
 export type WorktreeJumpPaletteCreateWorktreeInput = Pick<
   WorktreeJumpPaletteStoreState,
-  'workspaces' | 'closeModal' | 'openModal' | 'recordFeatureInteraction'
+  'closeModal' | 'openModal' | 'recordFeatureInteraction'
 > &
-  Pick<WorktreeJumpPaletteFilter, 'repoMap'> &
   Pick<
     WorktreeJumpPaletteLocalState,
-    | 'createLookupGuard'
-    | 'createWorktreeName'
-    | 'liveQueryRef'
-    | 'preserveCreateLookupOnCloseRef'
-    | 'selectionMovedByUserRef'
-    | 'skipRestoreFocusRef'
-    | 'taskSourceUrl'
+    'createWorktreeName' | 'liveQueryRef' | 'selectionMovedByUserRef' | 'skipRestoreFocusRef'
   > &
-  Pick<WorktreeJumpPaletteQuickActions, 'prefetchCreateWorkspaceBaseForComposer'> &
-  Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface'> &
-  Pick<
-    WorktreeJumpPaletteTaskUrl,
-    | 'currentGitHubWorkItemPreview'
-    | 'githubLookupRef'
-    | 'linearIssueUrlIntent'
-    | 'linearLookupRef'
-    | 'taskUrlCreatePreview'
-  >
+  Pick<WorktreeJumpPaletteQuickActions, 'prefetchCreateWorkspaceBaseForComposer'>

@@ -4,8 +4,7 @@ import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/
 import {
   captureSourceControlActionSelection,
   resolveSourceControlActionRecipe,
-  resolveSourceControlAiEnabled,
-  resolveSourceControlAiPrCreationDefaults
+  resolveSourceControlAiEnabled
 } from '../../../../../../shared/source-control/ai/source-control-ai-operation-policy'
 import type { SelectedSourceControlActionRecipe } from '../../../../../../shared/source-control/ai/recipes/source-control-action-selection'
 import { useSavedSourceControlActionStart } from './use-saved-source-control-action-start'
@@ -13,7 +12,6 @@ import type { SourceControlAgentActionDialogProps } from './SourceControlAgentAc
 import { useCallback, useMemo, useState } from 'react'
 import { useAppStore } from '@/store'
 import { getRuntimeGitRepoDiscoveryHostKey } from '@/runtime/source-control/git/runtime-git-client-context'
-import { DEFAULT_SOURCE_CONTROL_AI_PR_CREATION_DEFAULTS } from '../../../../../../shared/source-control/ai/settings/source-control-ai-settings'
 import { resolveSourceControlAiForOperation } from '../../../../../../shared/source-control/ai/source-control-ai-operation-resolution'
 import type { SourceControlLaunchActionId } from '../../../../../../shared/source-control/ai/recipes/source-control-ai-actions'
 import { useSourceControlAiRecipeSaves } from './use-recipe-saves'
@@ -54,7 +52,6 @@ export function useSourceControlAi({
     Partial<SourceControlAgentActionDialogProps>
   >({})
   const [commitGenerationDialogOpen, setCommitGenerationDialogOpen] = useState(false)
-  const [pullRequestGenerationDialogOpen, setPullRequestGenerationDialogOpen] = useState(false)
 
   const sourceControlAiDiscoveryHostKey = getRuntimeGitRepoDiscoveryHostKey(
     target ?? { kind: 'local' },
@@ -77,13 +74,6 @@ export function useSourceControlAi({
         : null,
     [activeRepo, settings, sourceControlAiDiscoveryHostKey]
   )
-  const resolvedPrCreationDefaults = useMemo(
-    () =>
-      settings
-        ? resolveSourceControlAiPrCreationDefaults({ settings, repo: activeRepo })
-        : DEFAULT_SOURCE_CONTROL_AI_PR_CREATION_DEFAULTS,
-    [activeRepo, settings]
-  )
 
   const getLaunchActionRecipe = useCallback(
     (actionId: SourceControlLaunchActionId): SelectedSourceControlActionRecipe =>
@@ -102,17 +92,14 @@ export function useSourceControlAi({
     },
     [activeRepo, getStoreState]
   )
-  const {
-    saveLaunchActionDefault,
-    handleSaveCommitMessageGenerationDefaults,
-    handleSavePullRequestGenerationDefaults
-  } = useSourceControlAiRecipeSaves({
-    repoHostId,
-    getStoreState,
-    updateSettings,
-    updateSettingsOrThrow,
-    updateRepo
-  })
+  const { saveLaunchActionDefault, handleSaveCommitMessageGenerationDefaults } =
+    useSourceControlAiRecipeSaves({
+      repoHostId,
+      getStoreState,
+      updateSettings,
+      updateSettingsOrThrow,
+      updateRepo
+    })
 
   const openSourceControlAiSettings = useCallback((): void => {
     openSourceControlAiSettingsTarget({
@@ -209,9 +196,6 @@ export function useSourceControlAi({
   const openCommitGenerationDialog = useCallback((): void => {
     setCommitGenerationDialogOpen(true)
   }, [])
-  const openPullRequestGenerationDialog = useCallback((): void => {
-    setPullRequestGenerationDialogOpen(true)
-  }, [])
 
   return {
     sourceControlAiDiscoveryHostKey,
@@ -219,17 +203,13 @@ export function useSourceControlAi({
     resolveConflictsRecoveryContext,
     sourceControlAiActionsVisible,
     resolvedCommitMessageAi,
-    resolvedPrCreationDefaults,
     resolveConflictsEditor,
     isResolvingConflictsWithAI: savedStart.isStarting,
     resolveConflictsComposerOpen,
     setResolveConflictsComposerOpen,
     commitGenerationDialogOpen,
     setCommitGenerationDialogOpen,
-    pullRequestGenerationDialogOpen,
-    setPullRequestGenerationDialogOpen,
     openCommitGenerationDialog,
-    openPullRequestGenerationDialog,
     isLaunchingCommitFailureAgent,
     isLaunchingPushFailureAgent,
     resolveConflictsPrompt,
@@ -241,7 +221,6 @@ export function useSourceControlAi({
     handleFixCommitFailureWithAI,
     handleFixPushFailureWithAI,
     handleSaveCommitMessageGenerationDefaults,
-    handleSavePullRequestGenerationDefaults,
     openSourceControlAiSettings
   }
 }

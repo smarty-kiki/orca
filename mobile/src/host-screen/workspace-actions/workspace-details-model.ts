@@ -62,7 +62,6 @@ export function buildWorkspaceDetailLinks(
   const items = getWorkspaceAttachments({
     linkedItems: row.linkedItems,
     linkedPR: pr?.number ?? null,
-    linkedIssue: row.linkedIssue ?? null,
     linkedGitLabMR: row.linkedGitLabMR ?? null,
     linkedGitLabIssue: row.linkedGitLabIssue ?? null,
     linkedLinearIssue: optionalText(row.linkedLinearIssue) ?? null

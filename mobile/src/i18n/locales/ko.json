@@ -1751,16 +1751,6 @@
       "title": "HTML 미리보기",
       "viewHtmlSource": "HTML 소스 보기"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "다시 확인",
-      "connectHint": "Orca 데스크톱의 설정 → 연동에서 Jira 사이트를 추가한 뒤 다시 확인하세요.",
-      "connectOnDesktop": "데스크톱에서 Jira 연결",
-      "credentialUnreadable": "Jira 인증 정보가 저장되어 있지만 읽을 수 없습니다: {{credentialError}}",
-      "connectTitle": "Jira 계정 연결",
-      "connectMessage": "할당된 Jira 이슈를 작업에서 바로 둘러보고 작업을 시작하세요.",
-      "connect": "Jira 연결",
-      "needsNewerOrca": "Jira를 사용하려면 더 최신 버전이 필요합니다."
-    },
     "markdownBlocks": {
       "copyCode": "코드 복사",
       "openImage": "이미지 열기",
@@ -1910,11 +1900,8 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "소스를 검색하려면 저장소를 연결하세요.",
-      "crossRepoMessage": "이 항목은 {{owner}}/{{repo}}에 있습니다.",
-      "gitHubRemoteRequired": "이 SSH 저장소에서 이슈와 PR 목록을 보려면 GitHub 원격 저장소가 필요합니다.",
       "noResults": "검색 결과가 없습니다.",
       "searchPlaceholder": "이름 입력 또는 소스 검색",
-      "switchRepo": "{{repoName}}(으)로 전환",
       "typeWorkspaceName": "아래 입력란에 워크스페이스 이름을 입력하세요.",
       "workspaceName": "워크스페이스 이름",
       "startFrom": "시작 기준"
@@ -2697,9 +2684,6 @@
       "needsNewerOrca": "자동화를 사용하려면 더 최신 버전이 필요합니다.",
       "loading": "자동화 불러오는 중…"
     },
-    "listFooter": {
-      "openTasksOn": "작업을 열 호스트"
-    },
     "listHeader": {
       "computersHeading": "데스크탑"
     },
@@ -2713,9 +2697,6 @@
     },
     "bottomBar": {
       "newWorkspace": "새 워크스페이스"
-    },
-    "sections": {
-      "tasks": "작업"
     },
     "stats": {
       "agentTime": "에이전트 시간",
@@ -2877,7 +2858,6 @@
       "reconnect": "다시 연결",
       "offlineSince": "{{time}}부터 오프라인",
       "notConnected": "연결되지 않음",
-      "tasks": "작업",
       "moreActions": "추가 작업",
       "automations": "자동화",
       "mcpServers": "MCP 서버"
@@ -2944,12 +2924,8 @@
       "compact": "콤팩트",
       "detailed": "상세",
       "fullList": "전체 목록",
-      "githubIssues": "GitHub 이슈",
-      "githubTicket": "GitHub 티켓",
       "host": "호스트",
       "hover": "호버",
-      "jiraIssue": "Jira 이슈",
-      "jiraIssues": "Jira 이슈",
       "linearIssue": "Linear 이슈",
       "linearIssues": "Linear 이슈",
       "manual": "수동",
@@ -2960,7 +2936,6 @@
       "notes": "메모",
       "ports": "포트",
       "pr": "PR",
-      "prMrLink": "PR/MR 링크",
       "project": "프로젝트",
       "recent": "최근",
       "recentProjectOrderDescription": "가장 최근의 워크스페이스 활동",
@@ -3030,7 +3005,6 @@
       "host": "호스트",
       "pullRequest": "PR",
       "sourceControl": "소스 제어",
-      "tasks": "작업",
       "terminal": "터미널",
       "workspace": "워크스페이스",
       "automations": "자동화",
@@ -4740,7 +4714,6 @@
       "checkoutBeforePublish": "커밋을 게시하기 전에 브랜치를 체크아웃하세요.",
       "commitStagedChanges": "스테이징된 변경 사항을 커밋하세요.",
       "committing": "커밋이 진행 중입니다.",
-      "createPr": "PR 작성",
       "enterCommitMessage": "커밋하려면 커밋 메시지를 입력하세요.",
       "forcePushWithLease": "원격 브랜치를 업데이트하려면 lease로 강제 푸시하세요.",
       "forcePushing": "강제 푸시가 진행 중입니다.",
@@ -4748,7 +4721,6 @@
       "publishToOrigin": "이 브랜치를 origin에 게시하세요.",
       "pullCommits_one": "커밋 {{count}}개를 풀하세요.",
       "pullCommits_other": "커밋 {{count}}개를 풀하세요.",
-      "pushAndCreatePr": "푸시 및 PR 작성",
       "pushCommits_one": "커밋 {{count}}개를 푸시하세요.",
       "pushCommits_other": "커밋 {{count}}개를 푸시하세요.",
       "pushLinkedReview": "연결된 리뷰 브랜치에 업데이트를 푸시하세요.",
@@ -4842,7 +4814,6 @@
       "checkingStatus": "리뷰 상태 확인 중…",
       "createPullRequest": "PR 생성",
       "createReview": "{{titleLabel}} 만들기",
-      "providerUnavailable": "이 제공업체에서는 리뷰를 생성할 수 없음",
       "statusUnavailable": "리뷰 상태를 사용할 수 없음"
     },
     "dropdownCounts": {
@@ -5135,14 +5106,8 @@
       "commitMessageUnparseable": "생성된 커밋 메시지를 구문 분석할 수 없습니다.",
       "emptyCommitMessage": "{{label}}에서 빈 메시지를 반환했습니다.",
       "emptyCommitMessageWithDetail": "{{label}}에서 빈 메시지를 반환했습니다. CLI 출력: {{detail}}",
-      "emptyJiraSummary": "{{label}}에서 빈 요약을 반환했습니다.",
-      "emptyJiraSummaryWithDetail": "{{label}}에서 빈 요약을 반환했습니다. CLI 출력: {{detail}}",
       "emptyPullRequestDetails": "{{label}}에서 빈 세부 정보를 반환했습니다.",
       "emptyPullRequestDetailsWithDetail": "{{label}}에서 빈 세부 정보를 반환했습니다. CLI 출력: {{detail}}",
-      "jiraAccountDisconnected": "이 호스트에서 선택한 Jira 계정을 다시 연결하세요.",
-      "jiraDescriptionRequired": "설명은 필수입니다.",
-      "jiraSummaryBusyInOtherDraft": "다른 초안에서 이미 Jira 제목을 생성하고 있습니다.",
-      "jiraSummaryEmptyAfterSanitization": "생성된 요약이 정제 후 비어 있습니다.",
       "kimiAgentChangeOnResume": "Kimi는 세션을 재개할 때 에이전트를 변경할 수 없습니다. 텍스트 생성 레시피 또는 CLI 인수에서 에이전트 재정의를 제거하거나 새 세션을 시작하세요.",
       "kimiAgentOptionsConflict": "Kimi가 충돌하거나 중복된 에이전트 옵션을 받았습니다. 텍스트 생성 레시피 또는 CLI 인수에 --agent 또는 --agent-file 옵션을 하나만 남긴 후 다시 시도하세요.",
       "kimiAuthFailed": "Kimi가 인증하지 못했습니다. 실행 호스트에서 로그인하거나 공급자 자격 증명을 수정한 후 다시 시도하세요.",
@@ -5293,512 +5258,24 @@
     }
   },
   "tasks": {
-    "hostedMerge": {
-      "confirmGitHubMerge": "PR #{{number}}을(를) 병합하시겠습니까?",
-      "confirmGitHubSquash": "PR #{{number}}의 커밋을 합쳐서 병합하시겠습니까?",
-      "confirmGitHubRebase": "PR #{{number}}을(를) 리베이스한 후 병합하시겠습니까?",
-      "confirmGitLabMerge": "병합 요청 #{{number}}을(를) 병합하시겠습니까?",
-      "confirmGitLabSquash": "병합 요청 #{{number}}의 커밋을 합쳐서 병합하시겠습니까?",
-      "confirmGitLabRebase": "병합 요청 #{{number}}을(를) 리베이스한 후 병합하시겠습니까?"
-    },
-    "pagination": {
-      "pageUnreachable": "{{page}}페이지는 GitHub 검색에서 반환할 수 있는 범위를 벗어났습니다.",
-      "loadPageFailed": "GitHub에서 {{page}}페이지를 불러오지 못했습니다."
-    },
-    "filterSheet": {
-      "issueSource": "이슈 소스",
-      "view": "보기",
-      "showOnRows": "행에 표시",
-      "workspace": "워크스페이스",
-      "layout": "레이아웃",
-      "groupBy": "그룹화 기준",
-      "orderBy": "정렬 순서",
-      "title": "필터 및 표시",
-      "done": "완료",
-      "repositories": "저장소",
-      "sort": "정렬",
-      "project": "프로젝트",
-      "fields": "필드",
-      "teams": "팀",
-      "site": "사이트",
-      "backToFilter": "필터로 돌아가기",
-      "which": "범위",
-      "show": "표시",
-      "whichAfterSearch": "범위(변경하려면 검색어를 지우세요)"
-    },
-    "itemComments": {
-      "noComments": "아직 댓글이 없습니다",
-      "oneComment": "댓글 1개",
-      "commentCount": "댓글 {{commentCount}}개"
-    },
-    "listState": {
-      "loading": "작업 로드 중…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "작업을 로드하려면 호스트에 연결하세요",
-      "noMatchingTasks": "일치하는 작업이 없습니다"
-    },
-    "runtimeHydration": {
-      "loadFailed": "작업 설정을 로드하지 못했습니다"
-    },
-    "rerunUnsuccessful": "실패한 체크 재실행",
-    "searchControl": {
-      "viewPlaceholder": "이 보기에서 검색",
-      "pullRequestsPlaceholder": "PR 검색",
-      "issuesPlaceholder": "이슈 검색",
-      "sourcePlaceholder": "{{provider}}에서 검색",
-      "filter": "필터"
-    },
-    "row": {
-      "draft": "초안",
-      "approved": "승인됨"
-    },
-    "providerItemList": {
-      "results": "결과",
-      "assignedToYou": "나에게 할당됨",
-      "openPullRequests": "열린 PR",
-      "yourPullRequests": "내 PR",
-      "needsYourReview": "내 리뷰 필요",
-      "openIssues": "열린 이슈",
-      "todos": "할 일"
-    },
-    "itemDetailPage": {
-      "checkPassed": "통과",
-      "checkFailed": "실패",
-      "checkSkipped": "건너뜀",
-      "checkPending": "대기 중",
-      "checkNeutral": "중립"
-    },
     "composerSource": {
       "baseFailed": "기준 브랜치를 확인하지 못했습니다.",
       "forkPushWarning": "이 PR에서 \"유지 관리자의 수정 허용\"이 꺼져 있어 GitHub에서 포크로의 푸시를 거부할 수 있습니다."
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "댓글 추가",
-      "comments_one": "댓글 {{count}}개",
-      "comments_other": "댓글 {{count}}개",
-      "reopenThread": "스레드 다시 열기",
-      "reply": "회신",
-      "resolveThread": "스레드 해결",
-      "resolvedCommentBy": "{{author}}의 댓글 · 해결됨",
-      "resolvedThreadBy": "{{author}}의 스레드 · 해결됨",
-      "sendComment": "댓글 보내기",
-      "show": "표시"
-    },
-    "filterPickers": {
-      "allTeams": "모든 팀",
-      "changeStatus": "상태 변경",
-      "statesFailed": "상태를 불러오지 못했습니다. 닫았다가 다시 열어 보세요.",
-      "linearIssue": "Linear 이슈",
-      "loadingStates": "상태 로드 중…",
-      "noStates": "사용 가능한 상태가 없습니다.",
-      "switchWorkspaceFailed": "워크스페이스를 전환하지 못했습니다.",
-      "teams_one": "팀 {{count}}개",
-      "teams_other": "팀 {{count}}개"
-    },
-    "githubProjectList": {
-      "browseProjects": "프로젝트 검색",
-      "chooseProject": "GitHub 프로젝트를 선택하세요.",
-      "emptyField": "비어 있음",
-      "issueSubtitle": "이슈 · {{repository}}{{number}}",
-      "itemSubtitle": "프로젝트 항목 · {{repository}}{{number}}",
-      "items": "항목",
-      "moreFields_one": "필드 +{{count}}개",
-      "moreFields_other": "필드 +{{count}}개",
-      "noItems": "프로젝트 항목이 없습니다.",
-      "pullRequestSubtitle": "PR · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "+{{count}}개 더",
-      "loading": "프로젝트 로드 중…",
-      "noMatches": "일치하는 프로젝트 항목이 없습니다."
-    },
-    "githubProjectPickers": {
-      "add": "추가",
-      "addByUrlHint": "목록에 없는 프로젝트는 URL로 추가하세요.",
-      "addPlaceholder": "URL 또는 소유자/번호로 추가",
-      "adding": "추가 중…",
-      "browseAll": "모두 찾아보기",
-      "browseLoading": "모두 찾아보기 (로드 중…)",
-      "chooseView": "프로젝트 보기 선택",
-      "loadFailed": "프로젝트를 로드하지 못했습니다.",
-      "noMatches": "일치하는 프로젝트가 없습니다.",
-      "noMoreProjects": "더 이상 프로젝트가 없습니다.",
-      "noProjects": "불러온 프로젝트 없음",
-      "organizationsError": "조직: {{message}}",
-      "organizationsLoadFailed": "일부 조직을 불러오지 못했습니다({{count}}개).",
-      "ownerLoadFailed": "{{owner}}의 프로젝트를 불러올 수 없습니다.",
-      "pin": "핀",
-      "pinned": "고정됨",
-      "recent": "최근",
-      "retryHint": "탭하여 다시 시도하세요.",
-      "searchProjects": "프로젝트 검색",
-      "subtitle": "작업 페이지에 표시할 프로젝트 보기를 선택하세요.",
-      "title": "GitHub 프로젝트",
-      "unsupportedLayout": "Orca는 아직 이 GitHub 프로젝트 레이아웃을 지원하지 않습니다.",
-      "view": "프로젝트 보기"
-    },
-    "githubViewControls": {
-      "openView": "GitHub에서 보기 열기"
-    },
-    "itemActions": {
-      "changeStatus": "상태 변경",
-      "copyLink": "링크 복사",
-      "startWorkspace": "워크스페이스 시작",
-      "moreActions": "추가 작업",
-      "mergeConflicts": "GitHub에서 병합 충돌이 보고되었습니다.",
-      "mergeMergeRequest": "MR 병합",
-      "mergePullRequest": "PR 병합"
-    },
-    "itemDetailContent": {
-      "checks": "체크",
-      "description": "설명",
-      "discussion": "토론",
-      "project": "프로젝트",
-      "priority": "우선순위",
-      "assignees": "담당자",
-      "loading": "세부 정보 로드 중…",
-      "checksFailing": "{{count}}개 실패",
-      "checksPending": "{{count}}개 대기 중",
-      "checksPassed": "모두 통과",
-      "labels": "라벨",
-      "checksCancelled": "취소됨",
-      "checksUnresolved": "미해결",
-      "subIssues": "하위 이슈"
-    },
-    "itemFieldEditors": {
-      "addLabels": "추가할 라벨(쉼표로 구분)",
-      "addUsernames": "추가할 사용자 이름(쉼표로 구분)",
-      "assignees": "담당자",
-      "labels": "라벨",
-      "loadingAssignees": "담당자 로드 중…",
-      "loadingLabels": "라벨 로드 중…",
-      "noAssignableUsers": "이 저장소에서 담당자로 지정할 수 있는 사용자가 없습니다.",
-      "noLabels": "이 저장소에 라벨이 없습니다.",
-      "none": "없음",
-      "removeLabels": "제거할 라벨(쉼표로 구분)",
-      "removeUsernames": "제거할 사용자 이름(쉼표로 구분)",
-      "saveTitle": "제목 저장",
-      "title": "제목",
-      "updateAssignees": "담당자 업데이트",
-      "updateLabels": "라벨 업데이트"
-    },
-    "itemReviewSections": {
-      "binaryFile": "바이너리 파일입니다.",
-      "changedFilesTitle": "변경된 파일",
-      "descriptionPlaceholder": "설명",
-      "fileContentsUnavailable": "파일 내용을 표시할 수 없습니다.",
-      "hideFile": "숨기기",
-      "loadingReviewers": "리뷰어 로드 중…",
-      "markUnviewed": "보지 않은 것으로 표시",
-      "markViewed": "본 것으로 표시",
-      "noDescription": "설명이 없습니다.",
-      "noReviewerSuggestions": "추천 리뷰어를 찾지 못했습니다.",
-      "noReviewersRequested": "요청한 리뷰어가 없습니다.",
-      "requestReview": "리뷰 요청",
-      "reviewersPlaceholder": "리뷰를 요청할 리뷰어",
-      "reviewersTitle": "리뷰어",
-      "saveDescription": "설명 저장",
-      "viewFile": "보기"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "{{source}}에서 이슈를 로드하지 못했습니다.",
-      "mergeAction": "병합",
-      "mergeMethodTitle": "병합 방식",
-      "mergePullRequestTitle": "PR 병합",
-      "mergeRequestMergeMessage": "이 MR의 병합 방식을 선택하세요.",
-      "mergeRequestTitle": "머지 리퀘스트",
-      "pullRequestMergeMessage": "이 PR의 병합 방식을 선택하세요.",
-      "retryLoadingIssues": "{{source}}에서 이슈 로드 다시 시도",
-      "retrying": "다시 시도 중…",
-      "sourceFallback": "{{repo}}에서 선택한 이슈 소스인 upstream을 사용할 수 없습니다. origin을 사용합니다.",
-      "subIssueDataUnavailable": "현재 토큰으로는 하위 이슈 데이터를 조회할 수 없습니다.",
-      "updateItemTitle": "항목 업데이트"
-    },
-    "linearList": {
-      "changeStatusFrom": "상태 변경(현재: {{status}})"
-    },
-    "listSurface": {
-      "connectLinearButton": "Linear 연결",
-      "needsNewerOrca": "작업을 사용하려면 더 최신 버전이 필요합니다.",
-      "connectLinearMessage": "작업 화면에서 할당받은 Linear 이슈를 바로 살펴보고 작업을 시작하세요.",
-      "connectLinearTitle": "Linear 계정 연결",
-      "jiraStatusFailed": "Jira 상태를 읽지 못했습니다."
-    },
-    "options": {
-      "all": "모두",
-      "assignedToMe": "나에게 할당됨",
-      "assignee": "담당자",
-      "board": "보드",
-      "boardDescription": "그룹별 열",
-      "closedState": "닫힘",
-      "completedState": "완료됨",
-      "createdState": "내가 만든 이슈",
-      "githubAssignedIssuesDescription": "나에게 할당된 열린 이슈",
-      "githubDescription": "이슈 및 PR",
-      "githubIssuesDescription": "GitHub 이슈",
-      "githubOpenIssuesDescription": "열려 있는 GitHub 이슈",
-      "githubProjectsDescription": "GitHub 프로젝트 보기",
-      "githubPullRequestsDescription": "GitHub PR",
-      "gitlabAllDescription": "모든 GitLab 상태",
-      "gitlabClosedDescription": "닫힌 이슈 및 MR",
-      "gitlabDescription": "이슈 및 MR",
-      "gitlabMergedDescription": "병합된 MR",
-      "gitlabOpenDescription": "열린 이슈 및 MR",
-      "identifier": "식별자",
-      "issues": "이슈",
-      "jiraDescription": "할당된 이슈 및 보고한 이슈",
-      "labels": "라벨",
-      "linearAllDescription": "연결된 워크스페이스의 열린 이슈",
-      "linearAssignedDescription": "할당받은 이슈",
-      "linearCompletedDescription": "최근 완료된 이슈",
-      "linearCreatedDescription": "직접 생성한 이슈",
-      "linearDescription": "할당된 이슈 및 팀 이슈",
-      "list": "목록",
-      "listDescription": "이슈를 간결한 행으로 표시",
-      "mergedState": "병합됨",
-      "mine": "내 항목",
-      "myIssues": "내 이슈",
-      "myPullRequestsDescription": "내가 작성한 PR",
-      "myTodos": "내 할 일",
-      "myTodosDescription": "대기 중인 GitLab 할 일",
-      "needsReview": "리뷰 필요",
-      "noGrouping": "그룹화 없음",
-      "openPullRequestsDescription": "열린 PR",
-      "openState": "열림",
-      "priority": "우선순위",
-      "projectMergeRequests": "프로젝트 MR",
-      "projectMergeRequestsDescription": "저장소별 MR 및 이슈",
-      "projects": "프로젝트",
-      "repository": "저장소",
-      "repositorySortDescription": "저장소별로 그룹화한 후 최근 활동순 정렬",
-      "pullRequestsKind": "PR",
-      "reviewRequestsDescription": "나에게 할당된 리뷰 요청",
-      "status": "상태",
-      "team": "팀",
-      "updated": "업데이트됨",
-      "updatedSortDescription": "최근 활동순"
-    },
-    "pickerProjection": {
-      "allRepos": "모든 저장소",
-      "allSites": "모든 사이트",
-      "currentlyAscending": "현재 오름차순 · 탭하면 내림차순",
-      "currentlyDescending": "현재 내림차순 · 탭하면 오름차순",
-      "fields": "필드",
-      "repos_one": "저장소 {{count}}개",
-      "repos_other": "저장소 {{count}}개",
-      "selectTarget": "대상 선택",
-      "selectedFields": "필드 {{selected}}/{{total}}개",
-      "sortAscending": "오름차순 정렬",
-      "sources_one": "소스 {{count}}개",
-      "sources_other": "소스 {{count}}개",
-      "unsupportedLayout": "모바일에서 지원하지 않는 레이아웃",
-      "updatedSort": "업데이트됨",
-      "usesFieldAscending": "{{field}} 오름차순 사용",
-      "usesFieldDescending": "{{field}} 내림차순 사용",
-      "usesGitHubRankOrder": "GitHub 항목 순서 사용",
-      "viewNumber": "보기 #{{number}}",
-      "viewOrder": "보기 순서"
-    },
-    "prFileDiff": {
-      "commentOnLine": "{{line}}번 줄에 댓글 추가",
-      "commentPlaceholder": "리뷰 댓글 추가",
-      "noTextChanges": "텍스트 변경 사항이 없습니다.",
-      "showingDiffLines": "차이점 총 {{total}}줄 중 처음 {{limit}}줄을 표시합니다."
-    },
-    "projectComments": {
-      "comments_one": "댓글 {{count}}개",
-      "comments_other": "댓글 {{count}}개",
-      "discussion": "토론",
-      "editComment": "댓글 수정",
-      "noComments": "댓글이 없습니다.",
-      "reopenThread": "스레드 다시 열기",
-      "reply": "회신",
-      "resolveThread": "스레드 해결",
-      "resolvedCommentBy": "{{author}}의 해결된 댓글",
-      "resolvedThreadBy": "{{author}}의 해결된 스레드",
-      "show": "표시"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}}이(가) Orca에 추가되지 않았습니다. 데스크톱 앱에서 이 저장소를 추가한 후 모바일의 작업 화면을 새로고침하세요.",
-      "clearType": "유형 해제",
-      "closeItem": "항목 닫기",
-      "copyGitHubLink": "GitHub 링크 복사",
-      "copyRepository": "저장소 복사",
-      "createWorkspace": "워크스페이스 생성",
-      "draftIssue": "초안 이슈",
-      "issue": "이슈",
-      "issueType": "이슈 유형",
-      "loadingIssueTypes": "이슈 유형 로드 중…",
-      "mergePullRequest": "PR 병합",
-      "mergeRepositoryRequirement": "병합하려면 이 저장소가 Orca에 추가되어 있어야 합니다.",
-      "noIssueTypes": "이 저장소에 설정된 이슈 유형이 없습니다.",
-      "noType": "유형 없음",
-      "openInGitHub": "GitHub에서 열기",
-      "projectItem": "프로젝트 항목",
-      "projectSubtitle": "GitHub 프로젝트 · {{repository}}{{itemNumber}}",
-      "pullRequest": "PR",
-      "reopenItem": "항목 다시 열기",
-      "repositoryNotInOrca": "Orca에 없는 저장소",
-      "status": "상태",
-      "type": "유형",
-      "workspaceCreationRequirement": "워크스페이스는 GitHub 이슈와 PR에서만 생성할 수 있습니다.",
-      "notInOrca": "Orca에 없음",
-      "cloneTo": "{{host}}에 복제",
-      "chooseItsFolder": "폴더 선택…"
-    },
-    "projectFieldEditors": {
-      "clearField": "필드 비우기",
-      "completedIteration": "완료 · {{startDate}} · {{duration}}일",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "날짜를 YYYY-MM-DD 형식으로 입력하세요.",
-      "invalidNumber": "올바른 숫자를 입력하세요.",
-      "noIterations": "사용 가능한 반복 주기가 없습니다.",
-      "numberPlaceholder": "숫자",
-      "projectFields": "프로젝트 필드",
-      "saveField": "필드 저장",
-      "textPlaceholder": "텍스트",
-      "upcomingIteration": "진행 중 및 예정 · {{startDate}} · {{duration}}일"
-    },
-    "projectMetadataEditors": {
-      "assignees": "담당자",
-      "description": "설명",
-      "labels": "라벨",
-      "loadingAssignees": "담당자 로드 중…",
-      "loadingLabels": "라벨 로드 중…",
-      "noAssignableUsers": "이 저장소에서 담당자로 지정할 수 있는 사용자가 없습니다.",
-      "noDescription": "설명이 없습니다.",
-      "noLabels": "이 저장소에 라벨이 없습니다.",
-      "none": "없음",
-      "saveDescription": "설명 저장",
-      "saveTitle": "제목 저장",
-      "title": "제목"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "바이너리 파일입니다.",
-      "changedFiles": "변경된 파일",
-      "checks": "체크",
-      "fileUnavailable": "파일 내용을 사용할 수 없습니다.",
-      "hideFile": "숨기기",
-      "loadingReviewers": "리뷰어 로드 중…",
-      "markUnviewed": "보지 않은 것으로 표시",
-      "markViewed": "본 것으로 표시",
-      "noChecks": "체크가 없습니다.",
-      "noReviewers": "요청한 리뷰어가 없습니다.",
-      "noSuggestions": "추천 리뷰어가 없습니다.",
-      "requestReview": "리뷰 요청",
-      "requestReviewers": "리뷰어 요청",
-      "rerunAll": "모두 재실행",
-      "reviewers": "리뷰어",
-      "viewFile": "보기"
-    },
-    "providerPickers": {
-      "allRepositories": "모든 저장소",
-      "upstreamSource": "업스트림 · {{slug}}",
-      "originSource": "origin · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "모두",
-      "allSites": "모든 사이트",
-      "allTeams": "모든 팀",
-      "allWorkspaces": "모든 워크스페이스",
-      "chooseProject": "프로젝트 선택",
-      "default": "기본",
-      "issues": "이슈",
-      "openState": "열림",
-      "projects": "프로젝트",
-      "pullRequests": "PR",
-      "teams_one": "팀 {{count}}개",
-      "teams_other": "팀 {{count}}개",
-      "workspace": "워크스페이스"
-    },
-    "reviewerLinear": {
-      "issues": "이슈",
-      "unassigned": "할당되지 않음"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "새 GitHub 이슈",
-      "newLinearIssue": "새 Linear 이슈",
-      "more": "더 보기",
-      "title": "작업"
+      "pullRequests": "PR"
     },
     "smartSourceModes": {
-      "allStates": "모두",
       "branch": "브랜치",
-      "closedState": "닫힘",
-      "mergedState": "병합됨",
       "name": "이름",
-      "openState": "열림",
       "smart": "스마트"
     },
     "sparsePresetDraft": {
       "directoryRequired": "하나 이상의 디렉터리를 추가합니다.",
       "repoRelativeDirectoriesRequired": "루트, 절대 경로, 상위 경로가 아니라 저장소 기준 상대 디렉터리를 사용하세요."
     },
-    "taskViewOptions": {
-      "allSubtitle": "선택한 사이트의 미해결 이슈",
-      "assignedSubtitle": "나에게 할당된 미해결 이슈",
-      "doneSubtitle": "최근 해결된 내 이슈",
-      "noGitHubTasks": "GitHub 작업 없음",
-      "noGitLabTasks": "GitLab 작업 없음",
-      "noJiraTasks": "Jira 작업 없음",
-      "noLinearTasks": "Linear 작업 없음",
-      "reportedSubtitle": "내가 보고한 미해결 이슈"
-    },
-    "tasksCreateDrawers": {
-      "connect": "연결",
-      "createWorkspaceIn": "워크스페이스 생성 저장소",
-      "description": "설명",
-      "keySecurityHint": "키는 호스트 OS 키체인을 통해 암호화되어 로컬에 저장됩니다.",
-      "linearSettingsLink": "Linear 설정 열기",
-      "linearTeam": "Linear 팀",
-      "origin": "origin",
-      "personalApiKey": "개인 API 키",
-      "repository": "저장소",
-      "team": "팀",
-      "title": "제목",
-      "upstream": "업스트림",
-      "newIssue": "새 이슈",
-      "create": "만들기",
-      "fileInRow": "등록 위치",
-      "connectLinear": "Linear 연결"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "빈 터미널"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "Linear 워크스페이스를 생성하기 전에 Git 저장소를 추가하세요.",
-      "advanced": "고급",
-      "agent": "에이전트",
-      "connectFirst": "먼저 저장소를 연결하세요",
-      "defaultBranch": "기본 브랜치",
-      "detectingAgents": "에이전트 감지 중…",
-      "remoteRepository": "원격 저장소",
-      "repository": "저장소",
-      "repositoryNotFound": "저장소를 찾을 수 없습니다.",
-      "selectRepository": "저장소 선택",
-      "startFrom": "시작 기준",
-      "createWorkspace": "워크스페이스 생성",
-      "nameSection": "워크스페이스 이름",
-      "connectRepositoryAction": "저장소 연결"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "\"{{name}}\"이(가) 이미 존재합니다.",
-      "nameRequired": "이름을 입력하세요.",
-      "nameTooLong": "이름은 80자 이하여야 합니다.",
-      "openShell": "셸 열기"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "기존 브랜치나 참조를 선택하세요.",
-      "baseBranchTitle": "시작 기준",
-      "branchName": "브랜치 이름: {{name}}",
-      "defaultBranch": "기본 브랜치",
-      "defaultBranchSubtitle": "이 저장소에 설정된 기준 브랜치 사용",
-      "editPreset": "프리셋 편집: {{name}}",
-      "fullCheckout": "전체 체크아웃",
-      "fullCheckoutSubtitle": "저장소 전체 사용",
-      "newPreset": "새로운 사전 설정",
-      "noBranches": "일치하는 브랜치가 없습니다.",
-      "searchBranches": "브랜치 검색",
-      "sparseCheckoutTitle": "스파스 체크아웃"
     },
     "workspaceSshGate": {
       "authenticationFailed": "인증 실패",
@@ -5810,41 +5287,9 @@
       "reconnectFailed": "다시 연결 실패",
       "reconnecting": "다시 연결 중"
     },
-    "workspaceTrustDrawers": {
-      "creating": "만드는 중…",
-      "directoriesLabel": "디렉터리",
-      "directories_one": "디렉터리 {{count}}개",
-      "directories_other": "디렉터리 {{count}}개",
-      "editSparsePreset": "스파스 프리셋 편집",
-      "nameLabel": "이름",
-      "newSparsePreset": "새 스파스 프리셋",
-      "runSetupAndCreate": "설정 실행 후 만들기",
-      "setupSubtitle": "{{name}}의 워크스페이스를 만들려면 먼저 설정 스크립트 실행 여부를 선택해야 합니다.",
-      "setupTitle": "설정 스크립트를 실행하시겠습니까?",
-      "skipSetupAndCreate": "설정 없이 만들기",
-      "trustFailed": "설정 스크립트 신뢰 설정에 실패했습니다."
-    },
     "worktreeCreateRetry": {
       "createFailed": "워크스페이스를 생성하지 못했습니다.",
       "hostBusy": "이 호스트가 혼잡합니다. 잠시 후 다시 시도하세요."
-    },
-    "jiraConnect": {
-      "title": "Jira 연결",
-      "siteUrl": "your-team.atlassian.net",
-      "email": "Atlassian 이메일",
-      "apiToken": "API 토큰",
-      "storageHint": "토큰은 이 호스트에 저장되며 OS가 지원하면 암호화됩니다.",
-      "createToken": "API 토큰 만들기",
-      "failed": "연결 실패",
-      "serverNeedsUpdate": "이 서버는 먼저 Orca 업데이트가 필요합니다. 대신 Orca 데스크톱에서 Jira를 연결하세요."
-    },
-    "github": {
-      "needsNewerOrca": "GitHub 항목을 편집하려면 더 최신 버전이 필요합니다.",
-      "repositoryServer": "이 저장소를 실행하는 서버"
-    },
-    "trackerAccount": {
-      "destinationChanged": "이 계정을 저장하는 컴퓨터가 변경되었습니다. 새 대상을 확인하려면 설정을 다시 여세요.",
-      "destinationUnconfirmed": "이 계정을 저장할 컴퓨터를 확인할 수 없습니다. 다시 연결한 다음 다시 시도하세요."
     }
   },
   "terminal": {
@@ -6278,63 +5723,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "텍스트 일치 결과를 표시합니다. Jira에서 이 검색을 JQL로 실행할 수 없습니다."
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "취소됨"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "병합됨",
-              "4f976d3450": "닫힘",
-              "1f8eb81c0e": "승인 필요",
-              "c606463dc2": "변경 요청됨",
-              "7e8bbe3cd7": "충돌",
-              "b169f943e1": "준비되면 병합",
-              "autoMergeOn": "자동 병합 켜짐",
-              "039c072f94": "뒤처짐",
-              "bf5e4c6c92": "차단됨",
-              "87fa36ac83": "체크 실패",
-              "4e2507176b": "체크 대기 중",
-              "def355ff38": "병합 가능",
-              "f958920f3a": "확인 중"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "병합됨",
-                  "88d044c42f": "닫힘",
-                  "96b05e374c": "충돌",
-                  "5105b0e584": "승인 필요",
-                  "893a999c8c": "변경 요청됨",
-                  "01ab632a21": "해결되지 않은 스레드",
-                  "bf628700f6": "파이프라인이 성공해야 합니다",
-                  "65c847ad1e": "검사 대기 중",
-                  "382c70faeb": "뒤처짐",
-                  "195917574e": "확인 중",
-                  "4ecc0d90ee": "차단됨",
-                  "49ac4fec10": "검사 실패",
-                  "04a3015a12": "병합 가능"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Jira에서 이 JQL 쿼리를 실행할 수 없습니다. 구문을 확인하고 다시 시도하세요."
       },
       "status": {
         "bar": {
@@ -7556,22 +6944,6 @@
           }
         }
       },
-      "issue-triage": {
-        "name": "GitHub 이슈 분류",
-        "line": "새 이슈에 라벨을 붙이고, 중복을 찾고, 빠진 정보를 요청합니다.",
-        "firstChat": "선택한 저장소의 지난주 새 이슈를 훑어보고 라벨과 중복 후보를 이 채팅에 제안합니다.",
-        "watches": "선택한 저장소의 새 이슈",
-        "does": "새 이슈마다 라벨과 중복 후보를 제안하고 빠진 정보를 정리합니다.",
-        "reports": "이 채팅에서, 이슈가 열릴 때",
-        "example1": "#2210: 버그, windows, #2188과 중복.",
-        "example2": "#2214에 버전과 재현 단계가 없습니다. 요청할까요?",
-        "events": {
-          "issue-opened": {
-            "trigger": "이슈가 열릴 때",
-            "action": "라벨과 중복 후보 제안하기"
-          }
-        }
-      },
       "briefing": {
         "name": "프로젝트 브리핑",
         "line": "선택한 프로젝트의 주간 브리핑입니다.",
@@ -7899,7 +7271,6 @@
         "checksFailing": "체크 실패",
         "checksPending": "체크 대기 중",
         "pr": "PR #{{number}}",
-        "issue": "이슈 #{{number}}",
         "serverPr": "서버 작업의 PR은 아직 표시되지 않습니다",
         "openInBrowser": "브라우저에서 열기",
         "copyLink": "링크 복사",
@@ -8593,7 +7964,6 @@
         "reaction": "Slack 반응이 달릴 때"
       },
       "github": {
-        "issueOpened": "이슈가 열릴 때",
         "prOpened": "PR이 열릴 때",
         "prPushed": "PR에 푸시될 때",
         "prMerged": "PR이 병합될 때",
@@ -8609,7 +7979,6 @@
         "prClosed": "PR이 닫힐 때",
         "prReady": "PR이 리뷰 준비 상태가 될 때",
         "labeled": "라벨이 추가될 때",
-        "issueClosed": "이슈가 닫힐 때",
         "deployFinished": "배포가 끝날 때",
         "securityAlert": "보안 알림이 올 때",
         "workflowFinished": "워크플로 실행이 끝날 때"

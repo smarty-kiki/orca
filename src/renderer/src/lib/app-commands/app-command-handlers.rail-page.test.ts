@@ -102,9 +102,9 @@ it('elsewhere the list commands keep their behavior', () => {
   expect(useAppStore.getState()).toMatchObject({ activeView: 'terminal', sidebarOpen: false })
 
   setUp(false, true)
-  useAppStore.getState().openTaskPage()
+  useAppStore.getState().openActivityPage()
   handlers().get('sidebar.left.toggle')?.()
-  expect(useAppStore.getState()).toMatchObject({ activeView: 'tasks', sidebarOpen: false })
+  expect(useAppStore.getState()).toMatchObject({ activeView: 'activity', sidebarOpen: false })
 
   // Settings: the board command is not claimed and fires nothing.
   setUp(true, true)

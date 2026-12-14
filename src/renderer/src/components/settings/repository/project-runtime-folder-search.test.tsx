@@ -16,10 +16,6 @@ vi.mock('../../wsl-move/wsl-move-entry', () => ({ useWslMoveTargetForRepo: () =>
 vi.mock('../../../runtime/hosts/wsl/use-wsl-hosts-enabled', () => ({
   useWslHostsAcceptNewWork: () => false
 }))
-vi.mock('./RepositoryJiraProjectSection', async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  RepositoryJiraProjectSection: () => null
-}))
 vi.mock('./RepositoryAgentTrustSection', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   RepositoryAgentTrustSection: () => null

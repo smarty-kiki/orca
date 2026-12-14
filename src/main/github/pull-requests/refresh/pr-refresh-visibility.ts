@@ -1,9 +1,5 @@
 import type { GitHubPRRefreshCandidate } from '../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-import {
-  aliasFromCandidate,
-  refreshKey,
-  sameAliasRequestIdentity
-} from './pr-refresh-candidate-policy'
+import { refreshKey } from './pr-refresh-candidate-policy'
 import { prRefreshRenderers } from './pr-refresh-renderer-port'
 
 type VisiblePRAliases = {
@@ -22,76 +18,6 @@ export class PRRefreshVisibility {
   >()
 
   constructor(private readonly demandEnded: (key: string) => void = () => {}) {}
-
-  get windowCount(): number {
-    return this.visibleByWindow.size
-  }
-
-  clearWindow(windowId: number): boolean {
-    const cleared = this.removeWindow(windowId)
-    this.prune()
-    return cleared
-  }
-
-  /** Replaces a window's rows unless the report is older than the last one accepted (null). Returns
-   *  the keys no window showed before (`exposed`) and those it shows as another request than
-   *  before (`changed`); work only the window's own old and new rows. */
-  report(
-    candidates: GitHubPRRefreshCandidate[],
-    generation: number,
-    windowId: number
-  ): { exposed: Set<string>; changed: Set<string> } | null {
-    this.prune()
-    const existing = this.visibleByWindow.get(windowId)
-    if (existing && generation < existing.generation) {
-      return null
-    }
-    const exposed = new Set<string>()
-    const changed = new Set<string>()
-    const reported = new Map<string, VisiblePRAliases>()
-    for (const candidate of candidates) {
-      const key = refreshKey(candidate)
-      const aliasKey = candidate.worktreeId
-        ? `worktree:${candidate.worktreeId}`
-        : `cache:${candidate.cacheKey}`
-      const prior = existing?.candidates.get(key)?.rows.get(aliasKey)
-      if (!prior) {
-        exposed.add(key)
-      } else if (
-        prior &&
-        !sameAliasRequestIdentity(aliasFromCandidate(prior), aliasFromCandidate(candidate))
-      ) {
-        changed.add(key)
-      }
-      const previous = this.candidate(key, candidate)
-      let aliases = reported.get(key)
-      if (!aliases) {
-        aliases = { rows: new Map(), latest: candidate, selected: false }
-        reported.set(key, aliases)
-      }
-      const current = {
-        ...previous,
-        ...candidate,
-        ...(previous.cachedFetchedAt != null &&
-        previous.cachedFetchedAt > (candidate.cachedFetchedAt ?? 0)
-          ? this.cachedFields(previous)
-          : {}),
-        isSelected: candidate.isSelected === true
-      }
-      aliases.rows.set(aliasKey, current)
-      aliases.selected ||= current.isSelected
-      if ((current.cachedFetchedAt ?? 0) >= (aliases.latest.cachedFetchedAt ?? 0)) {
-        aliases.latest = current
-      }
-    }
-    this.visibleByWindow.set(windowId, { generation, candidates: reported })
-    for (const key of existing?.candidates.keys() ?? []) {
-      if (!reported.has(key)) {
-        this.endDemand(key)
-      }
-    }
-    return { exposed, changed }
-  }
 
   /** A removed workspace's rows are no longer shown, whatever its windows reported last. */
   removeWorktree(worktreeId: string): void {

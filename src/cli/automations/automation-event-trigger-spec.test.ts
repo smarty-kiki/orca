@@ -176,7 +176,7 @@ describe('--on trigger specs', () => {
     // Hardcoded pre-project= digest so rules saved before project= stay byte-identical.
     expect(plain.id).toBe('on-b7c2b857bf23246a')
     expect(plain).not.toHaveProperty('project')
-    expect(() => parseAutomationEventTrigger('github.issue_opened project=Web')).toThrow(
+    expect(() => parseAutomationEventTrigger('github.pr_opened project=Web')).toThrow(
       'project= is for Linear events only'
     )
     expect(() => parseAutomationEventTrigger('linear.mentioned project=Web,')).toThrow(

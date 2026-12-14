@@ -84,7 +84,7 @@ export function directAppLine(app: BotDirectApp): string {
   }
   switch (app.connector) {
     case 'github':
-      return translate('bots.apps.line.github', 'Mentions and events on issues and PRs')
+      return translate('bots.apps.line.github', 'Mentions and events on pull requests')
     case 'slack':
       return translate('bots.apps.line.slack', 'Messages and mentions')
     case 'discord':

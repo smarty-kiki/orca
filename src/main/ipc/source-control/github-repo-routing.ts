@@ -1,15 +1,7 @@
 import { resolve } from 'node:path'
 import { getRepoExecutionHostId } from '../../../shared/execution-host/execution-host'
-import type {
-  GitHubPRRefreshCandidate,
-  GitHubPRRefreshEnqueueResult
-} from '../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { TaskSourceContext } from '../../../shared/work-items/task-source-context'
-import {
-  notePRRefreshValidationDenial,
-  type PRRefreshValidationDenialReason
-} from '../../github/pull-requests/refresh/pr-refresh-validation-backoff'
 import type { Store } from '../../persistence/loading-store/store'
 import {
   getLocalProjectGhExecOptions,
@@ -29,7 +21,11 @@ export type GitHubRepoScopedArgs = {
 
 type RegisteredRepoValidationResult =
   | { kind: 'ok'; repo: Repo }
-  | { kind: 'denied'; reason: PRRefreshValidationDenialReason; message: string }
+  | {
+      kind: 'denied'
+      reason: 'unknown-repo' | 'repo-path-mismatch' | 'host-mismatch'
+      message: string
+    }
 
 type RegisteredRepoQuery = {
   repoPath: string
@@ -107,14 +103,6 @@ function registeredRepoQuery(args: string | GitHubRepoScopedArgs): RegisteredRep
       }
 }
 
-function prRefreshCandidateQuery(candidate: GitHubPRRefreshCandidate): RegisteredRepoQuery {
-  return {
-    repoPath: candidate.repoPath,
-    repoId: candidate.repoId,
-    hostHint: { connectionId: candidate.connectionId, executionHostId: candidate.executionHostId }
-  }
-}
-
 function assertRegisteredRepo(query: RegisteredRepoQuery, store: Store): Repo {
   const result = validateRegisteredRepo(query, store.getRepos())
   if (result.kind === 'denied') {
@@ -128,25 +116,6 @@ export function assertRegisteredGitHubRepo(
   store: Store
 ): Repo {
   return assertRegisteredRepo(registeredRepoQuery(args), store)
-}
-
-export function assertRegisteredPRRefreshCandidateRepo(
-  candidate: GitHubPRRefreshCandidate,
-  store: Store
-): Repo {
-  return assertRegisteredRepo(prRefreshCandidateQuery(candidate), store)
-}
-
-/** Match the queue identity: registered path plus execution host. */
-export function isPRRefreshCandidateRegistered(
-  candidate: GitHubPRRefreshCandidate,
-  repos: readonly Repo[]
-): boolean {
-  const repoPath = resolve(candidate.repoPath)
-  const hostId = getRepoExecutionHostId(candidate)
-  return repos.some(
-    (repo) => resolve(repo.path) === repoPath && getRepoExecutionHostId(repo) === hostId
-  )
 }
 
 export function getGitHubRepoConnectionId(repo: Repo): string | null {
@@ -182,49 +151,5 @@ export async function readGitHubRepoUnlessWslStopped<T>(
       throw new WslDistroStoppedError(error.distro, { retryStartsIt: false })
     }
     throw error
-  }
-}
-
-export function applyRegisteredRepoToPRRefreshCandidate(
-  store: Store,
-  repo: Repo,
-  candidate: GitHubPRRefreshCandidate
-): GitHubPRRefreshCandidate {
-  const localGitOptions = getGitHubLocalGitOptionArgs(store, repo)[0]
-  const appliedCandidate = { ...candidate }
-  delete appliedCandidate.localGitOptions
-  delete appliedCandidate.connectionId
-  delete appliedCandidate.executionHostId
-  delete appliedCandidate.connectionState
-  return {
-    ...appliedCandidate,
-    repoPath: repo.path,
-    repoId: repo.id,
-    ...(localGitOptions ? { localGitOptions } : {}),
-    connectionId: getGitHubRepoConnectionId(repo),
-    executionHostId: repo.executionHostId ?? null,
-    connectionState: repo.connectionId ? 'connected' : 'unknown'
-  }
-}
-
-export function validateAutomaticPRRefreshCandidate(
-  candidate: GitHubPRRefreshCandidate,
-  store: Store,
-  repos = store.getRepos()
-):
-  | { kind: 'ok'; candidate: GitHubPRRefreshCandidate }
-  | { kind: 'skipped'; result: Extract<GitHubPRRefreshEnqueueResult, { kind: 'skipped' }> } {
-  const result = validateRegisteredRepo(prRefreshCandidateQuery(candidate), repos)
-  if (result.kind === 'denied') {
-    const skippedReason = notePRRefreshValidationDenial({
-      repoId: candidate.repoId,
-      repoPath: candidate.repoPath,
-      reason: result.reason
-    })
-    return { kind: 'skipped', result: { kind: 'skipped', skippedReason } }
-  }
-  return {
-    kind: 'ok',
-    candidate: applyRegisteredRepoToPRRefreshCandidate(store, result.repo, candidate)
   }
 }

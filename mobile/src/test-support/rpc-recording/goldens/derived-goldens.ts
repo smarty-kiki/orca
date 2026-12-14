@@ -17,12 +17,7 @@ export type DerivedGolden = {
   scenarios: () => RecordingScenario[]
 }
 
-const LIFECYCLE_BASES = [
-  'inventory-lifecycle',
-  'b3',
-  'settings-workspace-context-fulfilled',
-  'settings-task-hydration-fulfilled'
-]
+const LIFECYCLE_BASES = ['inventory-lifecycle', 'b3', 'settings-workspace-context-fulfilled']
 
 function baseScenario(manifest: readonly RecordingScenario[], id: string): RecordingScenario {
   const found = manifest.find((scenario) => scenario.id === id)
@@ -79,11 +74,9 @@ export function familyGoldens(
   const goldens: DerivedGolden[] = []
   for (const id of LIFECYCLE_BASES) {
     const base = baseScenario(manifest, id)
-    const actions: readonly ('reset' | 'unmount' | 'blur')[] = id.includes('hydration')
-      ? ['unmount']
-      : id.includes('context')
-        ? ['unmount', 'blur']
-        : ['reset', 'unmount']
+    const actions: readonly ('reset' | 'unmount' | 'blur')[] = id.includes('context')
+      ? ['unmount', 'blur']
+      : ['reset', 'unmount']
     goldens.push({
       id: `lifecycle-${id}`,
       title: `lifecycle-${id}: lifecycle boundaries`,
@@ -92,9 +85,7 @@ export function familyGoldens(
       scenarios: () =>
         hoistPreludeCheckpoints(
           { ...base, steps: bindCompletions(base.steps) },
-          actions
-            .flatMap((action) => lifecycleSchedules(base, action))
-            .filter(({ scenario }) => !id.includes('hydration') || !scenario.id.endsWith('-1'))
+          actions.flatMap((action) => lifecycleSchedules(base, action))
         ).map(omitRetiredInventoryAdmission)
     })
   }

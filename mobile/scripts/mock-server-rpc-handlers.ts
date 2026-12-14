@@ -20,7 +20,6 @@ import {
   type MockNativeChatOptions
 } from './mock-server-native-chat-scenario'
 import { handleMockSessionTabsRequest } from './mock-server-session-tabs-fixture'
-import { handleMockTasksRequest } from './mock-server-tasks-rpc'
 import { handleMockTerminalRequest } from './mock-server-terminal-stream'
 import { createMockRepos, createMockWorktrees, readScenarioNumber } from './mobile-lag-scenario'
 
@@ -154,7 +153,6 @@ export function handleRequest(
     handleMockGitRequest(request, respond, success) ||
     handleMockFilePreviewRequest(request, respond, success, error) ||
     handleMockAccountRequest(request, respond, success, error) ||
-    handleMockTasksRequest(request, respond, success) ||
     handleMockHostMetadataRequest(request, respond, success) ||
     handleMockNativeChatRequest(request, respond, success, error, ws, options?.nativeChat) ||
     handleMockSessionTabsRequest(request, respond, success, terminalListWorktreeId) ||

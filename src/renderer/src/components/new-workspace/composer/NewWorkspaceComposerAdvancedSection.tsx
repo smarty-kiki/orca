@@ -46,12 +46,8 @@ type NewWorkspaceComposerAdvancedSectionProps = Pick<
   | 'advancedOpen'
   | 'setupChoiceRevealRequest'
   | 'onSetupChoiceRevealed'
-  | 'smartNameSelection'
-  | 'name'
-  | 'onNameValueChange'
   | 'selectedRepoIsGit'
   | 'branchesEnabled'
-  | 'canReuseSelectedBranch'
   | 'branchNameOverride'
   | 'onBranchNameOverrideChange'
   | 'parentWorktreeId'
@@ -90,12 +86,8 @@ export function NewWorkspaceComposerAdvancedSection({
   onSetupChoiceRevealed,
   sparseDraftState = 'idle',
   onSparseDraftStateChange,
-  smartNameSelection,
-  name,
-  onNameValueChange,
   selectedRepoIsGit,
   branchesEnabled = true,
-  canReuseSelectedBranch,
   branchNameInputId,
   branchNameOverride,
   onBranchNameOverrideChange,
@@ -126,7 +118,6 @@ export function NewWorkspaceComposerAdvancedSection({
 }: NewWorkspaceComposerAdvancedSectionProps): React.JSX.Element {
   const t = useTranslate()
   const hasOpenedAdvanced = useLatchedOpen(advancedOpen)
-  const nameInputId = useId()
   const noteInputId = useId()
   const nestUnderLabelId = useId()
   const checkoutLabelId = useId()
@@ -175,11 +166,7 @@ export function NewWorkspaceComposerAdvancedSection({
   }, [])
 
   const sparseEditorActive = sparseDraftState !== 'idle'
-  const showBranchRow =
-    selectedRepoIsGit &&
-    branchesEnabled &&
-    !canReuseSelectedBranch &&
-    (!smartNameSelection || smartNameSelection.kind === 'branch')
+  const showBranchRow = selectedRepoIsGit && branchesEnabled
   const showSetupRow = setupControlsEnabled && Boolean(setupConfig)
   const showNestUnderRow = selectedRepoIsGit && branchesEnabled && Boolean(onParentWorktreeIdChange)
   const showCheckoutRow = sparseControlsEnabled
@@ -210,27 +197,6 @@ export function NewWorkspaceComposerAdvancedSection({
           )}
         >
           <div className="flex flex-col border-t border-border">
-            {smartNameSelection ? (
-              <div className={PROPERTY_ROW_CLASS}>
-                <label htmlFor={nameInputId} className={PROPERTY_KEY_CLASS}>
-                  {t('auto.components.NewWorkspaceComposerCard.2688050e4b', 'Name')}
-                </label>
-                <div className="flex min-w-0 items-center">
-                  <input
-                    id={nameInputId}
-                    type="text"
-                    value={name}
-                    onChange={(event) => onNameValueChange(event.target.value)}
-                    placeholder={t(
-                      'auto.components.NewWorkspaceComposerCard.0ee17638fe',
-                      'Workspace name'
-                    )}
-                    className={PROPERTY_INPUT_CLASS}
-                  />
-                </div>
-              </div>
-            ) : null}
-
             {showBranchRow ? (
               <div className={PROPERTY_ROW_CLASS}>
                 <label htmlFor={branchNameInputId} className={PROPERTY_KEY_CLASS}>

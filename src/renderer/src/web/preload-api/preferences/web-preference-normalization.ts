@@ -156,10 +156,6 @@ export function mergeSettings(
       ...base.notifications,
       ...updates.notifications
     },
-    githubProjects: {
-      ...(base.githubProjects ?? defaults.githubProjects),
-      ...updates.githubProjects
-    } as GlobalSettings['githubProjects'],
     disabledTuiAgents: normalizeDisabledTuiAgents(
       updates.disabledTuiAgents ?? base.disabledTuiAgents
     ),

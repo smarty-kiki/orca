@@ -10,7 +10,6 @@ type ComposerInitialTargetStateInput = Pick<
   | 'decisions'
   | 'initialProjectGroupId'
   | 'initialRepoId'
-  | 'initialTaskSourceContext'
   | 'initialWorkspaceTarget'
   | 'initialWorkspaceStatus'
   | 'newWorkspaceDraft'
@@ -39,7 +38,6 @@ export function useComposerInitialTargetState(input: ComposerInitialTargetStateI
     eligibleRepos,
     initialProjectGroupId,
     initialRepoId,
-    initialTaskSourceContext,
     initialWorkspaceTarget,
     initialWorkspaceStatus,
     newWorkspaceDraft,
@@ -70,8 +68,7 @@ export function useComposerInitialTargetState(input: ComposerInitialTargetStateI
     draftProjectId,
     draftHostId,
     draftProjectHostSetupId,
-    initialWorkspaceTarget,
-    initialTaskSourceContext
+    initialWorkspaceTarget
   })
 
   const resolvedInitialWorkspaceStatus = useMemo(

@@ -6,7 +6,7 @@ import {
 import type { LaunchAgentInNewTabArgs } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab-args'
 import { useAppStore } from '@/store/index'
 import { toast } from 'sonner'
-import { invalidTerminalArgsMessage } from '../../../workspace/creation/work-item/launch-work-item-direct-messages'
+import { invalidTerminalArgsMessage } from '@/lib/agent-session/launch/invalid-terminal-args-message'
 import {
   agentLaunchCheckSettingsMessage,
   notifyAgentLaunchFailure

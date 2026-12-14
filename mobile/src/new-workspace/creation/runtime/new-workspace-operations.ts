@@ -41,3 +41,14 @@ export const newWorkspaceUiStateRead = bindDeferredRpcOperation(
     read: rpcResultVariant('optional-ui-member', newWorkspaceUiTrustSchema)
   })
 )
+
+/** Persists the trusted-hooks record; a refusal must surface so the approval is not reported as saved. */
+export const newWorkspaceUiStateWrite = bindDeferredRpcOperation(
+  defineRpcOperation({
+    name: 'ui.set-new-workspace-trust',
+    method: 'ui.set',
+    acceptance: 'require-result-or-throw-message',
+    barrier: 'after-caller-barrier',
+    read: rpcResultVariant('ui-written', z.unknown())
+  })
+)

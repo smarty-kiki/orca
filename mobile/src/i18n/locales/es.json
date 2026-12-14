@@ -1813,16 +1813,6 @@
       "title": "Vista previa de HTML",
       "viewHtmlSource": "Ver el código fuente HTML"
     },
-    "jiraConnectPrompt": {
-      "checkAgain": "Verificar de nuevo",
-      "connectHint": "Añade tu sitio de Jira en Ajustes → Integraciones de Orca de escritorio y verifica de nuevo.",
-      "connectOnDesktop": "Conecta Jira en tu escritorio",
-      "credentialUnreadable": "La conexión de Jira está guardada, pero no se puede leer: {{credentialError}}",
-      "connectTitle": "Conecta tu cuenta de Jira",
-      "connectMessage": "Explora y empieza a trabajar en tus incidencias asignadas de Jira directamente desde Tareas.",
-      "connect": "Conectar Jira",
-      "needsNewerOrca": "Jira necesita una versión más reciente."
-    },
     "markdownBlocks": {
       "copyCode": "Copiar código",
       "openImage": "Abrir imagen",
@@ -1972,13 +1962,10 @@
     },
     "smartWorkspaceSourceDrawer": {
       "connectRepository": "Conecta el repositorio para buscar fuentes.",
-      "crossRepoMessage": "Este elemento está en {{owner}}/{{repo}}.",
-      "gitHubRemoteRequired": "Este repositorio SSH necesita un remoto de GitHub para mostrar issues y PR.",
       "noResults": "No se han encontrado resultados.",
       "searchPlaceholder": "Escribe un nombre o busca una fuente",
       "workspaceName": "Nombre del espacio de trabajo",
       "startFrom": "Iniciar desde",
-      "switchRepo": "Cambiar a {{repoName}}",
       "typeWorkspaceName": "Escribe un nombre para el espacio de trabajo en el campo de abajo."
     },
     "smartWorkspaceSourceField": {
@@ -2737,9 +2724,6 @@
       "needsNewerOrca": "Las automatizaciones necesitan una versión más reciente.",
       "loading": "Cargando automatizaciones…"
     },
-    "listFooter": {
-      "openTasksOn": "Abrir tareas en"
-    },
     "listHeader": {
       "computersHeading": "Escritorios"
     },
@@ -2753,9 +2737,6 @@
     },
     "bottomBar": {
       "newWorkspace": "Nuevo espacio de trabajo"
-    },
-    "sections": {
-      "tasks": "Tareas"
     },
     "stats": {
       "agentTime": "Tiempo de agentes",
@@ -2945,7 +2926,6 @@
       "reconnect": "Reconectar",
       "offlineSince": "Sin conexión desde {{time}}",
       "notConnected": "No conectado",
-      "tasks": "Tareas",
       "moreActions": "Más acciones",
       "automations": "Automatizaciones",
       "sharedLinks": "Enlaces compartidos",
@@ -3014,12 +2994,8 @@
       "compact": "Compacto",
       "detailed": "Detallado",
       "fullList": "Lista completa",
-      "githubIssues": "Issues de GitHub",
-      "githubTicket": "Ticket de GitHub",
       "host": "Host",
       "hover": "Al pasar el cursor",
-      "jiraIssue": "Issue de Jira",
-      "jiraIssues": "Issues de Jira",
       "linearIssue": "Issue de Linear",
       "linearIssues": "Issues de Linear",
       "manual": "Manual",
@@ -3030,7 +3006,6 @@
       "notes": "Notas",
       "ports": "Puertos",
       "pr": "PR",
-      "prMrLink": "Enlace PR/MR",
       "project": "Proyecto",
       "recent": "Reciente",
       "recentProjectOrderDescription": "Actividad más reciente en el espacio de trabajo",
@@ -3101,7 +3076,6 @@
       "host": "Host",
       "pullRequest": "Solicitud de extracción",
       "sourceControl": "Control de código fuente",
-      "tasks": "Tareas",
       "terminal": "Terminal",
       "workspace": "Espacio de trabajo",
       "automations": "Automatizaciones",
@@ -4865,7 +4839,6 @@
       "checkoutBeforePublish": "Haz checkout de una rama antes de publicar commits.",
       "commitStagedChanges": "Haz commit de los cambios preparados.",
       "committing": "Commit en curso.",
-      "createPr": "Crear PR",
       "enterCommitMessage": "Introduce un mensaje de commit para hacer commit.",
       "forcePushWithLease": "Haz force push con lease para actualizar la rama remota.",
       "forcePushing": "Force push en curso.",
@@ -4874,7 +4847,6 @@
       "pullCommits_many": "Haz pull de {{count}} commits.",
       "pullCommits_one": "Haz pull de {{count}} commit.",
       "pullCommits_other": "Haz pull de {{count}} commits.",
-      "pushAndCreatePr": "Push y crear PR",
       "pushCommits_many": "Haz push de {{count}} commits.",
       "pushCommits_one": "Haz push de {{count}} commit.",
       "pushCommits_other": "Haz push de {{count}} commits.",
@@ -4969,7 +4941,6 @@
       "checkingStatus": "Comprobando estado de revisión…",
       "createPullRequest": "Crear pull request",
       "createReview": "Crear {{titleLabel}}",
-      "providerUnavailable": "Creación de revisiones no disponible para este proveedor",
       "statusUnavailable": "Estado de revisión no disponible"
     },
     "dropdownCounts": {
@@ -5277,14 +5248,8 @@
       "commitMessageUnparseable": "No se pudo analizar el mensaje de commit generado.",
       "emptyCommitMessage": "{{label}} devolvió un mensaje vacío.",
       "emptyCommitMessageWithDetail": "{{label}} devolvió un mensaje vacío. Salida de la CLI: {{detail}}",
-      "emptyJiraSummary": "{{label}} devolvió un resumen vacío.",
-      "emptyJiraSummaryWithDetail": "{{label}} devolvió un resumen vacío. Salida de la CLI: {{detail}}",
       "emptyPullRequestDetails": "{{label}} no devolvió detalles.",
       "emptyPullRequestDetailsWithDetail": "{{label}} no devolvió detalles. Salida de la CLI: {{detail}}",
-      "jiraAccountDisconnected": "Vuelve a conectar la cuenta de Jira seleccionada en este host.",
-      "jiraDescriptionRequired": "La descripción es obligatoria.",
-      "jiraSummaryBusyInOtherDraft": "Ya se está generando un título de Jira en otro borrador.",
-      "jiraSummaryEmptyAfterSanitization": "El resumen generado quedó vacío tras la limpieza.",
       "kimiAgentChangeOnResume": "Kimi no puede cambiar el agente al reanudar una sesión. Elimina la opción que reemplaza al agente o inicia una nueva sesión en la acción de generación de texto o en los argumentos de la CLI.",
       "kimiAgentOptionsConflict": "Kimi recibió opciones de agente incompatibles o repetidas. Deja una sola opción --agent o --agent-file en la acción de generación de texto o en los argumentos de la CLI y vuelve a intentarlo.",
       "kimiAuthFailed": "Kimi no pudo autenticarse. Inicia sesión o corrige las credenciales del proveedor en el host de ejecución y vuelve a intentarlo.",
@@ -5440,519 +5405,24 @@
     }
   },
   "tasks": {
-    "hostedMerge": {
-      "confirmGitHubMerge": "¿Fusionar el PR #{{number}}?",
-      "confirmGitHubSquash": "¿Compactar y fusionar el PR #{{number}}?",
-      "confirmGitHubRebase": "¿Hacer rebase y fusionar el PR #{{number}}?",
-      "confirmGitLabMerge": "¿Fusionar la solicitud de merge #{{number}}?",
-      "confirmGitLabSquash": "¿Compactar y fusionar la solicitud de merge #{{number}}?",
-      "confirmGitLabRebase": "¿Hacer rebase y fusionar la solicitud de merge #{{number}}?"
-    },
-    "pagination": {
-      "pageUnreachable": "La página {{page}} está fuera del alcance de la búsqueda de GitHub.",
-      "loadPageFailed": "No se pudo cargar la página {{page}} desde GitHub."
-    },
-    "filterSheet": {
-      "issueSource": "Fuente de issues",
-      "view": "Vista",
-      "showOnRows": "Mostrar en las filas",
-      "workspace": "Espacio de trabajo",
-      "layout": "Diseño",
-      "groupBy": "Agrupar por",
-      "orderBy": "Ordenar por",
-      "title": "Filtrar y mostrar",
-      "done": "Listo",
-      "repositories": "Repositorios",
-      "sort": "Ordenar",
-      "project": "Proyecto",
-      "fields": "Campos",
-      "teams": "Equipos",
-      "site": "Sitio",
-      "backToFilter": "Volver a «Filtrar y mostrar»",
-      "which": "Cuáles",
-      "show": "Mostrar",
-      "whichAfterSearch": "Cuáles (borra la búsqueda para cambiar)"
-    },
-    "itemComments": {
-      "noComments": "Aún no hay comentarios",
-      "oneComment": "1 comentario",
-      "commentCount": "{{commentCount}} comentarios"
-    },
-    "listState": {
-      "loading": "Cargando tareas…"
-    },
-    "connectionPresentation": {
-      "connectToHost": "Conéctate a un host para cargar las tareas",
-      "noMatchingTasks": "No hay tareas coincidentes"
-    },
-    "runtimeHydration": {
-      "loadFailed": "No se pudieron cargar los ajustes de Tareas"
-    },
-    "rerunUnsuccessful": "Reintentar checks",
-    "searchControl": {
-      "viewPlaceholder": "Buscar en esta vista",
-      "pullRequestsPlaceholder": "Buscar pull requests",
-      "issuesPlaceholder": "Buscar issues",
-      "sourcePlaceholder": "Buscar en {{provider}}",
-      "filter": "Filtrar"
-    },
-    "row": {
-      "draft": "Borrador",
-      "approved": "Aprobado"
-    },
-    "providerItemList": {
-      "results": "Resultados",
-      "assignedToYou": "Asignados a ti",
-      "openPullRequests": "Pull requests abiertas",
-      "yourPullRequests": "Tus pull requests",
-      "needsYourReview": "Necesitan tu revisión",
-      "openIssues": "Issues abiertos",
-      "todos": "Pendientes"
-    },
-    "itemDetailPage": {
-      "checkPassed": "Aprobado",
-      "checkFailed": "Fallido",
-      "checkSkipped": "Omitido",
-      "checkPending": "Pendiente",
-      "checkNeutral": "Neutral"
-    },
     "composerSource": {
       "baseFailed": "No se pudo resolver la rama base.",
       "forkPushWarning": "Esta PR tiene desactivada la opción \"Allow edits from maintainers\"; GitHub podría rechazar el push al fork."
     },
-    "detailCommentRenderers": {
-      "commentPlaceholder": "Agregar un comentario",
-      "comments_many": "{{count}} comentarios",
-      "comments_one": "{{count}} comentario",
-      "comments_other": "{{count}} comentarios",
-      "reopenThread": "Reabrir hilo",
-      "reply": "Responder",
-      "resolveThread": "Resolver hilo",
-      "resolvedCommentBy": "Comentario de {{author}} resuelto",
-      "resolvedThreadBy": "Hilo de {{author}} resuelto",
-      "sendComment": "Enviar comentario",
-      "show": "Mostrar"
-    },
-    "filterPickers": {
-      "allTeams": "Todos los equipos",
-      "changeStatus": "Cambiar estado",
-      "statesFailed": "No se pudieron cargar los estados. Vuelve a abrir para intentarlo de nuevo.",
-      "linearIssue": "Issue de Linear",
-      "loadingStates": "Cargando estados…",
-      "noStates": "No hay estados disponibles",
-      "switchWorkspaceFailed": "No se pudo cambiar de espacio de trabajo",
-      "teams_many": "{{count}} equipos",
-      "teams_one": "{{count}} equipo",
-      "teams_other": "{{count}} equipos"
-    },
-    "githubProjectList": {
-      "browseProjects": "Explorar proyectos",
-      "chooseProject": "Elige un proyecto de GitHub",
-      "emptyField": "Vacío",
-      "issueSubtitle": "Issue · {{repository}}{{number}}",
-      "itemSubtitle": "Elemento del proyecto · {{repository}}{{number}}",
-      "items": "Elementos",
-      "moreFields_many": "+{{count}} campos",
-      "moreFields_one": "+{{count}} campo",
-      "moreFields_other": "+{{count}} campos",
-      "loading": "Cargando proyecto…",
-      "noMatches": "Ningún elemento del proyecto coincide.",
-      "noItems": "No hay elementos en el proyecto",
-      "pullRequestSubtitle": "Pull request · {{repository}}{{number}}",
-      "linkedPullRequestsOverflow": "+{{count}} más"
-    },
-    "githubProjectPickers": {
-      "add": "Agregar",
-      "addByUrlHint": "Usa Agregar por URL para acceder a los proyectos que faltan.",
-      "addPlaceholder": "Agregar por URL u owner/number",
-      "adding": "Agregando…",
-      "browseAll": "Explorar todo",
-      "browseLoading": "Explorar todo (cargando…)",
-      "chooseView": "Elegir vista del proyecto",
-      "loadFailed": "No se pudieron cargar los proyectos",
-      "noMatches": "No hay proyectos que coincidan.",
-      "noMoreProjects": "No hay más proyectos.",
-      "noProjects": "No hay proyectos cargados",
-      "organizationsError": "organizaciones: {{message}}",
-      "organizationsLoadFailed": "No se pudieron cargar algunas organizaciones ({{count}}).",
-      "ownerLoadFailed": "No se pudieron cargar los proyectos de {{owner}}.",
-      "pin": "Fijar",
-      "pinned": "Fijado",
-      "recent": "Recientes",
-      "retryHint": "Toca para reintentar.",
-      "searchProjects": "Buscar proyectos",
-      "subtitle": "Elige una vista de proyecto para la página Tareas.",
-      "title": "GitHub Projects",
-      "unsupportedLayout": "Orca aún no admite este diseño de proyecto de GitHub.",
-      "view": "Vista del proyecto"
-    },
-    "githubViewControls": {
-      "openView": "Abrir vista en GitHub"
-    },
-    "itemActions": {
-      "changeStatus": "Cambiar estado",
-      "copyLink": "Copiar enlace",
-      "startWorkspace": "Iniciar espacio de trabajo",
-      "moreActions": "Más acciones",
-      "mergeConflicts": "GitHub informa de conflictos de merge.",
-      "mergeMergeRequest": "Hacer merge de la merge request",
-      "mergePullRequest": "Hacer merge del pull request"
-    },
-    "itemDetailContent": {
-      "checks": "Checks",
-      "description": "Descripción",
-      "discussion": "Discusión",
-      "project": "Proyecto",
-      "priority": "Prioridad",
-      "assignees": "Asignados",
-      "loading": "Cargando detalles…",
-      "checksFailing": "{{count}} con errores",
-      "checksPending": "Pendientes: {{count}}",
-      "checksPassed": "Todos aprobados",
-      "labels": "Etiquetas",
-      "checksCancelled": "Cancelados",
-      "checksUnresolved": "Sin resolver",
-      "subIssues": "Sub-issues"
-    },
-    "itemFieldEditors": {
-      "addLabels": "Añade etiquetas, separadas por comas",
-      "addUsernames": "Añade nombres de usuario, separados por comas",
-      "assignees": "Asignados",
-      "labels": "Etiquetas",
-      "loadingAssignees": "Cargando asignados…",
-      "loadingLabels": "Cargando etiquetas…",
-      "noAssignableUsers": "No se encontraron usuarios asignables en este repositorio.",
-      "noLabels": "No hay etiquetas en este repositorio.",
-      "none": "Sin selección",
-      "removeLabels": "Quita etiquetas, separadas por comas",
-      "removeUsernames": "Quita nombres de usuario, separados por comas",
-      "saveTitle": "Guardar título",
-      "title": "Título",
-      "updateAssignees": "Actualizar asignados",
-      "updateLabels": "Actualizar etiquetas"
-    },
-    "itemReviewSections": {
-      "binaryFile": "Archivo binario.",
-      "changedFilesTitle": "Archivos modificados",
-      "descriptionPlaceholder": "Descripción",
-      "fileContentsUnavailable": "El contenido del archivo no está disponible.",
-      "hideFile": "Ocultar",
-      "loadingReviewers": "Cargando revisores…",
-      "markUnviewed": "Marcar no visto",
-      "markViewed": "Marcar visto",
-      "noDescription": "Sin descripción.",
-      "noReviewerSuggestions": "No se encontraron sugerencias de revisores.",
-      "noReviewersRequested": "No se solicitaron revisores.",
-      "requestReview": "Solicitar revisión",
-      "reviewersPlaceholder": "Solicitar revisores",
-      "reviewersTitle": "Revisores",
-      "saveDescription": "Guardar descripción",
-      "viewFile": "Ver"
-    },
-    "legacySurface": {
-      "loadIssuesFailed": "No se pudieron cargar los issues de {{source}}.",
-      "mergeAction": "Merge",
-      "mergeMethodTitle": "Método de merge",
-      "mergePullRequestTitle": "Fusionar pull request",
-      "mergeRequestMergeMessage": "Elige cómo hacer merge de esta merge request.",
-      "mergeRequestTitle": "Solicitud de fusión",
-      "pullRequestMergeMessage": "Elige cómo hacer merge de esta pull request.",
-      "retryLoadingIssues": "Reintentar cargar los issues de {{source}}",
-      "retrying": "Reintentando…",
-      "sourceFallback": "La fuente de issues preferida, upstream, no está disponible para {{repo}}. Se usa origin.",
-      "subIssueDataUnavailable": "Los datos de sub-issues no están disponibles para tu token.",
-      "updateItemTitle": "Actualizar elemento"
-    },
-    "linearList": {
-      "changeStatusFrom": "Cambiar el estado actual: {{status}}"
-    },
-    "listSurface": {
-      "connectLinearButton": "Conectar Linear",
-      "needsNewerOrca": "La sección Tareas necesita una versión más reciente.",
-      "connectLinearMessage": "Consulta los issues de Linear que tienes asignados y empieza a trabajar en ellos directamente desde Tareas.",
-      "connectLinearTitle": "Conecta tu cuenta Linear",
-      "jiraStatusFailed": "No se pudo leer el estado de Jira"
-    },
-    "options": {
-      "all": "Todo",
-      "assignedToMe": "Asignado a mí",
-      "assignee": "Asignado",
-      "board": "Tablero",
-      "boardDescription": "Columnas agrupadas",
-      "closedState": "Cerrado",
-      "completedState": "Completado",
-      "createdState": "Creado",
-      "githubAssignedIssuesDescription": "Issues abiertos asignados a ti",
-      "githubDescription": "Issues y pull requests",
-      "githubIssuesDescription": "Issues de GitHub",
-      "githubOpenIssuesDescription": "Issues abiertos de GitHub",
-      "githubProjectsDescription": "Vistas de GitHub Projects",
-      "githubPullRequestsDescription": "Pull requests de GitHub",
-      "gitlabAllDescription": "Cualquier estado de GitLab",
-      "gitlabClosedDescription": "Issues y merge requests cerrados",
-      "gitlabDescription": "Issues y merge requests",
-      "gitlabMergedDescription": "Merge requests mergeados",
-      "gitlabOpenDescription": "Issues y merge requests abiertos",
-      "identifier": "Identificador",
-      "issues": "Issues",
-      "jiraDescription": "Issues asignados y reportados",
-      "labels": "Etiquetas",
-      "linearAllDescription": "Issues abiertos en los espacios de trabajo conectados",
-      "linearAssignedDescription": "Issues que tienes asignados",
-      "linearCompletedDescription": "Issues completados recientemente",
-      "linearCreatedDescription": "Issues que has creado",
-      "linearDescription": "Issues asignados y del equipo",
-      "list": "Lista",
-      "listDescription": "Filas compactas de issues",
-      "mergedState": "Mergeado",
-      "mine": "Mío",
-      "myIssues": "Mis issues",
-      "myPullRequestsDescription": "Pull requests creadas por ti",
-      "myTodos": "Mis pendientes",
-      "myTodosDescription": "Tareas pendientes de GitLab",
-      "needsReview": "Necesita revisión",
-      "noGrouping": "Sin agrupación",
-      "openPullRequestsDescription": "Pull requests abiertas",
-      "openState": "Abierto",
-      "priority": "Prioridad",
-      "projectMergeRequests": "MRs del proyecto",
-      "projectMergeRequestsDescription": "Solicitudes de fusión e issues por repositorio",
-      "projects": "Proyectos",
-      "repository": "Repositorio",
-      "repositorySortDescription": "Agrupar por repositorio y luego por actividad más reciente",
-      "pullRequestsKind": "Pull requests",
-      "reviewRequestsDescription": "Solicitudes de revisión asignadas a ti",
-      "status": "Estado",
-      "team": "Equipo",
-      "updated": "Actualizado",
-      "updatedSortDescription": "Actividad más reciente primero"
-    },
-    "pickerProjection": {
-      "allRepos": "Todos los repositorios",
-      "allSites": "Todos los sitios",
-      "currentlyAscending": "Ascendente · toca para cambiar a descendente",
-      "currentlyDescending": "Descendente · toca para cambiar a ascendente",
-      "fields": "Campos",
-      "repos_many": "{{count}} repositorios",
-      "repos_one": "{{count}} repositorio",
-      "repos_other": "{{count}} repositorios",
-      "selectTarget": "Seleccionar destino",
-      "selectedFields": "{{selected}}/{{total}} campos",
-      "sortAscending": "Ordenar de forma ascendente",
-      "sources_many": "{{count}} orígenes",
-      "sources_one": "{{count}} origen",
-      "sources_other": "{{count}} orígenes",
-      "unsupportedLayout": "Diseño no compatible en móviles",
-      "updatedSort": "Actualizado",
-      "usesFieldAscending": "Usa {{field}} en orden ascendente",
-      "usesFieldDescending": "Usa {{field}} en orden descendente",
-      "usesGitHubRankOrder": "Usa el orden de clasificación de GitHub",
-      "viewNumber": "Vista #{{number}}",
-      "viewOrder": "Orden de la vista"
-    },
-    "prFileDiff": {
-      "commentOnLine": "Comentar en la línea {{line}}",
-      "commentPlaceholder": "Añade un comentario de revisión",
-      "noTextChanges": "No se encontraron cambios de texto.",
-      "showingDiffLines": "Se muestran las primeras {{limit}} de {{total}} líneas del diff."
-    },
-    "projectComments": {
-      "comments_many": "{{count}} comentarios",
-      "comments_one": "{{count}} comentario",
-      "comments_other": "{{count}} comentarios",
-      "discussion": "Conversación",
-      "editComment": "Editar comentario",
-      "noComments": "No hay comentarios.",
-      "reopenThread": "Reabrir hilo",
-      "reply": "Responder",
-      "resolveThread": "Resolver hilo",
-      "resolvedCommentBy": "Comentario de {{author}} resuelto",
-      "resolvedThreadBy": "Hilo de {{author}} resuelto",
-      "show": "Mostrar"
-    },
-    "projectDetailDrawer": {
-      "addRepositoryFromDesktop": "{{repository}} no se ha añadido a Orca. Añade este repositorio desde la aplicación de escritorio y luego actualiza Tareas en el móvil.",
-      "clearType": "Quitar tipo",
-      "closeItem": "Cerrar elemento",
-      "copyGitHubLink": "Copiar enlace de GitHub",
-      "copyRepository": "Copiar repositorio",
-      "createWorkspace": "Crear espacio de trabajo",
-      "draftIssue": "Issue en borrador",
-      "issue": "Issue",
-      "issueType": "Tipo de issue",
-      "loadingIssueTypes": "Cargando tipos de issue…",
-      "mergePullRequest": "Hacer merge de la pull request",
-      "mergeRepositoryRequirement": "Para hacer merge, el repositorio debe estar en Orca.",
-      "noIssueTypes": "No hay tipos de issue configurados para este repositorio.",
-      "noType": "Sin tipo",
-      "openInGitHub": "Abrir en GitHub",
-      "projectItem": "Elemento del proyecto",
-      "projectSubtitle": "Proyecto de GitHub · {{repository}}{{itemNumber}}",
-      "pullRequest": "Pull request",
-      "reopenItem": "Reabrir elemento",
-      "repositoryNotInOrca": "Repositorio no está en Orca",
-      "status": "Estado",
-      "type": "Tipo",
-      "workspaceCreationRequirement": "Solo se pueden crear espacios de trabajo a partir de issues y pull requests de GitHub.",
-      "notInOrca": "No está en Orca",
-      "cloneTo": "Clonar en {{host}}",
-      "chooseItsFolder": "Elegir su carpeta…"
-    },
-    "projectFieldEditors": {
-      "clearField": "Vaciar campo",
-      "completedIteration": "Completada · {{startDate}} · {{duration}}d",
-      "datePlaceholder": "YYYY-MM-DD",
-      "invalidDate": "Introduce una fecha con el formato YYYY-MM-DD.",
-      "invalidNumber": "Introduce un número válido.",
-      "noIterations": "No hay iteraciones disponibles.",
-      "numberPlaceholder": "Número",
-      "projectFields": "Campos del proyecto",
-      "saveField": "Guardar campo",
-      "textPlaceholder": "Texto",
-      "upcomingIteration": "En curso o próxima · {{startDate}} · {{duration}}d"
-    },
-    "projectMetadataEditors": {
-      "assignees": "Asignados",
-      "description": "Descripción",
-      "labels": "Etiquetas",
-      "loadingAssignees": "Cargando asignados…",
-      "loadingLabels": "Cargando etiquetas…",
-      "noAssignableUsers": "No se encontraron usuarios asignables en este repositorio.",
-      "noDescription": "Sin descripción.",
-      "noLabels": "No hay etiquetas en este repositorio.",
-      "none": "Sin selección",
-      "saveDescription": "Guardar descripción",
-      "saveTitle": "Guardar título",
-      "title": "Título"
-    },
-    "projectReviewPanels": {
-      "binaryFile": "Archivo binario.",
-      "changedFiles": "Archivos modificados",
-      "checks": "Checks",
-      "fileUnavailable": "Contenido del archivo no disponible.",
-      "hideFile": "Ocultar",
-      "loadingReviewers": "Cargando revisores…",
-      "markUnviewed": "Marcar no visto",
-      "markViewed": "Marcar visto",
-      "noChecks": "No se encontraron checks.",
-      "noReviewers": "No se solicitaron revisores.",
-      "noSuggestions": "No se encontraron sugerencias de revisores.",
-      "requestReview": "Solicitar revisión",
-      "requestReviewers": "Solicitar revisores",
-      "rerunAll": "Reejecutar todos",
-      "reviewers": "Revisores",
-      "viewFile": "Ver"
-    },
-    "providerPickers": {
-      "allRepositories": "Todos los repositorios",
-      "upstreamSource": "Upstream · {{slug}}",
-      "originSource": "Origen · {{slug}}"
-    },
     "providerViewProjection": {
-      "all": "Todo",
-      "allSites": "Todos los sitios",
-      "allTeams": "Todos los equipos",
-      "allWorkspaces": "Todos los espacios de trabajo",
-      "chooseProject": "Elige proyecto",
-      "default": "Predeterminado",
-      "issues": "Issues",
-      "openState": "Abierto",
-      "projects": "Proyectos",
-      "pullRequests": "PRs",
-      "teams_many": "{{count}} equipos",
-      "teams_one": "{{count}} equipo",
-      "teams_other": "{{count}} equipos",
-      "workspace": "Espacio de trabajo"
-    },
-    "reviewerLinear": {
-      "issues": "Issues",
-      "unassigned": "Sin asignar"
-    },
-    "screenChrome": {
-      "newGitHubIssue": "Nuevo issue de GitHub",
-      "newLinearIssue": "Nuevo issue de Linear",
-      "more": "Más",
-      "title": "Tareas"
+      "pullRequests": "PRs"
     },
     "smartSourceModes": {
-      "allStates": "Todo",
       "branch": "Rama",
-      "closedState": "Cerrado",
-      "mergedState": "Mergeado",
       "name": "Nombre",
-      "openState": "Abierto",
       "smart": "Inteligente"
     },
     "sparsePresetDraft": {
       "directoryRequired": "Agrega al menos un directorio.",
       "repoRelativeDirectoriesRequired": "Usa directorios relativos al repositorio, no la raíz, rutas absolutas ni segmentos padre."
     },
-    "taskViewOptions": {
-      "allSubtitle": "Issues sin resolver en los sitios seleccionados",
-      "assignedSubtitle": "Issues sin resolver asignados a ti",
-      "doneSubtitle": "Tus issues resueltos recientemente",
-      "noGitHubTasks": "No hay tareas de GitHub",
-      "noGitLabTasks": "No hay tareas de GitLab",
-      "noJiraTasks": "No hay tareas de Jira",
-      "noLinearTasks": "No hay tareas de Linear",
-      "reportedSubtitle": "Issues sin resolver que has reportado"
-    },
-    "tasksCreateDrawers": {
-      "connect": "Conectar",
-      "createWorkspaceIn": "Crear espacio de trabajo en",
-      "description": "Descripción",
-      "keySecurityHint": "Tu clave se cifra con el llavero del sistema operativo del host y se guarda localmente.",
-      "linearSettingsLink": "Abrir ajustes de Linear",
-      "linearTeam": "Equipo de Linear",
-      "origin": "Origen",
-      "personalApiKey": "Clave API personal",
-      "repository": "Repositorio",
-      "team": "Equipo",
-      "title": "Título",
-      "upstream": "Upstream",
-      "newIssue": "Nueva incidencia",
-      "create": "Crear",
-      "fileInRow": "Archivar en",
-      "connectLinear": "Conectar Linear"
-    },
     "workspaceAgentSelection": {
       "blankTerminal": "Terminal en blanco"
-    },
-    "workspaceCreateDrawer": {
-      "addRepository": "Añade un repositorio Git antes de crear un espacio de trabajo de Linear.",
-      "advanced": "Avanzado",
-      "agent": "Agente",
-      "connectFirst": "Conecta primero el repositorio",
-      "defaultBranch": "Rama predeterminada",
-      "detectingAgents": "Detectando agentes…",
-      "remoteRepository": "Repositorio remoto",
-      "repository": "Repositorio",
-      "repositoryNotFound": "No se encontró el repositorio.",
-      "selectRepository": "Selecciona un repositorio",
-      "startFrom": "Iniciar desde",
-      "createWorkspace": "Crear espacio de trabajo",
-      "nameSection": "Nombre del espacio de trabajo",
-      "connectRepositoryAction": "Conectar repositorio"
-    },
-    "workspaceCreateProjection": {
-      "nameAlreadyExists": "\"{{name}}\" ya existe.",
-      "nameRequired": "El nombre es obligatorio.",
-      "nameTooLong": "El nombre debe tener 80 caracteres o menos.",
-      "openShell": "Abrir un shell"
-    },
-    "workspaceOptionPickers": {
-      "baseBranchSubtitle": "Elige una rama o referencia existente.",
-      "baseBranchTitle": "Iniciar desde",
-      "branchName": "Nombre de la rama: {{name}}",
-      "defaultBranch": "Rama predeterminada",
-      "defaultBranchSubtitle": "Usar la rama base configurada para este repositorio",
-      "editPreset": "Editar {{name}}",
-      "fullCheckout": "Checkout completo",
-      "fullCheckoutSubtitle": "Usar todo el repositorio",
-      "newPreset": "Nuevo preset",
-      "noBranches": "No hay ramas que coincidan.",
-      "searchBranches": "Buscar ramas",
-      "sparseCheckoutTitle": "Checkout disperso"
     },
     "workspaceSshGate": {
       "authenticationFailed": "Autenticación fallida",
@@ -5964,42 +5434,9 @@
       "reconnectFailed": "Falló la reconexión",
       "reconnecting": "Reconectando"
     },
-    "workspaceTrustDrawers": {
-      "creating": "Creando…",
-      "directoriesLabel": "Directorios",
-      "directories_many": "{{count}} directorios",
-      "directories_one": "{{count}} directorio",
-      "directories_other": "{{count}} directorios",
-      "editSparsePreset": "Editar preajuste de checkout disperso",
-      "nameLabel": "Nombre",
-      "newSparsePreset": "Nuevo preajuste de checkout disperso",
-      "runSetupAndCreate": "Ejecutar configuración y crear",
-      "setupSubtitle": "{{name}} requiere que decidas si ejecutar la configuración antes de crear este espacio de trabajo.",
-      "setupTitle": "¿Ejecutar script de configuración?",
-      "skipSetupAndCreate": "Crear sin configuración",
-      "trustFailed": "No se pudo marcar el script de configuración como de confianza."
-    },
     "worktreeCreateRetry": {
       "createFailed": "No se pudo crear el espacio de trabajo",
       "hostBusy": "Este host está ocupado. Vuelve a intentarlo en breve."
-    },
-    "jiraConnect": {
-      "title": "Conectar Jira",
-      "siteUrl": "tu-equipo.atlassian.net",
-      "email": "Correo de Atlassian",
-      "apiToken": "Token de API",
-      "storageHint": "Tu token se guarda en este host, cifrado si su sistema operativo lo admite.",
-      "createToken": "Crear un token de API",
-      "failed": "Error de conexión",
-      "serverNeedsUpdate": "Este servidor necesita antes una actualización de Orca. Conecta Jira desde Orca para escritorio."
-    },
-    "github": {
-      "needsNewerOrca": "Para editar elementos de GitHub se necesita una versión más reciente.",
-      "repositoryServer": "el servidor que ejecuta este repositorio"
-    },
-    "trackerAccount": {
-      "destinationChanged": "Cambió el ordenador que guarda esta cuenta. Vuelve a abrir la configuración para confirmar el nuevo destino.",
-      "destinationUnconfirmed": "No se pudo confirmar qué ordenador guarda esta cuenta. Vuelve a conectarte e inténtalo de nuevo."
     }
   },
   "terminal": {
@@ -6438,63 +5875,6 @@
             }
           }
         }
-      },
-      "TaskPage": {
-        "jiraTextMatchesNotice": "Mostrando coincidencias de texto. Jira no pudo ejecutar esta búsqueda como JQL."
-      },
-      "editor": {
-        "CheckRunDetailsPanel": {
-          "91a4c7e2b0": "Cancelado"
-        }
-      },
-      "github": {
-        "pr": {
-          "merge": {
-            "state": {
-              "83ecdbb4a6": "Mergeado",
-              "4f976d3450": "Cerrado",
-              "1f8eb81c0e": "Se requiere aprobación",
-              "c606463dc2": "Cambios solicitados",
-              "7e8bbe3cd7": "Conflictos",
-              "b169f943e1": "Mergear cuando esté listo",
-              "autoMergeOn": "Fusión automática activada",
-              "039c072f94": "Por detrás",
-              "bf5e4c6c92": "Bloqueado",
-              "87fa36ac83": "Checks fallidos",
-              "4e2507176b": "Checks pendientes",
-              "def355ff38": "Se puede mergear",
-              "f958920f3a": "Verificando"
-            }
-          }
-        }
-      },
-      "right": {
-        "sidebar": {
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "fae95ae20d": "Mergeado",
-                  "88d044c42f": "Cerrado",
-                  "96b05e374c": "Conflictos",
-                  "5105b0e584": "Se requiere aprobación",
-                  "893a999c8c": "Cambios solicitados",
-                  "01ab632a21": "Hilos no resueltos",
-                  "bf628700f6": "Los controles deben pasar",
-                  "65c847ad1e": "Checks pendientes",
-                  "382c70faeb": "Detrás",
-                  "195917574e": "Verificando",
-                  "4ecc0d90ee": "Obstruido",
-                  "49ac4fec10": "Los controles fallaron",
-                  "04a3015a12": "Se puede hacer merge"
-                }
-              }
-            }
-          }
-        }
-      },
-      "taskPageJiraLoadState": {
-        "jqlFailed": "Jira no pudo ejecutar esta consulta JQL. Comprueba la sintaxis y vuelve a intentarlo."
       },
       "status": {
         "bar": {
@@ -7236,22 +6616,6 @@
           }
         }
       },
-      "issue-triage": {
-        "name": "Triaje de GitHub",
-        "line": "Etiqueta los issues nuevos, detecta duplicados y pide los detalles que faltan.",
-        "firstChat": "Revisa los issues nuevos de la última semana en un repositorio que elijas y propone aquí etiquetas y posibles duplicados.",
-        "watches": "Issues nuevos en los repositorios que elijas",
-        "does": "Propone etiquetas y posibles duplicados e indica los detalles que faltan en cada issue nuevo.",
-        "reports": "Aquí, cuando se abre un issue",
-        "example1": "#2210: bug, windows, duplicado de #2188.",
-        "example2": "En #2214 faltan la versión y los pasos. ¿Pedirlos?",
-        "events": {
-          "issue-opened": {
-            "trigger": "Cuando se abre un issue",
-            "action": "Proponer etiquetas y duplicados"
-          }
-        }
-      },
       "briefing": {
         "name": "Resumen de proyectos",
         "line": "Un resumen semanal de los proyectos que elijas.",
@@ -7593,7 +6957,6 @@
         "checksFailing": "Checks fallidos",
         "checksPending": "Checks pendientes",
         "pr": "PR #{{number}}",
-        "issue": "Issue #{{number}}",
         "serverPr": "Aún no se muestra el PR del trabajo en el servidor",
         "openInBrowser": "Abrir en el navegador",
         "copyLink": "Copiar enlace",
@@ -8262,7 +7625,6 @@
         "reaction": "En una reacción de Slack"
       },
       "github": {
-        "issueOpened": "Cuando se abre un issue",
         "prOpened": "Cuando se abre un pull request",
         "prPushed": "En un push a un pull request",
         "prMerged": "Cuando se fusiona un pull request",
@@ -8278,7 +7640,6 @@
         "prClosed": "Cuando se cierra un pull request",
         "prReady": "Cuando un pull request está listo para revisión",
         "labeled": "Cuando se añade una etiqueta",
-        "issueClosed": "Cuando se cierra un issue",
         "deployFinished": "Cuando termina un despliegue",
         "securityAlert": "En una alerta de seguridad",
         "workflowFinished": "Cuando termina una ejecución de un flujo de trabajo"

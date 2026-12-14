@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { matchesWorkspaceCleanupReview } from './workspace-cleanup-facet-matchers'
-import type { WorkspaceCleanupFacets } from './workspace-cleanup-facets'
 import type { WorkspaceCleanupReviewFilterState } from '../../../../../shared/workspace-cleanup/workspace-cleanup-filter-model'
+import { makeFacets } from './workspace-cleanup-facet.test.fixture'
 
 // Review evidence is retired: every facet reports no review, so a saved review filter must not
 // hide the whole cleanup list.
-const facetWithoutReview = {
-  review: { hasReview: false, label: null, state: null, provider: null, title: null },
-  reviewState: null
-} as unknown as WorkspaceCleanupFacets
+const facetWithoutReview = makeFacets()
 
 const savedFilter: WorkspaceCleanupReviewFilterState = {
   presence: 'any',

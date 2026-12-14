@@ -50,7 +50,6 @@ export function buildDefaultSettings(args: {
     autoRenameBranchFromWorkDefaultedOn: true,
     branchPrefix: 'git-username',
     branchPrefixCustom: '',
-    jiraIssueKeyCasing: 'lowercase',
     theme: 'system',
     pluginAppTheme: null,
     pluginAppThemeLight: null,
@@ -262,7 +261,6 @@ export function buildDefaultSettings(args: {
     defaultTaskViewPreset: 'all',
     defaultTaskSource: 'github',
     visibleTaskProviders: [...TASK_PROVIDERS],
-    visibleTaskProvidersDefaultedForJira: true,
     defaultRepoSelection: null,
     defaultLinearTeamSelection: null,
     opencodeSessionCookie: '',
@@ -313,8 +311,6 @@ export function buildDefaultSettings(args: {
     activeRuntimeEnvironmentId: null,
     // Why: null keeps Automatic host selection (follow active workspace) until the user pins a default host.
     defaultWorktreeHostId: null,
-    // Why: hydrate a stable empty shape so renderer optional-chained reads never hit undefined.
-    githubProjects: { pinned: [], recent: [], lastViewByProject: {}, activeProject: null },
     // Why: keep agent/model maps empty so first use follows the default agent's model, not a frozen stale choice.
     commitMessageAi: getDefaultCommitMessageAiSettings(),
     sourceControlAi: getDefaultSourceControlAiSettings(),

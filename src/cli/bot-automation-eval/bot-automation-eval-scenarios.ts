@@ -12,7 +12,7 @@ import { THREAD_MUTE_SCENARIOS } from './bot-automation-eval-thread-mute-scenari
 import {
   DEPLOY_PINGS,
   EVERY_DAY,
-  ISSUE_TRIAGE,
+  PR_TRIAGE,
   MORNING_SUMMARY,
   WEEKDAYS,
   expectCreate,
@@ -261,12 +261,12 @@ export const EVAL_SCENARIOS: EvalScenario[] = [
   {
     id: 'edit-narrow-repo',
     category: 'edit',
-    message: 'Make my issue triage automation only run for stablyai/orca.',
-    automations: [ISSUE_TRIAGE],
-    grade: expectEdit(ISSUE_TRIAGE.id, (updates) =>
+    message: 'Make my pull request triage automation only run for stablyai/orca.',
+    automations: [PR_TRIAGE],
+    grade: expectEdit(PR_TRIAGE.id, (updates) =>
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the real CLI parsed each --on.
       gradeTriggers(updates.on as AutomationEventTrigger[] | undefined, [
-        { on: 'github.issue_opened', in: ['stablyai/orca'] }
+        { on: 'github.pr_opened', in: ['stablyai/orca'] }
       ])
     )
   }

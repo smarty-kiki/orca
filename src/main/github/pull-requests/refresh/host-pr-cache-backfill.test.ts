@@ -49,7 +49,7 @@ function setup(
   worktrees: HostPRBackfillWorktree[],
   initial: PersistedState['githubCache']['pr'] = {}
 ) {
-  let cache: PersistedState['githubCache'] = { pr: initial, issue: {} }
+  let cache: PersistedState['githubCache'] = { pr: initial }
   const time = 10_000_000
   const store = {
     getGitHubCache: () => cache,
@@ -87,7 +87,7 @@ describe('host PR cache backfill', () => {
       'repo-1::fresh': { data: pr('open'), fetchedAt: time - 1 }
     }
     const store = {
-      getGitHubCache: () => ({ pr: prCache, issue: {} }),
+      getGitHubCache: () => ({ pr: prCache }),
       setGitHubCache: vi.fn()
     }
     const hostCache = createHostPRCache({
@@ -111,7 +111,7 @@ describe('host PR cache backfill', () => {
   it('throttles unawaited runs so a repeated worktree.ps adds no work', async () => {
     const listWorktrees = vi.fn(async () => ({ worktrees: [], repos: [repo] }))
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees,
       readPR: vi.fn(),
       now: () => 5
@@ -127,7 +127,7 @@ describe('host PR cache backfill', () => {
     const setGitHubCache = vi.fn()
     const readPR = vi.fn(async () => undefined)
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: prCache, issue: {} }), setGitHubCache },
+      store: { getGitHubCache: () => ({ pr: prCache }), setGitHubCache },
       listWorktrees: async () => ({ worktrees: [worktree('feature', 7)], repos: [repo] }),
       readPR,
       now: () => time
@@ -145,7 +145,7 @@ describe('host PR cache backfill', () => {
   it('never fails the caller when listing worktrees fails', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees: async () => {
         throw new Error('listing failed')
       },
@@ -162,7 +162,7 @@ describe('host PR cache backfill', () => {
       controller.abort()
     })
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees: async () => ({
         worktrees: ['a', 'b', 'c', 'd'].map((branch) => worktree(branch, 7)),
         repos: [repo]
@@ -182,8 +182,7 @@ describe('host PR cache backfill', () => {
         'repo-1::stale-null': { data: null, fetchedAt: time - 1_000 },
         // Old merged PR #7 cached on the branch, while the workspace is now linked to PR #42.
         'repo-1::relinked': { data: pr('merged'), fetchedAt: time - 1_000 }
-      },
-      issue: {}
+      }
     }
     const store = {
       getGitHubCache: () => cache,
@@ -247,7 +246,7 @@ describe('host PR cache backfill', () => {
       ]
     })
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees: async () => ({
         worktrees: [
           worktree('folder-b', 1, { id: 'folder-1::/f', repoId: 'folder-1' }),
@@ -281,7 +280,7 @@ describe('host PR cache backfill', () => {
       running -= 1
     })
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees: async () => ({
         worktrees: Array.from({ length: 20 }, (_, index) => worktree(`b${index}`, 7)),
         repos: [repo]
@@ -303,7 +302,7 @@ describe('host PR cache backfill', () => {
           )
       )
       const hostCache = createHostPRCache({
-        store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+        store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
         listWorktrees,
         readPR: vi.fn()
       })
@@ -333,7 +332,7 @@ describe('host PR cache backfill', () => {
     )
     const rows = [worktree('a', 1), worktree('b', 2), worktree('c', 3)]
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: {}, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: {} }), setGitHubCache: vi.fn() },
       listWorktrees: async () => ({ worktrees: rows, repos: [repo] }),
       readPR
     })
@@ -397,7 +396,7 @@ describe('host PR cache backfill', () => {
       }
     }
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: prCache, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: prCache }), setGitHubCache: vi.fn() },
       listWorktrees: () =>
         Promise.resolve({
           worktrees: [
@@ -458,7 +457,7 @@ describe('host PR cache backfill', () => {
       return Promise.resolve()
     })
     const hostCache = createHostPRCache({
-      store: { getGitHubCache: () => ({ pr: prCache, issue: {} }), setGitHubCache: vi.fn() },
+      store: { getGitHubCache: () => ({ pr: prCache }), setGitHubCache: vi.fn() },
       listWorktrees: () =>
         Promise.resolve({
           worktrees: branches.map((branch) => worktree(branch, null)),

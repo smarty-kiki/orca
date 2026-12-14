@@ -294,9 +294,7 @@ export class LoadedStateParsingOperations {
     // Cache precedence, resolved once: an inline legacy cache, else an older build's sidecar,
     // else the saved rows. Whatever wins is saved as rows, which retires any sidecar it supersedes.
     const legacyCache = migrated.githubCache
-    const hasLegacyCache =
-      Object.keys(legacyCache?.pr ?? {}).length > 0 ||
-      Object.keys(legacyCache?.issue ?? {}).length > 0
+    const hasLegacyCache = Object.keys(legacyCache?.pr ?? {}).length > 0
     const stored = readStoredGitHubCache(this.runtime.dataFile)
     if (hasLegacyCache) {
       this.runtime.loadNeedsSave = true

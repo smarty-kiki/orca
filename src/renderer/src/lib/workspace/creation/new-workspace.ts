@@ -3,7 +3,6 @@ import { pasteDraftToAgentPtyWhenReady } from '@/lib/agent-session/messaging/pas
 import { sendFollowupPromptWhenAgentReady } from '@/lib/agent-session/messaging/paste/agent-followup-delivery'
 import { showAutomationPromptNotSentToast } from '@/lib/agent-session/launch/background/agent-background-session-timeout-toast'
 import type { AgentStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-startup'
-import type { LinkedWorkItemContext } from '@/lib/work-items/linked-work-item-context'
 import {
   beginAgentStartupDeliveryAttempt,
   getAgentStartupTabPtyId,
@@ -25,7 +24,6 @@ export type LinkedWorkItemSummary = Omit<FolderWorkspaceLinkedTask, 'provider'> 
   linearWorkspaceId?: string
   linearOrganizationUrlKey?: string
   linearBranchName?: string
-  linkedContext?: LinkedWorkItemContext
 }
 
 export function canUseIssueCommandForLinkedItemProvider(
@@ -61,20 +59,12 @@ export function getAttachmentLabel(pathValue: string): string {
 export function getWorkspaceSeedName(args: {
   explicitName: string
   prompt: string
-  linkedIssueNumber: number | null
-  linkedPR: number | null
   /** Use repo-unique marine names when other sources yield none; literal workspace seeds collide. */
   fallbackName?: string
 }): string {
-  const { explicitName, prompt, linkedIssueNumber, linkedPR, fallbackName } = args
+  const { explicitName, prompt, fallbackName } = args
   if (explicitName.trim()) {
     return explicitName.trim()
-  }
-  if (linkedPR !== null) {
-    return `pr-${linkedPR}`
-  }
-  if (linkedIssueNumber !== null) {
-    return `issue-${linkedIssueNumber}`
   }
   // Bound free-form prompts to usable branch seeds; emoji/CJK/punctuation may sanitize away entirely, requiring stable fallback.
   if (prompt.trim()) {

@@ -86,7 +86,6 @@ const KEYS: Record<AutomationRunCopyKey, string> = {
   finished: 'components.native-chat.automationRun.finished',
   couldNotFinish: 'components.native-chat.automationRun.couldNotFinish',
   rowAccessibleName: 'components.native-chat.automationRun.rowAccessibleName',
-  'what.github.issue_opened': 'components.native-chat.automationRun.what.github.issue_opened',
   'what.github.pr_opened': 'components.native-chat.automationRun.what.github.pr_opened',
   'what.github.pr_pushed': 'components.native-chat.automationRun.what.github.pr_pushed',
   'what.github.pr_merged': 'components.native-chat.automationRun.what.github.pr_merged',
@@ -104,7 +103,6 @@ const KEYS: Record<AutomationRunCopyKey, string> = {
   'what.github.pr_closed': 'components.native-chat.automationRun.what.github.pr_closed',
   'what.github.pr_ready': 'components.native-chat.automationRun.what.github.pr_ready',
   'what.github.labeled': 'components.native-chat.automationRun.what.github.labeled',
-  'what.github.issue_closed': 'components.native-chat.automationRun.what.github.issue_closed',
   'what.github.deploy_finished': 'components.native-chat.automationRun.what.github.deploy_finished',
   'what.github.security_alert': 'components.native-chat.automationRun.what.github.security_alert',
   'what.github.workflow_finished':

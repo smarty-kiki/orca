@@ -38,7 +38,7 @@ export type SidebarListModelArgs = {
   folderWorkspaces: readonly FolderWorkspace[]
   projectGrouping: ProjectGroupingModel
   detectedWorktreesByRepo: AppState['detectedWorktreesByRepo']
-  prCache: AppState['prCache'] | null
+  prCache: null
   agentSendTargetWorktreeId: string | null
 }
 
@@ -61,7 +61,7 @@ export type SectionRowsArgs = {
   repoMap: Map<string, Repo>
   worktreeMap: Map<string, Worktree>
   worktreeLineageById: Record<string, WorktreeLineage>
-  prCache: AppState['prCache'] | null
+  prCache: null
   settings: AppState['settings']
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
   effectiveCollapsedGroups: Set<string>

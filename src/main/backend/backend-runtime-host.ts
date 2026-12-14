@@ -165,11 +165,9 @@ export async function startDesktopBackendRuntimeHost(args: {
   })
   registerBackendIntegrationIpcHandlers({
     registrar: coreIpcHost.registrar,
-    runtime,
     store,
     services: activatedServices,
     hasLiveDesktopRenderer,
-    hasLiveSender: (senderId) => coreIpcHost.hasLiveSender(senderId),
     hostSend
   })
   const dispatcher = new RpcDispatcher({ runtime, ...DEFAULT_RPC_DISPATCH_CONFIG })

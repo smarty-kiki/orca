@@ -22,18 +22,10 @@ export type LinearTaskProviderIdentity = {
   teamKey?: string | null
 }
 
-export type JiraTaskProviderIdentity = {
-  provider: 'jira'
-  siteId?: string | null
-  siteUrl?: string | null
-  projectKey?: string | null
-}
-
 export type TaskProviderIdentity =
   | GitHubTaskProviderIdentity
   | GitLabTaskProviderIdentity
   | LinearTaskProviderIdentity
-  | JiraTaskProviderIdentity
 
 export function normalizeTaskProviderIdentity(
   provider: TaskProvider,
@@ -72,13 +64,6 @@ export function normalizeTaskProviderIdentity(
         teamId: normalizeNonEmptyString(raw.teamId),
         teamKey: normalizeNonEmptyString(raw.teamKey)
       }
-    case 'jira':
-      return {
-        provider,
-        siteId: normalizeNonEmptyString(raw.siteId),
-        siteUrl: normalizeNonEmptyString(raw.siteUrl),
-        projectKey: normalizeNonEmptyString(raw.projectKey)
-      }
   }
 }
 
@@ -110,16 +95,13 @@ export function isStoredTaskProviderIdentity(provider: TaskProvider, identity: u
       return ['workspaceId', 'workspaceName', 'teamId', 'teamKey'].every((key) =>
         isNullableOptionalString(raw[key])
       )
-    case 'jira':
-      return ['siteId', 'siteUrl', 'projectKey'].every((key) => isNullableOptionalString(raw[key]))
   }
 }
 
 const TASK_PROVIDER_IDENTITY_FIELDS: Record<TaskProvider, readonly string[]> = {
   github: ['owner', 'repo', 'host'],
   gitlab: ['projectId', 'namespace', 'project', 'webUrl'],
-  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey'],
-  jira: ['siteId', 'siteUrl', 'projectKey']
+  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey']
 }
 
 export function areTaskProviderIdentitiesEqual(
@@ -155,8 +137,6 @@ export function taskProviderIdentityCachePart(
       return identity.projectId ?? [identity.namespace, identity.project].filter(Boolean).join('/')
     case 'linear':
       return [identity.workspaceId, identity.teamId ?? identity.teamKey].filter(Boolean).join('/')
-    case 'jira':
-      return [identity.siteId ?? identity.siteUrl, identity.projectKey].filter(Boolean).join('/')
   }
 }
 

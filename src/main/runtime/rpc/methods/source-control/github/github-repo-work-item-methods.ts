@@ -6,12 +6,10 @@ import {
   RepoWithGitHubAccountExpectation
 } from '../../../../../../shared/rpc-contract/github/github-repo-target-params'
 import {
-  IssuesList,
   RateLimit,
   WorkItem,
   WorkItemByOwnerRepo,
   WorkItemDetails,
-  WorkItemsCount,
   WorkItemsList
 } from '../../../../../../shared/rpc-contract/github/github-repo-work-item-params'
 
@@ -61,20 +59,6 @@ export const GITHUB_REPO_WORK_ITEM_METHODS = [
         params.page,
         params.noCache
       )
-  }),
-  defineMethod({
-    name: 'github.listIssues',
-    permission: 'workspace',
-    share: 'not-shared',
-    params: IssuesList,
-    handler: async (params, { runtime }) => runtime.listRepoIssues(params.repo, params.limit)
-  }),
-  defineMethod({
-    name: 'github.countWorkItems',
-    permission: 'workspace',
-    share: 'not-shared',
-    params: WorkItemsCount,
-    handler: async (params, { runtime }) => runtime.countRepoWorkItems(params.repo, params.query)
   }),
   defineMethod({
     name: 'github.listLabels',
