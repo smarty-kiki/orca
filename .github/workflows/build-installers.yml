@@ -10,6 +10,16 @@ on:
         description: 'Optional existing tag to publish this run as a GitHub Release'
         required: false
         type: string
+      target:
+        description: 'Which platforms to build'
+        required: false
+        default: all
+        type: choice
+        options:
+          - all
+          - macos
+          - windows
+          - linux
   push:
     tags:
       - 'v*'
@@ -18,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: build-installers-${{ github.ref }}
+  group: build-installers-${{ github.ref }}-${{ inputs.target || 'all' }}
   cancel-in-progress: false
 
 env:
@@ -28,6 +38,7 @@ env:
 
 jobs:
   build-macos:
+    if: ${{ !inputs.target || inputs.target == 'all' || inputs.target == 'macos' }}
     # macos-15 is the arm64 runner; it builds the arm64 dmg/zip. Add macos-15-intel for Intel builds if needed.
     runs-on: macos-15
     timeout-minutes: 120
@@ -105,6 +116,7 @@ jobs:
           compression-level: 0
 
   build-windows:
+    if: ${{ !inputs.target || inputs.target == 'all' || inputs.target == 'windows' }}
     runs-on: windows-2022
     timeout-minutes: 120
     steps:
@@ -185,6 +197,7 @@ jobs:
           compression-level: 0
 
   build-linux:
+    if: ${{ !inputs.target || inputs.target == 'all' || inputs.target == 'linux' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -298,7 +311,7 @@ jobs:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Orca Lite ${TAG#v}" --generate-notes
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Orca Lite ${TAG#v}" --generate-notes || true
           fi
           shopt -s nullglob
           files=(release-assets/*.dmg release-assets/*.zip release-assets/*.exe release-assets/*.AppImage release-assets/*.deb release-assets/*.rpm release-assets/latest.yml)
