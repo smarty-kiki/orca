@@ -20,6 +20,11 @@ on:
           - macos
           - windows
           - linux
+          - publish
+      publish_run_id:
+        description: 'Optional completed run whose artifacts to publish (with target=publish)'
+        required: false
+        type: string
   push:
     tags:
       - 'v*'
@@ -293,9 +298,10 @@ jobs:
   publish-release:
     # Publish whenever at least one platform built, even if another platform failed.
     needs: [build-macos, build-windows, build-linux]
-    if: ${{ always() && (needs.build-macos.result == 'success' || needs.build-windows.result == 'success' || needs.build-linux.result == 'success') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')) }}
+    if: ${{ always() && (inputs.target == 'publish' || needs.build-macos.result == 'success' || needs.build-windows.result == 'success' || needs.build-linux.result == 'success') && (startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')) }}
     runs-on: ubuntu-24.04
     permissions:
+      actions: read
       contents: write
     steps:
       - name: Download build artifacts
@@ -304,6 +310,8 @@ jobs:
           pattern: orca-lite-*
           path: release-assets
           merge-multiple: true
+          run-id: ${{ inputs.publish_run_id || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Publish GitHub Release
         env:
@@ -313,10 +321,5 @@ jobs:
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "Orca Lite ${TAG#v}" --generate-notes || true
           fi
-          shopt -s nullglob
-          files=(release-assets/*.dmg release-assets/*.zip release-assets/*.exe release-assets/*.AppImage release-assets/*.deb release-assets/*.rpm release-assets/latest.yml)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No release assets were produced." >&2
-            exit 1
-          fi
-          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          find release-assets -maxdepth 1 -type f \( -name '*.dmg' -o -name '*.zip' -o -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.rpm' -o -name 'latest.yml' \) -print0 |
+            xargs -0 -r gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber
