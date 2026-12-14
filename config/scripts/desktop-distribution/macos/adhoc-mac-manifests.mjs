@@ -7,10 +7,7 @@ function expectedNames(arch, version) {
   if (!['arm64', 'x64'].includes(arch) || !/^[0-9][0-9A-Za-z.+-]*$/.test(version)) {
     throw new Error('Invalid Mac architecture or version')
   }
-  return [
-    `orca-lite-${version}${arch === 'arm64' ? '-arm64' : ''}-mac.zip`,
-    `orca-lite-macos-${arch}.dmg`
-  ]
+  return [`orca-lite-${version}-${arch}-mac.zip`, `orca-lite-macos-${arch}.dmg`]
 }
 
 export function validateManifest(manifest, arch, version) {

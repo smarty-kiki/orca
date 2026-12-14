@@ -1,6 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store'
-import { selectBotsEnabled } from '@/lib/bots-enabled'
 import type { AppState } from '@/store/types'
 import { createAgentStatusEpochSelector } from '@/lib/agent-status/evidence/agent-status-epoch-selector'
 import { getAgentStatusEpochNow } from '@/lib/agent-status/evidence/agent-status-epoch-clock'
@@ -76,7 +75,8 @@ export type ActivityInboxAttention = {
 export function useActivityInboxAttention(): ActivityInboxAttention {
   const [selectAgentAttention] = useState(createAgentAttentionSelector)
   const allBots = useSyncExternalStore(subscribeToBotChanges, readBots)
-  const botsEnabled = useAppStore(selectBotsEnabled)
+  // Bots retired: the activity dot ignores bots.
+  const botsEnabled = false
   const bots = botsEnabled && allBots.length > 0 ? allBots : null
   // Primitive key of bot-owned workspaces only, so unrelated worktree updates never re-scan panes.
   const botWorkspaceKey = useAppStoreWithHostStatuses((s, statuses) =>

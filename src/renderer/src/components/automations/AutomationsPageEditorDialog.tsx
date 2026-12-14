@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
+import { useBots } from '@/lib/bot-catalog'
 import { AutomationEditorDialog } from './authoring/AutomationEditorDialog'
 import { getAutomationAuthorityTarget } from './hosts/automation-host-client'
 import type { AutomationsPageController } from './use-automations-page-controller'
@@ -36,8 +36,8 @@ export function AutomationsPageEditorDialog({
     editorNoticeHost,
     setEditorNoticeHost
   } = local
-  const bots = useBots()
-  const botsEnabled = useBotsEnabled()
+  const bots = useBots(false)
+  const botsEnabled = false
   const editingBotId = draft.bot?.botId
   const editorBots = useMemo(
     () => (botsEnabled ? bots : bots.filter((bot) => bot.id === editingBotId)),

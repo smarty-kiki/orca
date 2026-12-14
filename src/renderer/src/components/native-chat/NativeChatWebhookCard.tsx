@@ -59,7 +59,7 @@ export function NativeChatWebhookCard({
 }): React.JSX.Element {
   const say = sayWith(useTranslate())
   const chatBot = useBotForChat(owner)
-  const bots = useBots()
+  const bots = useBots(false)
   const read = useWebhookSummary(owner.target, hookId)
   const shows = webhookCardShows(
     read.status,

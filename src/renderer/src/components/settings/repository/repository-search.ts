@@ -78,72 +78,6 @@ function getRepositorySearchParts(
       ...translateSearchKeyword('auto.components.settings.repository.search.27733eb6c1', 'favicon')
     ]
   }
-  const github = !isFolder
-    ? {
-        title: t('auto.components.settings.repository.search.eefc3e51ef', 'GitHub account'),
-        description: t(
-          'auto.components.settings.repository.search.githubAccountDescription',
-          'Bind a keyring gh login for this project’s GitHub API calls.'
-        ),
-        keywords: [
-          repo.displayName,
-          ...translateSearchKeyword(
-            'auto.components.settings.repository.search.9dc60d7f6d',
-            'github'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.repository.search.githubAccountKeyword',
-            'github account'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.repository.search.ghAccount',
-            'gh account'
-          ),
-          ...translateSearchKeyword('auto.components.settings.repository.search.login', 'login'),
-          ...translateSearchKeyword('auto.components.settings.repository.search.token', 'token')
-        ]
-      }
-    : undefined
-  const fork =
-    repo.upstream && !isFolder
-      ? {
-          title: t('auto.components.settings.repository.search.f94afd4078', 'Keep fork up to date'),
-          description: t(
-            'auto.components.settings.repository.search.keepForkUpToDateDescription',
-            'Safely fast-forward this fork from upstream.'
-          ),
-          keywords: [
-            repo.displayName,
-            repo.upstream.owner,
-            repo.upstream.repo,
-            ...translateSearchKeyword('auto.components.settings.repository.search.fork', 'fork'),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.upstream',
-              'upstream'
-            ),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.syncFork',
-              'sync fork'
-            ),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.fastForward',
-              'fast-forward'
-            ),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.behindUpstream',
-              'behind upstream'
-            ),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.origin',
-              'origin'
-            ),
-            ...translateSearchKeyword(
-              'auto.components.settings.repository.search.defaultBranch',
-              'default branch'
-            )
-          ]
-        }
-      : undefined
   const projectRuntime = !isLocalWindowsProject
     ? undefined
     : {
@@ -184,8 +118,6 @@ function getRepositorySearchParts(
     browserProfile: getRepositoryBrowserProfileSearchEntry(t),
     displayName,
     icon,
-    github,
-    fork,
     projectRuntime,
     sidebarVisibility,
     removeProject,
@@ -208,12 +140,6 @@ export function getRepositoryPaneSearchEntries(
     parts.displayName,
     parts.icon
   ]
-  if (parts.github) {
-    entries.push(parts.github)
-  }
-  if (parts.fork) {
-    entries.push(parts.fork)
-  }
   if (parts.projectRuntime) {
     entries.push(parts.projectRuntime)
   }
@@ -242,12 +168,6 @@ export function getRepositoryPaneSearchMetadata(
   const parts = getRepositorySearchParts(repo, options, t)
   const worktrees = isFolderRepo(repo) ? undefined : getRepositoryGitWorktreeSearchMetadata(repo, t)
   const identity = [parts.agentTrust, parts.browserProfile, parts.displayName, parts.icon]
-  if (parts.github) {
-    identity.push(parts.github)
-  }
-  if (parts.fork) {
-    identity.push(parts.fork)
-  }
   if (parts.projectRuntime) {
     identity.push(parts.projectRuntime)
   }

@@ -14,7 +14,6 @@ import {
 import { RepositorySourceControlAiActionRows } from './RepositorySourceControlAiActionRows'
 import { RepositorySourceControlAiCustomCommand } from './RepositorySourceControlAiCustomCommand'
 import { RepositorySourceControlAiEnablement } from './RepositorySourceControlAiEnablement'
-import { RepositorySourceControlAiHostedReviewDefaults } from './RepositorySourceControlAiHostedReviewDefaults'
 import { normalizeRepoAiDraft } from './repository-source-control-ai-draft'
 import { useRepositorySourceControlAiGlobalUx } from './repository-source-control-ai-global-ux'
 import { getSettingOwnershipSummary } from '../../page/setting-ownership'
@@ -62,7 +61,6 @@ export function RepositorySourceControlAiSection({
     savingActionIds,
     updateEnablement,
     updateCustomCommand,
-    updateHostedReviewDefault,
     updateActionMode,
     updateActionAgent,
     updateActionTextModelChoice,
@@ -129,11 +127,6 @@ export function RepositorySourceControlAiSection({
           onAppendVariable={appendVariable}
           onActionDiscard={discardActionRecipeText}
           onActionSave={(actionId) => void saveActionRecipeText(actionId)}
-        />
-        <RepositorySourceControlAiHostedReviewDefaults
-          value={displayRepoAi.prCreationDefaults}
-          source={source}
-          onChange={updateHostedReviewDefault}
         />
       </SettingsGroup>
     </div>

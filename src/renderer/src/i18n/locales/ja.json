@@ -605,7 +605,7 @@
       "1b3024bcd6": "フローティングワークスペースでエラーが発生しました。",
       "221a95ba38": "オンボーディングを再試行するか、オンボーディングを閉じてアプリで続行します。",
       "2e8ff36f94": "ステータスバーにエラーが発生しました。",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "ワークスペースワークベンチでエラーが発生しました。",
       "66f0a552e5": "復元",
       "722d03aa62": "クラッシュレポートダイアログでエラーが発生しました。",
@@ -3609,15 +3609,11 @@
         "urlCopyFailed": "URL をコピーできませんでした"
       },
       "Landing": {
-        "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
         "0d0ace8861": "GitHub でスターを付ける",
         "157bb5ecbb": "GitHub を開く",
         "520304a067": "Orca のロゴ",
-        "5beaef5f9e": "GitHub CLIがインストールされていません",
         "6ca6ff404e": "ORCA",
-        "73e1ad4282": "Orca は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
         "9c00bd4adf": "開始するには、サイドバーからワークスペースを選択します。",
-        "9f96d018b7": "GitHub CLI が認証されていません",
         "b673e7cf1b": "Git は、Git プロジェクト、ソース管理、およびワークスペース管理に必要です。",
         "c1cf168479": "非表示",
         "cd21242762": "プロジェクトを追加して開始します。",
@@ -3625,8 +3621,6 @@
         "ec43b38ba7": "GitHub でスター済み",
         "f9eaa9e12d": "プロジェクトを追加",
         "installGit": "Git をインストール",
-        "installGitHubCli": "GitHub CLI をインストール",
-        "learnMore": "詳しく見る",
         "moveDownWorkspace": "次のワークスペースを選択",
         "moveUpWorkspace": "前のワークスペースを選択",
         "preflightDismiss": "閉じる"
@@ -4153,23 +4147,6 @@
           "47fc6cc6dc": "スキルセットアップコマンド",
           "789b59936e": "Enter キーを押してコマンドを実行し、要求されたら npx を確認します。これは、後で [設定] で設定することもできます。",
           "c767ab7061": "スキルセットアップ"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "サインインする",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea は [設定] > [連携] にあります。",
-          "3a3e360289": "その他のタスクソース",
-          "50db38cf4b": "PR、Issue、チェックの状態。",
-          "5c115cb713": "CLI がインストールされていません",
-          "6d469169f2": "GitHub のセットアップ",
-          "80e3ce0bc9": "再確認",
-          "8405043962": "サインインが必要です",
-          "af69f42372": "Enter を押して GitHub CLI 認証を実行します。ブラウザまたはデバイスのフローが完了したら、GitHub を再確認します。",
-          "bd5d976fb2": "ghをインストールする",
-          "c1547656f0": "確認中…",
-          "c91a5782f1": "接続済み",
-          "d6e5dba05a": "サインイン",
-          "f9d2e12d17": "GitHub サインインコマンド"
         },
         "mac": {
           "notification": {
@@ -6408,52 +6385,6 @@
           "d166ff883d": "現在",
           "ee110e1830": "デフォルトの基本参照はありません"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "アクセストークン",
-              "accessTokenPlaceholder": "リポジトリ、プロジェクト、またはワークスペースのアクセストークン",
-              "apiToken": "APIトークン",
-              "apiTokenPlaceholder": "Atlassian API トークン",
-              "authModeLabel": "Bitbucket の認証方法",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "キャンセル",
-              "connect": "接続",
-              "connectFailed": "接続に失敗しました",
-              "emailPlaceholder": "you@example.com",
-              "modeBasic": "メールとAPIトークン",
-              "modeToken": "アクセストークン",
-              "scopeReadPullRequest": "PR の読み取り",
-              "scopeRepository": "ビルドステータスの読み取り",
-              "scopesWriteNote": "読み取り専用で使う場合は書き込みスコープを省略してください。書き込みには読み取りが含まれないため、各スコープを個別に選択してください。",
-              "scopeUser": "アカウント名の表示",
-              "scopeWritePullRequest": "PR の作成",
-              "title": "Bitbucket を接続する"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "アカウントスコープ",
-              "accountUnknown": "Bitbucket クラウド",
-              "authModeBasic": "メールとAPIトークン",
-              "authModeToken": "アクセストークン",
-              "connect": "接続",
-              "credentialName": "Bitbucket 認証情報",
-              "description": "Bitbucket Cloud の PR とビルドステータス。",
-              "disconnect": "Bitbucket の切断",
-              "disconnectFailed": "保存された Bitbucket 認証情報を削除できませんでした。",
-              "edit": "認証情報の編集",
-              "envManaged": "環境変数を介して設定されます。 Orca でこの認証情報を管理するには、ORCA_BITBUCKET_* 変数の設定を解除します。",
-              "notConfigured": "Bitbucket Cloud アカウントを Atlassian API トークンまたはアクセストークンに接続します。 ORCA_BITBUCKET_* 環境変数も機能し、優先されます。",
-              "replaceCredentials": "認証情報を管理",
-              "scopeFollowsWorkspace": "開いているワークスペースを実行しているホストで確認されます。ここで保存した認証情報は、そのホストに保存されます。",
-              "statusLoadFailed": "保存された Bitbucket 認証情報を確認できませんでした。",
-              "storedAuthFailed": "保存された Bitbucket 認証情報は認証できませんでした。編集するか、トークンにまだ PR へのアクセス権があることを確認してください。",
-              "storedCredential": "このマシンの Orca に保存されます。 ORCA_BITBUCKET_* 環境変数が設定されると優先されます。",
-              "storedCredentialRemote": "選択したサーバーの Orca に保存されています。そのサーバーで ORCA_BITBUCKET_* 環境変数が設定されている場合は、そちらが優先されます。"
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "ブランチ名は {{example}} になります",
           "6c40c0908f": "プレフィックスにスペースや ~ ^ : ? * [ \\ などの特殊文字は使用できません",
@@ -6732,39 +6663,6 @@
           },
           "title": "Claude のサブ Agent ナビゲーション"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "MR、Issue、ToDo、パイプラインは",
-                  "23cb5a0dee": "GitHub CLI をインストールして PR、Issue、チェックを有効にします。",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "GitHub CLI はインストールされていますが、認証されていません。ターミナルで次のコマンドを実行してください:",
-                  "4be0616873": "GitLab CLI はインストールされていますが、認証されていません。ターミナルで次のコマンドを実行してください:",
-                  "54a640af7a": "GitLab CLI をインストール",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "このランタイムでは、GitHub CLI の状態をまだ取得できません。",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "GitHub CLI をインストール",
-                  "8cbc39f862": "詳しく見る",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI。",
-                  "account_scope_prefix": "アカウントスコープ",
-                  "b4d900e7f1": "PR、Issue、チェックは",
-                  "b56fd5676a": "GitLab CLI をインストールして MR、Issue、パイプラインを有効にします。",
-                  "d5b3be8ecd": "再確認",
-                  "faddeb763d": "このランタイムでは、GitLab CLI の状態をまだ取得できません。",
-                  "scopeFollowsWorkspace": "開いているワークスペースを実行するホスト上の CLI で確認します。",
-                  "statusConnected": "接続済み",
-                  "statusNotAuthenticated": "認証されていません",
-                  "statusNotInstalled": "未インストール",
-                  "statusUnavailable": "利用不可"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "削除中…",
           "14444243ba": "PATH から {{value0}} を削除しますか?",
@@ -6796,11 +6694,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL のデフォルト"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "環境レシピからワークスペースごとに作成されます。",
-          "cardTitle": "クラウド VM",
-          "setUpRecipes": "レシピを設定"
         },
         "commit": {
           "message": {
@@ -7234,83 +7127,6 @@
           "thinKw": "細い文字",
           "typographyKw": "タイポグラフィ",
           "weightKw": "太さ"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "クリーンアップを続ける",
-          "confirm": "クリーンアップを停止する",
-          "description": "VM は実行されたままになり、料金が発生する可能性があります。後でクリーンアップを再試行できます。",
-          "stopping": "停止中…",
-          "title": "クリーンアップを停止しますか？"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "スクリプトは {{names}} を含むすべての環境変数を使って、このコンピュータで実行されます。必要なものだけを渡すには、レシピに passEnv を設定してください。",
-          "envExposedAllowlist": "スクリプトはこのコンピュータで実行され、passEnv から次の認証情報を受け取ります: {{names}}。",
-          "envLimited": "スクリプトが受け取るのは、passEnv に記載された変数と、PATH、HOME などの基本的な変数のみです。",
-          "envNamesMore": "{{names}} ほか {{count}} 件",
-          "useInWorkspace": "ワークスペースでの使用"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "クラウド VM を更新",
-          "cleanup": "クリーンアップ",
-          "cleanupDisabled": "クリーンアップが無効になっています",
-          "cleanupFailed": "クリーンアップに失敗しました",
-          "cleanupRunning": "クリーンアップ実行中",
-          "cleanupStopped": "クリーンアップが停止されました",
-          "cloudVmCleaned": "クラウド VM ランタイムをクリーンアップしました。",
-          "cloudVmCleanupFailedToast": "クラウド VM ランタイムをクリーンアップできませんでした。",
-          "cloudVmLoadFailed": "クラウド VM ランタイムを読み込めませんでした。",
-          "cloudVmMarkedCleaned": "クラウド VM ランタイムをクリーンアップ済みとして記録しました。",
-          "cloudVmRefresh": "クラウド VM ランタイムを更新",
-          "copiedCleanupCommand": "クリーンアップコマンドをコピーしました。",
-          "copiedCleanupPayload": "クリーンアップ用ペイロードをコピーしました。",
-          "copyCleanup": "コマンドをコピー",
-          "copyCleanupFailed": "クリーンアップコマンドをコピーできませんでした。",
-          "failed": "失敗",
-          "provisioning": "プロビジョニング中",
-          "removeFromList": "一覧から削除",
-          "removeFromListFailed": "クラウド VM ランタイムを一覧から削除できませんでした。",
-          "retry": "クリーンアップを再試行します",
-          "running": "実行中",
-          "stopCleanup": "クリーンアップを停止する",
-          "stopCleanupFailed": "クラウド VM のクリーンアップを停止できませんでした。",
-          "stoppingCleanup": "停止中…",
-          "untrackedRuntimeHint": "Orca はこの VM の詳細を受け取っていません。クリーンアップはインスタンス ID {{instanceId}} のみを指定して destroy を実行します。失敗した場合は、プロバイダー側で VM を削除してから、この一覧から削除してください。"
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "クラウド VM",
-            "description": "リポジトリ所有のレシピが各ワークスペースに独自のオンデマンドの使い捨て環境を与える方法を学びましょう。",
-            "keywordCloud": "雲",
-            "keywordEphemeral": "一時的な",
-            "keywordRecipe": "レシピ",
-            "keywordSandbox": "サンドボックス",
-            "keywordVm": "vm"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "クラウド VM を切り替える",
-          "description": "リポジトリが所有するオンデマンド環境のセットアップコントロールとワークスペース実行ターゲットを示します。"
-        },
-        "EphemeralVmsPane": {
-          "checking": "レシピを確認中…",
-          "cloudVmRefresh": "クラウド VM レシピを更新",
-          "cloudVmSkillTitle": "クラウド VM セットアップスキル",
-          "copied": "コピーしました",
-          "copy": "コピー",
-          "copyError": "プロンプトをコピーできませんでした。",
-          "loadError": "レシピを読み込めませんでした。",
-          "none": "レシピはまだ見つかりません。",
-          "promptHint": "どのワークスペースでも、Agent に次のように尋ねます。",
-          "recipes": "レシピ",
-          "recipesHelp": "orca.yaml と有効なプラグインのレシピがここに表示され、ワークスペースを起動できます。",
-          "setUpWithAgent": "Agent でセットアップ",
-          "setUpWithAgentHint": "{{repo}} でデフォルトの Agent を起動します。Agent が orca.yaml を編集し、doctor が成功するまで実行して、PR を作成します。",
-          "setUpWithAgentNoRepo": "先にプロジェクトを追加してください。",
-          "skillDescription": "リポジトリが所有する環境レシピをセットアップ、構築、認証、および検証します。",
-          "whatBuild": "再利用可能な基本イメージを構築し、Agent をサインインします。",
-          "whatScaffold": "Orca サーバーまたは SSH 経由で接続されているプロバイダーのレシピとスクリプトを作成します。",
-          "whatTitle": "スキルが何をするのか、あなたと一緒に",
-          "whatValidate": "ワークスペースを作成できるようにそれを検証します。"
         },
         "experimental": {
           "search": {
@@ -7854,43 +7670,6 @@
         "InputPane": {
           "db15068196": "Linux および macOS ではデフォルトで有効になっています。 Linux はシステム選択クリップボードを使用します。他のプラットフォームはプライベートバッファを使用します。",
           "dc26974909": "中クリックして「選択範囲から貼り付け」"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ADO",
-            "129fc59aa8": "Gitea",
-            "20540996ef": "認証情報",
-            "2ec2bd328c": "API トークン",
-            "33180e8c10": "セルフホスト",
-            "371ee914d2": "MR",
-            "3c3d3d8ffa": "接続",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "MR",
-            "6e2ab619c6": "glab CLI を介した GitLab 認証。",
-            "7166b9090c": "gh CLI を介した GitHub 認証。",
-            "760e2446e0": "保存された API トークンまたは環境変数を使用した Bitbucket クラウド認証。",
-            "7b1f3984bb": "トークン環境変数による Azure DevOps リポジトリ認証。",
-            "86a08aa60c": "Gitea 連携",
-            "8c568d761c": "PR",
-            "9e238582e8": "Bitbucket 連携",
-            "a17a94d0b0": "GitHub 連携",
-            "a626990bd2": "切断する",
-            "af5ae87847": "アクセストークン",
-            "b38b5d27f1": "Azure DevOps",
-            "b3efe7ab71": "Azure DevOps 連携",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "GitHub",
-            "b939695c69": "gitlab",
-            "c450244ad7": "連携",
-            "cd74b2f587": "GitLab 連携",
-            "d0d019dc29": "API トークン環境変数を介した Gitea 認証。",
-            "ed63380247": "Azurerepos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Orca が PR、MR、チェック、レビュー状況に使えるソースホストを接続します。",
-          "298c65ecac": "レビュープロバイダー"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=... から Kagi プライベートセッションリンクを入力します。",
@@ -9589,7 +9368,6 @@
             "b2546efab5": "リポジトリアイコン",
             "bbbe994528": "プロジェクトの削除",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "upstream の後ろ",
             "bf460fded8": "yaml",
             "c00a549e03": "セットアップスクリプトが使用可能な場合のデフォルトの動作を選択します。",
             "c06adcf136": "シンボリックリンク",
@@ -9609,7 +9387,6 @@
             "d42d1e49c0": "orca.yaml およびオプションのローカルオーバーライドを介して構成されたファイルベースのリンクされた Issue コマンド。",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "デフォルトブランチ",
             "distro": "ディストリビューション",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "ワークツリー共有パス",
@@ -9617,7 +9394,6 @@
             "ed269fad69": "コマンドソース",
             "ed885e589f": "プライマリチェックアウトから新しく作成されたワークツリーへ配置するパス。",
             "eec39b3de6": "コミットメッセージ",
-            "eefc3e51ef": "GitHub アカウント",
             "execution": "実行",
             "external": "外部の",
             "externalWorktrees": "外部ワークツリー",
@@ -9627,60 +9403,20 @@
             "f3e6dee5fe": "ワークツリーパス",
             "f41cef5083": "基本参照",
             "f571081ec4": "ワークツリー作成時のデフォルトのベースブランチまたは参照。",
-            "f94afd4078": "フォークを最新に保つ",
             "f9d84b7971": "実行ポリシーのセットアップ",
             "fa3131f223": "モデル",
-            "fastForward": "fast-forward",
             "fbfd2386e8": "アーカイブスクリプト",
             "fcb8fa8144": "共有",
             "fff8834983": "プロンプト",
-            "fork": "フォーク",
-            "ghAccount": "gh アカウント",
-            "githubAccountDescription": "このプロジェクトの GitHub API 呼び出し用のキーリング gh ログインをバインドします。",
-            "githubAccountKeyword": "GitHub アカウント",
-            "keepForkUpToDate": "フォークを最新に保つ",
-            "keepForkUpToDateDescription": "このフォークを upstream から安全に fast-forward します。",
-            "login": "ログイン",
-            "origin": "origin",
             "projectRuntimeDescription": "このプロジェクトを Windows と WSL のどちらで実行するかを選択します。",
             "runtime": "ランタイム",
             "sidebar": "サイドバー",
             "skillRuntime": "スキルランタイム",
-            "syncFork": "同期フォーク",
-            "token": "token",
-            "upstream": "upstream",
             "visibility": "可視性",
             "waitForSetupBeforeAgent": "Agent を開始する前にセットアップを待ちます",
             "windowsHost": "ウィンドウズホスト",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "フォークを最新に保つ",
-          "7a1ea2076d": "安全に自動",
-          "ask": "確認する",
-          "blocked": "フォークの同期をスキップしました",
-          "blockedFallback": "Orca はこのフォークを安全に fast-forward できませんでした。",
-          "c64463b5fc": "今すぐ同期",
-          "defaultBranch": "デフォルトブランチ",
-          "description": "このフォークを upstream から安全に fast-forward します。",
-          "diverged": "origin には upstream にないコミットがあります。",
-          "failed": "フォークの同期に失敗しました",
-          "forkOf": "{{owner}}/{{repo}} のフォーク",
-          "longDescription": "このフォークが upstream より遅れている場合、Orca はデフォルトブランチを安全に fast-forward できます。ブランチにローカルのみのコミットや競合がある場合、Orca は更新をスキップします。",
-          "missingOrigin": "origin リモートがありません。",
-          "missingOriginBranch": "origin に upstream のデフォルトブランチがありません。",
-          "missingUpstream": "upstream リモートがありません。",
-          "missingUpstreamBranch": "upstream のデフォルトブランチを解決できませんでした。",
-          "modeLabel": "フォーク同期モード",
-          "off": "オフ",
-          "synced": "フォークを更新しました",
-          "syncedDescriptionPlural": "{{branch}} を{{count}}コミット分 fast-forward しました。",
-          "syncedDescriptionSingular": "{{branch}} を 1 コミット分 fast-forward しました。",
-          "syncing": "同期中",
-          "upstreamMismatch": "upstream リモートはこのフォークと一致しなくなっています。",
-          "upToDate": "フォークはすでに最新です",
-          "upToDateDescription": "{{branch}} はすでに upstream と一致しています。"
         },
         "RepositoryHooksSection": {
           "01bdba296f": "ワークツリーフック",
@@ -9868,17 +9604,6 @@
           "show": "表示",
           "showActionsLabel": "ソース管理 AI 操作を表示する",
           "visibilityHelper": "このリポジトリでソース管理 AI ボタンを表示するかどうかを制御します。別機能で使用される生成は、それぞれの機能の設定に従います。グローバルデフォルトは {{value0}} です。"
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "オフ",
-          "14f1eb99d0": "「PR の作成」を開くときに詳細を生成する",
-          "629ed8a9d3": "作成後にホストされたレビューを開く",
-          "777443bf89": "オン",
-          "981eae7e14": "デフォルトでドラフト",
-          "a68849a859": "グローバルデフォルトは",
-          "aa6ee4b7d6": "ホスト型レビュー作成のデフォルト",
-          "d32b87e754": "利用可能な場合はレビューテンプレートを使用する",
-          "ffc3b26b26": "グローバルを使用する"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "ソース管理 AI"
@@ -11293,44 +11018,6 @@
           "fe4d89ef85": "ANSI明るいマゼンタ色",
           "reset_dark_color_overrides": "ダークテーマの色のオーバーライドをリセット",
           "reset_light_color_overrides": "ライトテーマの色のオーバーライドをリセット"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "Gitea REST API 経由の PR とコミットステータス。",
-                  "0613928cb3": "このランタイムでは、Gitea の状態をまだ取得できません。",
-                  "087feb92f1": "、または",
-                  "0b5242f8a2": "{{value0}} · PR とコミットステータス",
-                  "0eb50d5593": "Azure DevOps REST API トークン経由の PR とビルドステータス。",
-                  "0fa5629dad": "PR とビルドステータス",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Orca を再起動してください。",
-                  "1a9475dace": "詳しく見る",
-                  "24ac1c69dc": "このランタイムでは、Bitbucket の状態をまだ取得できません。",
-                  "40f678df73": "Azure DevOps の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Orca を再起動してください。",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "検出されたリポジトリの PR とコミットステータス",
-                  "54636c65d4": "検出された Azure リポジトリの PR とビルドステータス",
-                  "6154b02093": "Bitbucket の認証情報は設定されていますが、認証できませんでした。トークンとリポジトリの権限を確認し、環境変数を変更した場合は Orca を再起動してください。",
-                  "793a06e899": "再確認",
-                  "7bbc9c64f0": "設定:",
-                  "7bd345e3f6": "は、Orca が git リモートから API のベース URL を取得できない場合のみ設定します。",
-                  "b8a10b07c1": "。設定:",
-                  "ea204f5e03": "{{value0}} · PR とビルドステータス",
-                  "f3f47dc7de": "このランタイムでは、Azure DevOps の状態をまだ取得できません。",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "認証に失敗しました",
-                  "statusConfigured": "設定済み",
-                  "statusConnected": "接続済み",
-                  "statusNotConfigured": "未設定",
-                  "statusOptionalSetup": "オプションのセットアップ",
-                  "statusUnavailable": "利用不可"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "リセット"
@@ -18496,7 +18183,6 @@
       "handOver": "引き渡す",
       "hasIt": "引き渡し済み",
       "leftMoved": "{{reason}} {{name}} は現在 {{bot}} の下にあります。メニューから元に戻せます。",
-      "menu": "ボットに引き渡す…",
       "movedSince": "{{reason}} {{name}} は移動した場所に残ります。",
       "moveNote": "このワークスペースは現在 {{owner}} のものです。引き渡すと、Agent ごと {{bot}} に移動します。",
       "moveTo": "{{bot}} に移動",
@@ -19290,8 +18976,6 @@
       "settings": {
         "title": "設定"
       },
-      "showNeedYou_one": "パネルを表示 · {{count}} 件が要確認",
-      "showNeedYou_other": "パネルを表示 · 要対応 {{count}} 件",
       "tomorrowAt": "明日 {{time}}",
       "working": "{{count}} 件が作業中",
       "working_one": "{{count}} 件が作業中",
@@ -20717,7 +20401,6 @@
       "moreAgents": "ほか {{count}} 個の Agent",
       "moreAgents_one": "他 {{count}} 個の Agent",
       "moreAgents_other": "ほか {{count}} 個の Agent",
-      "moveToProject": "プロジェクトに移動",
       "showFewer": "表示数を減らす",
       "showMore": "さらに {{count}} 個を表示"
     }
@@ -23879,14 +23562,6 @@
           "windowsTerminal": "Windows ターミナル"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Orca を離れずに GitHub PR とレビュー状態を閲覧できます",
-          "managePullRequests": "Orca から離れずに、PR の閲覧、コメント、マージ",
-          "reviewStatus": "すべてのワークツリーで Issue の状態、レビュー状況、CI チェックを確認",
-          "startWorkspaceFromIssue": "任意の GitHub PR からワークスペースを作成し、タイトルとコンテキストを自動入力します"
-        }
-      },
       "launchDemo": {
         "agentMessage": "原因がわかりました。再試行タイマーがモックされていませんでした。",
         "cliReady": "{{agent}} CLI の準備ができました。",
@@ -24006,21 +23681,6 @@
           "turnOn": "オンにする",
           "unsupported": "この設定を使用するには、{{host}} の Orca を更新してください。",
           "updateFailed": "{{host}} の設定を更新できませんでした。"
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "プルリクエストの読み取り権限が必要です。",
-            "apiBaseUrl": "API ベース URL",
-            "atlassianEmail": "Atlassian のメールアドレス",
-            "close": "閉じる",
-            "createToken": "作成する",
-            "environmentManagedLine": "ORCA_BITBUCKET_* 環境変数で設定されています。ここで保存するには解除してください。",
-            "requiredScopes": "必要なスコープ",
-            "savedOnSelectedServer": "選択したサーバーに送信され、そこに保存されます。サーバーが対応している場合は暗号化されます。",
-            "verifyingEllipsis": "確認中…"
-          }
         }
       },
       "git": {
@@ -24934,11 +24594,9 @@
             "context": "ローカルコンテキスト",
             "git": "Git",
             "location": "位置",
-            "review": "レビュー",
             "safety": "安全性",
             "size": "ディスク上のサイズ",
-            "status": "ワークスペースのステータス",
-            "ticket": "チケット"
+            "status": "ワークスペースのステータス"
           },
           "filters": "フィルター",
           "finishedAgents": "完成した Agent",
@@ -25002,8 +24660,6 @@
             "otherProvider": "他の",
             "unknown": "不明"
           },
-          "reviewPresence": "PR ・ MR",
-          "reviewProvider": "プロバイダー",
           "searchLabel": "ワークスペースの検索",
           "searchPlaceholder": "名前、リポジトリ、ブランチ、パス、ホストを検索します",
           "selectionVanishedCount_one": "選択した {{count}} 件のワークスペースは存在しません。",
@@ -25044,7 +24700,6 @@
             "linear": "Linear",
             "workItem": "作業項目"
           },
-          "ticketPresence": "リンクされたチケット",
           "triState": {
             "any": "どれでも",
             "exclude": "除外する",
@@ -27337,7 +26992,6 @@
       "connectors": "コネクター",
       "connectorsDescription": "ボットに連絡できる場所です。",
       "connectorsOnHost": "{{host}} のボットに連絡できる場所です。",
-      "description": "名前、メモリー、オートメーションを持つ、あなたの AI チームメイトです。",
       "discordStatus": {
         "checking": "確認中",
         "linkDiscord": "Discord を連携",
@@ -27619,8 +27273,7 @@
         "wontStart": "起動失敗"
       },
       "unsaved": "未保存",
-      "useTheirs": "相手の内容を使う",
-      "whoCanAsk": "{{bot}} に質問できる人"
+      "useTheirs": "相手の内容を使う"
     },
     "breadcrumb": {
       "close": "設定を閉じる",
@@ -28193,42 +27846,11 @@
       "supportedKeys": "サポートされているキーのみを定義してください: `scripts` と `setup`。",
       "useExample": "この例を使用"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "公開リポジトリは Git のリモートから検出されます。非公開リポジトリの場合は、<tokenEnv>{{tokenEnv}}</tokenEnv> を設定し、下に Gitea サーバーの URL を入力してください（または <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> を設定してください）。",
-        "envOverrideNotice": "この環境では <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> が設定されており、設定に保存された URL より優先されます。",
-        "invalidServerUrl": "有効な http:// または https:// の Gitea サーバー URL を入力してください。",
-        "loadFailed": "このホストに保存されている Gitea サーバー URL を読み込めませんでした。",
-        "remoteHostUnsupported": "このホストの Orca を更新するか、<baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> を設定して Gitea サーバー URL を構成してください。",
-        "retryLoad": "再試行",
-        "saveFailed": "Gitea サーバー URL の保存に失敗しました。",
-        "saveServerUrl": "保存",
-        "serverUrlLabel": "Gitea サーバー URL",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> は設定済みです。Orca がトークンを送信する先をお使いの Gitea ホストに限定するには、下に Gitea サーバーの URL を入力してください（または <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> を設定してください）。"
-      }
-    },
     "keepAwake": {
       "teamDisabled": "「コンピュータをスリープさせない」はチームによってオフにされています。"
     },
     "linkedAccounts": {
-      "anotherAccount": "別のアカウント",
-      "cancel": "キャンセル",
-      "link": "連携",
-      "linkAccount": "アカウントを連携",
-      "none": "未連携",
-      "retry": "再試行",
-      "signedOut": "Orca に再サインインしてください。",
-      "signedOutOnHost": "{{host}} を Orca に再サインインしてください。",
-      "slackOff": "Slack の連携はまだ利用できません。",
-      "title": "連携済みアカウント",
-      "unlink": "連携を解除",
-      "unlinkNote": "共有されたボットが、{{service}} 上で本人を識別できなくなります。",
-      "unlinkNoteWorkspace": "共有されたボットが、そのワークスペース内で本人を識別できなくなります。",
-      "unlinkTitle": "{{service}} の {{name}} との連携を解除しますか？",
-      "unlinkTitleIn": "{{workspace}} の {{name}} との連携を解除しますか？",
-      "unreachable": "Orca Cloud に接続できませんでした。接続を確認して、もう一度お試しください。",
-      "waiting": "{{service}} を待機中…"
+      "slackOff": "Slack の連携はまだ利用できません。"
     },
     "mcp": {
       "claudeWorkspace": "Claude ワークスペース",
@@ -28617,8 +28239,8 @@
         "secretCount_other": "{{count}} 個のシークレット",
         "secrets": "シークレットと環境",
         "secretsDesc": "宣言されたシークレット名とホストローカルの保管庫バインディング",
-        "sourceControl": "ソース管理と GitHub",
-        "sourceControlDesc": "フォーク同期、GitHub アカウント、AI コミット設定",
+        "sourceControl": "ソース管理",
+        "sourceControlDesc": "AI コミットとソース管理の設定",
         "workspaceHostsGroup": "ワークスペースとホスト",
         "workspaceHostsGroupDesc": "ホスト固有のチェックアウト、ワークツリーのデフォルト、ローカル設定。",
         "worktrees": "ワークツリーとファイル",
@@ -28747,12 +28369,7 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "description": "公開したリンクです。",
-      "keywordBots": "ボット",
-      "keywordShare": "共有",
-      "keywordSkills": "スキル",
-      "skills": "スキル",
-      "title": "共有リンク"
+      "skills": "スキル"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}} からスキル公開設定を読み込めませんでした。",

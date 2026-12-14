@@ -254,8 +254,8 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
 
   const selectedRecipeRepoConnectionId = selectedRepo?.connectionId ?? null
 
-  // Only probe enabled experiments or hidden features can raise setup errors.
-  const ephemeralVmsEnabled = settings?.experimentalEphemeralVms === true
+  // Cloud VM workspaces are retired; no recipe catalog is read and no recipe applies.
+  const ephemeralVmsEnabled = false
 
   const {
     recipes: ephemeralVmRecipes,

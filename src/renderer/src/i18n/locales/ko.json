@@ -605,7 +605,7 @@
       "1b3024bcd6": "플로팅 워크스페이스에 오류가 발생했습니다.",
       "221a95ba38": "온보딩을 다시 시도하거나 닫고 앱에서 계속하세요.",
       "2e8ff36f94": "상태 표시줄에 오류가 발생했습니다.",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "워크스페이스 워크벤치에 오류가 발생했습니다.",
       "66f0a552e5": "복원",
       "722d03aa62": "크래시 보고서 대화 상자에 오류가 발생했습니다.",
@@ -3609,15 +3609,11 @@
         "urlCopyFailed": "URL을 복사하지 못했습니다"
       },
       "Landing": {
-        "00cee697c1": "GitHub 계정을 연결하려면 터미널에서 \"gh auth login\"을 실행하세요.",
         "0d0ace8861": "GitHub에서 별표 주기",
         "157bb5ecbb": "GitHub 열기",
         "520304a067": "Orca 로고",
-        "5beaef5f9e": "GitHub CLI가 설치되지 않았습니다.",
         "6ca6ff404e": "Orca",
-        "73e1ad4282": "Orca는 GitHub CLI(gh)를 사용하여 PR, 이슈 및 체크를 표시합니다.",
         "9c00bd4adf": "시작하려면 사이드바에서 워크스페이스를 선택하세요.",
-        "9f96d018b7": "GitHub CLI가 인증되지 않았습니다.",
         "b673e7cf1b": "Git 프로젝트, 소스 제어 및 워크스페이스 관리에는 Git이 필요합니다.",
         "c1cf168479": "숨기기",
         "cd21242762": "시작하려면 프로젝트를 추가하세요.",
@@ -3625,8 +3621,6 @@
         "ec43b38ba7": "GitHub에 별표 표시됨",
         "f9eaa9e12d": "프로젝트 추가",
         "installGit": "Git 설치",
-        "installGitHubCli": "GitHub CLI 설치",
-        "learnMore": "자세히 알아보기",
         "moveDownWorkspace": "다음 워크스페이스 선택",
         "moveUpWorkspace": "이전 워크스페이스 선택",
         "preflightDismiss": "닫기"
@@ -4153,23 +4147,6 @@
           "47fc6cc6dc": "스킬 설정 명령",
           "789b59936e": "Enter를 눌러 명령을 실행하고 요청 시 npx를 확인합니다. 나중에 설정에서 설정할 수도 있습니다.",
           "c767ab7061": "스킬 설정"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "로그인 중",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps 및 Gitea는 설정 > 연동에 있습니다.",
-          "3a3e360289": "더 많은 작업 소스",
-          "50db38cf4b": "PR, 이슈, 체크 상태를 확인하세요.",
-          "5c115cb713": "CLI가 설치되지 않았습니다.",
-          "6d469169f2": "GitHub 설정",
-          "80e3ce0bc9": "재확인",
-          "8405043962": "로그인이 필요합니다",
-          "af69f42372": "Enter를 눌러 GitHub CLI 인증을 실행하세요. 브라우저 또는 기기 흐름이 완료된 후 GitHub를 다시 확인하세요.",
-          "bd5d976fb2": "gh 설치",
-          "c1547656f0": "확인 중…",
-          "c91a5782f1": "연결됨",
-          "d6e5dba05a": "로그인",
-          "f9d2e12d17": "GitHub 로그인 명령"
         },
         "mac": {
           "notification": {
@@ -6408,52 +6385,6 @@
           "d166ff883d": "현재",
           "ee110e1830": "기본 기준 참조 없음"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "액세스 토큰",
-              "accessTokenPlaceholder": "저장소, 프로젝트 또는 워크스페이스 액세스 토큰",
-              "apiToken": "API 토큰",
-              "apiTokenPlaceholder": "Atlassian API 토큰",
-              "authModeLabel": "Bitbucket 인증 방법",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "취소",
-              "connect": "연결",
-              "connectFailed": "연결 실패",
-              "emailPlaceholder": "you@example.com",
-              "modeBasic": "이메일 및 API 토큰",
-              "modeToken": "액세스 토큰",
-              "scopeReadPullRequest": "PR 읽기",
-              "scopeRepository": "빌드 상태 읽기",
-              "scopesWriteNote": "읽기 전용으로 사용하려면 쓰기 범위를 생략하세요. 쓰기에는 읽기가 포함되지 않으므로 각 범위를 따로 선택하세요.",
-              "scopeUser": "계정 이름 표시",
-              "scopeWritePullRequest": "PR 생성",
-              "title": "Bitbucket 연결"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "계정 범위",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeBasic": "이메일 및 API 토큰",
-              "authModeToken": "액세스 토큰",
-              "connect": "연결",
-              "credentialName": "Bitbucket 자격 증명",
-              "description": "Bitbucket Cloud에 대한 PR 및 빌드 상태.",
-              "disconnect": "Bitbucket 연결 끊기",
-              "disconnectFailed": "저장된 Bitbucket 사용자 인증 정보를 삭제할 수 없습니다.",
-              "edit": "자격 증명 편집",
-              "envManaged": "환경 변수를 통해 구성됩니다. Orca에서 이 자격 증명을 관리하려면 ORCA_BITBUCKET_* 변수를 설정 해제하세요.",
-              "notConfigured": "Atlassian API 토큰 또는 액세스 토큰을 사용하여 Bitbucket Cloud 계정을 연결하세요. ORCA_BITBUCKET_* 환경 변수도 작동하며 우선 적용됩니다.",
-              "replaceCredentials": "자격 증명 관리",
-              "scopeFollowsWorkspace": "열려 있는 워크스페이스를 실행하는 호스트에서 확인합니다. 여기에 저장한 자격 증명은 그 호스트에 저장됩니다.",
-              "statusLoadFailed": "저장된 Bitbucket 자격 증명을 확인할 수 없습니다.",
-              "storedAuthFailed": "저장된 Bitbucket 자격 증명을 인증할 수 없습니다. 이를 편집하거나 토큰에 여전히 PR 액세스 권한이 있는지 확인하세요.",
-              "storedCredential": "이 컴퓨터의 Orca에 저장되었습니다. ORCA_BITBUCKET_* 환경 변수는 설정 시 우선순위를 갖습니다.",
-              "storedCredentialRemote": "선택한 서버의 Orca에 저장되었습니다. 그 서버에 ORCA_BITBUCKET_* 환경 변수가 설정되어 있으면 우선 적용됩니다."
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "브랜치 이름은 {{example}}(으)로 지정됩니다",
           "6c40c0908f": "접두사에는 공백이나 ~ ^ : ? * [ \\ 같은 특수 문자를 사용할 수 없습니다",
@@ -6732,39 +6663,6 @@
           },
           "title": "Claude 하위 에이전트 탐색"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "MR, 이슈, 할 일, 파이프라인을 지원하는",
-                  "23cb5a0dee": "PR, 이슈 및 체크를 활성화하려면 GitHub CLI를 설치하세요.",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "GitHub CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요.",
-                  "4be0616873": "GitLab CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요.",
-                  "54a640af7a": "GitLab CLI 설치",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "이 런타임에서는 아직 GitHub CLI 상태를 사용할 수 없습니다.",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "GitHub CLI 설치",
-                  "8cbc39f862": "자세히 알아보기",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI.",
-                  "account_scope_prefix": "계정 범위",
-                  "b4d900e7f1": "PR, 이슈, 체크를 지원하는",
-                  "b56fd5676a": "MR, 이슈 및 파이프라인을 활성화하려면 GitLab CLI를 설치하세요.",
-                  "d5b3be8ecd": "다시 확인",
-                  "faddeb763d": "이 런타임에서는 아직 GitLab CLI 상태를 사용할 수 없습니다.",
-                  "scopeFollowsWorkspace": "열려 있는 워크스페이스를 실행하는 호스트의 CLI로 확인됩니다.",
-                  "statusConnected": "연결됨",
-                  "statusNotAuthenticated": "인증되지 않음",
-                  "statusNotInstalled": "설치되지 않음",
-                  "statusUnavailable": "사용할 수 없음"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "제거 중…",
           "14444243ba": "PATH에서 `{{value0}}`을(를) 제거하시겠습니까?",
@@ -6796,11 +6694,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL 기본값"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "환경 레시피로 워크스페이스마다 생성됩니다.",
-          "cardTitle": "Cloud VM",
-          "setUpRecipes": "레시피 설정"
         },
         "commit": {
           "message": {
@@ -7234,83 +7127,6 @@
           "thinKw": "얇은 텍스트",
           "typographyKw": "타이포그래피",
           "weightKw": "두께"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "정리 계속",
-          "confirm": "정리 중지",
-          "description": "VM은 계속 실행될 수 있으며 요금이 부과될 수 있습니다. 나중에 정리를 다시 시도할 수 있습니다.",
-          "stopping": "중지 중…",
-          "title": "정리를 중지하시겠습니까?"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "스크립트는 {{names}}을(를) 포함한 전체 환경으로 이 컴퓨터에서 실행됩니다. 필요한 것만 전달하려면 레시피에 passEnv를 설정하세요.",
-          "envExposedAllowlist": "스크립트는 이 컴퓨터에서 실행되며 passEnv의 다음 자격 증명을 받습니다: {{names}}.",
-          "envLimited": "스크립트는 passEnv에 나열된 변수와 PATH, HOME 등 기본 변수만 받습니다.",
-          "envNamesMore": "{{names}} 외 {{count}}개",
-          "useInWorkspace": "워크스페이스에서 사용"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "Cloud VM 새로고침",
-          "cleanup": "정리",
-          "cleanupDisabled": "정리가 비활성화되었습니다.",
-          "cleanupFailed": "정리 실패",
-          "cleanupRunning": "정리 실행 중",
-          "cleanupStopped": "정리가 중지되었습니다.",
-          "cloudVmCleaned": "클라우드 VM 런타임을 정리했습니다.",
-          "cloudVmCleanupFailedToast": "클라우드 VM 런타임을 정리할 수 없습니다.",
-          "cloudVmLoadFailed": "클라우드 VM 런타임을 불러올 수 없습니다.",
-          "cloudVmMarkedCleaned": "클라우드 VM 런타임을 정리됨으로 표시했습니다.",
-          "cloudVmRefresh": "클라우드 VM 런타임 새로고침",
-          "copiedCleanupCommand": "정리 명령을 복사했습니다.",
-          "copiedCleanupPayload": "정리 페이로드를 복사했습니다.",
-          "copyCleanup": "명령 복사",
-          "copyCleanupFailed": "정리 명령을 복사할 수 없습니다.",
-          "failed": "실패",
-          "provisioning": "프로비저닝",
-          "removeFromList": "목록에서 제거",
-          "removeFromListFailed": "목록에서 Cloud VM 런타임을 제거할 수 없습니다.",
-          "retry": "정리 다시 시도",
-          "running": "실행 중",
-          "stopCleanup": "정리 중지",
-          "stopCleanupFailed": "클라우드 VM 정리를 중지할 수 없습니다.",
-          "stoppingCleanup": "중지 중…",
-          "untrackedRuntimeHint": "Orca가 이 VM의 정보를 받지 못했습니다. 정리 작업은 인스턴스 ID {{instanceId}}만으로 삭제를 실행하며, 실패하면 공급자에서 VM을 삭제한 뒤 이 목록에서 제거하세요."
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "클라우드 VM",
-            "description": "저장소 소유 레시피가 각 워크스페이스에 고유한 주문형 일회용 환경을 제공하는 방법을 알아보세요.",
-            "keywordCloud": "클라우드",
-            "keywordEphemeral": "일시적인",
-            "keywordRecipe": "레시피",
-            "keywordSandbox": "샌드박스",
-            "keywordVm": "VM"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "클라우드 VM 전환",
-          "description": "저장소 소유 온디맨드 환경에 대한 설정 제어 및 워크스페이스 실행 대상을 표시합니다."
-        },
-        "EphemeralVmsPane": {
-          "checking": "레시피 확인 중...",
-          "cloudVmRefresh": "클라우드 VM 레시피 새로고침",
-          "cloudVmSkillTitle": "클라우드 VM 설정 스킬",
-          "copied": "복사됨",
-          "copy": "복사",
-          "copyError": "프롬프트를 복사할 수 없습니다.",
-          "loadError": "레시피를 로드할 수 없습니다.",
-          "none": "아직 레시피를 찾을 수 없습니다.",
-          "promptHint": "어떤 워크스페이스에서든 에이전트에게 다음과 같이 요청하세요:",
-          "recipes": "레시피",
-          "recipesHelp": "orca.yaml과 활성화된 플러그인의 레시피가 여기에 표시되어 워크스페이스를 시작할 수 있습니다.",
-          "setUpWithAgent": "에이전트로 설정",
-          "setUpWithAgentHint": "{{repo}}에서 기본 에이전트를 시작합니다. 에이전트가 orca.yaml을 수정하고, 점검이 통과할 때까지 실행한 뒤 PR을 엽니다.",
-          "setUpWithAgentNoRepo": "먼저 프로젝트를 추가하세요.",
-          "skillDescription": "저장소에 포함된 환경 레시피를 설정, 빌드, 인증 및 검증합니다.",
-          "whatBuild": "재사용 가능한 기본 이미지를 빌드하고 에이전트를 로그인시킵니다.",
-          "whatScaffold": "Orca 서버 또는 SSH를 통해 연결된 공급자를 위한 레시피 및 스크립트를 작성합니다.",
-          "whatTitle": "이 스킬로 함께 하는 작업",
-          "whatValidate": "워크스페이스를 생성할 수 있도록 유효성을 검사합니다."
         },
         "experimental": {
           "search": {
@@ -7854,43 +7670,6 @@
         "InputPane": {
           "db15068196": "Linux 및 macOS에서는 기본적으로 활성화되어 있습니다. Linux는 시스템 선택 클립보드를 사용합니다. 다른 플랫폼은 개인 버퍼를 사용합니다.",
           "dc26974909": "선택 항목에서 붙여넣기를 마우스 가운데 버튼으로 클릭"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ADO",
-            "129fc59aa8": "Gitea",
-            "20540996ef": "자격 증명",
-            "2ec2bd328c": "API 토큰",
-            "33180e8c10": "자체 호스팅",
-            "371ee914d2": "MR",
-            "3c3d3d8ffa": "연결",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "MR",
-            "6e2ab619c6": "glab CLI를 통한 GitLab 인증.",
-            "7166b9090c": "gh CLI를 통한 GitHub 인증.",
-            "760e2446e0": "저장된 API 토큰 또는 환경 변수를 사용한 Bitbucket 클라우드 인증.",
-            "7b1f3984bb": "토큰 환경 변수를 통한 Azure DevOps Repos 인증.",
-            "86a08aa60c": "Gitea 연동",
-            "8c568d761c": "PR",
-            "9e238582e8": "Bitbucket 연동",
-            "a17a94d0b0": "GitHub 연동",
-            "a626990bd2": "연결 해제",
-            "af5ae87847": "액세스 토큰",
-            "b38b5d27f1": "Azure DevOps",
-            "b3efe7ab71": "Azure DevOps 연동",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "GitHub",
-            "b939695c69": "gitlab",
-            "c450244ad7": "연동",
-            "cd74b2f587": "GitLab 연동",
-            "d0d019dc29": "API 토큰 환경 변수를 통한 Gitea 인증.",
-            "ed63380247": "Azure Repos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Orca가 PR, MR, 체크, 리뷰 상태에 사용할 소스 호스트를 연결합니다.",
-          "298c65ecac": "리뷰 공급자"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=...에서 Kagi 비공개 세션 링크를 입력하세요.",
@@ -9589,7 +9368,6 @@
             "b2546efab5": "저장소 아이콘",
             "bbbe994528": "프로젝트 제거",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "업스트림보다 뒤처짐",
             "bf460fded8": "yaml",
             "c00a549e03": "설정 스크립트를 사용할 수 있는 경우 기본 동작을 선택합니다.",
             "c06adcf136": "심볼릭 링크",
@@ -9609,7 +9387,6 @@
             "d42d1e49c0": "orca.yaml과 선택적인 로컬 재정의로 설정하는 파일 기반의 연결된 이슈 명령입니다.",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "기본 브랜치",
             "distro": "배포판",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "워크트리 공유 경로",
@@ -9617,7 +9394,6 @@
             "ed269fad69": "명령 소스",
             "ed885e589f": "기본 체크아웃에서 새로 생성된 워크트리에 배치할 경로입니다.",
             "eec39b3de6": "커밋 메시지",
-            "eefc3e51ef": "GitHub 계정",
             "execution": "실행",
             "external": "외부",
             "externalWorktrees": "외부 워크트리",
@@ -9627,60 +9403,20 @@
             "f3e6dee5fe": "워크트리 경로",
             "f41cef5083": "기준 참조",
             "f571081ec4": "워크트리를 생성할 때 사용할 기본 기준 브랜치 또는 참조입니다.",
-            "f94afd4078": "포크를 최신 상태로 유지",
             "f9d84b7971": "설정 실행 정책",
             "fa3131f223": "모델",
-            "fastForward": "빨리감기",
             "fbfd2386e8": "아카이브 스크립트",
             "fcb8fa8144": "공유됨",
             "fff8834983": "프롬프트",
-            "fork": "포크",
-            "ghAccount": "gh 계정",
-            "githubAccountDescription": "이 프로젝트의 GitHub API 호출에 키링 gh 로그인을 바인딩합니다.",
-            "githubAccountKeyword": "GitHub 계정",
-            "keepForkUpToDate": "포크를 최신 상태로 유지",
-            "keepForkUpToDateDescription": "이 포크를 upstream에서 안전하게 fast-forward합니다.",
-            "login": "로그인",
-            "origin": "origin",
             "projectRuntimeDescription": "이 프로젝트를 Windows에서 실행할지 WSL에서 실행할지 선택합니다.",
             "runtime": "런타임",
             "sidebar": "사이드바",
             "skillRuntime": "스킬 런타임",
-            "syncFork": "포크 동기화",
-            "token": "token",
-            "upstream": "upstream",
             "visibility": "표시 여부",
             "waitForSetupBeforeAgent": "에이전트를 시작하기 전에 설정을 기다립니다.",
             "windowsHost": "윈도우 호스트",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "포크를 최신 상태로 유지",
-          "7a1ea2076d": "안전 자동",
-          "ask": "묻기",
-          "blocked": "포크 동기화를 건너뜀",
-          "blockedFallback": "Orca가 이 포크를 안전하게 fast-forward할 수 없습니다.",
-          "c64463b5fc": "지금 동기화",
-          "defaultBranch": "기본 브랜치",
-          "description": "이 포크를 upstream에서 안전하게 fast-forward합니다.",
-          "diverged": "origin에 upstream에 없는 커밋이 있습니다.",
-          "failed": "포크 동기화 실패",
-          "forkOf": "{{owner}}/{{repo}}의 포크",
-          "longDescription": "이 포크가 upstream보다 뒤처져 있으면 Orca가 기본 브랜치를 안전하게 fast-forward 할 수 있습니다. 브랜치에 로컬에만 있는 커밋이나 충돌이 있으면 업데이트를 건너뜁니다.",
-          "missingOrigin": "origin 원격이 없습니다.",
-          "missingOriginBranch": "origin에 upstream 기본 브랜치가 없습니다.",
-          "missingUpstream": "upstream 원격이 없습니다.",
-          "missingUpstreamBranch": "upstream 기본 브랜치를 확인할 수 없습니다.",
-          "modeLabel": "포크 동기화 모드",
-          "off": "끄기",
-          "synced": "포크가 업데이트됨",
-          "syncedDescriptionPlural": "{{branch}} 브랜치를 커밋 {{count}}개만큼 fast-forward 했습니다.",
-          "syncedDescriptionSingular": "{{branch}} 브랜치를 1개 커밋만큼 fast-forward 했습니다.",
-          "syncing": "동기화 중",
-          "upstreamMismatch": "upstream 원격이 더 이상 이 포크와 일치하지 않습니다.",
-          "upToDate": "포크가 이미 최신 상태입니다",
-          "upToDateDescription": "{{branch}} 브랜치가 이미 upstream과 일치합니다."
         },
         "RepositoryHooksSection": {
           "01bdba296f": "워크트리 훅",
@@ -9868,17 +9604,6 @@
           "show": "표시",
           "showActionsLabel": "소스 제어 AI 작업 표시",
           "visibilityHelper": "이 저장소에 소스 제어 AI 버튼을 표시할지 제어합니다. 별도 기능에서 사용하는 생성은 해당 기능의 설정을 따릅니다. 전역 기본값은 {{value0}}입니다."
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "끄기",
-          "14f1eb99d0": "PR 생성을 열 때 세부 정보 생성",
-          "629ed8a9d3": "생성 후 호스팅 리뷰 열기",
-          "777443bf89": "켜기",
-          "981eae7e14": "기본적으로 초안",
-          "a68849a859": "전역 기본값은",
-          "aa6ee4b7d6": "호스팅 리뷰 생성 기본값",
-          "d32b87e754": "가능한 경우 리뷰 템플릿 사용",
-          "ffc3b26b26": "전역 설정 사용"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "소스 제어 AI"
@@ -11293,44 +11018,6 @@
           "fe4d89ef85": "ANSI 밝은 마젠타 색상",
           "reset_dark_color_overrides": "다크 테마 색상 재정의 재설정",
           "reset_light_color_overrides": "라이트 테마 색상 재정의 재설정"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "Gitea REST API를 통한 PR 및 커밋 상태입니다.",
-                  "0613928cb3": "이 런타임에서는 아직 Gitea 상태를 사용할 수 없습니다.",
-                  "087feb92f1": ",",
-                  "0b5242f8a2": "{{value0}} · PR 및 커밋 상태",
-                  "0eb50d5593": "Azure DevOps REST API 토큰을 통한 PR 및 빌드 상태입니다.",
-                  "0fa5629dad": "PR 및 빌드 상태",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요.",
-                  "1a9475dace": "자세히 알아보기",
-                  "24ac1c69dc": "이 런타임에서는 아직 Bitbucket 상태를 사용할 수 없습니다.",
-                  "40f678df73": "Azure DevOps 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요.",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "감지된 저장소의 PR 및 커밋 상태",
-                  "54636c65d4": "감지된 Azure Repos의 PR 및 빌드 상태",
-                  "6154b02093": "Bitbucket 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰과 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요.",
-                  "793a06e899": "다시 확인",
-                  "7bbc9c64f0": "다음 환경 변수 중 하나를 설정하세요:",
-                  "7bd345e3f6": "환경 변수를 설정하세요.",
-                  "b8a10b07c1": ". Orca가 Git 원격에서 API 기본 URL을 추론할 수 없는 경우에만",
-                  "ea204f5e03": "{{value0}} · PR 및 빌드 상태",
-                  "f3f47dc7de": "이 런타임에서는 아직 Azure DevOps 상태를 사용할 수 없습니다.",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "인증 실패",
-                  "statusConfigured": "구성됨",
-                  "statusConnected": "연결됨",
-                  "statusNotConfigured": "구성되지 않음",
-                  "statusOptionalSetup": "선택적 설정",
-                  "statusUnavailable": "없는"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "재설정"
@@ -18496,7 +18183,6 @@
       "handOver": "넘기기",
       "hasIt": "넘겨받음",
       "leftMoved": "{{reason}} {{name}}은(는) 이제 {{bot}} 아래에 있습니다. 메뉴에서 다시 옮길 수 있습니다.",
-      "menu": "봇에게 넘기기…",
       "movedSince": "{{reason}} {{name}}은(는) 옮긴 곳에 그대로 있습니다.",
       "moveNote": "이제 {{owner}}이(가) 이 워크스페이스를 맡고 있습니다. 넘기면 에이전트와 함께 {{bot}}(으)로 옮겨집니다.",
       "moveTo": "{{bot}}(으)로 이동",
@@ -19290,8 +18976,6 @@
       "settings": {
         "title": "설정"
       },
-      "showNeedYou_one": "패널 표시 · {{count}}개 확인 필요",
-      "showNeedYou_other": "패널 표시 · 확인 필요 {{count}}개",
       "tomorrowAt": "내일 {{time}}",
       "working": "{{count}}개 작업 중",
       "working_one": "{{count}}개 작업 중",
@@ -20717,7 +20401,6 @@
       "moreAgents": "에이전트 {{count}}개 더",
       "moreAgents_one": "에이전트 {{count}}개 더 보기",
       "moreAgents_other": "에이전트 {{count}}개 더",
-      "moveToProject": "프로젝트로 이동",
       "showFewer": "간략히 표시",
       "showMore": "{{count}}개 더 보기"
     }
@@ -23879,14 +23562,6 @@
           "windowsTerminal": "Windows 터미널"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Orca를 떠나지 않고 GitHub PR과 리뷰 상태를 둘러봅니다",
-          "managePullRequests": "Orca를 떠나지 않고 PR을 읽고, 댓글을 달고, 병합합니다",
-          "reviewStatus": "모든 워크트리에서 이슈 상태, 리뷰 상태 및 CI 체크를 확인합니다",
-          "startWorkspaceFromIssue": "모든 GitHub PR에서 제목과 컨텍스트가 미리 채워진 워크스페이스를 만듭니다"
-        }
-      },
       "launchDemo": {
         "agentMessage": "원인을 찾았습니다. 재시도 타이머가 모킹되지 않았습니다.",
         "cliReady": "{{agent}} CLI 준비 완료.",
@@ -24006,21 +23681,6 @@
           "turnOn": "켜기",
           "unsupported": "{{host}}에서 이 설정을 사용하려면 해당 호스트의 Orca를 업데이트하세요.",
           "updateFailed": "{{host}}의 설정을 업데이트하지 못했습니다."
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "풀 리퀘스트 읽기 권한이 필요합니다.",
-            "apiBaseUrl": "API 기본 URL",
-            "atlassianEmail": "Atlassian 이메일",
-            "close": "닫기",
-            "createToken": "만들기",
-            "environmentManagedLine": "ORCA_BITBUCKET_* 환경 변수로 설정되어 있습니다. 여기에 저장하려면 해제하세요.",
-            "requiredScopes": "필요한 범위",
-            "savedOnSelectedServer": "선택한 서버로 전송되어 저장되며, 서버에서 지원하는 경우 암호화됩니다.",
-            "verifyingEllipsis": "확인 중…"
-          }
         }
       },
       "git": {
@@ -24934,11 +24594,9 @@
             "context": "로컬 컨텍스트",
             "git": "Git",
             "location": "위치",
-            "review": "리뷰",
             "safety": "안전",
             "size": "디스크 크기",
-            "status": "워크스페이스 상태",
-            "ticket": "티켓"
+            "status": "워크스페이스 상태"
           },
           "filters": "필터",
           "finishedAgents": "완료된 에이전트",
@@ -25002,8 +24660,6 @@
             "otherProvider": "기타",
             "unknown": "알 수 없음"
           },
-          "reviewPresence": "PR / MR",
-          "reviewProvider": "공급자",
           "searchLabel": "워크스페이스 검색",
           "searchPlaceholder": "이름, 저장소, 브랜치, 경로, 호스트 검색",
           "selectionVanishedCount_one": "선택한 워크스페이스 {{count}}개가 더 이상 없습니다.",
@@ -25044,7 +24700,6 @@
             "linear": "Linear",
             "workItem": "작업 항목"
           },
-          "ticketPresence": "연결된 티켓",
           "triState": {
             "any": "상관없음",
             "exclude": "제외",
@@ -27337,7 +26992,6 @@
       "connectors": "커넥터",
       "connectorsDescription": "사람들이 내 봇에게 연락할 수 있는 곳입니다.",
       "connectorsOnHost": "사람들이 {{host}}의 봇에게 연락할 수 있는 곳입니다.",
-      "description": "이름, 메모리, 자동화를 갖춘 나의 AI 팀원입니다.",
       "discordStatus": {
         "checking": "확인 중",
         "linkDiscord": "Discord 연결",
@@ -27619,8 +27273,7 @@
         "wontStart": "시작되지 않음"
       },
       "unsaved": "저장되지 않음",
-      "useTheirs": "디스크 버전 사용",
-      "whoCanAsk": "{{bot}}에게 요청할 수 있는 사람"
+      "useTheirs": "디스크 버전 사용"
     },
     "breadcrumb": {
       "close": "설정 닫기",
@@ -28193,42 +27846,11 @@
       "supportedKeys": "지원되는 키만 정의하세요: `scripts` 및 `setup`.",
       "useExample": "이 예시 사용"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "공개 저장소는 Git 원격 저장소를 기준으로 감지됩니다. 비공개 저장소의 경우 <tokenEnv>{{tokenEnv}}</tokenEnv> 환경 변수를 설정하고 아래에 Gitea 서버 URL을 입력하세요(또는 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> 환경 변수를 설정하세요).",
-        "envOverrideNotice": "이 환경에 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>이(가) 설정되어 있으며 설정에 저장된 URL보다 우선 적용됩니다.",
-        "invalidServerUrl": "유효한 http:// 또는 https:// Gitea 서버 URL을 입력하세요.",
-        "loadFailed": "이 호스트에 저장된 Gitea 서버 URL을 불러올 수 없습니다.",
-        "remoteHostUnsupported": "Gitea 서버 URL을 구성하려면 이 호스트의 Orca를 업데이트하거나 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>을(를) 설정하세요.",
-        "retryLoad": "다시 시도",
-        "saveFailed": "Gitea 서버 URL을 저장하지 못했습니다.",
-        "saveServerUrl": "저장",
-        "serverUrlLabel": "Gitea 서버 URL",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> 환경 변수가 설정되어 있습니다. 사용 중인 Gitea 호스트에만 Orca가 토큰을 보내도록 아래에 Gitea 서버 URL을 입력하세요(또는 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> 환경 변수를 설정하세요)."
-      }
-    },
     "keepAwake": {
       "teamDisabled": "팀에서 컴퓨터 절전 방지를 꺼 두었습니다."
     },
     "linkedAccounts": {
-      "anotherAccount": "다른 계정",
-      "cancel": "취소",
-      "link": "연결",
-      "linkAccount": "계정 연결",
-      "none": "연결되지 않음",
-      "retry": "다시 시도",
-      "signedOut": "Orca에 다시 로그인하세요.",
-      "signedOutOnHost": "{{host}}을(를) Orca에 다시 로그인하세요.",
-      "slackOff": "Slack 연결은 아직 사용할 수 없습니다.",
-      "title": "연결된 계정",
-      "unlink": "연결 해제",
-      "unlinkNote": "공유받은 봇이 {{service}}에서 사용자를 인식하지 못하게 됩니다.",
-      "unlinkNoteWorkspace": "공유받은 봇이 해당 워크스페이스에서 사용자를 인식하지 못하게 됩니다.",
-      "unlinkTitle": "{{service}}에서 {{name}} 연결을 해제할까요?",
-      "unlinkTitleIn": "{{workspace}}에서 {{name}} 연결을 해제할까요?",
-      "unreachable": "Orca Cloud에 연결할 수 없습니다. 연결 상태를 확인한 후 다시 시도하세요.",
-      "waiting": "{{service}} 대기 중…"
+      "slackOff": "Slack 연결은 아직 사용할 수 없습니다."
     },
     "mcp": {
       "claudeWorkspace": "Claude 워크스페이스",
@@ -28617,8 +28239,8 @@
         "secretCount_other": "시크릿 {{count}}개",
         "secrets": "시크릿 및 환경",
         "secretsDesc": "선언된 시크릿 이름과 호스트 로컬 보관함 바인딩",
-        "sourceControl": "소스 제어 및 GitHub",
-        "sourceControlDesc": "포크 동기화, GitHub 계정 및 AI 커밋 설정",
+        "sourceControl": "소스 제어",
+        "sourceControlDesc": "AI 커밋 및 소스 제어 설정",
         "workspaceHostsGroup": "워크스페이스 및 호스트",
         "workspaceHostsGroupDesc": "호스트별 체크아웃, 워크트리 기본값 및 로컬 기본 설정입니다.",
         "worktrees": "워크트리 및 파일",
@@ -28747,12 +28369,7 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "description": "게시한 링크입니다.",
-      "keywordBots": "봇",
-      "keywordShare": "공유",
-      "keywordSkills": "스킬",
-      "skills": "스킬",
-      "title": "공유 링크"
+      "skills": "스킬"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}}에서 스킬 게시 설정을 불러올 수 없습니다.",

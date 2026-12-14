@@ -605,7 +605,7 @@
       "1b3024bcd6": "Yüzen çalışma alanı bir hatayla karşılaştı.",
       "221a95ba38": "Başlangıç rehberini yeniden deneyin veya kapatıp uygulamada devam edin.",
       "2e8ff36f94": "Durum çubuğu bir hatayla karşılaştı.",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "Çalışma alanı iş tezgahı bir hatayla karşılaştı.",
       "66f0a552e5": "Geri Yükle",
       "722d03aa62": "Çökme raporu penceresi bir hatayla karşılaştı.",
@@ -3609,15 +3609,11 @@
         "urlCopyFailed": "URL kopyalanamadı"
       },
       "Landing": {
-        "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
         "0d0ace8861": "GitHub'da yıldızla",
         "157bb5ecbb": "GitHub'ı aç",
         "520304a067": "Orca logosu",
-        "5beaef5f9e": "GitHub CLI kurulu değil",
         "6ca6ff404e": "ORCA",
-        "73e1ad4282": "Orca, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
         "9c00bd4adf": "Başlamak için kenar çubuğundan bir çalışma alanı seçin.",
-        "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
         "b673e7cf1b": "Git, Git projeleri, kaynak kontrolü ve çalışma alanı yönetimi için gereklidir.",
         "c1cf168479": "Gizle",
         "cd21242762": "Başlamak için bir proje ekleyin.",
@@ -3625,8 +3621,6 @@
         "ec43b38ba7": "GitHub'da yıldızlandı",
         "f9eaa9e12d": "Proje ekle",
         "installGit": "Git'i yükle",
-        "installGitHubCli": "GitHub CLI'yi yükle",
-        "learnMore": "Daha fazla bilgi",
         "moveDownWorkspace": "Sonraki çalışma alanını seç",
         "moveUpWorkspace": "Önceki çalışma alanını seç",
         "preflightDismiss": "Kapat"
@@ -4153,23 +4147,6 @@
           "47fc6cc6dc": "Beceri kurulum komutu",
           "789b59936e": "Komutu çalıştırmak için Enter'a basın ve sorulursa npx'i onaylayın. Bunu Ayarlar'da daha sonra da kurabilirsiniz.",
           "c767ab7061": "Beceri kurulumu"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "Oturum açılıyor",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps ve Gitea, Ayarlar > Entegrasyonlar'da bulunur.",
-          "3a3e360289": "Diğer görev kaynakları",
-          "50db38cf4b": "Pull request'ler, sorunlar ve kontrol durumu.",
-          "5c115cb713": "CLI kurulu değil",
-          "6d469169f2": "GitHub kurulumu",
-          "80e3ce0bc9": "Yeniden kontrol et",
-          "8405043962": "Oturum açma gerekiyor",
-          "af69f42372": "GitHub CLI kimlik doğrulamasını çalıştırmak için Enter'a basın. Tarayıcı veya cihaz akışı bittikten sonra GitHub'ı yeniden kontrol edin.",
-          "bd5d976fb2": "gh'yi kur",
-          "c1547656f0": "Kontrol ediliyor…",
-          "c91a5782f1": "Bağlandı",
-          "d6e5dba05a": "Oturum aç",
-          "f9d2e12d17": "GitHub oturum açma komutu"
         },
         "mac": {
           "notification": {
@@ -6408,52 +6385,6 @@
           "d166ff883d": "Mevcut",
           "ee110e1830": "Varsayılan taban ref yok"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "Erişim belirteci",
-              "accessTokenPlaceholder": "Repository, proje veya çalışma alanı erişim belirteci",
-              "apiToken": "API belirteci",
-              "apiTokenPlaceholder": "Atlassian API belirteci",
-              "authModeLabel": "Bitbucket kimlik doğrulama yöntemi",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "İptal",
-              "connect": "Bağlan",
-              "connectFailed": "Bağlantı başarısız oldu",
-              "emailPlaceholder": "siz@ornek.com",
-              "modeBasic": "E-posta ve API belirteci",
-              "modeToken": "Erişim belirteci",
-              "scopeReadPullRequest": "Pull request'leri okuma",
-              "scopeRepository": "Derleme durumlarını okuma",
-              "scopesWriteNote": "Salt okunur kullanım için yazma kapsamını atlayın. Yazma, okumayı içermez; her kapsamı ayrı ayrı seçin.",
-              "scopeUser": "Hesap adınızı gösterme",
-              "scopeWritePullRequest": "Pull request oluşturma",
-              "title": "Bitbucket'ı bağla"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "Hesap kapsamı",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeBasic": "E-posta ve API belirteci",
-              "authModeToken": "Erişim belirteci",
-              "connect": "Bağlan",
-              "credentialName": "Bitbucket kimlik bilginiz",
-              "description": "Bitbucket Cloud için pull request'ler ve build durumları.",
-              "disconnect": "Bitbucket bağlantısını kes",
-              "disconnectFailed": "Kaydedilen Bitbucket kimlik bilgisi kaldırılamadı.",
-              "edit": "Kimlik bilgilerini düzenle",
-              "envManaged": "Ortam değişkenleri üzerinden yapılandırıldı. Bu kimlik bilgisini Orca'da yönetmek için ORCA_BITBUCKET_* değişkenlerinin ayarını kaldırın.",
-              "notConfigured": "Bir Atlassian API belirteci veya erişim belirteciyle bir Bitbucket Cloud hesabı bağlayın. ORCA_BITBUCKET_* ortam değişkenleri de çalışır ve önceliklidir.",
-              "replaceCredentials": "Kimlik bilgilerini yönet",
-              "scopeFollowsWorkspace": "Açık çalışma alanını çalıştıran ana makinede kontrol edilir. Burada kaydedilen kimlik bilgileri o ana makinede saklanır.",
-              "statusLoadFailed": "Kaydedilen bir Bitbucket kimlik bilgisi kontrol edilemedi.",
-              "storedAuthFailed": "Kaydedilen Bitbucket kimlik bilgisi kimlik doğrulaması yapamadı. Düzenleyin veya belirtecin hâlâ pull request erişimine sahip olduğunu kontrol edin.",
-              "storedCredential": "Bu makinede Orca'da kaydedildi. Ayarlandığında ORCA_BITBUCKET_* ortam değişkenleri önceliklidir.",
-              "storedCredentialRemote": "Seçili sunucudaki Orca'da kaydedildi. Ayarlandığında o sunucudaki ORCA_BITBUCKET_* ortam değişkenleri önceliklidir."
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Branch'ler {{example}} olarak adlandırılacak",
           "6c40c0908f": "Önek boşluk veya ~ ^ : ? * [ \\ gibi özel karakterler içeremez",
@@ -6732,39 +6663,6 @@
           },
           "title": "Claude alt ajanları arasında gezinme"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "Merge request'ler, sorunlar, yapılacaklar ve pipeline'lar",
-                  "23cb5a0dee": "Pull request'leri, sorunları ve kontrolleri etkinleştirmek için GitHub CLI'yi yükleyin.",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "GitHub CLI yüklü ancak kimliği doğrulanmamış. Bir terminalde bu komutu çalıştırın:",
-                  "4be0616873": "GitLab CLI yüklü ancak kimliği doğrulanmamış. Bir terminalde bu komutu çalıştırın:",
-                  "54a640af7a": "GitLab CLI'yi Yükle",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "GitHub CLI durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "GitHub CLI'yi Yükle",
-                  "8cbc39f862": "Daha fazla bilgi",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI.",
-                  "account_scope_prefix": "Hesap kapsamı",
-                  "b4d900e7f1": "Pull request'ler, sorunlar ve kontroller",
-                  "b56fd5676a": "Merge request'leri, sorunları ve pipeline'ları etkinleştirmek için GitLab CLI'yi yükleyin.",
-                  "d5b3be8ecd": "Yeniden kontrol et",
-                  "faddeb763d": "GitLab CLI durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "scopeFollowsWorkspace": "Açık çalışma alanını çalıştıran ana makinedeki CLI ile kontrol edildi.",
-                  "statusConnected": "Bağlı",
-                  "statusNotAuthenticated": "Kimliği doğrulanmamış",
-                  "statusNotInstalled": "Yüklü değil",
-                  "statusUnavailable": "Kullanılamıyor"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "Kaldırılıyor…",
           "14444243ba": "`{{value0}}` PATH'ten kaldırılsın mı?",
@@ -6796,11 +6694,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL varsayılanı"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "Her çalışma alanı için bir ortam tarifinden oluşturulur.",
-          "cardTitle": "Bulut sanal makineleri",
-          "setUpRecipes": "Tarifleri ayarla"
         },
         "commit": {
           "message": {
@@ -7234,83 +7127,6 @@
           "thinKw": "ince metin",
           "typographyKw": "tipografi",
           "weightKw": "kalınlık"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "Temizlemeye devam et",
-          "confirm": "Temizlemeyi durdur",
-          "description": "VM çalışır durumda kalabilir ve ücret oluşturabilir. Temizlemeyi daha sonra tekrar deneyebilirsiniz.",
-          "stopping": "Durduruluyor…",
-          "title": "Temizleme durdurulsun mu?"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "Betikler bu bilgisayarda {{names}} dahil tüm ortam değişkenlerinizle çalışır. Yalnızca gereken değişkenleri aktarmak için kurulum tarifinde passEnv ayarını kullanın.",
-          "envExposedAllowlist": "Betikler bu bilgisayarda çalışır ve şu kimlik bilgilerini passEnv üzerinden alır: {{names}}.",
-          "envLimited": "Betikler yalnızca passEnv içinde listelenen değişkenleri ve PATH, HOME gibi temel değişkenleri alır.",
-          "envNamesMore": "{{names}} ve {{count}} tane daha",
-          "useInWorkspace": "Çalışma alanında kullan"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "Bulut sanal makinelerini yenile",
-          "cleanup": "Temizle",
-          "cleanupDisabled": "Temizleme devre dışı",
-          "cleanupFailed": "Temizleme başarısız oldu",
-          "cleanupRunning": "Temizleme çalışıyor",
-          "cleanupStopped": "Temizleme durduruldu",
-          "cloudVmCleaned": "Cloud VM çalışma zamanı temizlendi.",
-          "cloudVmCleanupFailedToast": "Cloud VM çalışma zamanı temizlenemedi.",
-          "cloudVmLoadFailed": "Cloud VM çalışma zamanları yüklenemedi.",
-          "cloudVmMarkedCleaned": "Cloud VM çalışma zamanı temizlendi olarak işaretlendi.",
-          "cloudVmRefresh": "Cloud VM çalışma zamanlarını yenile",
-          "copiedCleanupCommand": "Temizleme komutu kopyalandı.",
-          "copiedCleanupPayload": "Temizleme yükü kopyalandı.",
-          "copyCleanup": "Komutu kopyala",
-          "copyCleanupFailed": "Temizleme komutu kopyalanamadı.",
-          "failed": "Başarısız oldu",
-          "provisioning": "Hazırlanıyor",
-          "removeFromList": "Listeden kaldır",
-          "removeFromListFailed": "Bulut sanal makinesinin çalışma ortamı listeden kaldırılamadı.",
-          "retry": "Temizlemeyi yeniden dene",
-          "running": "Çalışıyor",
-          "stopCleanup": "Temizlemeyi durdur",
-          "stopCleanupFailed": "Cloud VM temizlemesi durdurulamadı.",
-          "stoppingCleanup": "Durduruluyor…",
-          "untrackedRuntimeHint": "Orca bu sanal makinenin ayrıntılarını alamadı. Temizleme işlemi yalnızca {{instanceId}} örnek kimliğiyle silmeyi dener. Başarısız olursa sanal makineyi sağlayıcınızdan silip bu listeden kaldırın."
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "Cloud VM",
-            "description": "Repository'e ait tariflerin her çalışma alanına kendi isteğe bağlı, tek kullanımlık ortamını nasıl verdiğini öğrenin.",
-            "keywordCloud": "bulut",
-            "keywordEphemeral": "geçici",
-            "keywordRecipe": "tarif",
-            "keywordSandbox": "sandbox",
-            "keywordVm": "vm"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "Cloud VM'i Aç/Kapat",
-          "description": "Repository'e ait, isteğe bağlı ortamlar için kurulum kontrollerini ve çalışma alanı çalıştırma hedeflerini gösterir."
-        },
-        "EphemeralVmsPane": {
-          "checking": "Tarifler kontrol ediliyor...",
-          "cloudVmRefresh": "Cloud VM tariflerini yenile",
-          "cloudVmSkillTitle": "Cloud VM kurulum becerisi",
-          "copied": "Kopyalandı",
-          "copy": "Kopyala",
-          "copyError": "İstem kopyalanamadı.",
-          "loadError": "Tarifler yüklenemedi.",
-          "none": "Henüz tarif bulunamadı.",
-          "promptHint": "Herhangi bir çalışma alanında ajanınıza şunu sorun:",
-          "recipes": "Tarifler",
-          "recipesHelp": "orca.yaml ve etkin eklentilerden gelen tarifler burada görünür, üzerlerinde bir çalışma alanı başlatmaya hazırdır.",
-          "setUpWithAgent": "Ajanla kur",
-          "setUpWithAgentHint": "Varsayılan ajanınızı {{repo}} içinde başlatır. Ajan orca.yaml dosyasını düzenler, tanılama kontrollerini başarılı olana kadar çalıştırır ve bir PR açar.",
-          "setUpWithAgentNoRepo": "Önce bir proje ekleyin.",
-          "skillDescription": "Repository'e ait ortam tariflerini kurar, oluşturur, doğrular ve kimlik doğrulaması yapar.",
-          "whatBuild": "Yeniden kullanılabilir bir temel imaj oluşturur ve ajanınızın oturumunu açar.",
-          "whatScaffold": "Sağlayıcınız için tarifi ve betikleri yazar; bir Orca sunucusu veya SSH üzerinden bağlanır.",
-          "whatTitle": "Becerinin sizinle birlikte yaptıkları",
-          "whatValidate": "Üzerinde bir çalışma alanı oluşturabilmeniz için doğrular."
         },
         "experimental": {
           "search": {
@@ -7854,43 +7670,6 @@
         "InputPane": {
           "db15068196": "Linux ve macOS'ta varsayılan olarak etkindir. Linux, sistem seçim panosunu kullanır; diğer platformlar özel bir arabellek kullanır.",
           "dc26974909": "Orta Tıkla Seçimden Yapıştır"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ado",
-            "129fc59aa8": "gitea",
-            "20540996ef": "kimlik bilgileri",
-            "2ec2bd328c": "api token'ı",
-            "33180e8c10": "self-hosted",
-            "371ee914d2": "merge request",
-            "3c3d3d8ffa": "bağlan",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "mr",
-            "6e2ab619c6": "glab CLI aracılığıyla GitLab kimlik doğrulaması.",
-            "7166b9090c": "gh CLI aracılığıyla GitHub kimlik doğrulaması.",
-            "760e2446e0": "Kaydedilmiş bir API token'ı veya ortam değişkenleriyle Bitbucket Cloud kimlik doğrulaması.",
-            "7b1f3984bb": "Token ortam değişkenleri aracılığıyla Azure DevOps Repos kimlik doğrulaması.",
-            "86a08aa60c": "Gitea Entegrasyonu",
-            "8c568d761c": "pull request",
-            "9e238582e8": "Bitbucket Entegrasyonu",
-            "a17a94d0b0": "GitHub Entegrasyonu",
-            "a626990bd2": "bağlantıyı kes",
-            "af5ae87847": "erişim token'ı",
-            "b38b5d27f1": "azure devops",
-            "b3efe7ab71": "Azure DevOps Entegrasyonu",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "github",
-            "b939695c69": "gitlab",
-            "c450244ad7": "entegrasyon",
-            "cd74b2f587": "GitLab Entegrasyonu",
-            "d0d019dc29": "API token ortam değişkenleri aracılığıyla Gitea kimlik doğrulaması.",
-            "ed63380247": "azure repos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Orca'nın pull request'ler, merge request'ler, kontroller ve inceleme durumu için kullanabileceği kaynak sunucularını bağlayın.",
-          "298c65ecac": "İnceleme sağlayıcıları"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=... adresinden bir Kagi özel oturum bağlantısı girin",
@@ -9589,7 +9368,6 @@
             "b2546efab5": "repository simgesi",
             "bbbe994528": "Projeyi Kaldır",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "upstream'in gerisinde",
             "bf460fded8": "yaml",
             "c00a549e03": "Bir kurulum betiği mevcut olduğunda varsayılan davranışı seçin.",
             "c06adcf136": "sembolik bağlantı",
@@ -9609,7 +9387,6 @@
             "d42d1e49c0": "orca.yaml ve isteğe bağlı yerel geçersiz kılma ile yapılandırılan, dosya tabanlı bağlantılı issue komutu.",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "varsayılan branch",
             "distro": "dağıtım",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "Worktree Paylaşılan Yolları",
@@ -9617,7 +9394,6 @@
             "ed269fad69": "komut kaynağı",
             "ed885e589f": "Birincil checkout'tan yeni oluşturulan worktree'lere aktarılacak yollar.",
             "eec39b3de6": "commit mesajı",
-            "eefc3e51ef": "GitHub Hesabı",
             "execution": "yürütme",
             "external": "harici",
             "externalWorktrees": "Harici worktree'ler",
@@ -9627,60 +9403,20 @@
             "f3e6dee5fe": "worktree yolu",
             "f41cef5083": "temel referans",
             "f571081ec4": "Worktree oluştururken kullanılacak varsayılan temel branch veya referans.",
-            "f94afd4078": "Fork'u Güncel Tut",
             "f9d84b7971": "kurulum çalıştırma politikası",
             "fa3131f223": "model",
-            "fastForward": "fast-forward",
             "fbfd2386e8": "arşiv betiği",
             "fcb8fa8144": "paylaşılan",
             "fff8834983": "prompt",
-            "fork": "fork",
-            "ghAccount": "gh hesabı",
-            "githubAccountDescription": "Bu projenin GitHub API çağrıları için keyring'deki bir gh oturumunu bağlayın.",
-            "githubAccountKeyword": "github hesabı",
-            "keepForkUpToDate": "Fork'u Güncel Tut",
-            "keepForkUpToDateDescription": "Bu fork'u upstream'den güvenli bir şekilde fast-forward yapın.",
-            "login": "oturum açma",
-            "origin": "origin",
             "projectRuntimeDescription": "Bu projenin Windows'ta mı yoksa WSL'de mi çalışacağını seçin.",
             "runtime": "çalışma zamanı",
             "sidebar": "kenar çubuğu",
             "skillRuntime": "beceri çalışma zamanı",
-            "syncFork": "fork'u senkronize et",
-            "token": "token",
-            "upstream": "upstream",
             "visibility": "görünürlük",
             "waitForSetupBeforeAgent": "ajanı başlatmadan önce kurulumu bekle",
             "windowsHost": "windows sunucusu",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "Fork'u Güncel Tut",
-          "7a1ea2076d": "Güvenli Otomatik",
-          "ask": "Sor",
-          "blocked": "Fork senkronizasyonu atlandı",
-          "blockedFallback": "Orca bu fork'u güvenli şekilde fast-forward yapamadı.",
-          "c64463b5fc": "Şimdi Senkronize Et",
-          "defaultBranch": "varsayılan branch",
-          "description": "Bu fork'u upstream'den güvenli şekilde fast-forward yapın.",
-          "diverged": "origin, upstream'de olmayan commit'lere sahip.",
-          "failed": "Fork senkronizasyonu başarısız oldu",
-          "forkOf": "{{owner}}/{{repo}} fork'u",
-          "longDescription": "Bu fork upstream'in gerisinde kaldığında Orca, varsayılan branch'ini güvenli şekilde fast-forward yapabilir. Branch'in yalnızca yerelde bulunan commit'leri veya çakışmaları varsa Orca güncellemeyi atlar.",
-          "missingOrigin": "origin remote eksik.",
-          "missingOriginBranch": "origin, upstream varsayılan branch'ine sahip değil.",
-          "missingUpstream": "upstream remote eksik.",
-          "missingUpstreamBranch": "upstream varsayılan branch'i çözümlenemedi.",
-          "modeLabel": "Fork senkronizasyon modu",
-          "off": "Kapalı",
-          "synced": "Fork güncellendi",
-          "syncedDescriptionPlural": "{{branch}} {{count}} commit ileri alındı (fast-forward).",
-          "syncedDescriptionSingular": "{{branch}} 1 commit ileri alındı (fast-forward).",
-          "syncing": "Senkronize ediliyor",
-          "upstreamMismatch": "upstream remote artık bu fork ile eşleşmiyor.",
-          "upToDate": "Fork zaten güncel",
-          "upToDateDescription": "{{branch}} zaten upstream ile eşleşiyor."
         },
         "RepositoryHooksSection": {
           "01bdba296f": "Worktree Hook'ları",
@@ -9868,17 +9604,6 @@
           "show": "Göster",
           "showActionsLabel": "Kaynak Kontrolü AI eylemlerini göster",
           "visibilityHelper": "Bu repo için Kaynak Kontrolü AI düğmelerinin gösterilip gösterilmeyeceğini kontrol eder. Ayrı özellikler tarafından kullanılan üretim, o özelliklerin kendi ayarlarını izler. Genel varsayılan {{value0}}."
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "Kapalı",
-          "14f1eb99d0": "PR Oluştur açıldığında ayrıntıları üret",
-          "629ed8a9d3": "Oluşturduktan sonra barındırılan incelemeyi aç",
-          "777443bf89": "Açık",
-          "981eae7e14": "Varsayılan olarak taslak",
-          "a68849a859": "Genel varsayılan:",
-          "aa6ee4b7d6": "Barındırılan inceleme oluşturma varsayılanları",
-          "d32b87e754": "Mevcutsa inceleme şablonunu kullan",
-          "ffc3b26b26": "Genel ayarı kullan"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "Kaynak Kontrolü AI"
@@ -11293,44 +11018,6 @@
           "fe4d89ef85": "ANSI parlak eflatun rengi",
           "reset_dark_color_overrides": "Koyu tema renk geçersiz kılmalarını sıfırla",
           "reset_light_color_overrides": "Açık tema renk geçersiz kılmalarını sıfırla"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "Gitea REST API üzerinden pull request'ler ve commit durumları.",
-                  "0613928cb3": "Gitea durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "087feb92f1": ", ya da şunu ayarlayın",
-                  "0b5242f8a2": "{{value0}} · Pull request'ler ve commit durumları",
-                  "0eb50d5593": "Azure DevOps REST API belirteçleri üzerinden pull request'ler ve build durumları.",
-                  "0fa5629dad": "Pull request'ler ve build durumları",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "1a9475dace": "Daha fazla bilgi",
-                  "24ac1c69dc": "Bitbucket durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "40f678df73": "Azure DevOps kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "Tespit edilen repository'ler için pull request'ler ve commit durumları",
-                  "54636c65d4": "Tespit edilen Azure Repos için pull request'ler ve build durumları",
-                  "6154b02093": "Bitbucket kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "793a06e899": "Yeniden kontrol et",
-                  "7bbc9c64f0": "Şunu ayarlayın",
-                  "7bd345e3f6": "yalnızca Orca API temel URL'sini git remote'undan türetemediğinde.",
-                  "b8a10b07c1": ". Şunu ayarlayın",
-                  "ea204f5e03": "{{value0}} · Pull request'ler ve build durumları",
-                  "f3f47dc7de": "Azure DevOps durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "Kimlik doğrulama başarısız",
-                  "statusConfigured": "Yapılandırıldı",
-                  "statusConnected": "Bağlı",
-                  "statusNotConfigured": "Yapılandırılmadı",
-                  "statusOptionalSetup": "İsteğe bağlı kurulum",
-                  "statusUnavailable": "Kullanılamıyor"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Sıfırla"
@@ -18496,7 +18183,6 @@
       "handOver": "Devret",
       "hasIt": "Artık onda",
       "leftMoved": "{{reason}} {{name}} artık {{bot}} altında; menüsünden geri taşıyabilirsiniz.",
-      "menu": "Bota devret…",
       "movedSince": "{{reason}} {{name}} taşıdığınız yerde kalır.",
       "moveNote": "Bu çalışma alanı artık {{owner}} botunda. Devretmek, onu ajanlarıyla birlikte {{bot}} botuna taşır.",
       "moveTo": "{{bot}} botuna taşı",
@@ -19290,8 +18976,6 @@
       "settings": {
         "title": "Ayarlar"
       },
-      "showNeedYou_one": "Paneli göster · {{count}} öğe sizi bekliyor",
-      "showNeedYou_other": "Paneli göster · {{count}} öğe sizi bekliyor",
       "tomorrowAt": "yarın {{time}}",
       "working": "{{count}} çalışıyor",
       "working_one": "{{count}} çalışıyor",
@@ -20717,7 +20401,6 @@
       "moreAgents": "{{count}} ajan daha",
       "moreAgents_one": "{{count}} ajan daha",
       "moreAgents_other": "{{count}} ajan daha",
-      "moveToProject": "Projeye taşı",
       "showFewer": "Daha az göster",
       "showMore": "{{count}} tane daha göster"
     }
@@ -23879,14 +23562,6 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Orca’dan ayrılmadan GitHub PR’larına ve inceleme durumlarına göz atın",
-          "managePullRequests": "Orca'dan çıkmadan pull request'leri okuyun, yorum yapın ve merge edin",
-          "reviewStatus": "Her worktree'de sorun durumunu, inceleme durumunu ve CI kontrollerini görün",
-          "startWorkspaceFromIssue": "Başlık ve bağlamla önceden doldurulmuş bir çalışma alanını herhangi bir GitHub PR üzerinden oluşturun"
-        }
-      },
       "launchDemo": {
         "agentMessage": "Sorunu buldum. Testte yeniden deneme zamanlayıcısının yerine bir test nesnesi kullanılmamış.",
         "cliReady": "{{agent}} CLI hazır.",
@@ -24006,21 +23681,6 @@
           "turnOn": "Aç",
           "unsupported": "Bu ayarı {{host}} üzerinde kullanmak için o bilgisayarda Orca’yı güncelleyin.",
           "updateFailed": "{{host}} üzerindeki ayar güncellenemedi."
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "Pull request'lere okuma erişimi gerekir.",
-            "apiBaseUrl": "API temel URL'si",
-            "atlassianEmail": "Atlassian e-postası",
-            "close": "Kapat",
-            "createToken": "Oluştur",
-            "environmentManagedLine": "ORCA_BITBUCKET_* ortam değişkenleriyle ayarlandı. Burada kaydetmek için bunları kaldırın.",
-            "requiredScopes": "Gerekli kapsamlar",
-            "savedOnSelectedServer": "Seçili sunucuya gönderilir ve orada saklanır; sunucu destekliyorsa şifrelenir.",
-            "verifyingEllipsis": "Doğrulanıyor…"
-          }
         }
       },
       "git": {
@@ -24934,11 +24594,9 @@
             "context": "Yerel bağlam",
             "git": "Git",
             "location": "Konum",
-            "review": "İnceleme",
             "safety": "Güvenlik",
             "size": "Disk üzerindeki boyut",
-            "status": "Çalışma alanı durumu",
-            "ticket": "Talepler"
+            "status": "Çalışma alanı durumu"
           },
           "filters": "Filtreler",
           "finishedAgents": "Tamamlanmış ajanlar",
@@ -25002,8 +24660,6 @@
             "otherProvider": "Diğer",
             "unknown": "Bilinmiyor"
           },
-          "reviewPresence": "PR / MR",
-          "reviewProvider": "Sağlayıcı",
           "searchLabel": "Çalışma alanlarını ara",
           "searchPlaceholder": "İsim, repo, branch, yol, ana makine ara",
           "selectionVanishedCount_one": "Seçili {{count}} çalışma alanı artık mevcut değil.",
@@ -25044,7 +24700,6 @@
             "linear": "Linear",
             "workItem": "İş öğesi"
           },
-          "ticketPresence": "Bağlı talep",
           "triState": {
             "any": "Herhangi biri",
             "exclude": "Hariç tut",
@@ -27337,7 +26992,6 @@
       "connectors": "Bağlayıcılar",
       "connectorsDescription": "İnsanların botlarınıza ulaşabileceği yerler.",
       "connectorsOnHost": "İnsanların {{host}} üzerindeki botlara ulaşabileceği yerler.",
-      "description": "Adı, hafızası ve otomasyonları olan yapay zekâ ekip arkadaşınız.",
       "discordStatus": {
         "checking": "Kontrol ediliyor",
         "linkDiscord": "Discord'u bağla",
@@ -27619,8 +27273,7 @@
         "wontStart": "Başlamaz"
       },
       "unsaved": "Kaydedilmedi",
-      "useTheirs": "Onların değişikliğini kullan",
-      "whoCanAsk": "{{bot}} botuna kim soru sorabilir?"
+      "useTheirs": "Onların değişikliğini kullan"
     },
     "breadcrumb": {
       "close": "Ayarları kapat",
@@ -28193,42 +27846,11 @@
       "supportedKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts` ve `setup`.",
       "useExample": "Bu örneği kullan"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "Herkese açık repository'ler, kendi Git remote'ları üzerinden algılanır. Özel repository'ler için <tokenEnv>{{tokenEnv}}</tokenEnv> değişkenini ayarlayın ve aşağıya Gitea sunucunuzun URL'sini girin (veya <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> değişkenini ayarlayın).",
-        "envOverrideNotice": "Bu ortamda <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> ayarlı ve Ayarlar’da kayıtlı URL’yi geçersiz kılıyor.",
-        "invalidServerUrl": "Geçerli bir http:// veya https:// Gitea sunucu URL’si girin.",
-        "loadFailed": "Bu ana bilgisayar için kayıtlı Gitea sunucu URL’si yüklenemedi.",
-        "remoteHostUnsupported": "Gitea sunucu URL’sini yapılandırmak için bu ana bilgisayarda Orca’yı güncelleyin veya <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> değişkenini ayarlayın.",
-        "retryLoad": "Yeniden dene",
-        "saveFailed": "Gitea sunucu URL’si kaydedilemedi.",
-        "saveServerUrl": "Kaydet",
-        "serverUrlLabel": "Gitea sunucu URL’si",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> ayarlanmış. Orca'nın belirtecinizi yalnızca Gitea ana makinenize göndermesi için aşağıya Gitea sunucunuzun URL'sini girin (veya <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> değişkenini ayarlayın)."
-      }
-    },
     "keepAwake": {
       "teamDisabled": "“Bilgisayarı uyanık tut” ekibiniz tarafından kapatıldı."
     },
     "linkedAccounts": {
-      "anotherAccount": "Başka bir hesap",
-      "cancel": "İptal",
-      "link": "Bağla",
-      "linkAccount": "Hesabı bağla",
-      "none": "Bağlı değil",
-      "retry": "Yeniden dene",
-      "signedOut": "Orca'da yeniden oturum açın.",
-      "signedOutOnHost": "{{host}} ile Orca'da yeniden oturum açın.",
-      "slackOff": "Slack bağlantısı henüz kullanılamıyor.",
-      "title": "Bağlı hesaplar",
-      "unlink": "Bağlantıyı kes",
-      "unlinkNote": "Sizinle paylaşılan botlar, {{service}} üzerinde sizin olduğunuzu anlayamaz.",
-      "unlinkNoteWorkspace": "Sizinle paylaşılan botlar, o çalışma alanında sizin olduğunuzu anlayamaz.",
-      "unlinkTitle": "{{service}} üzerindeki {{name}} bağlantısı kesilsin mi?",
-      "unlinkTitleIn": "{{workspace}} içindeki {{name}} bağlantısı kesilsin mi?",
-      "unreachable": "Orca Cloud'a ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
-      "waiting": "{{service}} bekleniyor…"
+      "slackOff": "Slack bağlantısı henüz kullanılamıyor."
     },
     "mcp": {
       "claudeWorkspace": "Claude çalışma alanı",
@@ -28617,8 +28239,8 @@
         "secretCount_other": "{{count}} gizli bilgi",
         "secrets": "Gizli bilgiler ve ortam",
         "secretsDesc": "Tanımlı gizli bilgi adları ve ana makineye özel kasa bağlamaları",
-        "sourceControl": "Kaynak Denetimi ve GitHub",
-        "sourceControlDesc": "Fork eşitleme, GitHub hesabı ve yapay zekâ ile commit ayarları",
+        "sourceControl": "Kaynak Denetimi",
+        "sourceControlDesc": "Yapay zekâ ile commit ve kaynak denetimi ayarları",
         "workspaceHostsGroup": "Çalışma alanı ve ana makineler",
         "workspaceHostsGroupDesc": "Ana makineye özel checkout'lar, worktree varsayılanları ve yerel tercihler.",
         "worktrees": "Worktree'ler ve dosyalar",
@@ -28747,12 +28369,7 @@
     },
     "sharedLinks": {
       "bots": "Botlar",
-      "description": "Yayımladığınız bağlantılar.",
-      "keywordBots": "botlar",
-      "keywordShare": "paylaş",
-      "keywordSkills": "beceriler",
-      "skills": "Beceriler",
-      "title": "Paylaşılan bağlantılar"
+      "skills": "Beceriler"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}} üzerindeki beceri yayımlama ayarları yüklenemedi.",

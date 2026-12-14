@@ -1,5 +1,4 @@
 import { useCallback, useEffect } from 'react'
-import { useBotsEnabled } from '@/lib/bot-catalog'
 import { advanceBotPaletteGeneration } from '@/components/bots/reveal-bot-sidebar-row'
 import { openBotTemplates } from '@/components/bots/templates/bot-templates-open'
 import type { BotScopeActionItem } from './worktree-jump-palette-model'
@@ -38,7 +37,8 @@ export function useWorktreeJumpPaletteBotScope({
   skipRestoreFocusRef,
   handleQueryChange
 }: Input) {
-  const botsEnabled = useBotsEnabled()
+  // Bots retired: the @ bot scope is never available.
+  const botsEnabled = false
   const scoped = scope === 'bots'
 
   const focusInputAtEnd = useCallback((): void => {

@@ -6,15 +6,12 @@ import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-
 import { act, create, type ReactTestRenderer } from 'react-test-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BOTS_MOBILE_RUNTIME_CAPABILITY } from '../../../src/shared/bot-runtime-capabilities'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../src/shared/execution-host/execution-host'
 import { WORKTREE_ROWS_CHANGED_EVENT_RUNTIME_CAPABILITY } from '../../../src/shared/remote-runtime/protocol/worktree-runtime-capabilities'
 import {
   MOBILE_DESKTOP_RELAY_RUNTIME_CAPABILITY,
   MOBILE_RELAY_HOST_ROWS_CHANGED_EVENT_RUNTIME_CAPABILITY,
   MOBILE_RELAY_HOSTS_CHANGED_EVENT_RUNTIME_CAPABILITY
 } from '../../../src/shared/remote-runtime/relay/mobile-desktop-relay-contract'
-import { hostBotFoldKey } from '../bots/host-bot-fold-key'
-import { toggleHostBotListOpen } from '../bots/host-bot-list-opens-store'
 import {
   createFakeRpcClient,
   rpcSuccess,
@@ -317,17 +314,12 @@ function createAutoAnsweringClient(): {
 describe('useHostScreenController hidden embedded sidebar perf contract', () => {
   let renderer: ReactTestRenderer | undefined
   let queryClient: QueryClient | undefined
-  let openedBotFoldKey: string | null = null
 
   afterEach(async () => {
     await act(async () => renderer?.unmount())
     renderer = undefined
     queryClient?.clear()
     queryClient = undefined
-    if (openedBotFoldKey !== null) {
-      toggleHostBotListOpen('host-1', openedBotFoldKey)
-      openedBotFoldKey = null
-    }
     activeClient = null
     activeConnState = 'connected'
     activeCapabilities = []
@@ -353,10 +345,6 @@ describe('useHostScreenController hidden embedded sidebar perf contract', () => 
     activeClient = client
     const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     queryClient = cache
-
-    // Open bot-1 before mount so useHostBotChatTrees actively reads its chat tree while visible.
-    openedBotFoldKey = hostBotFoldKey(LOCAL_EXECUTION_HOST_ID, 'home-bot-1')
-    toggleHostBotListOpen('host-1', openedBotFoldKey)
 
     let latest: HostScreenController | null = null
     function Probe({ hidden }: { hidden: boolean }) {
@@ -385,14 +373,14 @@ describe('useHostScreenController hidden embedded sidebar perf contract', () => 
       await vi.advanceTimersByTimeAsync(10)
     })
 
-    // Verify initial visible load populated rows, icons, bots, and chat tree.
+    // Verify initial visible load populated rows and icons, and never reads bots.
     expect(latest!.displayWorktrees).toHaveLength(2)
     const initialMethods = client.requests.map((req) => req.method)
     expect(initialMethods).toContain('worktree.ps')
     expect(initialMethods).toContain('repo.list')
     expect(initialMethods).toContain('sidebarInputs.repoIcons')
-    expect(initialMethods).toContain('bots.list')
-    expect(initialMethods).toContain('bots.chatTree')
+    expect(initialMethods).not.toContain('bots.list')
+    expect(initialMethods).not.toContain('bots.chatTree')
 
     // Hide the embedded sidebar.
     await act(async () => {
@@ -477,8 +465,8 @@ describe('useHostScreenController hidden embedded sidebar perf contract', () => 
     expect(revealMethods.filter((method) => method === 'mobileRelay.projectSections')).toHaveLength(
       1
     )
-    expect(revealMethods.filter((method) => method === 'bots.list')).toHaveLength(1)
-    expect(revealMethods.filter((method) => method === 'bots.chatTree')).toHaveLength(1)
+    expect(revealMethods.filter((method) => method === 'bots.list')).toHaveLength(0)
+    expect(revealMethods.filter((method) => method === 'bots.chatTree')).toHaveLength(0)
     expect(revealMethods.filter((method) => method === 'ui.get')).toHaveLength(1)
   })
 

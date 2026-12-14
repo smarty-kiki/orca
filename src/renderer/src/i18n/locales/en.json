@@ -605,7 +605,7 @@
       "1b3024bcd6": "The floating workspace hit an error.",
       "221a95ba38": "Retry onboarding or close it and continue in the app.",
       "2e8ff36f94": "The status bar hit an error.",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "The workspace workbench hit an error.",
       "66f0a552e5": "Restore",
       "722d03aa62": "The crash report dialog hit an error.",
@@ -3609,15 +3609,11 @@
         "urlCopyFailed": "Failed to copy URL"
       },
       "Landing": {
-        "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "0d0ace8861": "Star on GitHub",
         "157bb5ecbb": "Open GitHub",
         "520304a067": "Orca logo",
-        "5beaef5f9e": "GitHub CLI is not installed",
         "6ca6ff404e": "ORCA",
-        "73e1ad4282": "Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "9c00bd4adf": "Select a workspace from the sidebar to begin.",
-        "9f96d018b7": "GitHub CLI is not authenticated",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
         "c1cf168479": "Hide",
         "cd21242762": "Add a project to get started.",
@@ -3625,8 +3621,6 @@
         "ec43b38ba7": "Starred on GitHub",
         "f9eaa9e12d": "Add project",
         "installGit": "Install Git",
-        "installGitHubCli": "Install GitHub CLI",
-        "learnMore": "Learn more",
         "moveDownWorkspace": "Move down workspace",
         "moveUpWorkspace": "Move up workspace",
         "preflightDismiss": "Dismiss"
@@ -4153,23 +4147,6 @@
           "47fc6cc6dc": "Skill setup command",
           "789b59936e": "Press Enter to run the command and confirm npx if asked. You can also set this up later in Settings.",
           "c767ab7061": "Skill setup"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "Signing in",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps, and Gitea live in Settings > Integrations.",
-          "3a3e360289": "More task sources",
-          "50db38cf4b": "Pull requests, issues, and check status.",
-          "5c115cb713": "CLI not installed",
-          "6d469169f2": "GitHub setup",
-          "80e3ce0bc9": "Re-check",
-          "8405043962": "Sign in needed",
-          "af69f42372": "Press Enter to run GitHub CLI auth. Re-check GitHub after the browser or device flow finishes.",
-          "bd5d976fb2": "Install gh",
-          "c1547656f0": "Checking…",
-          "c91a5782f1": "Connected",
-          "d6e5dba05a": "Sign in",
-          "f9d2e12d17": "GitHub sign in command"
         },
         "mac": {
           "notification": {
@@ -6408,52 +6385,6 @@
           "d166ff883d": "Current",
           "ee110e1830": "No default base ref"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "Access token",
-              "accessTokenPlaceholder": "Repository, project, or workspace access token",
-              "apiToken": "API token",
-              "apiTokenPlaceholder": "Atlassian API token",
-              "authModeLabel": "Bitbucket authentication method",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "Cancel",
-              "connect": "Connect",
-              "connectFailed": "Connection failed",
-              "emailPlaceholder": "you@example.com",
-              "modeBasic": "Email & API token",
-              "modeToken": "Access token",
-              "scopeReadPullRequest": "Read pull requests",
-              "scopeRepository": "Read build statuses",
-              "scopesWriteNote": "For read-only use, omit the write scope. Write does not include read; select each scope separately.",
-              "scopeUser": "Show your account name",
-              "scopeWritePullRequest": "Create pull requests",
-              "title": "Connect Bitbucket"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "Account scope",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeBasic": "Email & API token",
-              "authModeToken": "Access token",
-              "connect": "Connect",
-              "credentialName": "Your Bitbucket credential",
-              "description": "Pull requests and build statuses for Bitbucket Cloud.",
-              "disconnect": "Disconnect Bitbucket",
-              "disconnectFailed": "Could not remove the saved Bitbucket credential.",
-              "edit": "Edit credentials",
-              "envManaged": "Configured via environment variables. Unset the ORCA_BITBUCKET_* variables to manage this credential in Orca.",
-              "notConfigured": "Connect a Bitbucket Cloud account with an Atlassian API token or an access token. ORCA_BITBUCKET_* environment variables work too and take precedence.",
-              "replaceCredentials": "Manage credentials",
-              "scopeFollowsWorkspace": "Checked on the host that runs the open workspace. Credentials saved here are stored on that host.",
-              "statusLoadFailed": "Could not check for a saved Bitbucket credential.",
-              "storedAuthFailed": "The saved Bitbucket credential could not authenticate. Edit it, or check that the token still has pull request access.",
-              "storedCredential": "Saved in Orca on this machine. ORCA_BITBUCKET_* environment variables take precedence when set.",
-              "storedCredentialRemote": "Saved in Orca on the selected server. ORCA_BITBUCKET_* environment variables there take precedence when set."
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Branches will be named {{example}}",
           "6c40c0908f": "Prefix cannot contain spaces or special characters like ~ ^ : ? * [ \\",
@@ -6732,39 +6663,6 @@
           },
           "title": "Claude subagent navigation"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "Merge requests, issues, todos, and pipelines via the",
-                  "23cb5a0dee": "Install the GitHub CLI to enable pull requests, issues, and checks.",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "The GitHub CLI is installed but not authenticated. Run this command in a terminal:",
-                  "4be0616873": "The GitLab CLI is installed but not authenticated. Run this command in a terminal:",
-                  "54a640af7a": "Install GitLab CLI",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "GitHub CLI status is not available in this runtime yet.",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "Install GitHub CLI",
-                  "8cbc39f862": "Learn more",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI.",
-                  "account_scope_prefix": "Account scope",
-                  "b4d900e7f1": "Pull requests, issues, and checks via the",
-                  "b56fd5676a": "Install the GitLab CLI to enable merge requests, issues, and pipelines.",
-                  "d5b3be8ecd": "Re-check",
-                  "faddeb763d": "GitLab CLI status is not available in this runtime yet.",
-                  "scopeFollowsWorkspace": "Checked with the CLI on the host that runs the open workspace.",
-                  "statusConnected": "Connected",
-                  "statusNotAuthenticated": "Not authenticated",
-                  "statusNotInstalled": "Not installed",
-                  "statusUnavailable": "Unavailable"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "Removing…",
           "14444243ba": "Remove `{{value0}}` from PATH?",
@@ -6796,11 +6694,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL default"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "Created per workspace from an environment recipe.",
-          "cardTitle": "Cloud VMs",
-          "setUpRecipes": "Set up recipes"
         },
         "commit": {
           "message": {
@@ -7234,83 +7127,6 @@
           "thinKw": "thin text",
           "typographyKw": "typography",
           "weightKw": "weight"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "Keep cleaning",
-          "confirm": "Stop cleanup",
-          "description": "The VM may remain running and incur charges. You can retry cleanup later.",
-          "stopping": "Stopping…",
-          "title": "Stop cleanup?"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "Scripts run on this computer with your full environment, including {{names}}. Set passEnv on the recipe to pass only what it needs.",
-          "envExposedAllowlist": "Scripts run on this computer and receive these credentials from passEnv: {{names}}.",
-          "envLimited": "Scripts only receive the variables listed in passEnv, plus PATH, HOME and similar basics.",
-          "envNamesMore": "{{names}} +{{count}} more",
-          "useInWorkspace": "Use in workspace"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "Refresh cloud VMs",
-          "cleanup": "Cleanup",
-          "cleanupDisabled": "Cleanup disabled",
-          "cleanupFailed": "Cleanup failed",
-          "cleanupRunning": "Cleanup running",
-          "cleanupStopped": "Cleanup stopped",
-          "cloudVmCleaned": "Cleaned up Cloud VM runtime.",
-          "cloudVmCleanupFailedToast": "Couldn’t clean up Cloud VM runtime.",
-          "cloudVmLoadFailed": "Couldn’t load Cloud VM runtimes.",
-          "cloudVmMarkedCleaned": "Marked Cloud VM runtime as cleaned.",
-          "cloudVmRefresh": "Refresh Cloud VM runtimes",
-          "copiedCleanupCommand": "Copied cleanup command.",
-          "copiedCleanupPayload": "Copied cleanup payload.",
-          "copyCleanup": "Copy command",
-          "copyCleanupFailed": "Couldn’t copy cleanup command.",
-          "failed": "Failed",
-          "provisioning": "Provisioning",
-          "removeFromList": "Remove from list",
-          "removeFromListFailed": "Couldn’t remove Cloud VM runtime from the list.",
-          "retry": "Retry cleanup",
-          "running": "Running",
-          "stopCleanup": "Stop cleanup",
-          "stopCleanupFailed": "Couldn’t stop Cloud VM cleanup.",
-          "stoppingCleanup": "Stopping…",
-          "untrackedRuntimeHint": "Orca never received this VM’s details. Cleanup runs destroy with only instance ID {{instanceId}}; if it fails, delete the VM in your provider, then remove it from this list."
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "Cloud VM",
-            "description": "Learn how repo-owned recipes give each workspace its own on-demand, disposable environment.",
-            "keywordCloud": "cloud",
-            "keywordEphemeral": "ephemeral",
-            "keywordRecipe": "recipe",
-            "keywordSandbox": "sandbox",
-            "keywordVm": "vm"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "Toggle Cloud VM",
-          "description": "Shows setup controls and workspace run targets for repo-owned, on-demand environments."
-        },
-        "EphemeralVmsPane": {
-          "checking": "Checking recipes...",
-          "cloudVmRefresh": "Refresh Cloud VM recipes",
-          "cloudVmSkillTitle": "Cloud VM setup skill",
-          "copied": "Copied",
-          "copy": "Copy",
-          "copyError": "Could not copy the prompt.",
-          "loadError": "Could not load recipes.",
-          "none": "No recipes found yet.",
-          "promptHint": "In any workspace, ask your agent:",
-          "recipes": "Recipes",
-          "recipesHelp": "Recipes from orca.yaml and enabled plugins show up here, ready to launch a workspace on.",
-          "setUpWithAgent": "Set up with agent",
-          "setUpWithAgentHint": "Starts your default agent in {{repo}}. It edits orca.yaml, runs the doctors until they pass, and opens a PR.",
-          "setUpWithAgentNoRepo": "Add a project first.",
-          "skillDescription": "Sets up, builds, authenticates, and validates repo-owned environment recipes.",
-          "whatBuild": "Builds a reusable base image and signs your agent in.",
-          "whatScaffold": "Writes the recipe & scripts for your provider — connected over an Orca server or SSH.",
-          "whatTitle": "What the skill does, with you",
-          "whatValidate": "Validates it so you can create a workspace on it."
         },
         "experimental": {
           "search": {
@@ -7854,43 +7670,6 @@
         "InputPane": {
           "db15068196": "Enabled by default on Linux and macOS. Linux uses the system selection clipboard; other platforms use a private buffer.",
           "dc26974909": "Middle-click paste from selection"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ado",
-            "129fc59aa8": "gitea",
-            "20540996ef": "credentials",
-            "2ec2bd328c": "api token",
-            "33180e8c10": "self-hosted",
-            "371ee914d2": "merge request",
-            "3c3d3d8ffa": "connect",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "mr",
-            "6e2ab619c6": "GitLab authentication via the glab CLI.",
-            "7166b9090c": "GitHub authentication via the gh CLI.",
-            "760e2446e0": "Bitbucket Cloud authentication with a saved API token or environment variables.",
-            "7b1f3984bb": "Azure DevOps Repos authentication via token environment variables.",
-            "86a08aa60c": "Gitea integration",
-            "8c568d761c": "pull request",
-            "9e238582e8": "Bitbucket integration",
-            "a17a94d0b0": "GitHub integration",
-            "a626990bd2": "disconnect",
-            "af5ae87847": "access token",
-            "b38b5d27f1": "azure devops",
-            "b3efe7ab71": "Azure DevOps integration",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "github",
-            "b939695c69": "gitlab",
-            "c450244ad7": "integration",
-            "cd74b2f587": "GitLab integration",
-            "d0d019dc29": "Gitea authentication via API token environment variables.",
-            "ed63380247": "azure repos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Connect the source hosts Orca can use for pull requests, merge requests, checks, and review status.",
-          "298c65ecac": "Review providers"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "Enter a Kagi private session link from https://kagi.com/search?token=...",
@@ -9589,7 +9368,6 @@
             "b2546efab5": "repository icon",
             "bbbe994528": "Remove project",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "behind upstream",
             "bf460fded8": "yaml",
             "c00a549e03": "Choose the default behavior when a setup script is available.",
             "c06adcf136": "symlink",
@@ -9609,7 +9387,6 @@
             "d42d1e49c0": "File-based linked-issue command configured via orca.yaml and optional local override.",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "default branch",
             "distro": "distro",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "Worktree shared paths",
@@ -9617,7 +9394,6 @@
             "ed269fad69": "command source",
             "ed885e589f": "Paths to materialize from the primary checkout into newly created worktrees.",
             "eec39b3de6": "commit message",
-            "eefc3e51ef": "GitHub account",
             "execution": "execution",
             "external": "external",
             "externalWorktrees": "External worktrees",
@@ -9627,60 +9403,20 @@
             "f3e6dee5fe": "worktree path",
             "f41cef5083": "base ref",
             "f571081ec4": "Default base branch or ref when creating worktrees.",
-            "f94afd4078": "Keep fork up to date",
             "f9d84b7971": "setup run policy",
             "fa3131f223": "model",
-            "fastForward": "fast-forward",
             "fbfd2386e8": "archive script",
             "fcb8fa8144": "shared",
             "fff8834983": "prompt",
-            "fork": "fork",
-            "ghAccount": "gh account",
-            "githubAccountDescription": "Bind a keyring gh login for this project’s GitHub API calls.",
-            "githubAccountKeyword": "github account",
-            "keepForkUpToDate": "Keep Fork Up to Date",
-            "keepForkUpToDateDescription": "Safely fast-forward this fork from upstream.",
-            "login": "login",
-            "origin": "origin",
             "projectRuntimeDescription": "Choose whether this project runs on Windows or WSL.",
             "runtime": "runtime",
             "sidebar": "sidebar",
             "skillRuntime": "skill runtime",
-            "syncFork": "sync fork",
-            "token": "token",
-            "upstream": "upstream",
             "visibility": "visibility",
             "waitForSetupBeforeAgent": "wait for setup before starting agent",
             "windowsHost": "windows host",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "Keep fork up to date",
-          "7a1ea2076d": "Safe auto",
-          "ask": "Ask",
-          "blocked": "Fork sync skipped",
-          "blockedFallback": "Orca could not fast-forward this fork safely.",
-          "c64463b5fc": "Sync now",
-          "defaultBranch": "default branch",
-          "description": "Safely fast-forward this fork from upstream.",
-          "diverged": "origin has commits that are not in upstream.",
-          "failed": "Fork sync failed",
-          "forkOf": "Fork of {{owner}}/{{repo}}",
-          "longDescription": "When this fork is behind upstream, Orca can safely fast-forward its default branch. Orca skips the update if the branch has local-only commits or conflicts.",
-          "missingOrigin": "origin remote is missing.",
-          "missingOriginBranch": "origin does not have the upstream default branch.",
-          "missingUpstream": "upstream remote is missing.",
-          "missingUpstreamBranch": "upstream default branch could not be resolved.",
-          "modeLabel": "Fork sync mode",
-          "off": "Off",
-          "synced": "Fork updated",
-          "syncedDescriptionPlural": "Fast-forwarded {{branch}} by {{count}} commits.",
-          "syncedDescriptionSingular": "Fast-forwarded {{branch}} by 1 commit.",
-          "syncing": "Syncing",
-          "upstreamMismatch": "upstream remote no longer matches this fork.",
-          "upToDate": "Fork already up to date",
-          "upToDateDescription": "{{branch}} already matches upstream."
         },
         "RepositoryHooksSection": {
           "01bdba296f": "Worktree hooks",
@@ -9868,17 +9604,6 @@
           "show": "Show",
           "showActionsLabel": "Show Source Control AI actions",
           "visibilityHelper": "Controls whether Source Control AI buttons are shown for this repository. Generation used by separate features follows those features' settings. Global default is {{value0}}."
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "Off",
-          "14f1eb99d0": "Generate details when opening Create PR",
-          "629ed8a9d3": "Open hosted review after creation",
-          "777443bf89": "On",
-          "981eae7e14": "Draft by default",
-          "a68849a859": "Global default is",
-          "aa6ee4b7d6": "Hosted-review creation defaults",
-          "d32b87e754": "Use review template when available",
-          "ffc3b26b26": "Use global"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "Source control AI"
@@ -11293,44 +11018,6 @@
           "fe4d89ef85": "ANSI bright magenta color",
           "reset_dark_color_overrides": "Reset dark color overrides",
           "reset_light_color_overrides": "Reset light color overrides"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "Pull requests and commit statuses via the Gitea REST API.",
-                  "0613928cb3": "Gitea status is not available in this runtime yet.",
-                  "087feb92f1": ", or set",
-                  "0b5242f8a2": "{{value0}} · Pull requests and commit statuses",
-                  "0eb50d5593": "Pull requests and build statuses via Azure DevOps REST API tokens.",
-                  "0fa5629dad": "Pull requests and build statuses",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.",
-                  "1a9475dace": "Learn more",
-                  "24ac1c69dc": "Bitbucket status is not available in this runtime yet.",
-                  "40f678df73": "Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Orca if environment variables changed.",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "Pull requests and commit statuses for detected repositories",
-                  "54636c65d4": "Pull requests and build statuses for detected Azure Repos",
-                  "6154b02093": "Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Orca if environment variables changed.",
-                  "793a06e899": "Re-check",
-                  "7bbc9c64f0": "Set",
-                  "7bd345e3f6": "only when Orca cannot derive the API base URL from the git remote.",
-                  "b8a10b07c1": ". Set",
-                  "ea204f5e03": "{{value0}} · Pull requests and build statuses",
-                  "f3f47dc7de": "Azure DevOps status is not available in this runtime yet.",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "Auth failed",
-                  "statusConfigured": "Configured",
-                  "statusConnected": "Connected",
-                  "statusNotConfigured": "Not configured",
-                  "statusOptionalSetup": "Optional setup",
-                  "statusUnavailable": "Unavailable"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Reset"
@@ -18500,7 +18187,6 @@
       "handOver": "Hand over",
       "hasIt": "Has it now",
       "leftMoved": "{{reason}} {{name}} is under {{bot}} now; move it back from its menu.",
-      "menu": "Hand to bot…",
       "movedSince": "{{reason}} {{name}} stays where you moved it.",
       "moveNote": "{{owner}} has this workspace now. Handing it over moves it, and its agents, to {{bot}}.",
       "moveTo": "Move to {{bot}}",
@@ -19294,8 +18980,6 @@
       "settings": {
         "title": "Settings"
       },
-      "showNeedYou_one": "Show panel · {{count}} needs you",
-      "showNeedYou_other": "Show panel · {{count}} need you",
       "tomorrowAt": "tomorrow {{time}}",
       "working": "{{count}} working",
       "working_one": "{{count}} working",
@@ -20721,7 +20405,6 @@
       "moreAgents": "{{count}} more agents",
       "moreAgents_one": "{{count}} more agent",
       "moreAgents_other": "{{count}} more agents",
-      "moveToProject": "Move to Project",
       "showFewer": "Show fewer",
       "showMore": "Show {{count}} more"
     }
@@ -23895,14 +23578,6 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Browse GitHub pull requests and their review status without leaving Orca",
-          "managePullRequests": "Read, comment on, and merge pull requests without leaving Orca",
-          "reviewStatus": "See issue state, review status, and CI checks on every worktree",
-          "startWorkspaceFromIssue": "Start a workspace from any GitHub pull request, prefilled with its title and context"
-        }
-      },
       "launchDemo": {
         "agentMessage": "Found it. The retry timer wasn't mocked.",
         "cliReady": "{{agent}} CLI ready.",
@@ -24022,21 +23697,6 @@
           "turnOn": "Turn on",
           "unsupported": "Update Orca on {{host}} to use this setting there.",
           "updateFailed": "Couldn't update the setting on {{host}}."
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "Needs read access to pull requests.",
-            "apiBaseUrl": "API base URL",
-            "atlassianEmail": "Atlassian email",
-            "close": "Close",
-            "createToken": "Create one",
-            "environmentManagedLine": "Set by ORCA_BITBUCKET_* environment variables. Unset them to save one here.",
-            "requiredScopes": "Required scopes",
-            "savedOnSelectedServer": "Sent to the selected server and stored there, encrypted when it supports it.",
-            "verifyingEllipsis": "Verifying…"
-          }
         }
       },
       "git": {
@@ -24950,11 +24610,9 @@
             "context": "Local context",
             "git": "Git",
             "location": "Location",
-            "review": "Review",
             "safety": "Safety",
             "size": "Size on disk",
-            "status": "Workspace status",
-            "ticket": "Tickets"
+            "status": "Workspace status"
           },
           "filters": "Filters",
           "finishedAgents": "Finished agents",
@@ -25018,8 +24676,6 @@
             "otherProvider": "Other",
             "unknown": "Unknown"
           },
-          "reviewPresence": "PR / MR",
-          "reviewProvider": "Provider",
           "searchLabel": "Search workspaces",
           "searchPlaceholder": "Filter name, repo, host…",
           "selectionVanishedCount_one": "{{count}} selected workspace no longer exists.",
@@ -25060,7 +24716,6 @@
             "linear": "Linear",
             "workItem": "Work item"
           },
-          "ticketPresence": "Linked ticket",
           "triState": {
             "any": "Any",
             "exclude": "Exclude",
@@ -27353,7 +27008,6 @@
       "connectors": "Connectors",
       "connectorsDescription": "Where people can reach your bots.",
       "connectorsOnHost": "Where people can reach the bots on {{host}}.",
-      "description": "Your AI teammate with a name, memory and automations.",
       "discordStatus": {
         "checking": "Checking",
         "linkDiscord": "Link Discord",
@@ -27635,8 +27289,7 @@
         "wontStart": "Won’t start"
       },
       "unsaved": "Unsaved",
-      "useTheirs": "Use theirs",
-      "whoCanAsk": "Who can ask {{bot}}"
+      "useTheirs": "Use theirs"
     },
     "breadcrumb": {
       "close": "Close settings",
@@ -28209,42 +27862,11 @@
       "supportedKeys": "Define only the supported keys: `scripts` and `setup`.",
       "useExample": "Use this example"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "Public repositories are detected from their git remote. Set <tokenEnv>{{tokenEnv}}</tokenEnv> and enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) for private repositories.",
-        "envOverrideNotice": "<baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> is set in this environment and overrides the URL saved in Settings.",
-        "invalidServerUrl": "Enter a valid http:// or https:// Gitea server URL.",
-        "loadFailed": "Could not load the saved Gitea server URL for this host.",
-        "remoteHostUnsupported": "Update Orca on this host or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> to configure the Gitea server URL.",
-        "retryLoad": "Retry",
-        "saveFailed": "Failed to save Gitea server URL.",
-        "saveServerUrl": "Save",
-        "serverUrlLabel": "Gitea server URL",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> is set. Enter your Gitea server URL below (or set <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) so Orca only sends your token to your Gitea host."
-      }
-    },
     "keepAwake": {
       "teamDisabled": "Keep computer awake is turned off by your team."
     },
     "linkedAccounts": {
-      "anotherAccount": "Another account",
-      "cancel": "Cancel",
-      "link": "Link",
-      "linkAccount": "Link account",
-      "none": "Not linked",
-      "retry": "Try again",
-      "signedOut": "Sign in to Orca again.",
-      "signedOutOnHost": "Sign {{host}} in to Orca again.",
-      "slackOff": "Linking Slack isn’t available yet.",
-      "title": "Linked accounts",
-      "unlink": "Unlink",
-      "unlinkNote": "Bots shared with you won’t know it’s you on {{service}}.",
-      "unlinkNoteWorkspace": "Bots shared with you won’t know it’s you in that workspace.",
-      "unlinkTitle": "Unlink {{name}} on {{service}}?",
-      "unlinkTitleIn": "Unlink {{name}} in {{workspace}}?",
-      "unreachable": "Orca Cloud could not be reached. Check your connection and try again.",
-      "waiting": "Waiting for {{service}}…"
+      "slackOff": "Linking Slack isn’t available yet."
     },
     "mcp": {
       "claudeWorkspace": "Claude workspace",
@@ -28633,8 +28255,8 @@
         "secretCount_other": "{{count}} secrets",
         "secrets": "Secrets & environment",
         "secretsDesc": "Declared secret names and host-local vault bindings",
-        "sourceControl": "Source Control & GitHub",
-        "sourceControlDesc": "Fork sync, GitHub account, and AI commit settings",
+        "sourceControl": "Source Control",
+        "sourceControlDesc": "AI commit and source control settings",
         "workspaceHostsGroup": "Workspace & hosts",
         "workspaceHostsGroupDesc": "Host-specific checkouts, worktree defaults, and local preferences.",
         "worktrees": "Worktrees & files",
@@ -28763,12 +28385,7 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "description": "Links you've published.",
-      "keywordBots": "bots",
-      "keywordShare": "share",
-      "keywordSkills": "skills",
-      "skills": "Skills",
-      "title": "Shared links"
+      "skills": "Skills"
     },
     "shareSkills": {
       "hostReadFailed": "Couldn’t load skill publishing settings from {{host}}.",

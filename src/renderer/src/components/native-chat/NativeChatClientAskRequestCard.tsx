@@ -86,7 +86,7 @@ export function NativeChatClientAskRequestCard({
     reading,
     reads: usePairedServerHosts(true),
     chatHostId: chatTarget ? getRuntimeTargetHostId(chatTarget) : null,
-    bots: useBots()
+    bots: useBots(false)
   })
   const here = hostId !== null
   const hostLabel = useBotHostLabel(hostId ?? LOCAL_EXECUTION_HOST_ID)

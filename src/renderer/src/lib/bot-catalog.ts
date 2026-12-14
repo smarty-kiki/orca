@@ -131,7 +131,7 @@ const readNoBot = (): null => null
 export function useCardBot(botId: string): { bot: Bot | null; ref: BotRef } {
   const target = useContext(NativeChatVisualOwnerContext)?.target
   const hostId = target ? getRuntimeTargetHostId(target) : ownBotHost().hostId
-  const bot = useBots().find((entry) => entry.id === botId && entry.hostId === hostId) ?? null
+  const bot = useBots(false).find((entry) => entry.id === botId && entry.hostId === hostId) ?? null
   const ref = useMemo(() => ({ hostId, id: botId }), [hostId, botId])
   return { bot, ref }
 }

@@ -71,7 +71,7 @@ export function getProjectSubPageTitle(subpage: ProjectSettingsSubpage, t: Trans
     case 'mcp':
       return t('settings.project.hub.mcp', 'MCP servers')
     case 'source-control':
-      return t('settings.project.hub.sourceControl', 'Source Control & GitHub')
+      return t('settings.project.hub.sourceControl', 'Source Control')
   }
 }
 
@@ -232,10 +232,10 @@ export function ProjectSettingsHub({
         {!isFolder ? (
           <SettingsNavigationRow
             icon={<GitBranch className="size-4" />}
-            title={t('settings.project.hub.sourceControl', 'Source Control & GitHub')}
+            title={t('settings.project.hub.sourceControl', 'Source Control')}
             description={t(
               'settings.project.hub.sourceControlDesc',
-              'Fork sync, GitHub account, and AI commit settings'
+              'AI commit and source control settings'
             )}
             onClick={() => onOpenSubpage('source-control')}
           />

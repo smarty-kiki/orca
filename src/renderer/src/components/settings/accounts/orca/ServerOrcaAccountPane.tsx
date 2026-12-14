@@ -1,15 +1,12 @@
 // Settings › Orca Account with a server picked: the account that server runs as, and its sign-in.
 import { useTranslate } from '@/i18n/use-translate'
 import { useBotHostOrcaAccount, useBotHostOrcaAccountSettled } from '@/lib/bot-host-orca-account'
-import { useHostBots } from '@/lib/bot-catalog'
 import { useAppStore } from '@/store'
-import { BotHostSignInControl } from '../../../bots/BotConnectorsHostNotice'
 import { useBotHostLabel } from '../../../bots/use-bot-host-label'
 import { toRuntimeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { isWslHostRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { OrcaAccountServerStatus } from '../../../../../../shared/orca-account-server-sign-in'
 import { accountStatusCopy, OrcaAccountHeader } from './OrcaAccountSettingsPane'
-import { LinkedAccountsSettings } from './LinkedAccountsSettings'
 
 const PROFILE_STATE = {
   'signed-in': 'connected',
@@ -40,8 +37,6 @@ export function ServerOrcaAccountPane({
   const canRead = !isWslHost || wslReady
   const account = useBotHostOrcaAccount(hostId, canRead)
   const settled = useBotHostOrcaAccountSettled(hostId)
-  // Remote servers open sign-in in a bot workspace; managed WSL hosts use this computer's browser.
-  const hasBots = useHostBots(hostId, canRead && !isWslHost).length > 0
   const cantSave =
     account && account.state !== 'signed-in' && account.storage.kind === 'refused'
       ? account.storage.reason
@@ -81,19 +76,7 @@ export function ServerOrcaAccountPane({
         connected={canRead && account?.state === 'signed-in'}
         line={line}
       >
-        {canSignIn && (hasBots || isWslHost) ? (
-          <BotHostSignInControl
-            hostId={hostId}
-            host={host}
-            bot={null}
-            label={
-              account.state === 'signed-out'
-                ? t('bots.host.signIn.start', 'Sign in on {{host}}', { host })
-                : t('bots.host.signIn.again', 'Sign {{host}} in again', { host })
-            }
-            firstSignIn={account.state === 'signed-out'}
-          />
-        ) : canSignIn ? (
+        {canSignIn ? (
           <p className="basis-full text-xs text-muted-foreground">
             {t(
               'components.settings.orcaAccount.server.signInThere',
@@ -103,9 +86,6 @@ export function ServerOrcaAccountPane({
           </p>
         ) : null}
       </OrcaAccountHeader>
-      {canRead && account?.state === 'signed-in' ? (
-        <LinkedAccountsSettings hostId={hostId} hostName={host} />
-      ) : null}
     </div>
   )
 }

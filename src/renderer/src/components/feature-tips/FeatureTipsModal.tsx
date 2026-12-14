@@ -10,7 +10,6 @@ import { useAppStore } from '@/store/index'
 import { ChatUiHereTipDialog } from './ChatUiHereTipDialog'
 import { BotsTeammateTipDialog } from './BotsTeammateTipDialog'
 import { NewBotDialog } from '../bots/NewBotDialog'
-import { useBotsEnabled, useHasBot } from '@/lib/bot-catalog'
 import {
   setAgentDefaultSurfaceFromFeatureTip,
   openChatUiFeatureTipSettings
@@ -57,8 +56,9 @@ export default function FeatureTipsModal(): JSX.Element | null {
   // Outlives the tip, which closes as the New bot dialog opens.
   const [newBotOpen, setNewBotOpen] = useState(false)
   const isOpen = activeModal === 'feature-tips'
-  const botsEnabled = useBotsEnabled()
-  const hasBot = useHasBot(botsEnabled && !isWebClientLocation())
+  // Bots retired: no bot tip or bot catalog read.
+  const botsEnabled = false
+  const hasBot = null
   const rawTip = getFeatureTipForModal({
     cliInstalled: true,
     hasBot,

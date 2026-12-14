@@ -51,7 +51,8 @@ export function useAiVaultSessionDisplayTitle(
     () => null
   )
   const naming = useStructuredChatNaming(session.executionHostId, owner?.sessionId)
-  const room = botGroupRoomOfRow(useBotGroups(owner !== undefined), session)
+  // Bots retired: group room rows are never listed.
+  const room = botGroupRoomOfRow(useBotGroups(false), session)
   if (room) {
     return { title: room.label, forked: false }
   }

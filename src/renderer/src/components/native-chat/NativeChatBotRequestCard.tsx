@@ -93,7 +93,7 @@ export function NativeChatBotRequestCard({
   fallback: string
 }): React.JSX.Element {
   useTranslation()
-  const bot = useBots().find((entry) => entry.id === card.toBotId)
+  const bot = useBots(false).find((entry) => entry.id === card.toBotId)
   // Asked of an agent on a computer paired to this chat's host: read from that host, not a bot's.
   if (card.client) {
     return (

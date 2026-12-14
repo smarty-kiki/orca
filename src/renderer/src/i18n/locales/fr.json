@@ -618,7 +618,7 @@
       "1b3024bcd6": "L'espace de travail flottant a rencontré une erreur.",
       "221a95ba38": "Relancez l'onboarding, ou fermez-le et continuez dans l'app.",
       "2e8ff36f94": "La barre d'état a rencontré une erreur.",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "Le workbench de l'espace de travail a rencontré une erreur.",
       "66f0a552e5": "Restaurer",
       "722d03aa62": "La boîte de dialogue de rapport de plantage a rencontré une erreur.",
@@ -3659,15 +3659,11 @@
         "urlCopyFailed": "Impossible de copier l’URL"
       },
       "Landing": {
-        "00cee697c1": "Exécutez \"gh auth login\" dans un terminal pour connecter votre compte GitHub.",
         "0d0ace8861": "Mettre une étoile sur GitHub",
         "157bb5ecbb": "Ouvrir GitHub",
         "520304a067": "Logo Orca",
-        "5beaef5f9e": "GitHub CLI n'est pas installée",
         "6ca6ff404e": "ORCA",
-        "73e1ad4282": "Orca utilise la GitHub CLI (gh) pour afficher les pull requests, les tickets et les vérifications.",
         "9c00bd4adf": "Sélectionnez un espace de travail dans la barre latérale pour commencer.",
-        "9f96d018b7": "GitHub CLI n'est pas authentifiée",
         "b673e7cf1b": "Git est requis pour les projets Git, le contrôle de version et la gestion des espaces de travail.",
         "c1cf168479": "Masquer",
         "cd21242762": "Ajoutez un projet pour commencer.",
@@ -3675,8 +3671,6 @@
         "ec43b38ba7": "Étoile ajoutée sur GitHub",
         "f9eaa9e12d": "Ajouter un projet",
         "installGit": "Installer Git",
-        "installGitHubCli": "Installer GitHub CLI",
-        "learnMore": "En savoir plus",
         "moveDownWorkspace": "Sélectionner l’espace de travail suivant",
         "moveUpWorkspace": "Sélectionner l’espace de travail précédent",
         "preflightDismiss": "Ignorer"
@@ -4217,23 +4211,6 @@
           "47fc6cc6dc": "Commande de configuration du skill",
           "789b59936e": "Appuyez sur Entrée pour exécuter la commande et confirmez npx si demandé. Vous pouvez aussi configurer cela plus tard dans les paramètres.",
           "c767ab7061": "Configuration du skill"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "Connexion en cours",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps et Gitea se trouvent dans Paramètres > Intégrations.",
-          "3a3e360289": "Autres sources de tâches",
-          "50db38cf4b": "Pull requests, issues et statut des vérifications.",
-          "5c115cb713": "CLI non installé",
-          "6d469169f2": "Configuration de GitHub",
-          "80e3ce0bc9": "Revérifier",
-          "8405043962": "Connexion requise",
-          "af69f42372": "Appuyez sur Entrée pour lancer l'authentification GitHub CLI. Revérifiez GitHub une fois le flux navigateur ou appareil terminé.",
-          "bd5d976fb2": "Installer gh",
-          "c1547656f0": "Vérification…",
-          "c91a5782f1": "Connecté",
-          "d6e5dba05a": "Se connecter",
-          "f9d2e12d17": "Commande de connexion à GitHub"
         },
         "mac": {
           "notification": {
@@ -6512,52 +6489,6 @@
           "d166ff883d": "Actuel",
           "ee110e1830": "Aucun ref de base par défaut"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "Token d'accès",
-              "accessTokenPlaceholder": "Token d'accès de dépôt, projet ou espace de travail",
-              "apiToken": "Token API",
-              "apiTokenPlaceholder": "Token API Atlassian",
-              "authModeLabel": "Méthode d'authentification Bitbucket",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "Annuler",
-              "connect": "Se connecter",
-              "connectFailed": "Échec de la connexion",
-              "emailPlaceholder": "you@example.com",
-              "modeBasic": "E-mail & token API",
-              "modeToken": "Token d'accès",
-              "scopeReadPullRequest": "Lire les pull requests",
-              "scopeRepository": "Lire les statuts de build",
-              "scopesWriteNote": "Pour une utilisation en lecture seule, omettez la portée d'écriture. L'écriture n'inclut pas la lecture ; sélectionnez chaque portée séparément.",
-              "scopeUser": "Afficher le nom de votre compte",
-              "scopeWritePullRequest": "Créer des pull requests",
-              "title": "Connecter Bitbucket"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "Portée des comptes",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeBasic": "E-mail & token API",
-              "authModeToken": "Token d'accès",
-              "connect": "Se connecter",
-              "credentialName": "Votre identifiant Bitbucket",
-              "description": "Pull requests et statuts de build pour Bitbucket Cloud.",
-              "disconnect": "Déconnecter Bitbucket",
-              "disconnectFailed": "Impossible de supprimer l'identifiant Bitbucket enregistré.",
-              "edit": "Modifier les identifiants",
-              "envManaged": "Configuré via des variables d'environnement. Désactivez les variables ORCA_BITBUCKET_* pour gérer cet identifiant dans Orca.",
-              "notConfigured": "Connectez un compte Bitbucket Cloud avec un token API Atlassian ou un token d'accès. Les variables d'environnement ORCA_BITBUCKET_* marchent aussi et ont priorité.",
-              "replaceCredentials": "Gérer les identifiants",
-              "scopeFollowsWorkspace": "Vérifié sur l'hôte qui exécute l'espace de travail ouvert. Les identifiants enregistrés ici sont stockés sur cet hôte.",
-              "statusLoadFailed": "Impossible de rechercher un identifiant Bitbucket enregistré.",
-              "storedAuthFailed": "L'identifiant Bitbucket enregistré n'a pas réussi à s'authentifier. Modifiez-le ou vérifiez que le token garde l'accès aux pull requests.",
-              "storedCredential": "Enregistré dans Orca sur cette machine. Les variables d'environnement ORCA_BITBUCKET_* ont priorité quand elles sont définies.",
-              "storedCredentialRemote": "Enregistré dans Orca sur le serveur sélectionné. Les variables d'environnement ORCA_BITBUCKET_* de ce serveur ont priorité quand elles sont définies."
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Les branches seront nommées {{example}}",
           "6c40c0908f": "Le préfixe ne peut pas contenir d'espaces ni de caractères spéciaux comme ~ ^ : ? * [ \\",
@@ -6836,39 +6767,6 @@
           },
           "title": "Navigation entre sous-agents Claude"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "Merge requests, issues, todos et pipelines via la",
-                  "23cb5a0dee": "Installez la CLI GitHub pour activer les pull requests, les issues et les vérifications.",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "La CLI GitHub est installée mais non authentifiée. Exécutez cette commande dans un terminal :",
-                  "4be0616873": "La CLI GitLab est installée mais non authentifiée. Exécutez cette commande dans un terminal :",
-                  "54a640af7a": "Installer la CLI GitLab",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "Le statut de GitHub CLI n'est pas encore disponible dans ce runtime.",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "Installer la CLI GitHub",
-                  "8cbc39f862": "En savoir plus",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI.",
-                  "account_scope_prefix": "Portée des comptes",
-                  "b4d900e7f1": "Pull requests, issues et vérifications via la",
-                  "b56fd5676a": "Installez la CLI GitLab pour activer les merge requests, les issues et les pipelines.",
-                  "d5b3be8ecd": "Revérifier",
-                  "faddeb763d": "Le statut de GitLab CLI n'est pas encore disponible dans ce runtime.",
-                  "scopeFollowsWorkspace": "Vérifié avec la CLI sur l’hôte qui exécute l’espace de travail ouvert.",
-                  "statusConnected": "Connecté",
-                  "statusNotAuthenticated": "Non authentifié",
-                  "statusNotInstalled": "Non installé",
-                  "statusUnavailable": "Indisponible"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "Suppression…",
           "14444243ba": "Supprimer `{{value0}}` de PATH ?",
@@ -6900,11 +6798,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL par défaut"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "Créées pour chaque espace de travail à partir d’une recette d’environnement.",
-          "cardTitle": "Cloud VM",
-          "setUpRecipes": "Configurer les recettes"
         },
         "commit": {
           "message": {
@@ -7339,83 +7232,6 @@
           "thinKw": "texte fin",
           "typographyKw": "typographie",
           "weightKw": "graisse"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "Continuer le nettoyage",
-          "confirm": "Arrêter le nettoyage",
-          "description": "La VM peut continuer à tourner et générer des frais. Vous pourrez relancer le nettoyage plus tard.",
-          "stopping": "Arrêt…",
-          "title": "Arrêter le nettoyage ?"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "Les scripts s'exécutent sur cet ordinateur avec tout votre environnement, y compris {{names}}. Définissez passEnv dans la recette pour ne transmettre que le nécessaire.",
-          "envExposedAllowlist": "Les scripts s'exécutent sur cet ordinateur et reçoivent ces identifiants depuis passEnv : {{names}}.",
-          "envLimited": "Les scripts ne reçoivent que les variables listées dans passEnv, plus PATH, HOME et autres variables de base similaires.",
-          "envNamesMore": "{{names}} +{{count}} de plus",
-          "useInWorkspace": "Utiliser dans l'espace de travail"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "Actualiser les Cloud VM",
-          "cleanup": "Nettoyage",
-          "cleanupDisabled": "Nettoyage désactivé",
-          "cleanupFailed": "Échec du nettoyage",
-          "cleanupRunning": "Nettoyage en cours",
-          "cleanupStopped": "Nettoyage arrêté",
-          "cloudVmCleaned": "Runtime de VM Cloud nettoyé.",
-          "cloudVmCleanupFailedToast": "Impossible de nettoyer le runtime de VM Cloud.",
-          "cloudVmLoadFailed": "Impossible de charger les runtimes de VM Cloud.",
-          "cloudVmMarkedCleaned": "Runtime de VM Cloud marqué comme nettoyé.",
-          "cloudVmRefresh": "Actualiser les runtimes de VM Cloud",
-          "copiedCleanupCommand": "Commande de nettoyage copiée.",
-          "copiedCleanupPayload": "Contenu de nettoyage copié.",
-          "copyCleanup": "Copier la commande",
-          "copyCleanupFailed": "Impossible de copier la commande de nettoyage.",
-          "failed": "Échec",
-          "provisioning": "Provisionnement",
-          "removeFromList": "Retirer de la liste",
-          "removeFromListFailed": "Impossible de retirer le runtime de VM cloud de la liste.",
-          "retry": "Réessayer le nettoyage",
-          "running": "En cours",
-          "stopCleanup": "Arrêter le nettoyage",
-          "stopCleanupFailed": "Impossible d'arrêter le nettoyage de la VM Cloud.",
-          "stoppingCleanup": "Arrêt…",
-          "untrackedRuntimeHint": "Orca n'a jamais reçu les détails de cette VM. Le nettoyage exécute la destruction avec le seul ID d'instance {{instanceId}} ; en cas d'échec, supprimez la VM chez votre fournisseur, puis retirez-la de cette liste."
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "VM cloud",
-            "description": "Découvrez comment les recettes détenues par le dépôt offrent à chaque workspace son propre environnement jetable à la demande.",
-            "keywordCloud": "nuage",
-            "keywordEphemeral": "éphémère",
-            "keywordRecipe": "recette",
-            "keywordSandbox": "bac à sable",
-            "keywordVm": "machine virtuelle"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "Activer/désactiver Cloud VM",
-          "description": "Affiche les contrôles de configuration et les cibles d'exécution espace de travail pour les environnements détenus par le dépôt, à la demande."
-        },
-        "EphemeralVmsPane": {
-          "checking": "Vérification des recettes...",
-          "cloudVmRefresh": "Actualiser les recettes de VM Cloud",
-          "cloudVmSkillTitle": "Skill de configuration de VM Cloud",
-          "copied": "Copied",
-          "copy": "Copier",
-          "copyError": "Impossible de copier le prompt.",
-          "loadError": "Impossible de charger les recettes.",
-          "none": "Aucune recette trouvée pour l'instant.",
-          "promptHint": "Dans n'importe quel espace de travail, demandez à votre agent :",
-          "recipes": "Recettes",
-          "recipesHelp": "Les recettes issues d'orca.yaml et des plugins activés apparaissent ici, prêtes à lancer un espace de travail.",
-          "setUpWithAgent": "Configurer avec un agent",
-          "setUpWithAgentHint": "Démarre votre agent par défaut dans {{repo}}. Il modifie orca.yaml, exécute les diagnostics jusqu'à ce qu'ils réussissent, puis ouvre une PR.",
-          "setUpWithAgentNoRepo": "Ajoutez d'abord un projet.",
-          "skillDescription": "Configure, construit, authentifie et valide les recettes d'environnement détenues par le dépôt.",
-          "whatBuild": "Construit une image de base réutilisable et connecte votre agent.",
-          "whatScaffold": "Écrit la recette et les scripts pour votre fournisseur — connecté via un serveur Orca ou SSH.",
-          "whatTitle": "Ce que fait la skill, avec vous",
-          "whatValidate": "La valide pour que vous puissiez créer un espace de travail dessus."
         },
         "experimental": {
           "search": {
@@ -7959,43 +7775,6 @@
         "InputPane": {
           "db15068196": "Activé par défaut sur Linux et macOS. Linux utilise le presse-papiers de sélection du système ; les autres plateformes utilisent un tampon privé.",
           "dc26974909": "Collage de la sélection au clic milieu"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ado",
-            "129fc59aa8": "gitea",
-            "20540996ef": "identifiants",
-            "2ec2bd328c": "jeton API",
-            "33180e8c10": "auto-hébergé",
-            "371ee914d2": "merge request",
-            "3c3d3d8ffa": "connect",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "mr",
-            "6e2ab619c6": "Authentification GitLab via la CLI glab.",
-            "7166b9090c": "Authentification GitHub via la CLI gh.",
-            "760e2446e0": "Authentification Bitbucket Cloud avec un jeton API enregistré ou des variables d'environnement.",
-            "7b1f3984bb": "Authentification Azure DevOps Repos via des variables d'environnement de jeton.",
-            "86a08aa60c": "Intégration Gitea",
-            "8c568d761c": "pull request",
-            "9e238582e8": "Intégration Bitbucket",
-            "a17a94d0b0": "Intégration GitHub",
-            "a626990bd2": "déconnexion",
-            "af5ae87847": "jeton d'accès",
-            "b38b5d27f1": "azure devops",
-            "b3efe7ab71": "Intégration Azure DevOps",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "github",
-            "b939695c69": "gitlab",
-            "c450244ad7": "intégration",
-            "cd74b2f587": "Intégration GitLab",
-            "d0d019dc29": "Authentification Gitea via des variables d'environnement de jeton API.",
-            "ed63380247": "azure repos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "Connectez les hébergeurs de code qu'Orca peut utiliser pour les pull requests, merge requests, vérifications et statuts de revue.",
-          "298c65ecac": "Fournisseurs de revue"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "Saisissez un lien de session privée Kagi de la forme https://kagi.com/search?token=...",
@@ -9698,7 +9477,6 @@
             "b2546efab5": "icône du dépôt",
             "bbbe994528": "Retirer le projet",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "derrière en amont",
             "bf460fded8": "yaml",
             "c00a549e03": "Choisissez le comportement par défaut quand un script de setup est disponible.",
             "c06adcf136": "lien symbolique",
@@ -9718,7 +9496,6 @@
             "d42d1e49c0": "Commande d'issue liée définie dans un fichier, configurée via orca.yaml et une surcharge locale facultative.",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "branche par défaut",
             "distro": "distribution",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "Chemins partagés des worktrees",
@@ -9726,7 +9503,6 @@
             "ed269fad69": "source des commandes",
             "ed885e589f": "Chemins à matérialiser depuis le checkout principal vers les nouveaux worktrees.",
             "eec39b3de6": "message de commit",
-            "eefc3e51ef": "Compte GitHub",
             "execution": "exécution",
             "external": "externe",
             "externalWorktrees": "Worktrees externes",
@@ -9736,60 +9512,20 @@
             "f3e6dee5fe": "chemin du worktree",
             "f41cef5083": "ref de base",
             "f571081ec4": "Branche ou ref de base par défaut à la création des worktrees.",
-            "f94afd4078": "Garder le fork à jour",
             "f9d84b7971": "politique d'exécution du setup",
             "fa3131f223": "model",
-            "fastForward": "avance rapide",
             "fbfd2386e8": "script d'archive",
             "fcb8fa8144": "partagé",
             "fff8834983": "prompt",
-            "fork": "fourchette",
-            "ghAccount": "compte gh",
-            "githubAccountDescription": "Liez un trousseau de clés de connexion pour les appels de l'API GitHub de ce projet.",
-            "githubAccountKeyword": "compte github",
-            "keepForkUpToDate": "Garder le fork à jour",
-            "keepForkUpToDateDescription": "Faites avancer ce fork en fast-forward depuis upstream, sans risque.",
-            "login": "se connecter",
-            "origin": "origine",
             "projectRuntimeDescription": "Choisissez si ce projet s'exécute sous Windows ou WSL.",
             "runtime": "durée d'exécution",
             "sidebar": "barre latérale",
             "skillRuntime": "durée d'exécution des compétences",
-            "syncFork": "fourche de synchronisation",
-            "token": "token",
-            "upstream": "upstream",
             "visibility": "visibilité",
             "waitForSetupBeforeAgent": "attendez la configuration avant de démarrer l'agent",
             "windowsHost": "hôte Windows",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "Garder le fork à jour",
-          "7a1ea2076d": "Auto sécurisé",
-          "ask": "Demander",
-          "blocked": "Synchronisation du fork ignorée",
-          "blockedFallback": "Orca n'a pas pu avancer ce fork en fast-forward en toute sécurité.",
-          "c64463b5fc": "Synchroniser maintenant",
-          "defaultBranch": "branche par défaut",
-          "description": "Faites avancer ce fork en fast-forward depuis upstream, sans risque.",
-          "diverged": "origin contient des commits absents d'upstream.",
-          "failed": "Échec de la synchronisation du fork",
-          "forkOf": "Fork de {{owner}}/{{repo}}",
-          "longDescription": "Quand ce fork est en retard sur upstream, Orca peut avancer sa branche par défaut en fast-forward sans risque. Orca ignore la mise à jour si la branche contient des commits uniquement locaux ou des conflits.",
-          "missingOrigin": "Le remote origin est absent.",
-          "missingOriginBranch": "origin n'a pas la branche par défaut d'upstream.",
-          "missingUpstream": "Le remote upstream est absent.",
-          "missingUpstreamBranch": "Impossible de déterminer la branche par défaut d'upstream.",
-          "modeLabel": "Mode de synchronisation du fork",
-          "off": "Désactivé",
-          "synced": "Fork mis à jour",
-          "syncedDescriptionPlural": "Avance rapide de {{branch}} de {{count}} commits.",
-          "syncedDescriptionSingular": "Avance rapide de {{branch}} de 1 commit.",
-          "syncing": "Synchronisation en cours",
-          "upstreamMismatch": "Le remote upstream ne correspond plus à ce fork.",
-          "upToDate": "Fork déjà à jour",
-          "upToDateDescription": "{{branch}} correspond déjà à upstream."
         },
         "RepositoryHooksSection": {
           "01bdba296f": "Hooks de worktree",
@@ -9980,17 +9716,6 @@
           "show": "Afficher",
           "showActionsLabel": "Afficher les actions IA du contrôle de code source",
           "visibilityHelper": "Détermine si les boutons IA du contrôle de code source sont affichés pour ce dépôt. La génération utilisée par des fonctionnalités distinctes suit les réglages de ces fonctionnalités. Réglage global par défaut : {{value0}}."
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "Désactivé",
-          "14f1eb99d0": "Générer les détails à l'ouverture de Create PR",
-          "629ed8a9d3": "Ouvrir la hosted review après création",
-          "777443bf89": "Activé",
-          "981eae7e14": "Brouillon par défaut",
-          "a68849a859": "La valeur globale par défaut est",
-          "aa6ee4b7d6": "Valeurs par défaut de création de hosted review",
-          "d32b87e754": "Utiliser le template de review quand disponible",
-          "ffc3b26b26": "Utiliser la valeur globale"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "IA du contrôle de code source"
@@ -11412,44 +11137,6 @@
           "fe4d89ef85": "Couleur ANSI magenta vif",
           "reset_dark_color_overrides": "Réinitialiser les surcharges de couleurs du thème sombre",
           "reset_light_color_overrides": "Réinitialiser les surcharges de couleurs du thème clair"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "Pull requests et statuts de commits via l'API REST Gitea.",
-                  "0613928cb3": "Le statut de Gitea n'est pas encore disponible dans ce runtime.",
-                  "087feb92f1": ", ou définissez",
-                  "0b5242f8a2": "{{value0}} · Pull requests et statuts de commits",
-                  "0eb50d5593": "Pull requests et statuts de builds via des tokens de l'API REST Azure DevOps.",
-                  "0fa5629dad": "Pull requests et statuts de builds",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Les identifiants Gitea sont configurés mais l'authentification a échoué. Vérifiez le token, l'URL de base de l'API et les permissions du dépôt, puis redémarrez Orca si les variables d'environnement ont changé.",
-                  "1a9475dace": "En savoir plus",
-                  "24ac1c69dc": "Le statut de Bitbucket n'est pas encore disponible dans ce runtime.",
-                  "40f678df73": "Les identifiants Azure DevOps sont configurés mais l'authentification a échoué. Vérifiez le token, l'URL de base de l'API et les permissions du dépôt, puis redémarrez Orca si les variables d'environnement ont changé.",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "Pull requests et statuts de commits pour les dépôts détectés",
-                  "54636c65d4": "Pull requests et statuts de builds pour les Azure Repos détectés",
-                  "6154b02093": "Les identifiants Bitbucket sont configurés mais l'authentification a échoué. Vérifiez le token et les permissions du dépôt, puis redémarrez Orca si les variables d'environnement ont changé.",
-                  "793a06e899": "Revérifier",
-                  "7bbc9c64f0": "Définissez",
-                  "7bd345e3f6": "uniquement quand Orca ne peut pas déduire l'URL de base de l'API depuis le remote git.",
-                  "b8a10b07c1": ". Définissez",
-                  "ea204f5e03": "{{value0}} · Pull requests et statuts de builds",
-                  "f3f47dc7de": "Le statut d'Azure DevOps n'est pas encore disponible dans ce runtime.",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "Échec de l'authentification",
-                  "statusConfigured": "Configuré",
-                  "statusConnected": "Connecté",
-                  "statusNotConfigured": "Non configuré",
-                  "statusOptionalSetup": "Configuration facultative",
-                  "statusUnavailable": "Indisponible"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Réinitialiser"
@@ -18755,7 +18442,6 @@
       "handOver": "Transmettre",
       "hasIt": "L’a maintenant",
       "leftMoved": "{{reason}} {{name}} est maintenant sous {{bot}} ; remettez-le en place depuis son menu.",
-      "menu": "Transmettre à un bot…",
       "movedSince": "{{reason}} {{name}} reste là où vous l’avez déplacé.",
       "moveNote": "{{owner}} a maintenant cet espace de travail. Le transmettre le déplace, avec ses agents, vers {{bot}}.",
       "moveTo": "Déplacer vers {{bot}}",
@@ -19564,9 +19250,6 @@
       "settings": {
         "title": "Paramètres"
       },
-      "showNeedYou_one": "Afficher le panneau · {{count}} à traiter",
-      "showNeedYou_other": "Afficher le panneau · {{count}} à traiter",
-      "showNeedYou_many": "Afficher le panneau · {{count}} à traiter",
       "tomorrowAt": "demain {{time}}",
       "working": "{{count}} en cours",
       "working_many": "{{count}} en cours",
@@ -21002,7 +20685,6 @@
       "moreAgents_many": "{{count}} agents de plus",
       "moreAgents_one": "{{count}} agent de plus",
       "moreAgents_other": "{{count}} agents de plus",
-      "moveToProject": "Déplacer vers le projet",
       "showFewer": "Afficher moins",
       "showMore": "Afficher {{count}} de plus"
     }
@@ -24246,14 +23928,6 @@
           "windowsTerminal": "Terminal Windows"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Parcourez les PR GitHub et leur statut de review sans quitter Orca",
-          "managePullRequests": "Lisez, commentez et fusionnez les demandes d'extraction sans quitter Orca",
-          "reviewStatus": "Consultez l'état du problème, l'état de la révision et les vérifications CI sur chaque arbre de travail",
-          "startWorkspaceFromIssue": "Créez un espace de travail depuis n’importe quel PR GitHub, prérempli avec son titre et son contexte"
-        }
-      },
       "launchDemo": {
         "agentMessage": "Trouvé. Le minuteur de nouvelle tentative n'était pas simulé.",
         "cliReady": "CLI {{agent}} prêt.",
@@ -24373,21 +24047,6 @@
           "turnOn": "Activer",
           "unsupported": "Mettez à jour Orca sur {{host}} pour y utiliser ce paramètre.",
           "updateFailed": "Impossible de mettre à jour le paramètre sur {{host}}."
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "Nécessite un accès en lecture aux pull requests.",
-            "apiBaseUrl": "URL de base de l'API",
-            "atlassianEmail": "E-mail Atlassian",
-            "close": "Fermer",
-            "createToken": "En créer un",
-            "environmentManagedLine": "Défini par les variables d'environnement ORCA_BITBUCKET_*. Supprimez-les pour en enregistrer un ici.",
-            "requiredScopes": "Portées requises",
-            "savedOnSelectedServer": "Envoyé au serveur sélectionné et stocké sur celui-ci, chiffré si le serveur le permet.",
-            "verifyingEllipsis": "Vérification…"
-          }
         }
       },
       "git": {
@@ -25316,11 +24975,9 @@
             "context": "Contexte local",
             "git": "Git",
             "location": "Emplacement",
-            "review": "À examiner",
             "safety": "Sécurité",
             "size": "Taille sur disque",
-            "status": "Statut de l'espace de travail",
-            "ticket": "Tickets"
+            "status": "Statut de l'espace de travail"
           },
           "filters": "Filtres",
           "finishedAgents": "Agents terminés",
@@ -25384,8 +25041,6 @@
             "otherProvider": "Autre",
             "unknown": "Inconnu"
           },
-          "reviewPresence": "PR / MR",
-          "reviewProvider": "Fournisseur",
           "searchLabel": "Rechercher des espaces de travail",
           "searchPlaceholder": "Rechercher par nom, dépôt, branche, chemin, hôte",
           "selectionVanishedCount_one": "{{count}} espace de travail sélectionné n’existe plus.",
@@ -25428,7 +25083,6 @@
             "linear": "Linear",
             "workItem": "Élément de travail"
           },
-          "ticketPresence": "Ticket lié",
           "triState": {
             "any": "Tous",
             "exclude": "Exclure",
@@ -27764,7 +27418,6 @@
       "connectors": "Connecteurs",
       "connectorsDescription": "Où les gens peuvent joindre vos bots.",
       "connectorsOnHost": "Où l’on peut joindre les bots sur {{host}}.",
-      "description": "Votre coéquipier IA avec un nom, une mémoire et des automatisations.",
       "discordStatus": {
         "checking": "Vérification en cours",
         "linkDiscord": "Associer Discord",
@@ -28054,8 +27707,7 @@
         "wontStart": "Ne démarre pas"
       },
       "unsaved": "Non enregistré",
-      "useTheirs": "Recharger depuis le disque",
-      "whoCanAsk": "Qui peut solliciter {{bot}}"
+      "useTheirs": "Recharger depuis le disque"
     },
     "breadcrumb": {
       "close": "Fermer les paramètres",
@@ -28631,42 +28283,11 @@
       "supportedKeys": "Définissez uniquement les clés prises en charge : `scripts` et `setup`.",
       "useExample": "Utiliser cet exemple"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "Les dépôts publics sont détectés à partir de leur dépôt distant Git. Pour les dépôts privés, définissez <tokenEnv>{{tokenEnv}}</tokenEnv> et saisissez l’URL de votre serveur Gitea ci-dessous (ou définissez <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>).",
-        "envOverrideNotice": "<baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> est définie dans cet environnement et remplace l’URL enregistrée dans les Paramètres.",
-        "invalidServerUrl": "Saisissez une URL de serveur Gitea valide commençant par http:// ou https://.",
-        "loadFailed": "Impossible de charger l’URL du serveur Gitea enregistrée pour cet hôte.",
-        "remoteHostUnsupported": "Mettez à jour Orca sur cet hôte ou définissez <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> pour configurer l’URL du serveur Gitea.",
-        "retryLoad": "Réessayer",
-        "saveFailed": "Impossible d’enregistrer l’URL du serveur Gitea.",
-        "saveServerUrl": "Enregistrer",
-        "serverUrlLabel": "URL du serveur Gitea",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> est défini. Saisissez l’URL de votre serveur Gitea ci-dessous (ou définissez <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>) pour qu’Orca envoie votre jeton uniquement à votre hôte Gitea."
-      }
-    },
     "keepAwake": {
       "teamDisabled": "« Empêcher la mise en veille de l'ordinateur » est désactivé par votre équipe."
     },
     "linkedAccounts": {
-      "anotherAccount": "Autre compte",
-      "cancel": "Annuler",
-      "link": "Associer",
-      "linkAccount": "Associer un compte",
-      "none": "Non associé",
-      "retry": "Réessayer",
-      "signedOut": "Reconnectez-vous à Orca.",
-      "signedOutOnHost": "Reconnectez {{host}} à Orca.",
-      "slackOff": "L’association avec Slack n’est pas encore disponible.",
-      "title": "Comptes associés",
-      "unlink": "Dissocier",
-      "unlinkNote": "Les bots partagés avec vous ne vous reconnaîtront plus sur {{service}}.",
-      "unlinkNoteWorkspace": "Les bots partagés avec vous ne vous reconnaîtront plus dans cet espace de travail.",
-      "unlinkTitle": "Dissocier {{name}} sur {{service}} ?",
-      "unlinkTitleIn": "Dissocier {{name}} dans {{workspace}} ?",
-      "unreachable": "Impossible de joindre Orca Cloud. Vérifiez votre connexion et réessayez.",
-      "waiting": "En attente de {{service}}…"
+      "slackOff": "L’association avec Slack n’est pas encore disponible."
     },
     "mcp": {
       "claudeWorkspace": "Espace de travail Claude",
@@ -29084,8 +28705,8 @@
         "secretCount_many": "{{count}} secrets",
         "secrets": "Secrets et environnement",
         "secretsDesc": "Noms de secrets déclarés et liaisons de coffre locales à l’hôte",
-        "sourceControl": "Contrôle de code source et GitHub",
-        "sourceControlDesc": "Synchronisation de fork, compte GitHub et paramètres de commit IA",
+        "sourceControl": "Contrôle de code source",
+        "sourceControlDesc": "Paramètres de commit IA et de contrôle de code source",
         "workspaceHostsGroup": "Espace de travail et hôtes",
         "workspaceHostsGroupDesc": "Checkouts propres à l’hôte, paramètres par défaut des worktrees et préférences locales.",
         "worktrees": "Worktrees et fichiers",
@@ -29215,12 +28836,7 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "description": "Liens que vous avez publiés.",
-      "keywordBots": "bots",
-      "keywordShare": "partager",
-      "keywordSkills": "skills",
-      "skills": "Skills",
-      "title": "Liens partagés"
+      "skills": "Skills"
     },
     "shareSkills": {
       "hostReadFailed": "Impossible de charger les paramètres de publication de compétences depuis {{host}}.",

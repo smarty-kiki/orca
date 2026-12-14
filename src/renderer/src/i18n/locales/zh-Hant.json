@@ -605,7 +605,7 @@
       "1b3024bcd6": "浮動工作區遇到錯誤。",
       "221a95ba38": "重試入門引導，或關閉後繼續使用應用程式。",
       "2e8ff36f94": "狀態列出現錯誤。",
-      "5096cbbc86": "orca-lite",
+      "5096cbbc86": "Orca Lite",
       "5a9519aef0": "工作區工作台遇到錯誤。",
       "66f0a552e5": "恢復",
       "722d03aa62": "當機報告對話方塊出現錯誤。",
@@ -3609,15 +3609,11 @@
         "urlCopyFailed": "無法複製 URL"
       },
       "Landing": {
-        "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
         "0d0ace8861": "在 GitHub 上加星標",
         "157bb5ecbb": "開啟 GitHub",
         "520304a067": "Orca 標誌",
-        "5beaef5f9e": "GitHub CLI 未安裝",
         "6ca6ff404e": "ORCA",
-        "73e1ad4282": "Orca 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "9c00bd4adf": "從側邊欄中選擇一個工作區開始。",
-        "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
         "c1cf168479": "隱藏",
         "cd21242762": "新增一個專案即可開始。",
@@ -3625,8 +3621,6 @@
         "ec43b38ba7": "已在 GitHub 上加星標",
         "f9eaa9e12d": "新增專案",
         "installGit": "安裝 Git",
-        "installGitHubCli": "安裝 GitHub CLI",
-        "learnMore": "瞭解更多",
         "moveDownWorkspace": "選取下一個工作區",
         "moveUpWorkspace": "選取上一個工作區",
         "preflightDismiss": "關閉"
@@ -4153,23 +4147,6 @@
           "47fc6cc6dc": "技能設定命令",
           "789b59936e": "按 Enter 執行命令並在詢問時確認 npx。你也可以稍後在「設定」中進行設定。",
           "c767ab7061": "技能設定"
-        },
-        "IntegrationsStep": {
-          "0b4a7d23ab": "登入",
-          "217beb0658": "GitHub",
-          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps 和 Gitea 位於「設定」>「整合」中。",
-          "3a3e360289": "更多任務來源",
-          "50db38cf4b": "PR、議題和檢查狀態。",
-          "5c115cb713": "CLI 未安裝",
-          "6d469169f2": "GitHub 設定",
-          "80e3ce0bc9": "重新檢查",
-          "8405043962": "需要登入",
-          "af69f42372": "按 Enter 執行 GitHub CLI 身分驗證。瀏覽器或裝置流程完成後重新檢查 GitHub。",
-          "bd5d976fb2": "安裝 gh",
-          "c1547656f0": "檢查…",
-          "c91a5782f1": "已連線",
-          "d6e5dba05a": "登入",
-          "f9d2e12d17": "GitHub 登入命令"
         },
         "mac": {
           "notification": {
@@ -6408,52 +6385,6 @@
           "d166ff883d": "目前",
           "ee110e1830": "沒有預設的基底參照"
         },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "accessToken": "存取權杖",
-              "accessTokenPlaceholder": "存放庫、專案或工作區存取權杖",
-              "apiToken": "API 權杖",
-              "apiTokenPlaceholder": "Atlassian API 權杖",
-              "authModeLabel": "Bitbucket 認證方法",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "cancel": "取消",
-              "connect": "連線",
-              "connectFailed": "連線失敗",
-              "emailPlaceholder": "you@example.com",
-              "modeBasic": "電子郵件和 API 權杖",
-              "modeToken": "存取權杖",
-              "scopeReadPullRequest": "讀取 PR",
-              "scopeRepository": "讀取建置狀態",
-              "scopesWriteNote": "若僅需唯讀存取，請省略寫入範圍。寫入不包含讀取；請分別選擇每個範圍。",
-              "scopeUser": "顯示你的帳戶名稱",
-              "scopeWritePullRequest": "建立 PR",
-              "title": "連線 Bitbucket"
-            }
-          },
-          "integration": {
-            "card": {
-              "account_scope_prefix": "帳戶範圍",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeBasic": "電子郵件和 API 權杖",
-              "authModeToken": "存取權杖",
-              "connect": "連線",
-              "credentialName": "你的 Bitbucket 憑證",
-              "description": "Bitbucket Cloud 的 PR 和建置狀態。",
-              "disconnect": "斷開 Bitbucket 連線",
-              "disconnectFailed": "無法刪除已儲存的 Bitbucket 憑證。",
-              "edit": "編輯憑證",
-              "envManaged": "透過環境變數設定。取消設定 ORCA_BITBUCKET_* 變數以在 Orca 中管理此憑證。",
-              "notConfigured": "連結 Bitbucket Cloud 帳戶時，請使用 Atlassian API 權杖或存取權杖。也可以使用 ORCA_BITBUCKET_* 環境變數，且其優先順序較高。",
-              "replaceCredentials": "管理認證資料",
-              "scopeFollowsWorkspace": "在執行目前開啟工作區的主機上檢查。在此儲存的憑證會儲存在該主機上。",
-              "statusLoadFailed": "無法確認是否有已儲存的 Bitbucket 憑證。",
-              "storedAuthFailed": "無法使用已儲存的 Bitbucket 憑證驗證身分。請編輯憑證，或確認權杖仍具備 PR 存取權限。",
-              "storedCredential": "儲存在本機上的 Orca 中。ORCA_BITBUCKET_* 環境變數在設定時優先。",
-              "storedCredentialRemote": "儲存在所選伺服器上的 Orca 中。該伺服器上的 ORCA_BITBUCKET_* 環境變數在設定時優先。"
-            }
-          }
-        },
         "BranchPrefixFeedback": {
           "64d70b156a": "分支將命名為 {{example}}",
           "6c40c0908f": "前綴不能包含空格或 ~ ^ : ? * [ \\ 等特殊字元",
@@ -6732,39 +6663,6 @@
           },
           "title": "Claude 子代理程式導覽"
         },
-        "cli": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "1f2b347bd3": "處理合併要求、議題、待辦事項和管線時可使用",
-                  "23cb5a0dee": "安裝 GitHub CLI 以啟用 PR、議題和檢查。",
-                  "2a6b359e75": "glab",
-                  "2e44dda68a": "GitHub CLI 已安裝但尚未通過身分驗證。請在終端機中執行此命令：",
-                  "4be0616873": "GitLab CLI 已安裝但尚未通過身分驗證。請在終端機中執行此命令：",
-                  "54a640af7a": "安裝 GitLab CLI",
-                  "6b2cfb52b4": "gh",
-                  "6f30fc4216": "此執行環境尚無法提供 GitHub CLI 狀態。",
-                  "707180d09c": "glab auth login",
-                  "7755c28af5": "安裝 GitHub CLI",
-                  "8cbc39f862": "瞭解更多",
-                  "8d90249d22": "gh auth login",
-                  "a47f71e357": "CLI。",
-                  "account_scope_prefix": "帳戶範圍",
-                  "b4d900e7f1": "處理 PR、議題和檢查時可使用",
-                  "b56fd5676a": "安裝 GitLab CLI 以啟用合併要求、議題和管線。",
-                  "d5b3be8ecd": "重新檢查",
-                  "faddeb763d": "此執行環境尚無法提供 GitLab CLI 狀態。",
-                  "scopeFollowsWorkspace": "在執行目前工作區的主機上以 CLI 檢查。",
-                  "statusConnected": "已連線",
-                  "statusNotAuthenticated": "未經過驗證",
-                  "statusNotInstalled": "未安裝",
-                  "statusUnavailable": "無法使用"
-                }
-              }
-            }
-          }
-        },
         "CliSection": {
           "068552b191": "正在刪除…",
           "14444243ba": "從 PATH 中刪除 `{{value0}}`？",
@@ -6796,11 +6694,6 @@
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL 預設值"
-        },
-        "CloudVmSetupGuide": {
-          "cardDescription": "依據環境範本，為每個工作區各自建立。",
-          "cardTitle": "雲端虛擬機器",
-          "setUpRecipes": "設定環境範本"
         },
         "commit": {
           "message": {
@@ -7234,83 +7127,6 @@
           "thinKw": "文字太細",
           "typographyKw": "排版",
           "weightKw": "粗細"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "cancel": "繼續清理",
-          "confirm": "停止清理",
-          "description": "虛擬機器可能會繼續執行並產生費用。你可以稍後重試清理。",
-          "stopping": "正在停止…",
-          "title": "停止清理？"
-        },
-        "EphemeralVmRecipeRow": {
-          "envExposedAll": "指令碼會在這台電腦上執行，並取得你的完整環境變數，包括 {{names}}。請在環境範本上設定 passEnv，只傳入它需要的變數。",
-          "envExposedAllowlist": "指令碼會在這台電腦上執行，並透過 passEnv 取得這些憑證：{{names}}。",
-          "envLimited": "指令碼只會收到 passEnv 中列出的變數，以及 PATH、HOME 等基本變數。",
-          "envNamesMore": "{{names}} 及其他 {{count}} 個",
-          "useInWorkspace": "在工作區中使用"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cca21fb369": "重新整理雲端虛擬機器",
-          "cleanup": "清理",
-          "cleanupDisabled": "清理已停用",
-          "cleanupFailed": "清理失敗",
-          "cleanupRunning": "正在清理",
-          "cleanupStopped": "清理已停止",
-          "cloudVmCleaned": "已清理雲端虛擬機器執行環境。",
-          "cloudVmCleanupFailedToast": "無法清理雲端虛擬機器執行環境。",
-          "cloudVmLoadFailed": "無法載入雲端虛擬機器執行環境。",
-          "cloudVmMarkedCleaned": "已將雲端虛擬機器執行環境標記為已清理。",
-          "cloudVmRefresh": "重新整理雲端虛擬機器執行環境",
-          "copiedCleanupCommand": "已複製清理命令。",
-          "copiedCleanupPayload": "已複製清理承載資料。",
-          "copyCleanup": "複製命令",
-          "copyCleanupFailed": "無法複製清理命令。",
-          "failed": "失敗",
-          "provisioning": "佈建中",
-          "removeFromList": "從清單中移除",
-          "removeFromListFailed": "無法將雲端虛擬機器執行環境從清單中移除。",
-          "retry": "重試清理",
-          "running": "執行中",
-          "stopCleanup": "停止清理",
-          "stopCleanupFailed": "無法停止雲端虛擬機器清理。",
-          "stoppingCleanup": "正在停止…",
-          "untrackedRuntimeHint": "Orca 從未收到此虛擬機器的詳細資訊。清理時只會以執行個體 ID {{instanceId}} 執行 destroy；如果失敗，請在你的供應商刪除此虛擬機器，再將它從此清單移除。"
-        },
-        "ephemeralVms": {
-          "search": {
-            "cloudVmTitle": "雲端虛擬機器",
-            "description": "瞭解存放庫自帶的環境範本如何為每個工作區提供隨需建立、可丟棄的獨立環境。",
-            "keywordCloud": "雲",
-            "keywordEphemeral": "短暫的",
-            "keywordRecipe": "環境範本",
-            "keywordSandbox": "沙箱",
-            "keywordVm": "vm"
-          }
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "cloudVmToggleLabel": "切換雲端虛擬機器",
-          "description": "顯示存放庫自帶隨需環境的設定控制項和工作區執行目標。"
-        },
-        "EphemeralVmsPane": {
-          "checking": "正在檢查環境範本...",
-          "cloudVmRefresh": "重新整理雲端虛擬機器環境範本",
-          "cloudVmSkillTitle": "雲端虛擬機器設定技能",
-          "copied": "已複製",
-          "copy": "複製",
-          "copyError": "無法複製提示詞。",
-          "loadError": "無法載入環境範本。",
-          "none": "還沒有找到環境範本。",
-          "promptHint": "在任意工作區中，可以這樣詢問代理程式：",
-          "recipes": "環境範本",
-          "recipesHelp": "orca.yaml 和已啟用外掛中的環境範本會顯示在這裡，可用於啟動工作區。",
-          "setUpWithAgent": "透過代理程式設定",
-          "setUpWithAgentHint": "在 {{repo}} 中啟動你的預設代理程式。它會編輯 orca.yaml、反覆執行 doctor 檢查直到通過，然後建立 PR。",
-          "setUpWithAgentNoRepo": "請先新增專案。",
-          "skillDescription": "設定與建置存放庫內附的環境範本，並完成身分驗證及環境驗證。",
-          "whatBuild": "建置可重複使用的基礎映像檔，並讓代理程式完成登入。",
-          "whatScaffold": "為你的供應商編寫環境範本和指令碼，可透過 Orca 伺服器或 SSH 連線。",
-          "whatTitle": "此技能會與你一起完成",
-          "whatValidate": "驗證環境，以便你可以在其上建立工作區。"
         },
         "experimental": {
           "search": {
@@ -7854,43 +7670,6 @@
         "InputPane": {
           "db15068196": "在 Linux 和 macOS 上預設啟用。Linux 使用系統選擇剪貼簿；其他平台使用私有緩衝區。",
           "dc26974909": "按一下滑鼠中鍵從所選內容貼上"
-        },
-        "integrations": {
-          "search": {
-            "03a7b275be": "ADO",
-            "129fc59aa8": "Gitea",
-            "20540996ef": "憑證",
-            "2ec2bd328c": "API 權杖",
-            "33180e8c10": "自行架設",
-            "371ee914d2": "合併請求",
-            "3c3d3d8ffa": "連線",
-            "41ccade05c": "gh",
-            "50d20817f7": "bitbucket",
-            "581844769a": "MR",
-            "6e2ab619c6": "透過 glab CLI 進行 GitLab 身分驗證。",
-            "7166b9090c": "透過 gh CLI 進行 GitHub 身分驗證。",
-            "760e2446e0": "使用已儲存的 API 權杖或環境變數進行 Bitbucket Cloud 驗證。",
-            "7b1f3984bb": "透過權杖環境變數進行 Azure DevOps Repos 身分驗證。",
-            "86a08aa60c": "Gitea 整合",
-            "8c568d761c": "PR",
-            "9e238582e8": "Bitbucket 整合",
-            "a17a94d0b0": "GitHub 整合",
-            "a626990bd2": "中斷連線",
-            "af5ae87847": "存取權杖",
-            "b38b5d27f1": "Azure DevOps",
-            "b3efe7ab71": "Azure DevOps 整合",
-            "b40cbe5de4": "glab",
-            "b79c21bd42": "GitHub",
-            "b939695c69": "GitLab",
-            "c450244ad7": "整合",
-            "cd74b2f587": "GitLab 整合",
-            "d0d019dc29": "透過 API 權杖環境變數進行 Gitea 身分驗證。",
-            "ed63380247": "Azure Repos"
-          }
-        },
-        "IntegrationsPane": {
-          "1683acbac4": "連線 Orca 可用於 PR、合併要求、檢查和審查狀態的原始碼主機。",
-          "298c65ecac": "審查供應商"
         },
         "KagiSessionLinkForm": {
           "0911d5fa4c": "輸入來自 https://kagi.com/search?token=... 的 Kagi 私密工作階段連結",
@@ -9589,7 +9368,6 @@
             "b2546efab5": "存放庫圖示",
             "bbbe994528": "移除專案",
             "bc7e504b8e": ".orca/issue-command",
-            "behindUpstream": "落後上游",
             "bf460fded8": "yaml",
             "c00a549e03": "當有設定指令碼可用時，選擇預設行為。",
             "c06adcf136": "符號連結",
@@ -9609,7 +9387,6 @@
             "d42d1e49c0": "以檔案為基礎的關聯議題命令，透過 orca.yaml 和選用的本機覆寫來設定。",
             "d73fb47b45": ".claude/mcp.json",
             "db11b337c4": ".claude.json",
-            "defaultBranch": "預設分支",
             "distro": "發行版",
             "e760e3fae7": ".mcp.json",
             "ea22e2187e": "工作樹共用路徑",
@@ -9617,7 +9394,6 @@
             "ed269fad69": "命令來源",
             "ed885e589f": "從主檢出目錄放入新建工作樹的路徑。",
             "eec39b3de6": "提交訊息",
-            "eefc3e51ef": "GitHub 帳戶",
             "execution": "執行",
             "external": "外部",
             "externalWorktrees": "外部工作樹",
@@ -9627,60 +9403,20 @@
             "f3e6dee5fe": "工作樹路徑",
             "f41cef5083": "基底參照",
             "f571081ec4": "建立工作樹時的預設基底分支或參照。",
-            "f94afd4078": "保持 Fork 最新",
             "f9d84b7971": "設定執行策略",
             "fa3131f223": "模型",
-            "fastForward": "快轉",
             "fbfd2386e8": "封存指令碼",
             "fcb8fa8144": "共用",
             "fff8834983": "提示詞",
-            "fork": "Fork",
-            "ghAccount": "gh 帳戶",
-            "githubAccountDescription": "為該專案的 GitHub API 呼叫綁定金鑰環中的 gh 登入帳戶。",
-            "githubAccountKeyword": "GitHub 帳戶",
-            "keepForkUpToDate": "保持 Fork 最新",
-            "keepForkUpToDateDescription": "從上游安全地快轉此 Fork。",
-            "login": "登入",
-            "origin": "origin",
             "projectRuntimeDescription": "選擇此專案執行在 Windows 還是 WSL。",
             "runtime": "執行環境",
             "sidebar": "側邊欄",
             "skillRuntime": "技能執行環境",
-            "syncFork": "同步 Fork",
-            "token": "權杖",
-            "upstream": "上游",
             "visibility": "可見性",
             "waitForSetupBeforeAgent": "啟動代理程式前等待設定完成",
             "windowsHost": "Windows 主機",
             "wsl": "wsl"
           }
-        },
-        "RepositoryForkSyncSection": {
-          "1b00dcc746": "保持 Fork 最新",
-          "7a1ea2076d": "安全自動",
-          "ask": "詢問",
-          "blocked": "已跳過 Fork 同步",
-          "blockedFallback": "Orca 無法安全地快轉此 Fork。",
-          "c64463b5fc": "立即同步",
-          "defaultBranch": "預設分支",
-          "description": "從 upstream 安全地快轉此 Fork。",
-          "diverged": "origin 有 upstream 中不存在的提交。",
-          "failed": "Fork 同步失敗",
-          "forkOf": "{{owner}}/{{repo}} 的 Fork",
-          "longDescription": "當此 Fork 落後於 upstream 時，Orca 可以安全地快轉其預設分支。如果該分支有僅本機提交或衝突，Orca 會跳過更新。",
-          "missingOrigin": "缺少 origin 遠端。",
-          "missingOriginBranch": "origin 沒有 upstream 預設分支。",
-          "missingUpstream": "缺少 upstream 遠端。",
-          "missingUpstreamBranch": "無法解析 upstream 預設分支。",
-          "modeLabel": "Fork 同步模式",
-          "off": "關閉",
-          "synced": "Fork 已更新",
-          "syncedDescriptionPlural": "已將 {{branch}} 快轉 {{count}} 個提交。",
-          "syncedDescriptionSingular": "已將 {{branch}} 快轉 1 個提交。",
-          "syncing": "同步中",
-          "upstreamMismatch": "upstream 遠端不再符合此 Fork。",
-          "upToDate": "Fork 已是最新",
-          "upToDateDescription": "{{branch}} 已與 upstream 一致。"
         },
         "RepositoryHooksSection": {
           "01bdba296f": "工作樹掛鉤",
@@ -9868,17 +9604,6 @@
           "show": "顯示",
           "showActionsLabel": "顯示原始碼控制 AI 操作",
           "visibilityHelper": "控制是否為此存放庫顯示原始碼控制 AI 按鈕。其他功能的內容產生作業會遵循各自的設定。全域預設值為 {{value0}}。"
-        },
-        "RepositorySourceControlAiHostedReviewDefaults": {
-          "053ccfbf52": "關",
-          "14f1eb99d0": "開啟「建立 PR」時產生詳細資訊",
-          "629ed8a9d3": "建立後開啟託管審查",
-          "777443bf89": "開",
-          "981eae7e14": "預設草稿",
-          "a68849a859": "全域預設是",
-          "aa6ee4b7d6": "託管審查建立預設值",
-          "d32b87e754": "可用時使用審查範本",
-          "ffc3b26b26": "使用全域"
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "原始碼控制 AI"
@@ -11293,44 +11018,6 @@
           "fe4d89ef85": "ANSI 明亮的洋紅色",
           "reset_dark_color_overrides": "重設深色主題顏色覆寫設定",
           "reset_light_color_overrides": "重設淺色主題顏色覆寫設定"
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "05863d2599": "透過 Gitea REST API 取得 PR 和提交狀態。",
-                  "0613928cb3": "此執行環境尚無法提供 Gitea 狀態。",
-                  "087feb92f1": "，或設定",
-                  "0b5242f8a2": "{{value0}} · PR 和提交狀態",
-                  "0eb50d5593": "透過 Azure DevOps REST API 權杖取得 PR 和建置狀態。",
-                  "0fa5629dad": "PR 和建置狀態",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "19fb419c12": "Gitea 憑證已設定但無法通過身分驗證。請檢查權杖、API 基礎 URL 和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "1a9475dace": "瞭解更多",
-                  "24ac1c69dc": "此執行環境尚無法提供 Bitbucket 狀態。",
-                  "40f678df73": "Azure DevOps 憑證已設定但無法通過身分驗證。請檢查權杖、API 基礎 URL 和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "52f75876be": "已偵測存放庫的 PR 和提交狀態",
-                  "54636c65d4": "已偵測 Azure Repos 的 PR 和建置狀態",
-                  "6154b02093": "Bitbucket 憑證已設定但無法通過身分驗證。請檢查權杖和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "793a06e899": "重新檢查",
-                  "7bbc9c64f0": "設定",
-                  "7bd345e3f6": "僅當 Orca 無法從 git remote 推導出 API 基礎 URL 時。",
-                  "b8a10b07c1": "。設定",
-                  "ea204f5e03": "{{value0}} · PR 和建置狀態",
-                  "f3f47dc7de": "此執行環境尚無法提供 Azure DevOps 狀態。",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "statusAuthFailed": "驗證失敗",
-                  "statusConfigured": "已設定",
-                  "statusConnected": "已連線",
-                  "statusNotConfigured": "未設定",
-                  "statusOptionalSetup": "可選設定",
-                  "statusUnavailable": "無法使用"
-                }
-              }
-            }
-          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "重設"
@@ -18496,7 +18183,6 @@
       "handOver": "移交",
       "hasIt": "現在由它負責",
       "leftMoved": "{{reason}} {{name}} 現在在 {{bot}} 下；可從其選單移回。",
-      "menu": "移交給機器人…",
       "movedSince": "{{reason}} {{name}} 保留在你移動到的位置。",
       "moveNote": "此工作區現在由 {{owner}} 負責。移交會把它及其代理程式一起移到 {{bot}}。",
       "moveTo": "移到 {{bot}}",
@@ -19290,8 +18976,6 @@
       "settings": {
         "title": "設定"
       },
-      "showNeedYou_one": "顯示面板 · {{count}} 項需要你",
-      "showNeedYou_other": "顯示面板 · {{count}} 項需要你",
       "tomorrowAt": "明天 {{time}}",
       "working": "{{count}} 項工作進行中",
       "working_one": "{{count}} 項工作進行中",
@@ -20717,7 +20401,6 @@
       "moreAgents": "另有 {{count}} 個代理程式",
       "moreAgents_one": "另有 {{count}} 個代理程式",
       "moreAgents_other": "另有 {{count}} 個代理程式",
-      "moveToProject": "移至專案",
       "showFewer": "顯示較少",
       "showMore": "再顯示 {{count}} 個"
     }
@@ -23879,14 +23562,6 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "不必離開 Orca 即可瀏覽 GitHub PR 及其審查狀態",
-          "managePullRequests": "不離開 Orca，即可閱讀、留言與合併 PR",
-          "reviewStatus": "查看每個工作樹的議題狀態、審查狀態與 CI 檢查",
-          "startWorkspaceFromIssue": "從任何 GitHub PR 建立工作區，並預先填入標題與內容"
-        }
-      },
       "launchDemo": {
         "agentMessage": "找到了。重試計時器沒有被模擬。",
         "cliReady": "{{agent}} CLI 已就緒。",
@@ -24006,21 +23681,6 @@
           "turnOn": "開啟",
           "unsupported": "請更新 {{host}} 上的 Orca，才能在該主機使用此設定。",
           "updateFailed": "無法更新 {{host}} 上的設定。"
-        }
-      },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "accessTokenNeeds": "需要 PR 的讀取權限。",
-            "apiBaseUrl": "API 基礎網址",
-            "atlassianEmail": "Atlassian 電子郵件",
-            "close": "關閉",
-            "createToken": "建立權杖",
-            "environmentManagedLine": "已由 ORCA_BITBUCKET_* 環境變數設定。取消設定後才能在此儲存。",
-            "requiredScopes": "必要範圍",
-            "savedOnSelectedServer": "會傳送至所選伺服器並儲存在該處，伺服器支援時會加密儲存。",
-            "verifyingEllipsis": "正在驗證…"
-          }
         }
       },
       "git": {
@@ -24934,11 +24594,9 @@
             "context": "本機上下文",
             "git": "Git",
             "location": "位置",
-            "review": "審查",
             "safety": "安全",
             "size": "磁碟用量",
-            "status": "工作區狀態",
-            "ticket": "工單"
+            "status": "工作區狀態"
           },
           "filters": "篩選條件",
           "finishedAgents": "已完成的代理程式",
@@ -25002,8 +24660,6 @@
             "otherProvider": "其他",
             "unknown": "未知"
           },
-          "reviewPresence": "PR / MR",
-          "reviewProvider": "提供者",
           "searchLabel": "搜尋工作區",
           "searchPlaceholder": "搜尋名稱、存放庫、分支、路徑、主機",
           "selectionVanishedCount_one": "所選的 {{count}} 個工作區已不存在。",
@@ -25044,7 +24700,6 @@
             "linear": "Linear",
             "workItem": "工作項目"
           },
-          "ticketPresence": "已連結工單",
           "triState": {
             "any": "任意",
             "exclude": "排除",
@@ -27337,7 +26992,6 @@
       "connectors": "連接器",
       "connectorsDescription": "大家可以透過哪些方式聯絡你的機器人。",
       "connectorsOnHost": "大家可以透過哪些方式聯絡 {{host}} 上的機器人。",
-      "description": "你的 AI 隊友，有名字、有記憶，也有自動化。",
       "discordStatus": {
         "checking": "正在檢查",
         "linkDiscord": "連結 Discord",
@@ -27619,8 +27273,7 @@
         "wontStart": "無法啟動"
       },
       "unsaved": "未儲存",
-      "useTheirs": "使用磁碟版本",
-      "whoCanAsk": "誰可以向 {{bot}} 提問"
+      "useTheirs": "使用磁碟版本"
     },
     "breadcrumb": {
       "close": "關閉設定",
@@ -28193,42 +27846,11 @@
       "supportedKeys": "只定義支援的鍵：`scripts` 和 `setup`。",
       "useExample": "使用此範例"
     },
-    "integrations": {
-      "gitea": {
-        "configureServerUrlMessage": "Orca 會透過 Git 遠端偵測公開存放庫。若要使用私人存放庫，請設定 <tokenEnv>{{tokenEnv}}</tokenEnv>，並在下方輸入你的 Gitea 伺服器 URL（或設定 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>）。",
-        "envOverrideNotice": "此環境已設定 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>，將覆寫設定中儲存的 URL。",
-        "invalidServerUrl": "請輸入有效的 http:// 或 https:// Gitea 伺服器 URL。",
-        "loadFailed": "無法載入此主機儲存的 Gitea 伺服器 URL。",
-        "remoteHostUnsupported": "請更新此主機上的 Orca 或設定 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv> 以設定 Gitea 伺服器 URL。",
-        "retryLoad": "重試",
-        "saveFailed": "無法儲存 Gitea 伺服器 URL。",
-        "saveServerUrl": "儲存",
-        "serverUrlLabel": "Gitea 伺服器 URL",
-        "serverUrlPlaceholder": "https://git.company.com",
-        "tokenNeedsServerUrlMessage": "<tokenEnv>{{tokenEnv}}</tokenEnv> 已設定。請在下方輸入你的 Gitea 伺服器 URL（或設定 <baseUrlEnv>{{baseUrlEnv}}</baseUrlEnv>），讓 Orca 只將你的權杖傳送至你的 Gitea 主機。"
-      }
-    },
     "keepAwake": {
       "teamDisabled": "你的團隊已關閉「保持電腦處於喚醒狀態」。"
     },
     "linkedAccounts": {
-      "anotherAccount": "其他帳戶",
-      "cancel": "取消",
-      "link": "連結",
-      "linkAccount": "連結帳戶",
-      "none": "未連結",
-      "retry": "再試一次",
-      "signedOut": "請重新登入 Orca。",
-      "signedOutOnHost": "請讓 {{host}} 重新登入 Orca。",
-      "slackOff": "目前尚未支援連結 Slack。",
-      "title": "已連結的帳戶",
-      "unlink": "取消連結",
-      "unlinkNote": "其他人分享給你的機器人將無法在 {{service}} 上辨識你的身分。",
-      "unlinkNoteWorkspace": "其他人分享給你的機器人將無法在該工作區中辨識你的身分。",
-      "unlinkTitle": "要取消連結 {{service}} 上的 {{name}} 嗎？",
-      "unlinkTitleIn": "要取消連結 {{workspace}} 中的 {{name}} 嗎？",
-      "unreachable": "無法連線到 Orca Cloud。請檢查網路連線，然後重試。",
-      "waiting": "正在等待 {{service}}…"
+      "slackOff": "目前尚未支援連結 Slack。"
     },
     "mcp": {
       "claudeWorkspace": "Claude 工作區",
@@ -28617,8 +28239,8 @@
         "secretCount_other": "{{count}} 個機密",
         "secrets": "機密與環境",
         "secretsDesc": "已宣告的機密名稱與主機本機保險庫繫結",
-        "sourceControl": "原始碼控制與 GitHub",
-        "sourceControlDesc": "Fork 同步、GitHub 帳戶與 AI 提交設定",
+        "sourceControl": "原始碼控制",
+        "sourceControlDesc": "AI 提交與原始碼控制設定",
         "workspaceHostsGroup": "工作區與主機",
         "workspaceHostsGroupDesc": "各主機專屬的檢出、工作樹預設值與本機偏好設定。",
         "worktrees": "工作樹與檔案",
@@ -28747,12 +28369,7 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "description": "你已發布的連結。",
-      "keywordBots": "機器人",
-      "keywordShare": "分享",
-      "keywordSkills": "技能",
-      "skills": "技能",
-      "title": "共用連結"
+      "skills": "技能"
     },
     "shareSkills": {
       "hostReadFailed": "無法從 {{host}} 載入技能發布設定。",

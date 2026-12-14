@@ -5,7 +5,7 @@ import { activateAiVaultStructuredSession } from '@/lib/agent-session/open/activ
 import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
 import { structuredChatShownName } from '@/runtime/native-chat/naming/structured-chat-shown-name'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
-import { useBotsEnabled, useHostBots } from '@/lib/bot-catalog'
+import { useHostBots } from '@/lib/bot-catalog'
 import type { Bot } from '../../../../../shared/bot-types'
 import { workspaceMayHaveAgent } from '../../../../../shared/bots/workspace-agent-resolution'
 import type { ResumeCandidate } from '../tree/native-chat-resume-on-restart-grouping'
@@ -105,7 +105,8 @@ export function ConnectedNativeChatResumeToast({
     structuredChatShownName(feed, sessionId)?.trim() || fallback
   // Read host bots only after Details opens and a chat row can belong to a bot.
   const [detailsOpened, setDetailsOpened] = useState(false)
-  const botsEnabled = useBotsEnabled()
+  // Bots retired: never read host bots for resume rows.
+  const botsEnabled = false
   const hostId = getRuntimeTargetHostId(store.target)
   const mayHaveBot =
     detailsOpened &&

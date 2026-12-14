@@ -458,9 +458,6 @@
   "auto.components.onboarding.AgentStep.1eee1c7bd8": {
     "ko": "PATH에서 에이전트를 찾지 못했습니다. 나중에 설치할 항목을 선택하거나 빈 터미널로 계속 진행하세요."
   },
-  "auto.components.onboarding.IntegrationsStep.0b4a7d23ab": {
-    "ko": "로그인 중"
-  },
   "auto.components.onboarding.OnboardingFlow.windowsTerminalSubtitle": {
     "ko": "새 창에서 사용할 기본 셸과 터미널에서 오른쪽 클릭이 동작하는 방식을 선택하세요."
   },
@@ -833,12 +830,6 @@
   "auto.components.settings.ExperimentalPane.agentHibernation.toggleLabel": {
     "ko": "에이전트 절전 전환"
   },
-  "auto.components.settings.EphemeralVmsPane.recipes": {
-    "ko": "레시피"
-  },
-  "auto.components.settings.EphemeralVmsPane.whatTitle": {
-    "ko": "이 스킬로 함께 하는 작업"
-  },
   "auto.components.settings.GeneralEditorSettingsSection.45c6e85c4d": {
     "ko": "편집기"
   },
@@ -853,9 +844,6 @@
   },
   "auto.components.settings.GitPane.2351aa5a31": {
     "ko": "Git 사용자 이름"
-  },
-  "auto.components.settings.IntegrationsPane.1683acbac4": {
-    "ko": "Orca가 PR, MR, 체크, 리뷰 상태에 사용할 소스 호스트를 연결합니다."
   },
   "auto.components.settings.ManageSessionsSection.2896a50f50": {
     "ko": "터미널 {{value0}}(으)로 이동"
@@ -1003,18 +991,6 @@
   },
   "auto.components.settings.RepositorySourceControlAiCustomCommand.f9941f0caf": {
     "ko": "예: ollama run llama3.1 {prompt}"
-  },
-  "auto.components.settings.RepositorySourceControlAiHostedReviewDefaults.053ccfbf52": {
-    "ko": "끄기"
-  },
-  "auto.components.settings.RepositorySourceControlAiHostedReviewDefaults.629ed8a9d3": {
-    "ko": "생성 후 호스팅 리뷰 열기"
-  },
-  "auto.components.settings.RepositorySourceControlAiHostedReviewDefaults.777443bf89": {
-    "ko": "켜기"
-  },
-  "auto.components.settings.RepositorySourceControlAiHostedReviewDefaults.d32b87e754": {
-    "ko": "가능한 경우 리뷰 템플릿 사용"
   },
   "auto.components.settings.Settings.23931df7e8": {
     "ko": "원격 호스트"
@@ -1391,30 +1367,6 @@
   "auto.components.settings.browser.use.search.d5afa54d21": {
     "ko": "Edge 프로필"
   },
-  "auto.components.settings.cli.source.control.integration.cards.2e44dda68a": {
-    "ko": "GitHub CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.4be0616873": {
-    "ko": "GitLab CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.54a640af7a": {
-    "ko": "GitLab CLI 설치"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.6f30fc4216": {
-    "ko": "이 런타임에서는 아직 GitHub CLI 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.7755c28af5": {
-    "ko": "GitHub CLI 설치"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.8cbc39f862": {
-    "ko": "자세히 알아보기"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.account_scope_prefix": {
-    "ko": "계정 범위"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.faddeb763d": {
-    "ko": "이 런타임에서는 아직 GitLab CLI 상태를 사용할 수 없습니다."
-  },
   "auto.components.settings.commit.message.ai.search.37c65bbb44": {
     "ko": "수정"
   },
@@ -1561,27 +1513,6 @@
   },
   "auto.components.settings.input.search.c4440c3986": {
     "ko": "붙여넣기"
-  },
-  "auto.components.settings.integrations.search.03a7b275be": {
-    "ko": "ADO"
-  },
-  "auto.components.settings.integrations.search.129fc59aa8": {
-    "ko": "Gitea"
-  },
-  "auto.components.settings.integrations.search.20540996ef": {
-    "ko": "자격 증명"
-  },
-  "auto.components.settings.integrations.search.581844769a": {
-    "ko": "MR"
-  },
-  "auto.components.settings.integrations.search.b40cbe5de4": {
-    "ko": "glab"
-  },
-  "auto.components.settings.integrations.search.b79c21bd42": {
-    "ko": "GitHub"
-  },
-  "auto.components.settings.integrations.search.c450244ad7": {
-    "ko": "연동"
   },
   "auto.components.settings.mobile.emulator.search.25d7bfbcd4": {
     "ko": "udid"
@@ -2020,63 +1951,6 @@
   },
   "auto.components.settings.terminal.windows.search.fcfa53920b": {
     "ko": "붙여넣기"
-  },
-  "auto.components.settings.token.source.control.integration.cards.05863d2599": {
-    "ko": "Gitea REST API를 통한 PR 및 커밋 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0613928cb3": {
-    "ko": "이 런타임에서는 아직 Gitea 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.087feb92f1": {
-    "ko": ","
-  },
-  "auto.components.settings.token.source.control.integration.cards.0b5242f8a2": {
-    "ko": "{{value0}} · PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.0eb50d5593": {
-    "ko": "Azure DevOps REST API 토큰을 통한 PR 및 빌드 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0fa5629dad": {
-    "ko": "PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.19fb419c12": {
-    "ko": "Gitea 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.1a9475dace": {
-    "ko": "자세히 알아보기"
-  },
-  "auto.components.settings.token.source.control.integration.cards.24ac1c69dc": {
-    "ko": "이 런타임에서는 아직 Bitbucket 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.40f678df73": {
-    "ko": "Azure DevOps 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.52f75876be": {
-    "ko": "감지된 저장소의 PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.54636c65d4": {
-    "ko": "감지된 Azure Repos의 PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.6154b02093": {
-    "ko": "Bitbucket 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰과 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.793a06e899": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bbc9c64f0": {
-    "ko": "다음 환경 변수 중 하나를 설정하세요:"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bd345e3f6": {
-    "ko": "환경 변수를 설정하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.b8a10b07c1": {
-    "ko": ". Orca가 Git 원격에서 API 기본 URL을 추론할 수 없는 경우에만"
-  },
-  "auto.components.settings.token.source.control.integration.cards.ea204f5e03": {
-    "ko": "{{value0}} · PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.f3f47dc7de": {
-    "ko": "이 런타임에서는 아직 Azure DevOps 상태를 사용할 수 없습니다."
   },
   "auto.components.settings.useWarpThemeImport.import_failed": {
     "ko": "테마를 가져오지 못했습니다."
@@ -3344,12 +3218,6 @@
   "auto.components.settings.experimental.search.agentDashboard.inWindow": {
     "ko": "창 내부"
   },
-  "auto.components.settings.ephemeralVms.search.keywordSandbox": {
-    "ko": "샌드박스"
-  },
-  "auto.components.settings.ephemeralVms.search.keywordCloud": {
-    "ko": "클라우드"
-  },
   "auto.components.settings.DevToolsPane.nativeActionLayoutCheck": {
     "ko": "기본 동작 버튼 레이아웃 확인"
   },
@@ -3563,26 +3431,8 @@
   "auto.components.settings.repository.search.visibility": {
     "ko": "표시 여부"
   },
-  "auto.components.settings.repository.search.syncFork": {
-    "ko": "포크 동기화"
-  },
-  "auto.components.settings.repository.search.behindUpstream": {
-    "ko": "업스트림보다 뒤처짐"
-  },
-  "auto.components.settings.repository.search.origin": {
-    "ko": "origin"
-  },
   "auto.components.settings.repository.search.runtime": {
     "ko": "런타임"
-  },
-  "auto.components.settings.RepositoryForkSyncSection.syncedDescriptionPlural": {
-    "ko": "{{branch}} 브랜치를 커밋 {{count}}개만큼 fast-forward 했습니다."
-  },
-  "auto.components.settings.RepositoryForkSyncSection.diverged": {
-    "ko": "origin에 upstream에 없는 커밋이 있습니다."
-  },
-  "auto.components.settings.RepositoryForkSyncSection.longDescription": {
-    "ko": "이 포크가 upstream보다 뒤처져 있으면 Orca가 기본 브랜치를 안전하게 fast-forward 할 수 있습니다. 브랜치에 로컬에만 있는 커밋이나 충돌이 있으면 업데이트를 건너뜁니다."
   },
   "auto.components.settings.ProjectWindowsRuntimeSetting.liveTerminalSingular": {
     "ko": "{{count}}개의 실행 중인 터미널"
@@ -3755,21 +3605,6 @@
   "auto.components.settings.RuntimePairingUrlGenerator.45cf476df3": {
     "ko": "host, host:port 또는 wss://host/path"
   },
-  "auto.components.settings.EphemeralVmRuntimesSection.running": {
-    "ko": "실행 중"
-  },
-  "auto.components.settings.EphemeralVmRuntimesSection.copyCleanup": {
-    "ko": "명령 복사"
-  },
-  "auto.components.settings.EphemeralVmRuntimesSection.stoppingCleanup": {
-    "ko": "중지 중…"
-  },
-  "auto.components.settings.EphemeralVmCleanupStopDialog.cancel": {
-    "ko": "정리 계속"
-  },
-  "auto.components.settings.EphemeralVmCleanupStopDialog.stopping": {
-    "ko": "중지 중…"
-  },
   "auto.components.settings.SettingsHostScopePicker.label": {
     "ko": "호스트"
   },
@@ -3793,18 +3628,6 @@
   },
   "auto.components.settings.AdvancedNetworkSettingsSection.823e0f15b1": {
     "ko": "Orca 네트워크 요청 및 로컬 터미널의 자식 프로세스에 사용할 프록시 URL입니다."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.d5b3be8ecd": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.1f2b347bd3": {
-    "ko": "MR, 이슈, 할 일, 파이프라인을 지원하는"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.statusUnavailable": {
-    "ko": "사용할 수 없음"
-  },
-  "auto.components.settings.bitbucket.integration.card.accountUnknown": {
-    "ko": "Bitbucket Cloud"
   },
   "auto.components.settings.UnsealedCredentialNotice.body": {
     "ko": "{{credential}}이(가) 암호화되지 않은 상태로 저장되어 있습니다. 이 시스템에는 Orca가 사용할 수 있는 OS 키링이 없습니다. 디스크나 디스크 백업을 읽을 수 있는 사람은 이 자격 증명도 읽을 수 있습니다. gnome-keyring 또는 kwallet을 설치하고 잠금 해제한 뒤 다시 저장해 암호화하세요."
@@ -3893,9 +3716,6 @@
   "auto.components.mobile.NetworkInterfacePicker.custom-section": {
     "ko": "사용자 지정"
   },
-  "auto.components.settings.EphemeralVmRuntimesSection.failed": {
-    "ko": "실패"
-  },
   "auto.components.automations.automation.list.last.run.failed": {
     "ko": "실패"
   },
@@ -3928,21 +3748,6 @@
   },
   "auto.components.settings.CliSection.aa6536977e": {
     "ko": "터미널에서 명령을 사용할 수 있도록 Orca가 {{value0}}을(를) 등록합니다."
-  },
-  "auto.components.settings.EphemeralVmCleanupStopDialog.title": {
-    "ko": "정리를 중지하시겠습니까?"
-  },
-  "auto.components.settings.EphemeralVmRuntimesSection.stopCleanupFailed": {
-    "ko": "클라우드 VM 정리를 중지할 수 없습니다."
-  },
-  "auto.components.settings.EphemeralVmsPane.whatBuild": {
-    "ko": "재사용 가능한 기본 이미지를 빌드하고 에이전트를 로그인시킵니다."
-  },
-  "auto.components.settings.EphemeralVmsPane.promptHint": {
-    "ko": "어떤 워크스페이스에서든 에이전트에게 다음과 같이 요청하세요:"
-  },
-  "auto.components.settings.EphemeralVmsPane.skillDescription": {
-    "ko": "저장소에 포함된 환경 레시피를 설정, 빌드, 인증 및 검증합니다."
   },
   "auto.components.settings.BrowserTerminalLinkActionsSetting.plainClickDescription": {
     "ko": "왼쪽 클릭 시 동작 메뉴를 표시할지, URL을 열지, 터미널에 맡길지 선택하세요. Cmd/Ctrl 키를 누른 채 클릭하면 항상 바로 열립니다."

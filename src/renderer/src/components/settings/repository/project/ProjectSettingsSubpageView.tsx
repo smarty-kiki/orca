@@ -26,7 +26,6 @@ import { RepositoryWindowsRuntimeSection } from '../runtime/RepositoryWindowsRun
 import { RepositoryAgentTrustSection } from '../RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from '../RepositoryBrowserProfileSection'
 import { RepositoryMcpSection } from '../mcp/RepositoryMcpSection'
-import { RepositoryForkSyncSection } from '../source-control/RepositoryForkSyncSection'
 import { RepositorySourceControlAiSection } from '../source-control/RepositorySourceControlAiSection'
 import type { ProjectRuntimeSessionSummary } from '../runtime/repository-runtime-session-summary'
 import { ProjectMembersSection } from './ProjectMembersSection'
@@ -227,16 +226,11 @@ export function ProjectSettingsSubpageView(
       break
     case 'source-control':
       content = !isFolder ? (
-        <>
-          <SettingsGroup title={t('settings.project.hub.sourceControl', 'Source Control & GitHub')}>
-            <RepositoryForkSyncSection repo={repo} updateRepo={updateSelectedRepo} forceVisible />
-          </SettingsGroup>
-          <RepositorySourceControlAiSection
-            repo={repo}
-            updateRepo={updateSelectedRepo}
-            writeSourceControlAiSettings={props.writeSourceControlAiSettings}
-          />
-        </>
+        <RepositorySourceControlAiSection
+          repo={repo}
+          updateRepo={updateSelectedRepo}
+          writeSourceControlAiSettings={props.writeSourceControlAiSettings}
+        />
       ) : null
       break
   }

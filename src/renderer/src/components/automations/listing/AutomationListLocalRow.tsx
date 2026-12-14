@@ -133,7 +133,7 @@ export function AutomationListLocalRow({
   const allows = (row: AutomationListRow, action: AutomationRowAction): boolean =>
     isActionEnabled?.(row, action) ?? true
   const { automation } = row
-  const bots = useBots()
+  const bots = useBots(false)
   const automationRepo = repoForRow
     ? repoForRow(row)
     : repoMap.get(getAutomationRunRepoId(automation))

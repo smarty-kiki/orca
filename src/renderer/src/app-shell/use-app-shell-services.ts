@@ -26,7 +26,6 @@ import { useCodexTerminalServerIsolationNotice } from '../components/terminal-pa
 import { useClaudeThemeSyncOffer } from '../components/terminal-pane/provider-notices/claude-theme-sync/claude-theme-sync-offer'
 import { usePerfNotices } from '../components/perf-notices/use-perf-notices'
 import { useProfileStateSaveDelayNotice } from './storage/use-profile-state-save-delay-notice'
-import { useBotHomeTabPlacement } from '../components/bots/bot-home-tab-placement'
 import { useUnsavedEditorHostReport } from '../runtime/workspace-cleanup/unsaved-editor-host-report'
 
 /** Keep subscriptions above surfaces that unmount or never appear on Landing. */
@@ -40,7 +39,6 @@ export function useAppShellServices(): void {
   useRadixBodyPointerEventsRecovery()
   useLocalStructuredSessionTabsSync()
   useTeammateViewLifetime()
-  useBotHomeTabPlacement()
   useHostStructuredAgentsSync()
   useLegacyChatRenameMigration()
   useHostModelCatalogSnapshotsSync()

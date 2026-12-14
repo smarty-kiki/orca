@@ -29,7 +29,11 @@ const ORCA_BUNDLE_ID = 'com.stablyai.orca'
 const ORCA_CASKS = ['orca', 'orca@rc']
 const CASKROOMS = ['/opt/homebrew/Caskroom', '/usr/local/Caskroom']
 const LINUX_PACKAGE_NAME = 'orca-ide'
-const LINUX_PACKAGE_EXECUTABLES = ['/opt/orca-lite/orca-ide', '/opt/Orca/orca-ide']
+const LINUX_PACKAGE_EXECUTABLES = [
+  '/opt/Orca Lite/orca-ide',
+  '/opt/orca-lite/orca-ide',
+  '/opt/Orca/orca-ide'
+]
 
 function pathExists(path: string): Promise<boolean> {
   return access(path).then(

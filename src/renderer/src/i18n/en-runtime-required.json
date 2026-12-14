@@ -699,11 +699,6 @@
           "permissionsRequired_one": "{{value0}} permission required before agents can operate app windows.",
           "permissionsRequired_other": "{{value0}} permissions required before agents can operate app windows."
         },
-        "repository": {
-          "search": {
-            "keepForkUpToDate": "Keep Fork Up to Date"
-          }
-        },
         "restartServer": {
           "terminalsRunning_one": "{{count}} terminal is still running on this host. Close it, then restart Orca’s server.",
           "terminalsRunning_other": "{{count}} terminals are still running on this host. Close them, then restart Orca’s server."
@@ -723,22 +718,6 @@
           "olderTerminals": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect.",
           "olderTerminals_one": "{{count}} terminal started by an older version of Orca is still running on this host, and it doesn’t stop on its own. Close it in that version of Orca or end it on the host, then reconnect.",
           "olderTerminals_other": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect."
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "statusAuthFailed": "Auth failed",
-                  "statusConfigured": "Configured",
-                  "statusConnected": "Connected",
-                  "statusNotConfigured": "Not configured",
-                  "statusOptionalSetup": "Optional setup",
-                  "statusUnavailable": "Unavailable"
-                }
-              }
-            }
-          }
         },
         "useWarpThemeImport": {
           "imported_one": "Imported {{value0}} theme",
@@ -1716,8 +1695,6 @@
     "panel": {
       "needYou_one": "{{count}} needs you",
       "needYou_other": "{{count}} need you",
-      "showNeedYou_one": "Show panel · {{count}} needs you",
-      "showNeedYou_other": "Show panel · {{count}} need you",
       "working": "{{count}} working",
       "working_one": "{{count}} working",
       "working_other": "{{count}} working"
@@ -3159,16 +3136,6 @@
         "sendNotesToAgent_other": "Send {{count}} notes to an agent",
         "sendNotes_one": "Send {{count}} note",
         "sendNotes_other": "Send {{count}} notes"
-      }
-    },
-    "onboarding": {
-      "integrations": {
-        "capabilities": {
-          "browseIssues": "Browse GitHub pull requests and their review status without leaving Orca",
-          "managePullRequests": "Read, comment on, and merge pull requests without leaving Orca",
-          "reviewStatus": "See issue state, review status, and CI checks on every worktree",
-          "startWorkspaceFromIssue": "Start a workspace from any GitHub pull request, prefilled with its title and context"
-        }
       }
     },
     "settings": {

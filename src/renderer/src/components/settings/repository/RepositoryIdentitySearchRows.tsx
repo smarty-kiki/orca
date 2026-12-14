@@ -14,7 +14,6 @@ import { RepoSettingsDraftInput } from './RepositorySettingsDraftInput'
 import { RepositoryAgentTrustSection } from './RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from './RepositoryBrowserProfileSection'
 import { RepositoryWindowsRuntimeSection } from './runtime/RepositoryWindowsRuntimeSection'
-import { RepositoryForkSyncSection } from './source-control/RepositoryForkSyncSection'
 import { RepositoryWorktreeDefaultsSection } from './worktrees/RepositoryWorktreeDefaultsSection'
 import type { ProjectRuntimeSessionSummary } from './runtime/repository-runtime-session-summary'
 
@@ -120,20 +119,13 @@ export function RepositoryIdentitySearchRows(
         searchEntries={props.projectRuntimeEntries}
       />
       {!isFolder ? (
-        <>
-          <RepositoryForkSyncSection
-            repo={repo}
-            updateRepo={updateSelectedRepo}
-            forceVisible={forceVisible}
-          />
-          <RepositoryWorktreeDefaultsSection
-            repo={repo}
-            settings={props.repoOwnerSettings}
-            updateRepo={updateSelectedRepo}
-            refreshRepo={props.refreshRepoWorktrees}
-            forceVisible={forceVisible}
-          />
-        </>
+        <RepositoryWorktreeDefaultsSection
+          repo={repo}
+          settings={props.repoOwnerSettings}
+          updateRepo={updateSelectedRepo}
+          refreshRepo={props.refreshRepoWorktrees}
+          forceVisible={forceVisible}
+        />
       ) : null}
     </>
   )

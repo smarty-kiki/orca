@@ -49,9 +49,7 @@ export const SETTINGS_NAV_GROUPS = [
     id: 'experimental',
     titleKey: 'auto.components.settings.Settings.8b017f2506',
     titleDefault: 'Experimental'
-  },
-  // Last, so it sits directly above Projects, as bots sit above the projects in the sidebar.
-  { id: 'bots', titleKey: 'settings.bots.title', titleDefault: 'Bots' }
+  }
 ] as const
 
 export type SettingsNavGroupDefinition = (typeof SETTINGS_NAV_GROUPS)[number]

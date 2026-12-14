@@ -25,7 +25,6 @@ import {
   shouldSkipIntegrationsStep,
   shouldSkipWindowsTerminalStep
 } from './onboarding-flow-state'
-import { useOnboardingIntegrationsAutoAdvance } from './use-onboarding-integrations-auto-advance'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
 import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
 
@@ -43,7 +42,6 @@ export function useOnboardingFlow(
   const openModal = useAppStore((s) => s.openModal)
   const selectedWorkspaceId = useAppStore(selectOnboardingWorkspaceId)
   const preflightStatus = useAppStore((s) => s.preflightStatus)
-  const preflightStatusChecked = useAppStore((s) => s.preflightStatusChecked)
   const preflightStatusLoading = useAppStore((s) => s.preflightStatusLoading)
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
   // Why: renderToStaticMarkup uses Zustand's initial snapshot; the sync read keeps tests and the first client render aligned.
@@ -192,18 +190,6 @@ export function useOnboardingFlow(
     (idx: number): number => resolveStepIndex(idx + 1, skipOptions, 'forward'),
     [skipOptions]
   )
-
-  useOnboardingIntegrationsAutoAdvance({
-    canNavigate,
-    waitingForSettings,
-    currentStep,
-    getNextStepIndex,
-    onOnboardingChange,
-    preflightStatusChecked,
-    skipIntegrations,
-    stepIndex,
-    setStepIndex
-  })
 
   const {
     consumeStepDurationMs,

@@ -5,9 +5,6 @@ import {
   WORKSPACE_CLEANUP_BLOCKER_MODE_VALUES,
   WORKSPACE_CLEANUP_BLOCKER_VALUES,
   WORKSPACE_CLEANUP_GIT_STATE_VALUES,
-  WORKSPACE_CLEANUP_PRESENCE_VALUES,
-  WORKSPACE_CLEANUP_REVIEW_STATE_VALUES,
-  WORKSPACE_CLEANUP_TICKET_SOURCE_VALUES,
   WORKSPACE_CLEANUP_TRI_STATE_VALUES
 } from '../../../../../shared/workspace-cleanup/workspace-cleanup-facet-rankings'
 import { getWorkspaceCleanupBlockerLabel } from '../candidate-list/workspace-cleanup-candidate-labels'
@@ -21,10 +18,6 @@ import {
 import {
   getWorkspaceCleanupBlockerModeLabel,
   getWorkspaceCleanupGitStateLabel,
-  getWorkspaceCleanupPresenceLabel,
-  getWorkspaceCleanupReviewProviderLabel,
-  getWorkspaceCleanupReviewStateLabel,
-  getWorkspaceCleanupTicketSourceLabel,
   getWorkspaceCleanupTriStateLabel
 } from './workspace-cleanup-facet-labels'
 import type { WorkspaceCleanupFacetGroupProps } from './workspace-cleanup-facet-panel-model'
@@ -78,55 +71,6 @@ export function WorkspaceCleanupGitReviewFacets({
           options={WORKSPACE_CLEANUP_TRI_STATE_VALUES}
           getLabel={getWorkspaceCleanupTriStateLabel}
           onChange={(locked) => onPatch('git', { locked })}
-        />
-      </FacetSection>
-
-      <FacetSection
-        title={t('components.workspace.cleanup.browse.facet.review', 'Review')}
-        matchCount={counts.review}
-        totalCount={totalCount}
-      >
-        <FacetChoice
-          label={t('components.workspace.cleanup.browse.reviewPresence', 'PR / MR')}
-          value={filters.review.presence}
-          options={WORKSPACE_CLEANUP_PRESENCE_VALUES}
-          getLabel={getWorkspaceCleanupPresenceLabel}
-          onChange={(presence) => onPatch('review', { presence })}
-        />
-        <FacetToggleList
-          values={WORKSPACE_CLEANUP_REVIEW_STATE_VALUES}
-          selected={filters.review.states}
-          getLabel={getWorkspaceCleanupReviewStateLabel}
-          onChange={(states) => onPatch('review', { states })}
-        />
-        {options.reviewProviders.length > 0 ? (
-          <FacetToggleList
-            label={t('components.workspace.cleanup.browse.reviewProvider', 'Provider')}
-            values={options.reviewProviders}
-            selected={filters.review.providers}
-            getLabel={getWorkspaceCleanupReviewProviderLabel}
-            onChange={(providers) => onPatch('review', { providers })}
-          />
-        ) : null}
-      </FacetSection>
-
-      <FacetSection
-        title={t('components.workspace.cleanup.browse.facet.ticket', 'Tickets')}
-        matchCount={counts.ticket}
-        totalCount={totalCount}
-      >
-        <FacetChoice
-          label={t('components.workspace.cleanup.browse.ticketPresence', 'Linked ticket')}
-          value={filters.ticket.presence}
-          options={WORKSPACE_CLEANUP_PRESENCE_VALUES}
-          getLabel={getWorkspaceCleanupPresenceLabel}
-          onChange={(presence) => onPatch('ticket', { presence })}
-        />
-        <FacetToggleList
-          values={WORKSPACE_CLEANUP_TICKET_SOURCE_VALUES}
-          selected={filters.ticket.sources}
-          getLabel={getWorkspaceCleanupTicketSourceLabel}
-          onChange={(sources) => onPatch('ticket', { sources })}
         />
       </FacetSection>
 
