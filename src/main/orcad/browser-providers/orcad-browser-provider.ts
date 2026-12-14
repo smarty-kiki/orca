@@ -83,6 +83,8 @@ export function installedElectronCandidates(
   const joinPath = platform === 'win32' ? win32.join : posix.join
   if (platform === 'darwin') {
     return [
+      '/Applications/orca-lite.app/Contents/MacOS/orca-lite',
+      joinPath(homePath, 'Applications', 'orca-lite.app', 'Contents', 'MacOS', 'orca-lite'),
       '/Applications/Orca.app/Contents/MacOS/Orca',
       joinPath(homePath, 'Applications', 'Orca.app', 'Contents', 'MacOS', 'Orca')
     ]
@@ -100,6 +102,7 @@ export function installedElectronCandidates(
     joinPath(homePath, '.local', 'bin', 'orca-ide'),
     '/usr/local/bin/orca-ide',
     '/usr/bin/orca-ide',
+    '/opt/orca-lite/orca-ide',
     '/opt/Orca/orca-ide',
     // Last: hosts where an installer copy already works keep it.
     ...(servedAppImage && posix.isAbsolute(servedAppImage) ? [servedAppImage] : [])

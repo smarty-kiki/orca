@@ -59,9 +59,9 @@ let nativeThemeUpdatedListener: (() => void) | null = null
 // Per-worktree tooltips distinguish concurrent dev instances.
 function baseTooltip(): string {
   if (!devIndicator) {
-    return 'Orca'
+    return 'orca-lite'
   }
-  return devIndicator.label ? `Orca DEV (${devIndicator.label})` : 'Orca DEV'
+  return devIndicator.label ? `orca-lite DEV (${devIndicator.label})` : 'orca-lite DEV'
 }
 
 // Downscale the app image for Windows' 16px notification-area slot.
