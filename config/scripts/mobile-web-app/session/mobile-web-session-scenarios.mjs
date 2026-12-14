@@ -124,29 +124,6 @@ export const MOBILE_WEB_SESSION_SCENARIOS = [
     }
   },
   {
-    id: 'tasks',
-    routes: ['/h/[hostId]/tasks'],
-    initialRoute: { pathname: '/h/mock-host/tasks' },
-    async run(ctx) {
-      const { page, calls } = ctx
-      await page.getByText('Fix mobile bundle boot').waitFor()
-      await page.getByText('Add offline retry notice').waitFor()
-
-      // Force a search/filter re-render through the Tasks hook chain (catches #51418).
-      const searchInput = page.locator('input').first()
-      await searchInput.fill('401')
-      await searchInput.press('Enter')
-      await page.getByText('Add offline retry notice').waitFor({ state: 'hidden' })
-      await page.getByText('Fix mobile bundle boot').waitFor()
-      await searchInput.fill('')
-      await searchInput.press('Enter')
-      await page.getByText('Add offline retry notice').waitFor()
-
-      await cycleReconnect(ctx, () => once(calls, 'status.get'))
-      await page.getByText('Fix mobile bundle boot').waitFor()
-    }
-  },
-  {
     id: 'files',
     routes: ['/h/[hostId]/files/[worktreeId]'],
     initialRoute: {

@@ -155,7 +155,6 @@ export const MOBILE_WEB_APP_BUNDLE_SCRIPT_SWEEP = [
   ['./h/[hostId]/shared/[environmentId]/[sessionId].tsx', 92],
   ['./h/[hostId]/shared/[environmentId]/index.tsx', 93],
   ['./h/[hostId]/source-control/[worktreeId].tsx', 95],
-  ['./h/[hostId]/tasks.tsx', 100],
   ['./h/_layout.tsx', 103]
 ]
 
