@@ -18,7 +18,7 @@
   Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.
 </p>
 
-<h3 align="center"><a href="https://github.com/smarty-kiki/orca/actions/workflows/build-installers.yml"><ins>Download Orca Lite</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Explore bots →</ins></a></h3>
+<h3 align="center"><a href="https://github.com/smarty-kiki/orca/releases/latest"><ins>Download Orca Lite</ins></a> &nbsp;·&nbsp; <a href="https://orca.dev/bots"><ins>Explore bots →</ins></a></h3>
 
 <p align="center">
   <img src="docs/assets/readme-hero.jpg" alt="Orca Lite desktop app with a coordinator agent running worker agents in parallel workspaces, and the Orca Lite mobile app in the corner" width="960" />
@@ -275,13 +275,12 @@ Works with **any CLI agent** — if it runs in a terminal, it runs in Orca Lite.
 
 ### Desktop — macOS, Windows, Linux
 
-Orca Lite builds are produced by the [Build Desktop Installers](https://github.com/smarty-kiki/orca/actions/workflows/build-installers.yml) GitHub Actions workflow. Open a successful run and download the artifacts:
+- **[Download from GitHub Releases](https://github.com/smarty-kiki/orca/releases/latest)**
+- Or grab a build directly: [macOS arm64](https://github.com/smarty-kiki/orca/releases/latest/download/orca-lite-macos-arm64.dmg) · [Windows x64](https://github.com/smarty-kiki/orca/releases/latest/download/orca-lite-windows-setup.exe) · [Linux AppImage](https://github.com/smarty-kiki/orca/releases/latest/download/orca-lite-linux.AppImage) · [All builds](https://github.com/smarty-kiki/orca/releases/latest)
 
-- **macOS arm64:** `orca-lite-macos-arm64` (`orca-lite-macos-arm64.dmg`, `.zip`)
-- **Windows x64:** `orca-lite-windows-x64` (`orca-lite-windows-setup.exe`)
-- **Linux x64:** `orca-lite-linux-x64` (`orca-lite-linux.AppImage`, `.deb`, `.rpm`)
+The release page also has the `.deb` and `.rpm` packages. Builds are produced by the [Build Desktop Installers](https://github.com/smarty-kiki/orca/actions/workflows/build-installers.yml) GitHub Actions workflow.
 
-These builds are unsigned (ad-hoc signed on macOS).
+These builds are unsigned (ad-hoc signed on macOS). Windows may show a SmartScreen warning, and macOS may require right-click → Open.
 
 ### Mobile App — iOS, Android
 
