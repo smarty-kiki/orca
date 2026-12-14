@@ -853,6 +853,27 @@ module.exports = {
       productFilename: context.packager.appInfo.productFilename,
       executableName: context.packager.executableName
     })
+    // Without a signing identity electron-builder skips app signing and leaves only the ad-hoc
+    // signed executable from earlier steps; Gatekeeper then rejects the downloaded bundle as
+    // damaged. Seal the whole bundle ad hoc before dmg/zip packaging. A real identity is signed
+    // by electron-builder itself after this hook.
+    if (
+      context.electronPlatformName === 'darwin' &&
+      !isMacRelease &&
+      !process.env.CSC_NAME &&
+      findInstalledMacSigningIdentity() === null
+    ) {
+      const appBundlePath = join(
+        context.appOutDir,
+        `${context.packager.appInfo.productFilename}.app`
+      )
+      execFileSync('codesign', ['--force', '--deep', '--sign', '-', appBundlePath], {
+        stdio: 'inherit'
+      })
+      execFileSync('codesign', ['--verify', '--deep', '--strict', appBundlePath], {
+        stdio: 'inherit'
+      })
+    }
   },
   win: {
     executableName: 'Orca',
