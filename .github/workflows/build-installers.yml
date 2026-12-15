@@ -44,8 +44,8 @@ env:
 jobs:
   build-macos:
     if: ${{ !inputs.target || inputs.target == 'all' || inputs.target == 'macos' }}
-    # macos-15 is the arm64 runner; it builds the arm64 dmg/zip. Add macos-15-intel for Intel builds if needed.
-    runs-on: macos-15
+    # macos-26 is the current arm64 runner; it builds the arm64 dmg/zip. Add macos-15-intel for Intel builds if needed.
+    runs-on: macos-26
     timeout-minutes: 120
     steps:
       - name: Checkout
