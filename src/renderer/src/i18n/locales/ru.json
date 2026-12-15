@@ -4276,6 +4276,7 @@
           "789b59936e": "Нажмите Enter для выполнения команды и подтвердите npx, если будет запрос. Также можно настроить это позже в настройках.",
           "c767ab7061": "Настройка навыка"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6593,6 +6594,14 @@
           "d166ff883d": "Текущая",
           "ee110e1830": "Базовая ссылка по умолчанию не задана"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Ветки будут называться {{example}}",
           "6c40c0908f": "Префикс не может содержать пробелы или специальные символы, например ~ ^ : ? * [ \\",
@@ -6871,6 +6880,15 @@
           },
           "title": "Переход к подагентам Claude"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "Удаление…",
           "14444243ba": "Удалить `{{value0}}` из PATH?",
@@ -6903,6 +6921,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL по умолчанию"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7338,6 +7357,14 @@
           "typographyKw": "типографика",
           "weightKw": "насыщенность"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "питомец",
@@ -7881,6 +7908,10 @@
           "db15068196": "По умолчанию включено в Linux и macOS. В Linux используется системный буфер выделения; на остальных платформах — отдельный внутренний буфер.",
           "dc26974909": "Вставка выделения средней кнопкой мыши"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "Введите приватную ссылку на сессию Kagi из https://kagi.com/search?token=…",
           "3e5b7c6c25": "Ссылка на сессию Kagi сохранена.",
@@ -9636,6 +9667,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "Хуки рабочих деревьев",
           "022ba10cf2": "Запускать настройку автоматически.",
@@ -9829,6 +9861,7 @@
           "showActionsLabel": "Показывать действия ИИ для управления версиями",
           "visibilityHelper": "Определяет показ кнопок ИИ для управления версиями в этом репозитории. Создание текста для отдельных функций следует настройкам этих функций. Глобальное значение по умолчанию: {{value0}}."
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "ИИ для управления версиями"
         },
@@ -11256,6 +11289,15 @@
           "fe4d89ef85": "Ярко-пурпурный цвет ANSI",
           "reset_dark_color_overrides": "Сбросить переопределения цветов тёмной темы",
           "reset_light_color_overrides": "Сбросить переопределения цветов светлой темы"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Сбросить"
@@ -17999,7 +18041,6 @@
       "addWorkspace": "Добавить рабочее пространство",
       "clearSearch": "Очистить поиск",
       "discord": "Общайтесь с ботом из каналов, веток и личных сообщений Discord.",
-      "emptyNote": "Позвольте людям обращаться к {{name}} в Slack, GitHub и Linear, а ему самому — работать в вашем Google и других приложениях.",
       "finishInBrowser": "Завершите в браузере",
       "github": "Передавайте боту работу, упоминая его через @, и запускайте автоматизации по событиям GitHub.",
       "google": "Позвольте боту работать в вашей почте Gmail, Календаре и на Диске и запускайте автоматизации по новым письмам.",
@@ -18701,6 +18742,7 @@
       "handOver": "Передать",
       "hasIt": "Сейчас у него",
       "leftMoved": "{{reason}} Теперь {{name}} находится под {{bot}}; верните его обратно из его меню.",
+      "menu": "Передать боту…",
       "movedSince": "{{reason}} {{name}} остаётся там, куда вы его переместили.",
       "moveNote": "Сейчас это рабочее пространство у {{owner}}. При передаче оно и его агенты перейдут к {{bot}}.",
       "moveTo": "Переместить к {{bot}}",
@@ -19169,7 +19211,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -19524,6 +19565,10 @@
       "settings": {
         "title": "Настройки"
       },
+      "showNeedYou_one": "Показать панель · {{count}} ждёт вас",
+      "showNeedYou_other": "Показать панель · {{count}} ждут вас",
+      "showNeedYou_few": "Показать панель · {{count}} ждут вас",
+      "showNeedYou_many": "Показать панель · {{count}} ждут вас",
       "tomorrowAt": "завтра {{time}}",
       "working": "В работе: {{count}}",
       "working_few": "В работе: {{count}}",
@@ -20783,10 +20828,7 @@
         "waitingDetail": "из-за почасового лимита запусков"
       },
       "cancel": "Отмена",
-      "card": {
-        "starts": "Вебхук · запускает «{{automation}}»",
-        "title": "Вебхук"
-      },
+      "card": {},
       "checks": {
         "add": "Добавить подпись…",
         "change": "Изменить…",
@@ -20872,14 +20914,11 @@
         "title": "Сменить ключ для «{{automation}}»?"
       },
       "sample": {
-        "note": "Пробный вызов выполняет настоящий запуск.",
         "send": "Отправить пробный вызов",
         "sent": "Пробный вызов отправлен"
       },
       "secret": {
-        "add": "Добавить секрет подписи…",
         "addTitle": "Добавить секрет подписи",
-        "change": "Секрет подписи: {{sender}} · Изменить…",
         "changeTitle": "Изменить секрет подписи",
         "copied": "Секрет скопирован",
         "copy": "Копировать секрет",
@@ -20969,6 +21008,7 @@
       "moreAgents_many": "Ещё {{count}} агента",
       "moreAgents_one": "Ещё {{count}} агент",
       "moreAgents_other": "Ещё {{count}} агента",
+      "moveToProject": "Переместить в проект",
       "showFewer": "Показать меньше",
       "showMore": "Показать ещё: {{count}}"
     }
@@ -22546,15 +22586,9 @@
         "you": "Вы"
       },
       "connectorOffer": {
-        "addOrg": "Добавить организацию",
-        "addWorkspace": "Добавить рабочее пространство",
         "connected": "Подключено",
-        "connectedIn": "Подключено: {{places}}",
         "connectService": "Подключить {{service}}",
-        "githubAsYou": "Он также может работать в GitHub от вашего имени через ваш вход в gh.",
-        "heading": "Подключите сервис",
-        "linearAsYou": "Он также может работать в Linear от вашего имени через ваш вход в Linear в Orca.",
-        "pausedStatus": "Приостановлено"
+        "heading": "Подключите сервис"
       },
       "context": {
         "summary": "Контекст: {{used}} / {{window}} токенов ({{percent}}%), оценка по последнему ответу.",
@@ -24294,6 +24328,9 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "Нашёл. Таймер повторной попытки не был замокан.",
         "cliReady": "CLI {{agent}} готов.",
@@ -24413,6 +24450,11 @@
           "turnOn": "Включить",
           "unsupported": "Обновите Orca на {{host}}, чтобы использовать там этот параметр.",
           "updateFailed": "Не удалось обновить параметр на {{host}}."
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -27816,7 +27858,6 @@
     },
     "bots": {
       "active": "Активен",
-      "addConnector": "Добавить коннектор",
       "addMemory": "Добавить в память",
       "addMemoryPlaceholder": "Запомнить что-то новое…",
       "agent": "Агент",
@@ -27828,12 +27869,6 @@
       "avatarSlackNote": "В Slack передаётся только картинка, без цвета и наряда.",
       "avatarSlackNoteColor": "Slack получает изображение, но не цвет.",
       "cancel": "Отмена",
-      "comingSoon": "Скоро",
-      "composioEventsAnotherComputer": "другой компьютер",
-      "composioEventsElsewhere": "События Composio для этого ключа уходят на {{holder}}. Используйте на {{host}} отдельный ключ.",
-      "composioKey": "Ключ Composio",
-      "composioKeyDescription": "Один ключ для всех ботов на этом компьютере, для приложений, которые вы подключаете в Composio. Входы в ваши приложения хранятся в Composio.",
-      "composioKeyOnHost": "Один ключ для всех ботов на {{host}}, для приложений, которые вы подключаете в Composio. Входы в ваши приложения хранятся в Composio.",
       "connectorOnlyYou": "Только вы",
       "connectorPeopleCount": "С доступом: {{count}}",
       "connectorRequests": "Запросов: {{count}}",
@@ -27842,8 +27877,7 @@
       "connectorRequests_one": "{{count}} запрос",
       "connectorRequests_other": "{{count}} запроса",
       "connectors": "Коннекторы",
-      "connectorsDescription": "Где люди могут связаться с вашими ботами.",
-      "connectorsOnHost": "Где люди могут связаться с ботами на {{host}}.",
+      "description": "Ваш ИИ-помощник с именем, памятью и автоматизациями.",
       "discordStatus": {
         "checking": "Проверка",
         "linkDiscord": "Подключить Discord",
@@ -27860,15 +27894,11 @@
       "fileChangedOnDisk": "{{file}} изменён на диске.",
       "fileSaveFailed": "Не удалось сохранить файл",
       "forget": "Забыть",
-      "googleNotConnected": "Пока не подключено",
       "group": {
-        "noAccount": "Учётная запись Orca",
-        "notSignedIn": "Вход не выполнен · {{computers}}",
         "offline": "Не удаётся связаться с {{host}}",
         "signedOut": "Выход из Orca выполнен",
         "signInChanged": "Вход в Orca изменился",
-        "updateNeeded": "Обновите Orca на {{host}}, чтобы управлять его ботами здесь",
-        "yourAccount": "ваша учётная запись · {{computers}}"
+        "updateNeeded": "Обновите Orca на {{host}}, чтобы управлять его ботами здесь"
       },
       "keepMine": "Оставить мою",
       "lookAround": {
@@ -27933,10 +27963,7 @@
       "muteNotifications": "Отключить уведомления",
       "muteNotificationsDescription": "Не отправлять системные уведомления. Индикаторы непрочитанного по-прежнему отображаются.",
       "noDiscordBots": "Ботов в Discord пока нет",
-      "noGitHubBots": "Ботов в GitHub пока нет",
       "noLarkBots": "Ботов в Feishu / Lark пока нет",
-      "noLinearBots": "Ботов в Linear пока нет",
-      "noSlackWorkspaces": "Рабочих пространств Slack пока нет",
       "noTelegramBots": "Ботов в Telegram пока нет",
       "notifications": "Уведомления",
       "notifyCouldNotFinish": "Не удалось завершить",
@@ -28141,7 +28168,8 @@
         "wontStart": "Не запускается"
       },
       "unsaved": "Не сохранено",
-      "useTheirs": "Взять их версию"
+      "useTheirs": "Взять их версию",
+      "whoCanAsk": "Кто может обращаться к боту {{bot}}"
     },
     "breadcrumb": {
       "close": "Закрыть настройки",
@@ -28719,6 +28747,9 @@
       "supportedArchiveKeys": "Задайте только поддерживаемые ключи: `scripts`, `setup` и `archive`.",
       "supportedKeys": "Задайте только поддерживаемые ключи: `scripts` и `setup`.",
       "useExample": "Использовать этот пример"
+    },
+    "integrations": {
+      "gitea": {}
     },
     "keepAwake": {
       "teamDisabled": "Настройка «Не давать компьютеру спать» отключена вашей командой."
@@ -29303,7 +29334,12 @@
     },
     "sharedLinks": {
       "bots": "Боты",
-      "skills": "Навыки"
+      "description": "Ссылки, которые вы опубликовали.",
+      "keywordBots": "боты",
+      "keywordShare": "поделиться",
+      "keywordSkills": "навыки",
+      "skills": "Навыки",
+      "title": "Опубликованные ссылки"
     },
     "shareSkills": {
       "hostReadFailed": "Не удалось загрузить настройки публикации навыков с хоста {{host}}.",

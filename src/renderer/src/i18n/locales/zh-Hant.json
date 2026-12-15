@@ -4148,6 +4148,7 @@
           "789b59936e": "按 Enter 執行命令並在詢問時確認 npx。你也可以稍後在「設定」中進行設定。",
           "c767ab7061": "技能設定"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "目前",
           "ee110e1830": "沒有預設的基底參照"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "分支將命名為 {{example}}",
           "6c40c0908f": "前綴不能包含空格或 ~ ^ : ? * [ \\ 等特殊字元",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude 子代理程式導覽"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "正在刪除…",
           "14444243ba": "從 PATH 中刪除 `{{value0}}`？",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL 預設值"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "排版",
           "weightKw": "粗細"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "寵物",
@@ -7671,6 +7698,10 @@
           "db15068196": "在 Linux 和 macOS 上預設啟用。Linux 使用系統選擇剪貼簿；其他平台使用私有緩衝區。",
           "dc26974909": "按一下滑鼠中鍵從所選內容貼上"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "輸入來自 https://kagi.com/search?token=... 的 Kagi 私密工作階段連結",
           "3e5b7c6c25": "Kagi 工作階段連結已儲存。",
@@ -9418,6 +9449,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "工作樹掛鉤",
           "022ba10cf2": "自動執行設定指令碼。",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "顯示原始碼控制 AI 操作",
           "visibilityHelper": "控制是否為此存放庫顯示原始碼控制 AI 按鈕。其他功能的內容產生作業會遵循各自的設定。全域預設值為 {{value0}}。"
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "原始碼控制 AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI 明亮的洋紅色",
           "reset_dark_color_overrides": "重設深色主題顏色覆寫設定",
           "reset_light_color_overrides": "重設淺色主題顏色覆寫設定"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "重設"
@@ -17483,7 +17525,6 @@
       "addWorkspace": "新增工作區",
       "clearSearch": "清除搜尋",
       "discord": "在 Discord 頻道、討論串和私訊中與機器人聊天。",
-      "emptyNote": "讓大家在 Slack、GitHub 和 Linear 中聯絡 {{name}}，並讓它使用你的 Google 服務和其他應用程式。",
       "finishInBrowser": "請在瀏覽器中完成",
       "github": "透過 @ 提及機器人來交辦工作，並在 GitHub 事件發生時啟動自動化。",
       "google": "讓機器人使用你的 Gmail、日曆和雲端硬碟，並在收到新郵件時啟動自動化。",
@@ -18183,6 +18224,7 @@
       "handOver": "移交",
       "hasIt": "現在由它負責",
       "leftMoved": "{{reason}} {{name}} 現在在 {{bot}} 下；可從其選單移回。",
+      "menu": "移交給機器人…",
       "movedSince": "{{reason}} {{name}} 保留在你移動到的位置。",
       "moveNote": "此工作區現在由 {{owner}} 負責。移交會把它及其代理程式一起移到 {{bot}}。",
       "moveTo": "移到 {{bot}}",
@@ -18639,7 +18681,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -18976,6 +19017,8 @@
       "settings": {
         "title": "設定"
       },
+      "showNeedYou_one": "顯示面板 · {{count}} 項需要你",
+      "showNeedYou_other": "顯示面板 · {{count}} 項需要你",
       "tomorrowAt": "明天 {{time}}",
       "working": "{{count}} 項工作進行中",
       "working_one": "{{count}} 項工作進行中",
@@ -20221,10 +20264,7 @@
         "waitingDetail": "因每小時執行次數限制"
       },
       "cancel": "取消",
-      "card": {
-        "starts": "Webhook · 啟動「{{automation}}」",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "新增簽名…",
         "change": "更改…",
@@ -20306,14 +20346,11 @@
         "title": "要輪換「{{automation}}」的金鑰嗎？"
       },
       "sample": {
-        "note": "範例會啟動一次真實執行。",
         "send": "傳送範例呼叫",
         "sent": "範例呼叫已傳送"
       },
       "secret": {
-        "add": "新增簽名金鑰…",
         "addTitle": "新增簽名金鑰",
-        "change": "簽名金鑰：{{sender}} · 更改…",
         "changeTitle": "更改簽名金鑰",
         "copied": "金鑰已複製",
         "copy": "複製金鑰",
@@ -20401,6 +20438,7 @@
       "moreAgents": "另有 {{count}} 個代理程式",
       "moreAgents_one": "另有 {{count}} 個代理程式",
       "moreAgents_other": "另有 {{count}} 個代理程式",
+      "moveToProject": "移至專案",
       "showFewer": "顯示較少",
       "showMore": "再顯示 {{count}} 個"
     }
@@ -21930,15 +21968,9 @@
         "you": "你"
       },
       "connectorOffer": {
-        "addOrg": "新增組織",
-        "addWorkspace": "新增工作區",
         "connected": "已連線",
-        "connectedIn": "已連線於 {{places}}",
         "connectService": "連線 {{service}}",
-        "githubAsYou": "它也能透過你的 gh 登入，以你的身分在 GitHub 中運作。",
-        "heading": "連線服務",
-        "linearAsYou": "它也能透過你在 Orca 中的 Linear 登入，以你的身分在 Linear 中運作。",
-        "pausedStatus": "已暫停"
+        "heading": "連線服務"
       },
       "context": {
         "summary": "上下文：{{used}}/{{window}} token（{{percent}}%），根據上一次回應的估算值。",
@@ -23562,6 +23594,9 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "找到了。重試計時器沒有被模擬。",
         "cliReady": "{{agent}} CLI 已就緒。",
@@ -23681,6 +23716,11 @@
           "turnOn": "開啟",
           "unsupported": "請更新 {{host}} 上的 Orca，才能在該主機使用此設定。",
           "updateFailed": "無法更新 {{host}} 上的設定。"
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26966,7 +27006,6 @@
     },
     "bots": {
       "active": "使用中",
-      "addConnector": "新增連接器",
       "addMemory": "新增記憶",
       "addMemoryPlaceholder": "記住新的內容…",
       "agent": "代理程式",
@@ -26978,20 +27017,13 @@
       "avatarSlackNote": "Slack 只會套用圖片，不會套用顏色或服裝。",
       "avatarSlackNoteColor": "Slack 只會套用圖片，不會套用顏色。",
       "cancel": "取消",
-      "comingSoon": "即將推出",
-      "composioEventsAnotherComputer": "另一部電腦",
-      "composioEventsElsewhere": "這把金鑰的 Composio 事件會送到 {{holder}}。請在 {{host}} 上使用另一把金鑰。",
-      "composioKey": "Composio 金鑰",
-      "composioKeyDescription": "這台電腦上所有機器人共用一把金鑰，用於你在 Composio 連接的應用程式。你的應用程式登入資訊由 Composio 保管。",
-      "composioKeyOnHost": "{{host}} 上所有機器人共用一把金鑰，用於你在 Composio 連接的應用程式。你的應用程式登入資訊由 Composio 保管。",
       "connectorOnlyYou": "僅你自己",
       "connectorPeopleCount": "{{count}} 人有權存取",
       "connectorRequests": "{{count}} 個請求",
       "connectorRequests_one": "{{count}} 個請求",
       "connectorRequests_other": "{{count}} 個請求",
       "connectors": "連接器",
-      "connectorsDescription": "大家可以透過哪些方式聯絡你的機器人。",
-      "connectorsOnHost": "大家可以透過哪些方式聯絡 {{host}} 上的機器人。",
+      "description": "你的 AI 隊友，有名字、有記憶，也有自動化。",
       "discordStatus": {
         "checking": "正在檢查",
         "linkDiscord": "連結 Discord",
@@ -27008,15 +27040,11 @@
       "fileChangedOnDisk": "{{file}} 已在磁碟上變更。",
       "fileSaveFailed": "無法儲存檔案",
       "forget": "忘記",
-      "googleNotConnected": "尚未連線",
       "group": {
-        "noAccount": "Orca 帳戶",
-        "notSignedIn": "未登入 · {{computers}}",
         "offline": "無法連線至 {{host}}",
         "signedOut": "已登出 Orca",
         "signInChanged": "Orca 登入已變更",
-        "updateNeeded": "請更新 {{host}} 上的 Orca，才能在此管理它的機器人",
-        "yourAccount": "你的帳戶 · {{computers}}"
+        "updateNeeded": "請更新 {{host}} 上的 Orca，才能在此管理它的機器人"
       },
       "keepMine": "保留我的版本",
       "lookAround": {
@@ -27077,10 +27105,7 @@
       "muteNotifications": "將通知設為靜音",
       "muteNotificationsDescription": "停止傳送系統通知。未讀標示仍會顯示。",
       "noDiscordBots": "Discord 上還沒有機器人",
-      "noGitHubBots": "GitHub 上還沒有機器人",
       "noLarkBots": "Feishu / Lark 上還沒有機器人",
-      "noLinearBots": "Linear 上還沒有機器人",
-      "noSlackWorkspaces": "還沒有 Slack 工作區",
       "noTelegramBots": "Telegram 上還沒有機器人",
       "notifications": "通知",
       "notifyCouldNotFinish": "無法完成",
@@ -27273,7 +27298,8 @@
         "wontStart": "無法啟動"
       },
       "unsaved": "未儲存",
-      "useTheirs": "使用磁碟版本"
+      "useTheirs": "使用磁碟版本",
+      "whoCanAsk": "誰可以向 {{bot}} 提問"
     },
     "breadcrumb": {
       "close": "關閉設定",
@@ -27846,6 +27872,9 @@
       "supportedKeys": "只定義支援的鍵：`scripts` 和 `setup`。",
       "useExample": "使用此範例"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "你的團隊已關閉「保持電腦處於喚醒狀態」。"
     },
@@ -28369,7 +28398,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "技能"
+      "description": "你已發布的連結。",
+      "keywordBots": "機器人",
+      "keywordShare": "分享",
+      "keywordSkills": "技能",
+      "skills": "技能",
+      "title": "共用連結"
     },
     "shareSkills": {
       "hostReadFailed": "無法從 {{host}} 載入技能發布設定。",

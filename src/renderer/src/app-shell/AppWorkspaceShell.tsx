@@ -3,11 +3,14 @@ import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
+import { useBotShareReceiveRequest } from '@/components/bots/sharing/bot-share-receive-open'
+import { useHandToBotRequest } from '@/components/bots/hand-to-bot/hand-to-bot-open'
 import { pendingCreationOpensNativeChat } from '@/lib/workspace/creation/pending-worktree-creation'
 import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import Sidebar from '../components/sidebar/index'
 import { AppRail } from '../components/app-rail/AppRail'
 import RightSidebar from '../components/right-sidebar/RightSidebar'
+import { SharedBotPendingPage } from '../components/bots/SharedBotPendingPage'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
@@ -38,6 +41,17 @@ const ArtifactsPage = lazy(() => import('../components/artifacts/ArtifactsPage')
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
 const MobilePage = lazy(() => import('../components/mobile/MobilePage'))
 const PluginsPage = lazy(() => import('../components/plugins/PluginsPage'))
+const HandToBotFlow = lazy(() =>
+  import('../components/bots/hand-to-bot/HandToBotFlow').then((module) => ({
+    default: module.HandToBotFlow
+  }))
+)
+const BotTemplatesDialog = lazy(() => import('../components/bots/templates/BotTemplatesDialog'))
+const BotShareReceiveFlow = lazy(() =>
+  import('../components/bots/sharing/BotShareReceiveFlow').then((module) => ({
+    default: module.BotShareReceiveFlow
+  }))
+)
 const Terminal = lazy(() => import('../components/terminal/workbench/Terminal'))
 
 type WorktreeSidebarScrollRefs = {
@@ -91,6 +105,33 @@ function PendingCreationSurface(props: {
   return opensChat ? <PendingNativeChatCreation {...props} /> : <WorktreeCreationPanel {...props} />
 }
 
+function BotShareReceiveMount(): React.JSX.Element | null {
+  const request = useBotShareReceiveRequest()
+  return request ? (
+    <Suspense fallback={null}>
+      <BotShareReceiveFlow key={request.key} request={request} />
+    </Suspense>
+  ) : null
+}
+
+function BotTemplatesMount(): React.JSX.Element | null {
+  const open = useAppStore((s) => s.activeModal === 'bot-templates')
+  return open ? (
+    <Suspense fallback={null}>
+      <BotTemplatesDialog />
+    </Suspense>
+  ) : null
+}
+
+function HandToBotMount(): React.JSX.Element | null {
+  const request = useHandToBotRequest()
+  return request ? (
+    <Suspense fallback={null}>
+      <HandToBotFlow key={request.key} request={request} />
+    </Suspense>
+  ) : null
+}
+
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
   const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
   return (
@@ -103,6 +144,9 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
+      <BotShareReceiveMount />
+      <BotTemplatesMount />
+      <HandToBotMount />
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}
@@ -275,6 +319,7 @@ export function AppWorkspaceShell(props: {
                       <ActivePage layout={layout} />
                     </RecoverableRenderErrorBoundary>
                   </Suspense>
+                  <SharedBotPendingPage />
                 </div>
               </div>
             </div>

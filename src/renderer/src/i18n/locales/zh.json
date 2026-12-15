@@ -4148,6 +4148,7 @@
           "789b59936e": "按 Enter 运行命令并在询问时确认 npx，你也可以稍后在“设置”中进行设置",
           "c767ab7061": "技能设置"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "当前",
           "ee110e1830": "没有默认的基本参考"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "分支将命名为 {{example}}",
           "6c40c0908f": "前缀不能包含空格或 ~ ^ : ? * [ \\ 等特殊字符",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude 子智能体导航"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "正在删除...",
           "14444243ba": "从路径中删除`{{value0}}`？",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "排版",
           "weightKw": "粗细"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "宠物",
@@ -7671,6 +7698,10 @@
           "db15068196": "Linux / macOS 默认启用，Linux 用系统选择剪贴板，其他平台用私有缓冲",
           "dc26974909": "单击鼠标中键从所选内容粘贴"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "输入来自 https://kagi.com/search?token=... 的 Kagi 私人会话链接",
           "3e5b7c6c25": "Kagi 会话链接已保存",
@@ -9418,6 +9449,7 @@
             "wsl": "WSL"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "工作树挂钩",
           "022ba10cf2": "自动运行安装程序",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "显示源代码控制 AI 操作",
           "visibilityHelper": "控制是否为此仓库显示源代码控制 AI 按钮，单独功能使用的生成会遵循这些功能各自的设置，全局默认值为 {{value0}}"
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "源代码控制 AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI 明亮的洋红色",
           "reset_dark_color_overrides": "重置深色主题颜色覆盖",
           "reset_light_color_overrides": "重置浅色主题颜色覆盖"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "重置"
@@ -17483,7 +17525,6 @@
       "addWorkspace": "添加工作区",
       "clearSearch": "清除搜索",
       "discord": "在 Discord 频道、话题和私信中与 bot 聊天",
-      "emptyNote": "让大家在 Slack、GitHub 和 Linear 中联系 {{name}}，并让它在你的 Google 及其他应用中工作",
       "finishInBrowser": "在浏览器中完成",
       "github": "通过 @ 提及把工作交给 bot，并在发生 GitHub 事件时启动自动化",
       "google": "让 bot 在你的 Gmail、日历和云端硬盘中工作，并在收到新邮件时启动自动化",
@@ -18183,6 +18224,7 @@
       "handOver": "移交",
       "hasIt": "当前持有",
       "leftMoved": "{{reason}}。{{name}} 现在位于 {{bot}} 下，可从其菜单中移回",
+      "menu": "交给 bot…",
       "movedSince": "{{reason}}。{{name}} 仍留在你移动到的位置",
       "moveNote": "此工作区目前由 {{owner}} 持有。移交后，它及其智能体将转到 {{bot}} 名下",
       "moveTo": "移至 {{bot}}",
@@ -18639,7 +18681,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "飞书 / Lark",
         "feishu": "飞书",
         "lark": "Lark"
       },
@@ -18976,6 +19017,8 @@
       "settings": {
         "title": "设置"
       },
+      "showNeedYou_one": "显示面板 · {{count}} 个需要你",
+      "showNeedYou_other": "显示面板 · {{count}} 个需要你",
       "tomorrowAt": "明天 {{time}}",
       "working": "{{count}} 个工作中",
       "working_one": "{{count}} 个处理中",
@@ -20221,10 +20264,7 @@
         "waitingDetail": "已达每小时运行次数上限"
       },
       "cancel": "取消",
-      "card": {
-        "starts": "Webhook · 启动“{{automation}}”",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "添加签名…",
         "change": "更改…",
@@ -20306,14 +20346,11 @@
         "title": "要轮换“{{automation}}”的密钥吗？"
       },
       "sample": {
-        "note": "示例调用会启动一次真实运行",
         "send": "发送示例调用",
         "sent": "示例调用已发送"
       },
       "secret": {
-        "add": "添加签名密钥…",
         "addTitle": "添加签名密钥",
-        "change": "签名密钥：{{sender}} · 更改…",
         "changeTitle": "更改签名密钥",
         "copied": "已复制密钥",
         "copy": "复制密钥",
@@ -20401,6 +20438,7 @@
       "moreAgents": "还有 {{count}} 个智能体",
       "moreAgents_one": "另有 {{count}} 个智能体",
       "moreAgents_other": "还有 {{count}} 个智能体",
+      "moveToProject": "移至项目",
       "showFewer": "收起",
       "showMore": "再显示 {{count}} 个"
     }
@@ -21930,15 +21968,9 @@
         "you": "你"
       },
       "connectorOffer": {
-        "addOrg": "添加组织",
-        "addWorkspace": "添加工作区",
         "connected": "已连接",
-        "connectedIn": "已在 {{places}} 中连接",
         "connectService": "连接 {{service}}",
-        "githubAsYou": "它也可以通过你的 gh 登录，以你的身份在 GitHub 上工作",
-        "heading": "连接服务",
-        "linearAsYou": "它也可以通过你自己在 Orca 中的 Linear 登录，以你的身份在 Linear 中工作",
-        "pausedStatus": "已暂停"
+        "heading": "连接服务"
       },
       "context": {
         "summary": "上下文：{{used}}/{{window}} token（{{percent}}%），根据上一次响应的估算值",
@@ -23562,6 +23594,9 @@
           "windowsTerminal": "Windows 终端"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "找到了，重试计时器没有被 mock",
         "cliReady": "{{agent}} CLI 已就绪",
@@ -23681,6 +23716,11 @@
           "turnOn": "开启",
           "unsupported": "请更新 {{host}} 上的 Orca 以在那里使用此设置",
           "updateFailed": "无法更新 {{host}} 上的设置"
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26966,7 +27006,6 @@
     },
     "bots": {
       "active": "已启用",
-      "addConnector": "添加连接器",
       "addMemory": "添加记忆",
       "addMemoryPlaceholder": "记住新的内容…",
       "agent": "智能体",
@@ -26978,20 +27017,13 @@
       "avatarSlackNote": "Slack 会同步头像，但不包括颜色或装扮",
       "avatarSlackNoteColor": "Slack 会同步头像，但不包括颜色",
       "cancel": "取消",
-      "comingSoon": "即将推出",
-      "composioEventsAnotherComputer": "另一台电脑",
-      "composioEventsElsewhere": "此密钥的 Composio 事件会发送到 {{holder}}。请在 {{host}} 上使用单独的密钥",
-      "composioKey": "Composio 密钥",
-      "composioKeyDescription": "此电脑上的所有 bot 共用一个密钥，用于你在 Composio 连接的应用。你的应用登录信息由 Composio 保管",
-      "composioKeyOnHost": "{{host}} 上的所有 bot 共用一个密钥，用于你在 Composio 连接的应用。你的应用登录信息由 Composio 保管",
       "connectorOnlyYou": "仅你",
       "connectorPeopleCount": "{{count}} 人有访问权限",
       "connectorRequests": "{{count}} 个请求",
       "connectorRequests_one": "{{count}} 个请求",
       "connectorRequests_other": "{{count}} 个请求",
       "connectors": "连接器",
-      "connectorsDescription": "人们可以通过这些渠道联系你的 bots",
-      "connectorsOnHost": "人们可以通过这些渠道联系 {{host}} 上的 bots",
+      "description": "你的 AI 队友，拥有名字、记忆和自动化",
       "discordStatus": {
         "checking": "正在检查",
         "linkDiscord": "关联 Discord",
@@ -27008,15 +27040,11 @@
       "fileChangedOnDisk": "{{file}} 已在磁盘上更改",
       "fileSaveFailed": "无法保存文件",
       "forget": "忘记",
-      "googleNotConnected": "尚未连接",
       "group": {
-        "noAccount": "Orca 账户",
-        "notSignedIn": "未登录 · {{computers}}",
         "offline": "无法连接到 {{host}}",
         "signedOut": "已从 Orca 退出登录",
         "signInChanged": "Orca 登录已变更",
-        "updateNeeded": "请更新 {{host}} 上的 Orca，以便在此管理其 bots",
-        "yourAccount": "你的账户 · {{computers}}"
+        "updateNeeded": "请更新 {{host}} 上的 Orca，以便在此管理其 bots"
       },
       "keepMine": "保留我的版本",
       "lookAround": {
@@ -27077,10 +27105,7 @@
       "muteNotifications": "静音通知",
       "muteNotificationsDescription": "不再发送系统通知。未读圆点仍会显示",
       "noDiscordBots": "Discord 上还没有机器人",
-      "noGitHubBots": "GitHub 上还没有 bots",
       "noLarkBots": "飞书 / Lark 上还没有机器人",
-      "noLinearBots": "Linear 上还没有 bots",
-      "noSlackWorkspaces": "还没有 Slack 工作区",
       "noTelegramBots": "Telegram 上还没有机器人",
       "notifications": "通知",
       "notifyCouldNotFinish": "无法完成",
@@ -27273,7 +27298,8 @@
         "wontStart": "无法启动"
       },
       "unsaved": "未保存",
-      "useTheirs": "使用磁盘版本"
+      "useTheirs": "使用磁盘版本",
+      "whoCanAsk": "谁可以向 {{bot}} 提问"
     },
     "breadcrumb": {
       "close": "关闭设置",
@@ -27846,6 +27872,9 @@
       "supportedKeys": "只定义受支持的键：`scripts` 和 `setup`",
       "useExample": "使用此示例"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "你的团队已关闭「保持电脑唤醒」。"
     },
@@ -28369,7 +28398,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "技能"
+      "description": "你已发布的链接",
+      "keywordBots": "bots",
+      "keywordShare": "分享",
+      "keywordSkills": "技能",
+      "skills": "技能",
+      "title": "分享链接"
     },
     "shareSkills": {
       "hostReadFailed": "无法从 {{host}} 加载技能发布设置。",

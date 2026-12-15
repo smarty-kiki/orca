@@ -4148,6 +4148,7 @@
           "789b59936e": "Press Enter to run the command and confirm npx if asked. You can also set this up later in Settings.",
           "c767ab7061": "Skill setup"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "Current",
           "ee110e1830": "No default base ref"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Branches will be named {{example}}",
           "6c40c0908f": "Prefix cannot contain spaces or special characters like ~ ^ : ? * [ \\",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude subagent navigation"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "Removing…",
           "14444243ba": "Remove `{{value0}}` from PATH?",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL default"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "typography",
           "weightKw": "weight"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "pet",
@@ -7671,6 +7698,10 @@
           "db15068196": "Enabled by default on Linux and macOS. Linux uses the system selection clipboard; other platforms use a private buffer.",
           "dc26974909": "Middle-click paste from selection"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "Enter a Kagi private session link from https://kagi.com/search?token=...",
           "3e5b7c6c25": "Kagi session link saved.",
@@ -9418,6 +9449,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "Worktree hooks",
           "022ba10cf2": "Run setup automatically.",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "Show Source Control AI actions",
           "visibilityHelper": "Controls whether Source Control AI buttons are shown for this repository. Generation used by separate features follows those features' settings. Global default is {{value0}}."
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "Source control AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI bright magenta color",
           "reset_dark_color_overrides": "Reset dark color overrides",
           "reset_light_color_overrides": "Reset light color overrides"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Reset"
@@ -17486,7 +17528,6 @@
       "addWorkspace": "Add workspace",
       "clearSearch": "Clear search",
       "discord": "Chat with the bot from Discord channels, threads, and direct messages.",
-      "emptyNote": "Let people reach {{name}} in Slack, GitHub and Linear, and let it work in your Google and other apps.",
       "finishInBrowser": "Finish in your browser",
       "github": "Hand the bot work by @mentioning it, and start automations on GitHub events.",
       "google": "Let the bot work in your Gmail, Calendar and Drive, and start automations on new mail.",
@@ -17502,7 +17543,8 @@
       "slack": "Chat with the bot from Slack channels and direct messages.",
       "tab": "Connectors",
       "telegram": "Chat with the bot from Telegram groups, forum topics, and direct messages.",
-      "webhooks": "Let any tool or script start the bot with a web request. Set up in chat."
+      "webhooks": "Let any tool or script start the bot with a web request. Set up in chat.",
+      "unavailable": "External app connectors are unavailable in Orca Lite."
     },
     "connectorSetup": {
       "pill": {
@@ -18187,6 +18229,7 @@
       "handOver": "Hand over",
       "hasIt": "Has it now",
       "leftMoved": "{{reason}} {{name}} is under {{bot}} now; move it back from its menu.",
+      "menu": "Hand to bot…",
       "movedSince": "{{reason}} {{name}} stays where you moved it.",
       "moveNote": "{{owner}} has this workspace now. Handing it over moves it, and its agents, to {{bot}}.",
       "moveTo": "Move to {{bot}}",
@@ -18643,7 +18686,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -18980,6 +19022,8 @@
       "settings": {
         "title": "Settings"
       },
+      "showNeedYou_one": "Show panel · {{count}} needs you",
+      "showNeedYou_other": "Show panel · {{count}} need you",
       "tomorrowAt": "tomorrow {{time}}",
       "working": "{{count}} working",
       "working_one": "{{count}} working",
@@ -20225,10 +20269,7 @@
         "waitingDetail": "for the hourly run limit"
       },
       "cancel": "Cancel",
-      "card": {
-        "starts": "Webhook · starts “{{automation}}”",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "Add a signature…",
         "change": "Change…",
@@ -20310,14 +20351,11 @@
         "title": "Rotate the key for “{{automation}}”?"
       },
       "sample": {
-        "note": "A sample starts a real run.",
         "send": "Send a sample call",
         "sent": "Sample call sent"
       },
       "secret": {
-        "add": "Add signing secret…",
         "addTitle": "Add signing secret",
-        "change": "Signing secret: {{sender}} · Change…",
         "changeTitle": "Change signing secret",
         "copied": "Secret copied",
         "copy": "Copy secret",
@@ -20405,6 +20443,7 @@
       "moreAgents": "{{count}} more agents",
       "moreAgents_one": "{{count}} more agent",
       "moreAgents_other": "{{count}} more agents",
+      "moveToProject": "Move to Project",
       "showFewer": "Show fewer",
       "showMore": "Show {{count}} more"
     }
@@ -21934,15 +21973,9 @@
         "you": "You"
       },
       "connectorOffer": {
-        "addOrg": "Add org",
-        "addWorkspace": "Add workspace",
         "connected": "Connected",
-        "connectedIn": "Connected in {{places}}",
         "connectService": "Connect {{service}}",
-        "githubAsYou": "It can also work in GitHub as you, through your gh login.",
-        "heading": "Connect a service",
-        "linearAsYou": "It can also work in Linear as you, through your own Linear sign-in in Orca.",
-        "pausedStatus": "Paused"
+        "heading": "Connect a service"
       },
       "context": {
         "summary": "Context: {{used}} / {{window}} tokens ({{percent}}%), estimated from the last response.",
@@ -23578,6 +23611,9 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "Found it. The retry timer wasn't mocked.",
         "cliReady": "{{agent}} CLI ready.",
@@ -23697,6 +23733,11 @@
           "turnOn": "Turn on",
           "unsupported": "Update Orca on {{host}} to use this setting there.",
           "updateFailed": "Couldn't update the setting on {{host}}."
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26982,7 +27023,6 @@
     },
     "bots": {
       "active": "Active",
-      "addConnector": "Add a connector",
       "addMemory": "Add memory",
       "addMemoryPlaceholder": "Remember something new…",
       "agent": "Agent",
@@ -26994,20 +27034,13 @@
       "avatarSlackNote": "Slack gets the picture, not the color or outfit.",
       "avatarSlackNoteColor": "Slack gets the picture, not the color.",
       "cancel": "Cancel",
-      "comingSoon": "Coming soon",
-      "composioEventsAnotherComputer": "another computer",
-      "composioEventsElsewhere": "Composio events for this key go to {{holder}}. Use a separate key on {{host}}.",
-      "composioKey": "Composio key",
-      "composioKeyDescription": "One key for every bot on this computer, for the apps you connect at Composio. Your app sign-ins are held by Composio.",
-      "composioKeyOnHost": "One key for every bot on {{host}}, for the apps you connect at Composio. Your app sign-ins are held by Composio.",
       "connectorOnlyYou": "Only you",
       "connectorPeopleCount": "{{count}} with access",
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",
       "connectorRequests_other": "{{count}} requests",
       "connectors": "Connectors",
-      "connectorsDescription": "Where people can reach your bots.",
-      "connectorsOnHost": "Where people can reach the bots on {{host}}.",
+      "description": "Your AI teammate with a name, memory and automations.",
       "discordStatus": {
         "checking": "Checking",
         "linkDiscord": "Link Discord",
@@ -27024,15 +27057,11 @@
       "fileChangedOnDisk": "{{file}} changed on disk.",
       "fileSaveFailed": "Couldn't save the file",
       "forget": "Forget",
-      "googleNotConnected": "Not connected yet",
       "group": {
-        "noAccount": "Orca account",
-        "notSignedIn": "Not signed in · {{computers}}",
         "offline": "Can’t reach {{host}}",
         "signedOut": "Signed out of Orca",
         "signInChanged": "Orca sign-in changed",
-        "updateNeeded": "Update Orca on {{host}} to manage its bots here",
-        "yourAccount": "your account · {{computers}}"
+        "updateNeeded": "Update Orca on {{host}} to manage its bots here"
       },
       "keepMine": "Keep mine",
       "lookAround": {
@@ -27093,10 +27122,7 @@
       "muteNotifications": "Mute notifications",
       "muteNotificationsDescription": "Stop sending system notifications. Unread indicators still appear.",
       "noDiscordBots": "No bots on Discord yet",
-      "noGitHubBots": "No bots on GitHub yet",
       "noLarkBots": "No bots on Feishu / Lark yet",
-      "noLinearBots": "No bots on Linear yet",
-      "noSlackWorkspaces": "No Slack workspaces yet",
       "noTelegramBots": "No bots on Telegram yet",
       "notifications": "Notifications",
       "notifyCouldNotFinish": "Couldn’t finish",
@@ -27289,7 +27315,8 @@
         "wontStart": "Won’t start"
       },
       "unsaved": "Unsaved",
-      "useTheirs": "Use theirs"
+      "useTheirs": "Use theirs",
+      "whoCanAsk": "Who can ask {{bot}}"
     },
     "breadcrumb": {
       "close": "Close settings",
@@ -27862,6 +27889,9 @@
       "supportedKeys": "Define only the supported keys: `scripts` and `setup`.",
       "useExample": "Use this example"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "Keep computer awake is turned off by your team."
     },
@@ -28385,7 +28415,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "Skills"
+      "description": "Links you've published.",
+      "keywordBots": "bots",
+      "keywordShare": "share",
+      "keywordSkills": "skills",
+      "skills": "Skills",
+      "title": "Shared links"
     },
     "shareSkills": {
       "hostReadFailed": "Couldn’t load skill publishing settings from {{host}}.",

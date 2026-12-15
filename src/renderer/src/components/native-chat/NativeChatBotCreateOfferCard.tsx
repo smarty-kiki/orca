@@ -392,7 +392,7 @@ export function NativeChatBotCreateOfferCard({
   /** The host's line, for a bot this window doesn't list. */
   fallback: string
 }): React.JSX.Element {
-  const bots = useBots(false)
+  const bots = useBots()
   const { bot: proposer } = useCardBot(offer.botId)
   const sharedHost = useSharedBotHostOf(proposer?.hostId ?? LOCAL_EXECUTION_HOST_ID)
   if (!proposer) {

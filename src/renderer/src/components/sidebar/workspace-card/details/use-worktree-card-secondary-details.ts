@@ -6,6 +6,8 @@ import { useIsWorktreePickingSendTarget } from '../activity/use-worktree-agent-s
 import { useWorktreeAgentExpansionState } from '../activity/worktree-card-agents-expansion-state'
 import { useWorktreeAgentRows } from '../activity/useWorktreeAgentRows'
 import { useWorktreeBot } from '@/components/bots/use-worktree-bot'
+import { selectBotsEnabled } from '@/lib/bots-enabled'
+import { useAppStore } from '@/store'
 
 export function useWorktreeCardSecondaryDetails({
   worktree,
@@ -13,6 +15,7 @@ export function useWorktreeCardSecondaryDetails({
   showLinearIssue,
   showAutomation,
   showCli,
+  showBot = true,
   showComment,
   showPorts,
   linearIssueDisplay,
@@ -34,8 +37,11 @@ export function useWorktreeCardSecondaryDetails({
   const metaReview = null
   const metaAutomationProvenance = showAutomation ? worktree.automationProvenance : null
   const metaCliProvenance = showCli ? worktree.cliProvenance : null
-  // Bots retired: no bot provenance on workspace cards.
-  const metaBot = useWorktreeBot(worktree, false)
+  const botsEnabled = useAppStore(selectBotsEnabled)
+  const metaBot = useWorktreeBot(
+    worktree,
+    showBot && botsEnabled && settings?.botsEnabled !== false
+  )
   const metaComment = showComment ? hoverComment : null
   const showInlineAgentList = cardDetails.inlineAgents
   const inlineAgentRows = useWorktreeAgentRows(

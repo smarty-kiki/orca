@@ -11,6 +11,8 @@ import { botRefKey } from '@/lib/bot-hosts'
 import { readBotItemsSeen } from '@/lib/bot-items-seen'
 import { useBotItems, type BotItemsRead } from '@/components/bots/items/use-bot-items'
 import { BotItemsReadFailed } from '@/components/bots/items/BotItemsReadFailed'
+import { useAppStore } from '@/store'
+import { selectBotsEnabled } from '@/lib/bots-enabled'
 import { useBotItemsSeenMark } from '@/components/bots/items/use-bot-items-seen-mark'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { BotChangeKind } from '../../../../../shared/bots/bot-change-scope'
@@ -29,7 +31,7 @@ const MAX_TIMER_MS = 2 ** 31 - 1
 
 // A primitive key, so the external-store snapshot is stable between notifications.
 function readBotsNeedingYouKey(): string {
-  return readActivityInboxBots(false)
+  return readActivityInboxBots(selectBotsEnabled(useAppStore.getState()))
     .map(({ bot, count }) => `${botRefKey(bot)}\u0000${count}`)
     .join('\u0001')
 }
@@ -44,8 +46,7 @@ const NO_REQUESTS: readonly HostAccessRequest[] = []
 
 /** From what the renderer already holds (no fetch): the bots to read items for, and access requests. */
 export function useActivityInboxBotSources(): ActivityInboxBotSources {
-  // Bots retired: no bot items or access requests in the inbox.
-  const botsEnabled = false
+  const botsEnabled = useAppStore(selectBotsEnabled)
   const botsKey = useSyncExternalStore(subscribeToBotsAndSeen, readBotsNeedingYouKey)
   // The bot list's identity too, so a renamed bot reaches the rows.
   const allBots = useSyncExternalStore(subscribeToBotChanges, readBots)

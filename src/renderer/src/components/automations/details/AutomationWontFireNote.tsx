@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { manageConnectors } from '@/components/bots/bot-connector-descriptions'
 import { useTranslate } from '@/i18n/use-translate'
-import { useBots, useBotWebhooks } from '@/lib/bot-catalog'
+import { useBots, useBotsEnabled, useBotWebhooks } from '@/lib/bot-catalog'
 import type { Automation } from '../../../../../shared/automations/automation-definition'
 import type { Bot } from '../../../../../shared/bot-types'
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
@@ -26,7 +26,12 @@ export function AutomationWontFireMark({
   bots
 }: WontFireProps & { bots: readonly Bot[] }): React.JSX.Element | null {
   const webhooks = useBotWebhooks(automationBotHost(automation, bots))
-  const wontFire = automationWontFire(automation, [], webhooks, useOrcaCloudSignedOut())
+  const wontFire = automationWontFire(
+    automation,
+    useBotsEnabled() ? bots : [],
+    webhooks,
+    useOrcaCloudSignedOut()
+  )
   if (!wontFire) {
     return null
   }
@@ -51,7 +56,7 @@ export function AutomationWontFireMark({
 /** The detail's quiet line under the title, with the way to add the connector. */
 export function AutomationWontFireNote({ automation }: WontFireProps): React.JSX.Element | null {
   const t = useTranslate()
-  const bots = useBots(false)
+  const bots = useBots(useBotsEnabled())
   const wontFire = automationWontFire(
     automation,
     bots,

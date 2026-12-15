@@ -14,6 +14,7 @@ import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-n
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import { useBotsEnabled } from '@/lib/bot-catalog'
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 
 export function shouldShowMobileButton(
@@ -53,8 +54,7 @@ const AgentDashboardSidebarEntry = lazyWithRetry(
 
 const SidebarNav = React.memo(function SidebarNav() {
   const t = useTranslate()
-  // Bots retired: use the plain workspace search placeholder.
-  const botsEnabled = false
+  const botsEnabled = useBotsEnabled()
   // Subscribe across this memo boundary; translate still handles pseudo-localization.
   useTranslation()
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')

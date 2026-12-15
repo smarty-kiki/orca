@@ -1,116 +1,14 @@
-import React, { Suspense, useState } from 'react'
-import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { botTarget } from '@/lib/bot-hosts'
-import { toast } from 'sonner'
+import React from 'react'
 import type { BotConnectorId } from './AddConnectorDialog'
-import { refreshGoogle } from './google/google-connect-client'
-import {
-  answerGoogleSetup,
-  startGoogleSetupInChat
-} from './google/setup-cards/google-setup-run-store'
-import { botErrorMessage } from './bot-presentation'
-import { handOffConnectorSetup } from './connector-setup-handoff'
-import { useOwnedDiscordSetup } from './discord/DiscordSetupMount'
-import { useOwnedSlackSetup } from './slack/slack-setup-request'
-import { openTelegramSetup } from './telegram/TelegramSetupMount'
 import type { Bot } from '../../../../shared/bot-types'
-import { googleBotConnectState } from '../../../../shared/google/google-bot-connect-state'
 
-const BotLarkSetupDialog = lazy(() =>
-  import('./lark/BotLarkSetupDialog').then((module) => ({
-    default: module.BotLarkSetupDialog
-  }))
-)
-const GoogleAccountsDialog = lazy(() =>
-  import('./google/GoogleAccountsChoice').then((module) => ({
-    default: module.GoogleAccountsDialog
-  }))
-)
-const GoogleHostChoiceDialog = lazy(() =>
-  import('./google/GoogleHostChoiceDialog').then((module) => ({
-    default: module.GoogleHostChoiceDialog
-  }))
-)
-
-/** Each account connector's own setup, as Add connector opens it; `start` opens one. `workspace`:
- *  the org or workspace asked for, e.g. by a chat card. */
-export function useConnectorSetup(bot: Bot): {
+/** External service connections are retired; old chat cards can no longer start connector setup. */
+export function useConnectorSetup(_bot: Bot): {
   start: (connector: BotConnectorId, options?: { workspace?: string }) => void
-  dialogs: React.JSX.Element
+  dialogs: React.ReactNode
 } {
-  const [setupOpen, setSetupOpen] = useState<BotConnectorId | 'google-accounts' | null>(null)
-  const openSlackSetup = useOwnedSlackSetup(bot)
-  const openDiscordSetup = useOwnedDiscordSetup(bot)
-  const start = (connector: BotConnectorId): void => {
-    // GitHub and Linear connectors were retired; old cards may still ask to start one.
-    if (connector === 'github' || connector === 'linear') {
-      return
-    }
-    if (handOffConnectorSetup(bot, connector)) {
-      return
-    }
-    if (connector === 'google') {
-      void refreshGoogle(botTarget(bot)).then((view) => {
-        const host =
-          view.status === 'ready'
-            ? googleBotConnectState({
-                allowed: bot.google === true,
-                client: view.google.client,
-                accounts: view.google.accounts
-              }).host
-            : 'no-app'
-        if (host === 'connected') {
-          setSetupOpen('google-accounts')
-        } else if (host === 'no-app') {
-          setSetupOpen('google')
-        } else {
-          // The app is here: only the owner's sign-in is left, on the setup's own sign-in card.
-          void startGoogleSetupInChat(bot, 'add-connector')
-            .then(() => answerGoogleSetup(bot, 'path', ['import']))
-            .catch((error: unknown) => toast.error(botErrorMessage(error)))
-        }
-      })
-      return
-    }
-    // Its own always-mounted dialog: minimized to the pill, it outlives this bot's page.
-    if (connector === 'slack') {
-      openSlackSetup()
-      return
-    }
-    if (connector === 'discord') {
-      openDiscordSetup()
-      return
-    }
-    if (connector === 'telegram') {
-      openTelegramSetup(bot)
-      return
-    }
-    setSetupOpen(connector)
+  return {
+    start: () => {},
+    dialogs: null
   }
-  const dialogs = (
-    <Suspense fallback={null}>
-      {setupOpen === 'lark' ? (
-        <BotLarkSetupDialog
-          bot={bot}
-          open
-          onOpenChange={(next) => setSetupOpen(next ? 'lark' : null)}
-        />
-      ) : null}
-      {setupOpen === 'google-accounts' ? (
-        <GoogleAccountsDialog
-          bot={bot}
-          open
-          onOpenChange={(next) => setSetupOpen(next ? 'google-accounts' : null)}
-        />
-      ) : null}
-      {setupOpen === 'google' ? (
-        <GoogleHostChoiceDialog
-          bot={bot}
-          open
-          onOpenChange={(next) => setSetupOpen(next ? 'google' : null)}
-        />
-      ) : null}
-    </Suspense>
-  )
-  return { start, dialogs }
 }

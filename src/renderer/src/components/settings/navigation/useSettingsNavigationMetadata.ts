@@ -26,6 +26,7 @@ import {
   useChatSettingsOwnPermissions,
   useStructuredAgentSessionHostQueuesMessages
 } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
+import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
 import {
   buildCapabilitySettingsSections,
   buildSetupSettingsSections
@@ -54,10 +55,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-import type { Bot } from '../../../../../shared/bot-types'
 import type { SettingsNavigationBuildOptions } from './settings-navigation-build-options'
-
-const NO_BOTS: readonly Bot[] = []
 
 export function buildSettingsNavigationMetadata(
   {
@@ -160,9 +158,8 @@ export function useSettingsNavigationMetadata(
   const languageRevision = useUiLanguageRevision()
   const projectGroups = useSupportedGroupHookSettings()
   const repos = useUserManagedRepos()
-  // Bots retired: no bot settings sections and no bot catalog reads.
-  const botsEnabled = false
-  const bots = NO_BOTS
+  const botsEnabled = useBotsEnabled()
+  const bots = useBots(botsEnabled)
   const projectHostSetupProjection = useProjectHostSetupProjection()
   const settings = useAppStore((state) => state.settings)
   const optInOnlyExperiments = optInOnlyExperimentRows ?? getOptInOnlyExperimentVisibility(settings)

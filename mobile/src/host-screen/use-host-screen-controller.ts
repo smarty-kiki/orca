@@ -34,7 +34,7 @@ import { useHostWorktreeCatalog } from './catalog/use-host-worktree-catalog'
 import { useRetryTooLargeServers } from './catalog/use-retry-too-large-servers'
 import { useHostDisplay } from '../host-descriptors/use-host-display'
 import { classifyConnection } from '../transport/connection/connection-health'
-import type { HostBotListing } from '../bots/host-bot-listing'
+import { useHostBots } from '../bots/use-host-bots'
 import type { BotsChangeScope } from '../worktree/execution-hosts/host-worktree-refresh'
 import type { ExecutionHostId } from '../../../src/shared/execution-host/execution-host'
 
@@ -101,7 +101,7 @@ export function useHostScreenController({
   useHostScreenIdentity({ client, hostId, state })
   const sidebarFeed = useSwitchedHostSidebarFeed(client, hostId, !hidden)
   // The host's botsChanged re-reads its own bots; a reconnect or the foreground, every host's.
-  const [, noteBotsChanged] = useReducer(
+  const [botsChangeKeys, noteBotsChanged] = useReducer(
     (keys: Record<BotsChangeScope, number>, scope: BotsChangeScope) => ({
       ...keys,
       [scope]: keys[scope] + 1
@@ -181,8 +181,26 @@ export function useHostScreenController({
     state,
     hostPlatform
   )
-  // Bots are retired on this fork.
-  const bots: readonly HostBotListing[] = []
+  // Row identities, so a workspace swapped for another of the same count still rereads the bots.
+  const botRowsKey = useMemo(
+    () => displayWorktrees.map((row) => `${row.hostId ?? ''}|${row.worktreeId}`).join('\n'),
+    [displayWorktrees]
+  )
+  const bots = useHostBots({
+    client,
+    pairedHostId: hostId,
+    connState,
+    hostCapabilities,
+    hostLabel: state.hostName,
+    serverHosts: state.serverWorkspaces.hosts,
+    rowsKey: botRowsKey,
+    changeKey: botsChangeKeys['every-host'],
+    pairedChangeKey:
+      botsChangeKeys.host + botsChangeKeys['host-threads'] + botsChangeKeys['host-own-work'],
+    pairedThreadsKey: botsChangeKeys['host-threads'],
+    pairedOwnWorkKey: botsChangeKeys['host-threads'] + botsChangeKeys['host-own-work'],
+    paused: hidden
+  })
   const sectionsResult = useHostListSections({
     client,
     connected: connState === 'connected',

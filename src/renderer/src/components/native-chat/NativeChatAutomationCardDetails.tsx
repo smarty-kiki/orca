@@ -14,7 +14,7 @@ import {
   automationAgentLabel,
   botRunsInChatLabel
 } from '@/components/automations/authoring/automation-bot-runs-in-chat'
-import { useBots } from '@/lib/bot-catalog'
+import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
 import { eventTriggerLine } from '@/components/automations/authoring/AutomationBotEventsField'
 import { formatUiAutomationScheduleDescriptor } from '@/components/automations/details/automation-schedule-label'
 import {
@@ -132,7 +132,9 @@ function ReadyDetails({
   onRan: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  const botName = useBots(false).find((bot) => bot.id === automation.bot?.botId)?.name
+  const botName = useBots(useBotsEnabled() && automation.bot !== undefined).find(
+    (bot) => bot.id === automation.bot?.botId
+  )?.name
   const runsIn = automation.bot ? botRunsInChatLabel(automation.bot, botName) : null
   // Kept with the chat tab: a card released mid-request returns still disabled.
   const [saving, setSaving] = useNativeChatViewGuard(`automation-save:${automation.id}`, false)

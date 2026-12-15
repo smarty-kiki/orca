@@ -203,51 +203,31 @@ const count = (text: string, labels: string[]): number =>
   labels.filter((label) => label === text).length
 
 describe('Settings › Bots for a paired server', () => {
-  it('with no bot, says once to create one there and offers no sign-in that would fail', async () => {
+  it('with no bot, says once to create one there and offers no connector sign-in', async () => {
     await showServer()
     expect(container.textContent?.split(LINE).length).toBe(2)
     const labels = buttonLabels()
     expect(labels).not.toContain('Connect Google')
     expect(labels).not.toContain('Finish setup')
     expect(labels).not.toContain('Reconnect')
-    // The retired GitHub and Linear account rows are gone; what needs no page stays.
     expect(count('Unlink', labels)).toBe(0)
-    expect(labels).toContain('Forget')
   })
 
-  it('follows the server’s bots live: buttons once it has one, the line again once it has none', async () => {
+  it('follows the server’s bots live: shows the bot once it has one, the line again once it has none', async () => {
     await showServer()
     expect(container.textContent).toContain(LINE)
 
     await serverBotsBecome([botOn(SERVER, 'server-bot')])
     expect(container.textContent).not.toContain(LINE)
-    let labels = buttonLabels()
-    expect(labels).toContain('Connect Google')
-    // Slack is the only connector left that a bot can reconnect.
-    expect(count('Reconnect', labels)).toBe(1)
+    expect(container.textContent).toContain('server-bot')
+    const labels = buttonLabels()
+    expect(labels).not.toContain('Connect Google')
+    expect(count('Reconnect', labels)).toBe(0)
 
     await serverBotsBecome([])
     expect(container.textContent?.split(LINE).length).toBe(2)
-    labels = buttonLabels()
-    expect(labels).not.toContain('Connect Google')
-    expect(labels).not.toContain('Finish setup')
-    expect(labels).not.toContain('Reconnect')
-  })
-
-  it('with no bot, a Google account Google signed out offers no Reconnect', async () => {
-    GOOGLE_ACCOUNTS.push({
-      email: 'alex@acme.dev',
-      status: 'reconnect',
-      services: [],
-      connectedAt: 1
-    })
-    await showServer()
-    expect(container.textContent).toContain('alex@acme.dev')
-    expect(buttonLabels()).not.toContain('Reconnect')
-
-    await serverBotsBecome([botOn(SERVER, 'server-bot')])
-    // Slack and the Google account; GitHub and Linear connectors were retired.
-    expect(count('Reconnect', buttonLabels())).toBe(2)
+    expect(container.textContent).not.toContain('server-bot')
+    expect(buttonLabels()).not.toContain('Finish setup')
   })
 
   it('says nothing about a missing bot until the server’s list has answered', async () => {

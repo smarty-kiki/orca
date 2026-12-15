@@ -1,17 +1,9 @@
-import { useBotHostHas } from '@/lib/bot-host-status'
-import { BOTS_CONNECTORS_RUNTIME_CAPABILITY } from '../../../../shared/bot-runtime-capabilities'
 import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import type { ComponentType } from 'react'
-import { Webhook } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
-import { useBotDiscord } from '@/lib/bot-discord-state'
-import { useBotGitHub } from '@/lib/bot-github-state'
-import { useBotLark } from '@/lib/bot-lark-state'
-import { useBotLinear } from '@/lib/bot-linear-state'
-import { useBotTelegram } from '@/lib/bot-telegram-state'
 import {
   botDiscordServers,
   botLarkApps,
@@ -20,12 +12,6 @@ import {
   botTelegramBots,
   type Bot
 } from '../../../../shared/bot-types'
-import { DiscordIcon } from '../icons/DiscordIcon'
-import { GoogleIcon } from '../icons/GoogleIcon'
-import { LarkIcon } from '../icons/LarkIcon'
-import { SlackIcon } from '../icons/SlackIcon'
-import { TelegramIcon } from '../icons/TelegramIcon'
-import { useWebhooksConnector } from './webhooks/use-webhooks-connector'
 
 export type BotConnector = {
   id: 'slack' | 'discord' | 'telegram' | 'lark' | 'google' | 'linear' | 'github' | 'webhooks'
@@ -37,69 +23,17 @@ export type BotConnector = {
   add: 'link' | 'chat'
 }
 
-/** Where people can reach a bot, in the order every connector list shows them. */
-export const BOT_CONNECTORS: readonly BotConnector[] = [
-  { id: 'slack', label: 'Slack', Icon: SlackIcon, available: true, add: 'link' },
-  { id: 'discord', label: 'Discord', Icon: DiscordIcon, available: true, add: 'link' },
-  {
-    id: 'telegram',
-    get label() {
-      return translate('bots.telegram.serviceName', 'Telegram')
-    },
-    Icon: TelegramIcon,
-    available: true,
-    add: 'link'
-  },
-  {
-    id: 'lark',
-    get label() {
-      return translate('bots.lark.service.combined', 'Feishu / Lark')
-    },
-    Icon: LarkIcon,
-    available: true,
-    add: 'link'
-  },
-  { id: 'google', label: 'Google', Icon: GoogleIcon, available: true, add: 'link' },
-  {
-    id: 'webhooks',
-    get label() {
-      return translate('bots.webhooks.name', 'Webhooks')
-    },
-    Icon: Webhook,
-    available: true,
-    add: 'chat'
-  }
-]
+/** External service connections (Slack, Discord, Telegram, Lark, Google, Webhooks, etc.) are retired. */
+export const BOT_CONNECTORS: readonly BotConnector[] = []
 
 /** The connectors that link an account, for lists of linked accounts across bots. */
 export const ACCOUNT_CONNECTORS = BOT_CONNECTORS.filter((connector) => connector.add === 'link')
 
-/** Whether an account connector can be added now on the host: Linear, GitHub and Discord also wait for its cloud. */
+/** External connectors are retired, so none can be added or offered. */
 export function useBotConnectorAvailable(
-  hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
+  _hostId: ExecutionHostId = LOCAL_EXECUTION_HOST_ID
 ): (connector: BotConnector) => boolean {
-  const linear = useBotLinear(hostId)
-  const github = useBotGitHub(hostId)
-  const discord = useBotDiscord(hostId)
-  const telegram = useBotTelegram(hostId)
-  const lark = useBotLark(hostId)
-  const cloudOn = {
-    linear: cloudHasIt(linear.status),
-    github: cloudHasIt(github.status),
-    discord: discord.status === 'ready' && discord.discord.allowed,
-    telegram: telegram.status === 'ready',
-    lark: lark.status === 'ready'
-  }
-  return (connector) =>
-    connector.available &&
-    connector.add === 'link' &&
-    (connector.id === 'linear' ||
-    connector.id === 'github' ||
-    connector.id === 'discord' ||
-    connector.id === 'telegram' ||
-    connector.id === 'lark'
-      ? cloudOn[connector.id]
-      : true)
+  return () => false
 }
 
 /** The same test the bot's Connectors settings use, for connectors a bot's own record shows. */
@@ -126,38 +60,13 @@ export function botsLinkSummary(bots: readonly Bot[], id: 'discord' | 'telegram'
         : translate('settings.bots.noLarkBots', 'No bots on Feishu / Lark yet')
 }
 
-/**
- * One bot's connectors: which can be added and which it has. Webhooks count once the bot's host
- * answers with its hooks; until then, or with webhooks off, they're not offered.
- */
-export function useBotConnectorState(bot: Bot): {
-  /** The registry, less webhooks while they aren't offered. */
+/** External connectors are retired: every bot has no addable connectors. */
+export function useBotConnectorState(_bot: Bot): {
   catalog: readonly BotConnector[]
   available: (connector: BotConnector) => boolean
   added: (connector: BotConnector) => boolean
 } {
-  const accountAvailable = useBotConnectorAvailable(bot.hostId)
-  const webhooks = useWebhooksConnector(bot)
-  // Slack, Linear and GitHub set up on the bot's host; an older one can't from here.
-  const setUpHere = useBotHostHas(bot.hostId, BOTS_CONNECTORS_RUNTIME_CAPABILITY)
-  return {
-    catalog: BOT_CONNECTORS.filter(
-      (connector) =>
-        (connector.id !== 'webhooks' || webhooks !== null) &&
-        (connector.id !== 'telegram' || accountAvailable(connector)) &&
-        (connector.id !== 'lark' || accountAvailable(connector))
-    ),
-    available: (connector) =>
-      connector.id === 'webhooks'
-        ? webhooks !== null
-        : accountAvailable(connector) && (setUpHere || connector.id === 'google'),
-    added: (connector) =>
-      connector.id === 'webhooks' ? webhooks === 'added' : connectorAdded(bot, connector.id)
-  }
-}
-
-function cloudHasIt(status: 'loading' | 'off' | 'ready' | 'failed'): boolean {
-  return status === 'ready' || status === 'failed'
+  return { catalog: [], available: () => false, added: () => false }
 }
 
 /** The action that adds access to a connected account connector, on its chat card and its row: GitHub's

@@ -4212,6 +4212,7 @@
           "789b59936e": "Pulsa Enter para ejecutar el comando y confirma npx si se te solicita. También puedes configurarlo más tarde en Configuración.",
           "c767ab7061": "Configuración de skills"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6489,6 +6490,14 @@
           "d166ff883d": "Actual",
           "ee110e1830": "Sin ref base predeterminada"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Las ramas se llamarán {{example}}",
           "6c40c0908f": "El prefijo no puede contener espacios ni caracteres especiales como ~ ^ : ? * [ \\",
@@ -6767,6 +6776,15 @@
           },
           "title": "Navegación de subagentes de Claude"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "Eliminando…",
           "14444243ba": "¿Eliminar `{{value0}}` de PATH?",
@@ -6799,6 +6817,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL predeterminado"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7233,6 +7252,14 @@
           "typographyKw": "tipografía",
           "weightKw": "grosor"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "mascota",
@@ -7776,6 +7803,10 @@
           "db15068196": "Habilitado de forma predeterminada en Linux y macOS. Linux usa el portapapeles de selección del sistema; otras plataformas utilizan un búfer privado.",
           "dc26974909": "Pegar desde la selección con clic central"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "Introduce un enlace de sesión privada de Kagi desde https://kagi.com/search?token=...",
           "3e5b7c6c25": "Enlace de sesión de Kagi guardado.",
@@ -9527,6 +9558,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "Hooks de worktree",
           "022ba10cf2": "Ejecutar la configuración automáticamente.",
@@ -9717,6 +9749,7 @@
           "showActionsLabel": "Mostrar acciones de Source Control AI",
           "visibilityHelper": "Controla si se muestran los botones de Source Control AI para este repositorio. La generación usada por funciones separadas sigue los ajustes de esas funciones. El valor predeterminado global es {{value0}}."
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "Source Control AI"
         },
@@ -11137,6 +11170,15 @@
           "fe4d89ef85": "Color magenta brillante ANSI",
           "reset_dark_color_overrides": "Restablecer las anulaciones de color del tema oscuro",
           "reset_light_color_overrides": "Restablecer las anulaciones de color del tema claro"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Restablecer"
@@ -17741,7 +17783,6 @@
       "addWorkspace": "Agregar espacio de trabajo",
       "clearSearch": "Borrar búsqueda",
       "discord": "Chatea con el bot desde canales, hilos y mensajes directos de Discord.",
-      "emptyNote": "Permite que otras personas se comuniquen con {{name}} por Slack, GitHub y Linear y que el bot use tu cuenta de Google y otras apps.",
       "finishInBrowser": "Termina en tu navegador",
       "github": "Pásale trabajo al bot mencionándolo con @ e inicia automatizaciones con eventos de GitHub.",
       "google": "Deja que el bot trabaje en tu Gmail, Calendar y Drive, e inicia automatizaciones con correo nuevo.",
@@ -18442,6 +18483,7 @@
       "handOver": "Traspasar",
       "hasIt": "Lo tiene ahora",
       "leftMoved": "{{reason}} {{name}} ahora está bajo {{bot}}; devuélvelo desde su menú.",
+      "menu": "Traspasar a un bot…",
       "movedSince": "{{reason}} {{name}} se queda donde lo moviste.",
       "moveNote": "{{owner}} tiene ahora este espacio de trabajo. Traspasarlo lo mueve, junto con sus agentes, a {{bot}}.",
       "moveTo": "Mover a {{bot}}",
@@ -18904,7 +18946,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -19250,6 +19291,9 @@
       "settings": {
         "title": "Ajustes"
       },
+      "showNeedYou_one": "Mostrar panel · {{count}} te necesita",
+      "showNeedYou_other": "Mostrar panel · {{count}} te necesitan",
+      "showNeedYou_many": "Mostrar panel · {{count}} te necesitan",
       "tomorrowAt": "mañana {{time}}",
       "working": "{{count}} trabajando",
       "working_many": "{{count}} trabajando",
@@ -20502,10 +20546,7 @@
         "waitingDetail": "por el límite de ejecuciones por hora"
       },
       "cancel": "Cancelar",
-      "card": {
-        "starts": "Webhook · inicia «{{automation}}»",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "Agregar una firma…",
         "change": "Cambiar…",
@@ -20589,14 +20630,11 @@
         "title": "¿Rotar la clave de «{{automation}}»?"
       },
       "sample": {
-        "note": "Una muestra inicia una ejecución real.",
         "send": "Enviar una llamada de muestra",
         "sent": "Llamada de muestra enviada"
       },
       "secret": {
-        "add": "Agregar secreto de firma…",
         "addTitle": "Agregar secreto de firma",
-        "change": "Secreto de firma: {{sender}} · Cambiar…",
         "changeTitle": "Cambiar secreto de firma",
         "copied": "Secreto copiado",
         "copy": "Copiar secreto",
@@ -20685,6 +20723,7 @@
       "moreAgents_many": "{{count}} agentes más",
       "moreAgents_one": "{{count}} agente más",
       "moreAgents_other": "{{count}} agentes más",
+      "moveToProject": "Mover al proyecto",
       "showFewer": "Mostrar menos",
       "showMore": "Mostrar {{count}} más"
     }
@@ -22238,15 +22277,9 @@
         "you": "Tú"
       },
       "connectorOffer": {
-        "addOrg": "Agregar organización",
-        "addWorkspace": "Agregar espacio de trabajo",
         "connected": "Conectado",
-        "connectedIn": "Conectado en {{places}}",
         "connectService": "Conectar {{service}}",
-        "githubAsYou": "También puede trabajar en GitHub como tú, a través de tu inicio de sesión de gh.",
-        "heading": "Conecta un servicio",
-        "linearAsYou": "También puede trabajar en Linear como tú, a través de tu propio inicio de sesión de Linear en Orca.",
-        "pausedStatus": "En pausa"
+        "heading": "Conecta un servicio"
       },
       "context": {
         "summary": "Contexto: {{used}} / {{window}} tokens ({{percent}} %), estimado a partir de la última respuesta.",
@@ -23928,6 +23961,9 @@
           "windowsTerminal": "Terminal de Windows"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "Lo encontré. El temporizador de reintentos no estaba simulado.",
         "cliReady": "CLI de {{agent}} lista.",
@@ -24047,6 +24083,11 @@
           "turnOn": "Activar",
           "unsupported": "Actualiza Orca en {{host}} para usar este ajuste allí.",
           "updateFailed": "No se pudo actualizar el ajuste en {{host}}."
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -27391,7 +27432,6 @@
     },
     "bots": {
       "active": "Activo",
-      "addConnector": "Agregar un conector",
       "addMemory": "Agregar a la memoria",
       "addMemoryPlaceholder": "Recuerda algo nuevo…",
       "agent": "Agente",
@@ -27403,12 +27443,6 @@
       "avatarSlackNote": "Slack recibe la imagen, no el color ni el atuendo.",
       "avatarSlackNoteColor": "Slack recibe la imagen, no el color.",
       "cancel": "Cancelar",
-      "comingSoon": "Próximamente",
-      "composioEventsAnotherComputer": "otro equipo",
-      "composioEventsElsewhere": "Los eventos de Composio de esta clave van a {{holder}}. Usa una clave distinta en {{host}}.",
-      "composioKey": "Clave de Composio",
-      "composioKeyDescription": "Una clave para todos los bots de este equipo, para las apps que conectes en Composio. Composio guarda tus inicios de sesión en las apps.",
-      "composioKeyOnHost": "Una clave para todos los bots de {{host}}, para las apps que conectes en Composio. Composio guarda tus inicios de sesión en las apps.",
       "connectorOnlyYou": "Solo tú",
       "connectorPeopleCount": "{{count}} con acceso",
       "connectorRequests": "{{count}} solicitudes",
@@ -27416,8 +27450,7 @@
       "connectorRequests_one": "{{count}} solicitud",
       "connectorRequests_other": "{{count}} solicitudes",
       "connectors": "Conectores",
-      "connectorsDescription": "Dónde pueden contactar con tus bots.",
-      "connectorsOnHost": "Dónde pueden contactar las personas con los bots de {{host}}.",
+      "description": "Tu compañero de IA con nombre, memoria y automatizaciones.",
       "discordStatus": {
         "checking": "Comprobando",
         "linkDiscord": "Vincular Discord",
@@ -27434,15 +27467,11 @@
       "fileChangedOnDisk": "{{file}} cambió en el disco.",
       "fileSaveFailed": "No se pudo guardar el archivo",
       "forget": "Olvidar",
-      "googleNotConnected": "Aún no conectado",
       "group": {
-        "noAccount": "Cuenta de Orca",
-        "notSignedIn": "Sin iniciar sesión · {{computers}}",
         "offline": "No se puede conectar con {{host}}",
         "signedOut": "Sesión cerrada en Orca",
         "signInChanged": "El inicio de sesión de Orca cambió",
-        "updateNeeded": "Actualiza Orca en {{host}} para administrar sus bots aquí",
-        "yourAccount": "tu cuenta · {{computers}}"
+        "updateNeeded": "Actualiza Orca en {{host}} para administrar sus bots aquí"
       },
       "keepMine": "Conservar la mía",
       "lookAround": {
@@ -27505,10 +27534,7 @@
       "muteNotifications": "Silenciar notificaciones",
       "muteNotificationsDescription": "Deja de enviar notificaciones del sistema. Los indicadores de no leídos siguen apareciendo.",
       "noDiscordBots": "Aún no hay bots en Discord",
-      "noGitHubBots": "Aún no hay bots en GitHub",
       "noLarkBots": "Aún no hay bots en Feishu / Lark",
-      "noLinearBots": "Aún no hay bots en Linear",
-      "noSlackWorkspaces": "Aún no hay espacios de trabajo de Slack",
       "noTelegramBots": "Aún no hay bots en Telegram",
       "notifications": "Notificaciones",
       "notifyCouldNotFinish": "No pudo terminar",
@@ -27707,7 +27733,8 @@
         "wontStart": "No se inicia"
       },
       "unsaved": "Sin guardar",
-      "useTheirs": "Usar la versión del disco"
+      "useTheirs": "Usar la versión del disco",
+      "whoCanAsk": "Quién puede preguntar a {{bot}}"
     },
     "breadcrumb": {
       "close": "Cerrar ajustes",
@@ -28283,6 +28310,9 @@
       "supportedKeys": "Define solo las claves admitidas: `scripts` y `setup`.",
       "useExample": "Usar este ejemplo"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "Tu equipo desactivó «Mantener la computadora activa»."
     },
@@ -28836,7 +28866,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "Habilidades"
+      "description": "Enlaces que has publicado.",
+      "keywordBots": "bots",
+      "keywordShare": "compartir",
+      "keywordSkills": "skills",
+      "skills": "Habilidades",
+      "title": "Enlaces compartidos"
     },
     "shareSkills": {
       "hostReadFailed": "No se pudo cargar la configuración de publicación de habilidades desde {{host}}.",

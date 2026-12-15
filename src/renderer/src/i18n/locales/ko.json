@@ -4148,6 +4148,7 @@
           "789b59936e": "Enter를 눌러 명령을 실행하고 요청 시 npx를 확인합니다. 나중에 설정에서 설정할 수도 있습니다.",
           "c767ab7061": "스킬 설정"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "현재",
           "ee110e1830": "기본 기준 참조 없음"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "브랜치 이름은 {{example}}(으)로 지정됩니다",
           "6c40c0908f": "접두사에는 공백이나 ~ ^ : ? * [ \\ 같은 특수 문자를 사용할 수 없습니다",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude 하위 에이전트 탐색"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "제거 중…",
           "14444243ba": "PATH에서 `{{value0}}`을(를) 제거하시겠습니까?",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL 기본값"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "타이포그래피",
           "weightKw": "두께"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "애완동물",
@@ -7671,6 +7698,10 @@
           "db15068196": "Linux 및 macOS에서는 기본적으로 활성화되어 있습니다. Linux는 시스템 선택 클립보드를 사용합니다. 다른 플랫폼은 개인 버퍼를 사용합니다.",
           "dc26974909": "선택 항목에서 붙여넣기를 마우스 가운데 버튼으로 클릭"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=...에서 Kagi 비공개 세션 링크를 입력하세요.",
           "3e5b7c6c25": "Kagi 세션 링크가 저장되었습니다.",
@@ -9418,6 +9449,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "워크트리 훅",
           "022ba10cf2": "자동으로 설정을 실행합니다.",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "소스 제어 AI 작업 표시",
           "visibilityHelper": "이 저장소에 소스 제어 AI 버튼을 표시할지 제어합니다. 별도 기능에서 사용하는 생성은 해당 기능의 설정을 따릅니다. 전역 기본값은 {{value0}}입니다."
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "소스 제어 AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI 밝은 마젠타 색상",
           "reset_dark_color_overrides": "다크 테마 색상 재정의 재설정",
           "reset_light_color_overrides": "라이트 테마 색상 재정의 재설정"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "재설정"
@@ -17483,7 +17525,6 @@
       "addWorkspace": "워크스페이스 추가",
       "clearSearch": "검색 지우기",
       "discord": "Discord 채널, 스레드, 다이렉트 메시지에서 봇과 채팅하세요.",
-      "emptyNote": "사람들이 Slack, GitHub, Linear에서 {{name}}에게 요청할 수 있게 하고, Google 및 다른 앱에서 작업하게 하세요.",
       "finishInBrowser": "브라우저에서 완료하세요",
       "github": "봇을 @멘션해 작업을 맡기고, GitHub 이벤트로 자동화를 시작하세요.",
       "google": "봇이 Gmail, 캘린더, 드라이브에서 작업하게 하고, 새 메일로 자동화를 시작하세요.",
@@ -18183,6 +18224,7 @@
       "handOver": "넘기기",
       "hasIt": "넘겨받음",
       "leftMoved": "{{reason}} {{name}}은(는) 이제 {{bot}} 아래에 있습니다. 메뉴에서 다시 옮길 수 있습니다.",
+      "menu": "봇에게 넘기기…",
       "movedSince": "{{reason}} {{name}}은(는) 옮긴 곳에 그대로 있습니다.",
       "moveNote": "이제 {{owner}}이(가) 이 워크스페이스를 맡고 있습니다. 넘기면 에이전트와 함께 {{bot}}(으)로 옮겨집니다.",
       "moveTo": "{{bot}}(으)로 이동",
@@ -18639,7 +18681,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -18976,6 +19017,8 @@
       "settings": {
         "title": "설정"
       },
+      "showNeedYou_one": "패널 표시 · {{count}}개 확인 필요",
+      "showNeedYou_other": "패널 표시 · 확인 필요 {{count}}개",
       "tomorrowAt": "내일 {{time}}",
       "working": "{{count}}개 작업 중",
       "working_one": "{{count}}개 작업 중",
@@ -20221,10 +20264,7 @@
         "waitingDetail": "시간당 실행 한도 때문에"
       },
       "cancel": "취소",
-      "card": {
-        "starts": "웹훅 · “{{automation}}” 시작",
-        "title": "웹훅"
-      },
+      "card": {},
       "checks": {
         "add": "서명 추가…",
         "change": "변경…",
@@ -20306,14 +20346,11 @@
         "title": "“{{automation}}”의 키를 교체할까요?"
       },
       "sample": {
-        "note": "샘플은 실제 실행을 시작합니다.",
         "send": "샘플 호출 보내기",
         "sent": "샘플 호출을 보냄"
       },
       "secret": {
-        "add": "서명 시크릿 추가…",
         "addTitle": "서명 시크릿 추가",
-        "change": "서명 시크릿: {{sender}} · 변경…",
         "changeTitle": "서명 시크릿 변경",
         "copied": "시크릿 복사됨",
         "copy": "시크릿 복사",
@@ -20401,6 +20438,7 @@
       "moreAgents": "에이전트 {{count}}개 더",
       "moreAgents_one": "에이전트 {{count}}개 더 보기",
       "moreAgents_other": "에이전트 {{count}}개 더",
+      "moveToProject": "프로젝트로 이동",
       "showFewer": "간략히 표시",
       "showMore": "{{count}}개 더 보기"
     }
@@ -21930,15 +21968,9 @@
         "you": "나"
       },
       "connectorOffer": {
-        "addOrg": "조직 추가",
-        "addWorkspace": "워크스페이스 추가",
         "connected": "연결됨",
-        "connectedIn": "{{places}}에 연결됨",
         "connectService": "{{service}} 연결",
-        "githubAsYou": "gh 로그인을 통해 사용자 본인 계정으로 GitHub에서도 작업할 수 있습니다.",
-        "heading": "서비스 연결",
-        "linearAsYou": "Orca의 Linear 로그인을 통해 사용자 본인 계정으로 Linear에서도 작업할 수 있습니다.",
-        "pausedStatus": "일시 중지됨"
+        "heading": "서비스 연결"
       },
       "context": {
         "summary": "컨텍스트: {{used}}/{{window}} 토큰 ({{percent}}%), 마지막 응답 기준 추정치입니다.",
@@ -23562,6 +23594,9 @@
           "windowsTerminal": "Windows 터미널"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "원인을 찾았습니다. 재시도 타이머가 모킹되지 않았습니다.",
         "cliReady": "{{agent}} CLI 준비 완료.",
@@ -23681,6 +23716,11 @@
           "turnOn": "켜기",
           "unsupported": "{{host}}에서 이 설정을 사용하려면 해당 호스트의 Orca를 업데이트하세요.",
           "updateFailed": "{{host}}의 설정을 업데이트하지 못했습니다."
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26966,7 +27006,6 @@
     },
     "bots": {
       "active": "활성",
-      "addConnector": "커넥터 추가",
       "addMemory": "메모리 추가",
       "addMemoryPlaceholder": "새로 기억할 내용…",
       "agent": "에이전트",
@@ -26978,20 +27017,13 @@
       "avatarSlackNote": "Slack에는 사진만 적용되고 색상과 의상은 적용되지 않습니다.",
       "avatarSlackNoteColor": "Slack에는 사진만 적용되고 색상은 적용되지 않습니다.",
       "cancel": "취소",
-      "comingSoon": "출시 예정",
-      "composioEventsAnotherComputer": "다른 컴퓨터",
-      "composioEventsElsewhere": "이 키의 Composio 이벤트는 {{holder}}에 전달됩니다. {{host}}에서는 별도 키를 사용하세요.",
-      "composioKey": "Composio 키",
-      "composioKeyDescription": "이 컴퓨터의 모든 봇이 내가 Composio에서 연결한 앱에 쓰는 키 하나입니다. 앱 로그인 정보는 Composio가 보관합니다.",
-      "composioKeyOnHost": "{{host}}의 모든 봇이 내가 Composio에서 연결한 앱에 쓰는 키 하나입니다. 앱 로그인 정보는 Composio가 보관합니다.",
       "connectorOnlyYou": "나만",
       "connectorPeopleCount": "접근 가능한 사람 {{count}}명",
       "connectorRequests": "요청 {{count}}개",
       "connectorRequests_one": "요청 {{count}}개",
       "connectorRequests_other": "요청 {{count}}개",
       "connectors": "커넥터",
-      "connectorsDescription": "사람들이 내 봇에게 연락할 수 있는 곳입니다.",
-      "connectorsOnHost": "사람들이 {{host}}의 봇에게 연락할 수 있는 곳입니다.",
+      "description": "이름, 메모리, 자동화를 갖춘 나의 AI 팀원입니다.",
       "discordStatus": {
         "checking": "확인 중",
         "linkDiscord": "Discord 연결",
@@ -27008,15 +27040,11 @@
       "fileChangedOnDisk": "디스크에서 {{file}} 파일이 변경되었습니다.",
       "fileSaveFailed": "파일을 저장하지 못함",
       "forget": "잊기",
-      "googleNotConnected": "아직 연결되지 않음",
       "group": {
-        "noAccount": "Orca 계정",
-        "notSignedIn": "로그인되지 않음 · {{computers}}",
         "offline": "{{host}}에 연결할 수 없음",
         "signedOut": "Orca에서 로그아웃됨",
         "signInChanged": "Orca 로그인이 변경됨",
-        "updateNeeded": "여기서 봇을 관리하려면 {{host}}의 Orca를 업데이트하세요",
-        "yourAccount": "내 계정 · {{computers}}"
+        "updateNeeded": "여기서 봇을 관리하려면 {{host}}의 Orca를 업데이트하세요"
       },
       "keepMine": "내 버전 유지",
       "lookAround": {
@@ -27077,10 +27105,7 @@
       "muteNotifications": "알림 음소거",
       "muteNotificationsDescription": "시스템 알림을 보내지 않습니다. 읽지 않음 표시는 계속 나타납니다.",
       "noDiscordBots": "Discord에 아직 봇이 없습니다",
-      "noGitHubBots": "아직 GitHub에 봇 없음",
       "noLarkBots": "Feishu / Lark에 아직 봇이 없습니다",
-      "noLinearBots": "아직 Linear에 봇 없음",
-      "noSlackWorkspaces": "아직 Slack 워크스페이스 없음",
       "noTelegramBots": "Telegram에 아직 봇이 없습니다",
       "notifications": "알림",
       "notifyCouldNotFinish": "완료하지 못함",
@@ -27273,7 +27298,8 @@
         "wontStart": "시작되지 않음"
       },
       "unsaved": "저장되지 않음",
-      "useTheirs": "디스크 버전 사용"
+      "useTheirs": "디스크 버전 사용",
+      "whoCanAsk": "{{bot}}에게 요청할 수 있는 사람"
     },
     "breadcrumb": {
       "close": "설정 닫기",
@@ -27846,6 +27872,9 @@
       "supportedKeys": "지원되는 키만 정의하세요: `scripts` 및 `setup`.",
       "useExample": "이 예시 사용"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "팀에서 컴퓨터 절전 방지를 꺼 두었습니다."
     },
@@ -28369,7 +28398,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "스킬"
+      "description": "게시한 링크입니다.",
+      "keywordBots": "봇",
+      "keywordShare": "공유",
+      "keywordSkills": "스킬",
+      "skills": "스킬",
+      "title": "공유 링크"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}}에서 스킬 게시 설정을 불러올 수 없습니다.",

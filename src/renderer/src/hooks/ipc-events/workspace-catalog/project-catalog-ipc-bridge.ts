@@ -4,6 +4,8 @@ import type { WorktreeChangeRefreshQueue } from './worktree-change-refresh-queue
 import { useAppStore } from '../../../store/index'
 import { adoptFromEndpoint } from '../../../store/host-catalog/endpoint-catalog-adoption'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
+import { refreshBotHost } from '@/lib/bot-catalog'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { patchDetectedWorktreeHeadIdentities } from '@/store/slices/worktrees/listing/detected-worktree-head-identity'
 import { refreshChangedNonRuntimeRepoWorktrees } from '@/store/slices/worktrees/listing/changed-repo-worktree-listing'
 
@@ -27,6 +29,8 @@ export function registerProjectCatalogIpcBridge(
 ): void {
   unsubs.push(
     window.api.repos.onChanged(() => {
+      // This app's own catalog changed, so only its own bots re-read, whichever runtime is active.
+      void refreshBotHost(LOCAL_EXECUTION_HOST_ID)
       const state = useAppStore.getState()
       if (isRuntimeEnvironmentActive()) {
         // Why: the all-host sidebar shows local repos even under a runtime; refresh the local slice, keep runtime slices.

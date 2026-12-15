@@ -1,12 +1,9 @@
 // The desktop's reads of a bot's connectors, as the shared list (src/shared/bots/bot-connector-entries). Settings
 // and the bot page's Connectors tab list these rows; Needs you and the tab count the ones that need the owner.
-import { useMemo } from 'react'
-import { botTarget, ownBotHost } from '@/lib/bot-hosts'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
-import { useBotDiscord, type BotDiscordView } from '@/lib/bot-discord-state'
-import { useBotLark, type BotLarkView } from '@/lib/bot-lark-state'
-import { useBotSlack } from '@/lib/bot-slack-state'
-import { useBotTelegram, type BotTelegramView } from '@/lib/bot-telegram-state'
+import type { Translate } from '@/i18n/use-translate'
+import type { BotDiscordView } from '@/lib/bot-discord-state'
+import type { BotLarkView } from '@/lib/bot-lark-state'
+import type { BotTelegramView } from '@/lib/bot-telegram-state'
 import type { Bot } from '../../../../shared/bot-types'
 import {
   botConnectorEntries as sharedBotConnectorEntries,
@@ -15,10 +12,8 @@ import {
 import type { BotSlackView } from '@/lib/bot-slack-state'
 import type { GoogleHostView } from './google/google-connect-client'
 import type { ComposioBotView } from './composio/composio-client'
-import { useComposioBot } from './composio/composio-client'
-import { useBotTools, type BotToolsCheck, type BotToolsView } from './bot-tool-checks'
+import type { BotToolsCheck, BotToolsView } from './bot-tool-checks'
 import { discordCardFace } from './discord/use-discord-who-can-ask'
-import { useGoogleHost } from './google/google-connect-client'
 import { larkCardFace } from './lark/bot-lark-card-face'
 import { slackCardFace } from './slack/bot-slack-card-face'
 import { telegramCardFace } from './telegram/bot-telegram-card-face'
@@ -61,45 +56,11 @@ export function useBotConnectorEntries(
 }
 
 export function useBotConnectorInventory(
-  bot: Bot | null,
-  appsCheck: Extract<BotToolsCheck, 'apps' | 'finished'>
+  _bot: Bot | null,
+  _appsCheck: Extract<BotToolsCheck, 'apps' | 'finished'>
 ): BotConnectorInventory {
-  const shown = bot !== null
-  const slack = useBotSlack(bot)
-  const hostId = bot?.hostId ?? ownBotHost().hostId
-  const discord = useBotDiscord(hostId, shown)
-  const telegram = useBotTelegram(hostId, shown)
-  const lark = useBotLark(hostId, shown)
-  // No bot shown (or one without Google) reads nothing, so the host it would read is only a placeholder.
-  const google = useGoogleHost(bot ? botTarget(bot) : ownBotHost().target, bot?.google === true)
-  const composio = useComposioBot(bot)
-  const { view: tools } = useBotTools(bot, appsCheck)
-  // Changes with the UI language, so the translated titles follow a switch.
-  const t = useTranslate()
-  // The panel header, tab and toggle all read it, so one list per change of its sources.
-  return useMemo(() => {
-    if (!bot) {
-      return EMPTY_INVENTORY
-    }
-    const unresolved: string[] = []
-    if (bot.google && google.status !== 'ready') {
-      unresolved.push('google')
-    }
-    if (!composio.status || (composio.status.key !== 'none' && !composio.connections)) {
-      unresolved.push('composio')
-    }
-    if (tools.status !== 'ready') {
-      unresolved.push('app')
-    }
-    return {
-      entries: botConnectorEntries(
-        bot,
-        { slack, discord, telegram, lark, google, composio, tools },
-        t
-      ),
-      unresolved
-    }
-  }, [bot, slack, discord, telegram, lark, google, composio, tools, t])
+  // External connectors and app connections are retired; never read their host state.
+  return EMPTY_INVENTORY
 }
 
 /** The list itself, from the bot and its sources. */

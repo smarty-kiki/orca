@@ -4148,6 +4148,7 @@
           "789b59936e": "Enter キーを押してコマンドを実行し、要求されたら npx を確認します。これは、後で [設定] で設定することもできます。",
           "c767ab7061": "スキルセットアップ"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "現在",
           "ee110e1830": "デフォルトの基本参照はありません"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "ブランチ名は {{example}} になります",
           "6c40c0908f": "プレフィックスにスペースや ~ ^ : ? * [ \\ などの特殊文字は使用できません",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude のサブ Agent ナビゲーション"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "削除中…",
           "14444243ba": "PATH から {{value0}} を削除しますか?",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL のデフォルト"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "タイポグラフィ",
           "weightKw": "太さ"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "ペット",
@@ -7671,6 +7698,10 @@
           "db15068196": "Linux および macOS ではデフォルトで有効になっています。 Linux はシステム選択クリップボードを使用します。他のプラットフォームはプライベートバッファを使用します。",
           "dc26974909": "中クリックして「選択範囲から貼り付け」"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=... から Kagi プライベートセッションリンクを入力します。",
           "3e5b7c6c25": "Kagi セッションのリンクが保存されました。",
@@ -9418,6 +9449,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "ワークツリーフック",
           "022ba10cf2": "セットアップを自動的に実行します。",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "ソース管理 AI 操作を表示する",
           "visibilityHelper": "このリポジトリでソース管理 AI ボタンを表示するかどうかを制御します。別機能で使用される生成は、それぞれの機能の設定に従います。グローバルデフォルトは {{value0}} です。"
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "ソース管理 AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI明るいマゼンタ色",
           "reset_dark_color_overrides": "ダークテーマの色のオーバーライドをリセット",
           "reset_light_color_overrides": "ライトテーマの色のオーバーライドをリセット"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "リセット"
@@ -17483,7 +17525,6 @@
       "addWorkspace": "ワークスペースを追加",
       "clearSearch": "検索をクリア",
       "discord": "Discord のチャンネル、スレッド、ダイレクトメッセージからボットとチャットできます。",
-      "emptyNote": "Slack、GitHub、Linear で {{name}} に連絡できるようにし、Google などのアプリでも作業させましょう。",
       "finishInBrowser": "ブラウザで完了してください",
       "github": "@メンションでボットに作業を任せ、GitHub のイベントでオートメーションを開始します。",
       "google": "Gmail、カレンダー、Drive でボットに作業させ、新着メールでオートメーションを開始します。",
@@ -18183,6 +18224,7 @@
       "handOver": "引き渡す",
       "hasIt": "引き渡し済み",
       "leftMoved": "{{reason}} {{name}} は現在 {{bot}} の下にあります。メニューから元に戻せます。",
+      "menu": "ボットに引き渡す…",
       "movedSince": "{{reason}} {{name}} は移動した場所に残ります。",
       "moveNote": "このワークスペースは現在 {{owner}} のものです。引き渡すと、Agent ごと {{bot}} に移動します。",
       "moveTo": "{{bot}} に移動",
@@ -18639,7 +18681,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -18976,6 +19017,8 @@
       "settings": {
         "title": "設定"
       },
+      "showNeedYou_one": "パネルを表示 · {{count}} 件が要確認",
+      "showNeedYou_other": "パネルを表示 · 要対応 {{count}} 件",
       "tomorrowAt": "明日 {{time}}",
       "working": "{{count}} 件が作業中",
       "working_one": "{{count}} 件が作業中",
@@ -20221,10 +20264,7 @@
         "waitingDetail": "1 時間あたりの実行上限のため"
       },
       "cancel": "キャンセル",
-      "card": {
-        "starts": "Webhook · 「{{automation}}」を開始",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "署名を追加…",
         "change": "変更…",
@@ -20306,14 +20346,11 @@
         "title": "「{{automation}}」のキーを更新しますか？"
       },
       "sample": {
-        "note": "サンプルを送信すると、オートメーションが実際に実行されます。",
         "send": "サンプル呼び出しを送信",
         "sent": "サンプル呼び出しを送信しました"
       },
       "secret": {
-        "add": "署名シークレットを追加…",
         "addTitle": "署名シークレットを追加",
-        "change": "署名シークレット: {{sender}} · 変更…",
         "changeTitle": "署名シークレットを変更",
         "copied": "シークレットをコピーしました",
         "copy": "シークレットをコピー",
@@ -20401,6 +20438,7 @@
       "moreAgents": "ほか {{count}} 個の Agent",
       "moreAgents_one": "他 {{count}} 個の Agent",
       "moreAgents_other": "ほか {{count}} 個の Agent",
+      "moveToProject": "プロジェクトに移動",
       "showFewer": "表示数を減らす",
       "showMore": "さらに {{count}} 個を表示"
     }
@@ -21930,15 +21968,9 @@
         "you": "あなた"
       },
       "connectorOffer": {
-        "addOrg": "組織を追加",
-        "addWorkspace": "ワークスペースを追加",
         "connected": "接続済み",
-        "connectedIn": "接続済み: {{places}}",
         "connectService": "{{service}} に接続",
-        "githubAsYou": "gh ログインを通じて、あなたとして GitHub で作業することもできます。",
-        "heading": "サービスに接続",
-        "linearAsYou": "Orca での Linear サインインを通じて、あなたとして Linear で作業することもできます。",
-        "pausedStatus": "一時停止中"
+        "heading": "サービスに接続"
       },
       "context": {
         "summary": "コンテキスト: {{used}} / {{window}} トークン ({{percent}}%)、最後の応答から推定。",
@@ -23562,6 +23594,9 @@
           "windowsTerminal": "Windows ターミナル"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "原因がわかりました。再試行タイマーがモックされていませんでした。",
         "cliReady": "{{agent}} CLI の準備ができました。",
@@ -23681,6 +23716,11 @@
           "turnOn": "オンにする",
           "unsupported": "この設定を使用するには、{{host}} の Orca を更新してください。",
           "updateFailed": "{{host}} の設定を更新できませんでした。"
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26966,7 +27006,6 @@
     },
     "bots": {
       "active": "アクティブ",
-      "addConnector": "コネクターを追加",
       "addMemory": "メモリーを追加",
       "addMemoryPlaceholder": "新しく覚えておくこと…",
       "agent": "Agent",
@@ -26978,20 +27017,13 @@
       "avatarSlackNote": "Slack には画像のみが反映され、色や服装は反映されません。",
       "avatarSlackNoteColor": "Slack には画像が反映され、色は反映されません。",
       "cancel": "キャンセル",
-      "comingSoon": "近日公開",
-      "composioEventsAnotherComputer": "別のコンピュータ",
-      "composioEventsElsewhere": "このキーの Composio イベントは {{holder}} に届きます。{{host}} では別のキーを使ってください。",
-      "composioKey": "Composio キー",
-      "composioKeyDescription": "このコンピュータ上のすべてのボットで共通の 1 つのキーで、Composio で接続するアプリに使います。アプリのサインイン情報は Composio が保持します。",
-      "composioKeyOnHost": "{{host}} のすべてのボットで共通のキーです。Composio で接続するアプリに使われます。アプリのサインイン情報は Composio が保持します。",
       "connectorOnlyYou": "自分のみ",
       "connectorPeopleCount": "アクセス権のあるユーザー {{count}} 人",
       "connectorRequests": "リクエスト {{count}} 件",
       "connectorRequests_one": "{{count}} 件のリクエスト",
       "connectorRequests_other": "リクエスト {{count}} 件",
       "connectors": "コネクター",
-      "connectorsDescription": "ボットに連絡できる場所です。",
-      "connectorsOnHost": "{{host}} のボットに連絡できる場所です。",
+      "description": "名前、メモリー、オートメーションを持つ、あなたの AI チームメイトです。",
       "discordStatus": {
         "checking": "確認中",
         "linkDiscord": "Discord を連携",
@@ -27008,15 +27040,11 @@
       "fileChangedOnDisk": "{{file}} がディスク上で変更されました。",
       "fileSaveFailed": "ファイルを保存できませんでした",
       "forget": "忘れる",
-      "googleNotConnected": "まだ接続されていません",
       "group": {
-        "noAccount": "Orca アカウント",
-        "notSignedIn": "未サインイン · {{computers}}",
         "offline": "{{host}} に接続できません",
         "signedOut": "Orca からサインアウトしました",
         "signInChanged": "Orca のサインインが変わりました",
-        "updateNeeded": "{{host}} の Orca を更新すると、ここでそのボットを管理できます",
-        "yourAccount": "あなたのアカウント · {{computers}}"
+        "updateNeeded": "{{host}} の Orca を更新すると、ここでそのボットを管理できます"
       },
       "keepMine": "自分の内容を残す",
       "lookAround": {
@@ -27077,10 +27105,7 @@
       "muteNotifications": "通知をミュート",
       "muteNotificationsDescription": "システム通知を送信しなくなります。未読の表示は引き続き表示されます。",
       "noDiscordBots": "Discord にボットはまだありません",
-      "noGitHubBots": "GitHub 上のボットはまだありません",
       "noLarkBots": "Feishu / Lark にボットはまだありません",
-      "noLinearBots": "Linear 上のボットはまだありません",
-      "noSlackWorkspaces": "Slack ワークスペースはまだありません",
       "noTelegramBots": "Telegram にボットはまだありません",
       "notifications": "通知",
       "notifyCouldNotFinish": "完了できませんでした",
@@ -27273,7 +27298,8 @@
         "wontStart": "起動失敗"
       },
       "unsaved": "未保存",
-      "useTheirs": "相手の内容を使う"
+      "useTheirs": "相手の内容を使う",
+      "whoCanAsk": "{{bot}} に質問できる人"
     },
     "breadcrumb": {
       "close": "設定を閉じる",
@@ -27846,6 +27872,9 @@
       "supportedKeys": "サポートされているキーのみを定義してください: `scripts` と `setup`。",
       "useExample": "この例を使用"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "「コンピュータをスリープさせない」はチームによってオフにされています。"
     },
@@ -28369,7 +28398,12 @@
     },
     "sharedLinks": {
       "bots": "Bots",
-      "skills": "スキル"
+      "description": "公開したリンクです。",
+      "keywordBots": "ボット",
+      "keywordShare": "共有",
+      "keywordSkills": "スキル",
+      "skills": "スキル",
+      "title": "共有リンク"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}} からスキル公開設定を読み込めませんでした。",

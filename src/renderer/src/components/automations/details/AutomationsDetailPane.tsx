@@ -27,7 +27,7 @@ import {
   COMPACT_HEADER_WIDTH_PX
 } from '../AutomationsPageFrame'
 import { automationWebhookUrlCopy } from '@/components/bots/webhooks/automation-webhook-url'
-import { useBots } from '@/lib/bot-catalog'
+import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
 import { useTranslate } from '@/i18n/use-translate'
 
 type AutomationsDetailPaneProps = {
@@ -97,7 +97,7 @@ export function AutomationsDetailPane({
   recoverSelectedRuns
 }: AutomationsDetailPaneProps): React.JSX.Element {
   const t = useTranslate()
-  const bots = useBots(false)
+  const bots = useBots(useBotsEnabled())
   const copyUrl = selected ? automationWebhookUrlCopy(selected, bots) : null
 
   if (selectedExternal) {

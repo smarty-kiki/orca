@@ -2,7 +2,7 @@
 
 import { makeFolderWorkspace } from '@/store/folder-workspaces/folder-workspace.test-fixture'
 import type React from 'react'
-import { act, cleanup, render, renderHook } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook } from '@testing-library/react'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAppStore } from '@/store/index'
 import { ConfirmationDialogProvider } from '@/components/dismiss/confirmation/confirmation-dialog'
@@ -16,17 +16,22 @@ import { resetWebSessionTabsSyncTestState } from '@/runtime/web-session-tabs-syn
 import { useTeammateViewLifetime } from '@/runtime/teammate-view/teammate-view-lifetime'
 import { endTeammateView, viewTeammateWorkspace } from '@/runtime/teammate-view/teammate-view-owner'
 import { teammateViewOwner } from '../../../../shared/workspace/identity/teammate-view-owner-name'
+import TabBar from '../tab-bar/TabBar'
+import { TabBarAgentPickerEntry } from '../tab-bar/create-entry/TabBarAgentPickerEntry'
 import { findPinnedHomeTabId } from '../tab-bar/model/pinned-home-tab'
 import type { TabBarItem } from '../tab-bar/model/tab-bar-item-model'
 import { canCloseChatPane } from '../native-chat/pane/actions/use-structured-chat-pane-actions'
+import BotChatsPanel from './BotChatsPanel'
 import { BotHomeChat } from './BotHomeChat'
+import { useViewedTeammateName } from './people/use-viewed-teammate-name'
 import { displayedTabOrder, homeBotLookupFor } from './bot-home-tab-order'
 import { openBotSession } from './bot-session-open'
-import { isBotChatTab } from './bot-workspace'
+import { findBotByWorkspace, isBotChatTab } from './bot-workspace'
 import { structuredAgentSessionTargetForTab } from '@/runtime/native-chat/session-ownership/structured-agent-session-owner'
 import { useBotNewChatLaunch } from './use-bot-new-chat-launch'
 import { openWorkspaceHomeChatRow } from './workspace-agent-target'
 import type { Bot } from '../../../../shared/bot-types'
+import type { BotChatTreeChat } from '../../../../shared/bots/bot-chat-tree'
 import { resolveWorkspaceAgent } from '../../../../shared/bots/workspace-agent-resolution'
 import { STRUCTURED_AGENT_SESSION_REVEAL_RUNTIME_CAPABILITY } from '../../../../shared/agent-session/capabilities/structured-agent-session-surface-capabilities'
 import {
@@ -52,6 +57,7 @@ const FOLDER_ID = 'home-1'
 const HOME = folderWorkspaceKey(FOLDER_ID)
 const AGENT_ID = 'agent-1'
 const MATE_ACCOUNT_ID = 'acct-mate'
+const MATE = { accountId: MATE_ACCOUNT_ID, name: 'Maya' }
 const VIEW = personWorkspaceKey({
   folderWorkspaceId: FOLDER_ID,
   botId: AGENT_ID,
@@ -62,6 +68,8 @@ const OWNER_HOME_SESSION = 'owner-home-session'
 const MATE_HOME_SESSION = 'mate-home-session'
 const MATE_SIDE_SESSION = 'mate-side-session'
 const OWNER_SIDE_SESSION = 'owner-side-session'
+
+const EMPTY_PICKER_INVENTORY: [] = []
 
 const VIEW_ENV_STATUS = {
   runtimeId: 'rt-view-1',
@@ -131,6 +139,24 @@ function makeChatTab(
     createdAt: 1,
     executionHostId: LOCAL_EXECUTION_HOST_ID,
     agentSessionAgent: 'claude',
+    ...overrides
+  }
+}
+
+function makeChatTreeRow(overrides: Partial<BotChatTreeChat> = {}): BotChatTreeChat {
+  return {
+    chatId: MATE_SIDE_SESSION,
+    title: 'Side chat',
+    origin: 'side',
+    live: 'idle',
+    lastActiveAt: 100,
+    unread: false,
+    closed: false,
+    running: [],
+    runningTotal: 0,
+    finished: [],
+    finishedTotal: 0,
+    failedTotal: 0,
     ...overrides
   }
 }
@@ -370,6 +396,25 @@ describe('workspace-scoped agent resolution', () => {
     expect(envCall.mock.calls.map(([request]) => request.method)).toContain('bots.chat.open')
   })
 
+  it('names a viewed teammate by email when unnamed, and falls back to Teammate when neither name nor email is set', () => {
+    useAppStore.setState(useAppStore.getInitialState(), true)
+    const unnamed = makeAgent().shares!.map((share) => ({ ...share, name: undefined }))
+    // The owner's copy (their share row has no name, falls back to email), then a teammate's (host sent blank).
+    publishBots([makeAgent({ shares: unnamed })])
+    expect(renderHook(() => useViewedTeammateName(VIEW)).result.current).toBe('maya@example.com')
+    publishBots([
+      makeAgent({
+        shares: undefined,
+        shareViewer: {
+          accountId: 'acct-me',
+          ownerName: 'Jo',
+          teammates: [{ accountId: MATE_ACCOUNT_ID, name: '', joined: true }]
+        }
+      })
+    ])
+    expect(renderHook(() => useViewedTeammateName(VIEW)).result.current).toBe('Teammate')
+  })
+
   it('never auto-opens owner Home when mounting BotHomeChat in an empty teammate workspace', async () => {
     seedOwnerHomeInStore()
     const runtimeCall = vi.fn(async (request: { method: string; params?: unknown }) => {
@@ -394,6 +439,251 @@ describe('workspace-scoped agent resolution', () => {
         .map(([request]) => requestMethodOf(request))
         .filter((method) => method === 'bots.chat.open')
       expect(chatOpenCalls).toEqual([])
+    } finally {
+      leave()
+    }
+  })
+
+  it('routes TabBar, search picker, and Chats panel actions in K through the view environment', async () => {
+    seedOwnerHomeInStore()
+    const envCalls: { selector: string; method: string; params: unknown }[] = []
+    const localCalls: { method: string; params: unknown }[] = []
+    const runtimeCall = vi.fn(async (request: { method: string; params?: unknown }) => {
+      localCalls.push({ method: request.method, params: request.params })
+      if (request.method === 'bots.list') {
+        return { ok: true, result: { bots: [makeAgent()], botsEnabled: true } }
+      }
+      if (request.method === 'bots.groups.list') {
+        return { ok: true, result: { groups: [] } }
+      }
+      if (request.method === 'bots.chatTree') {
+        return {
+          ok: true,
+          result: {
+            chats: [
+              makeChatTreeRow({
+                chatId: MATE_HOME_SESSION,
+                title: 'Maya Home',
+                origin: 'home',
+                person: MATE
+              }),
+              makeChatTreeRow({ chatId: OWNER_HOME_SESSION, title: 'Owner Home', origin: 'home' }),
+              makeChatTreeRow({
+                chatId: 'mate-unopened-side',
+                title: 'Unopened side chat',
+                person: MATE
+              })
+            ],
+            workspaceChats: {}
+          }
+        }
+      }
+      if (request.method === 'bots.usageLimitStops') {
+        return { ok: true, result: { stops: [] } }
+      }
+      return { ok: true, result: {} }
+    })
+    const envCall = vi.fn(
+      async (request: { selector: string; method: string; params?: unknown }) => {
+        envCalls.push({
+          selector: request.selector,
+          method: request.method,
+          params: request.params
+        })
+        if (request.method === 'status.get') {
+          return { ok: true, result: VIEW_ENV_STATUS }
+        }
+        if (request.method === 'session.tabs.list') {
+          return { ok: true, result: { tabs: [], tabGroups: [] } }
+        }
+        if (request.method === 'orchestration.partyLocation') {
+          const address =
+            typeof request.params === 'object' &&
+            request.params !== null &&
+            'address' in request.params &&
+            typeof request.params.address === 'string'
+              ? request.params.address
+              : ''
+          const sessionId = address.replace(/^orca_session_id:/, '')
+          return {
+            ok: true,
+            result: { location: { kind: 'chat', sessionId, worktreeId: VIEW } }
+          }
+        }
+        if (request.method === 'bots.chat.reset') {
+          return { ok: true, result: { sessionId: 'mate-home-reset' } }
+        }
+        if (request.method === 'bots.session.start') {
+          return { ok: true, result: { sessionId: 'mate-side-created' } }
+        }
+        if (request.method === 'bots.chat.open') {
+          return { ok: true, result: { sessionId: MATE_HOME_SESSION } }
+        }
+        if (request.method === 'agentSession.reveal') {
+          const sessionId =
+            typeof request.params === 'object' &&
+            request.params !== null &&
+            'sessionId' in request.params &&
+            typeof request.params.sessionId === 'string'
+              ? request.params.sessionId
+              : ''
+          return {
+            ok: true,
+            result: { ok: true, sessionId, workspaceId: VIEW, agent: 'claude', readable: true }
+          }
+        }
+        return { ok: true, result: {} }
+      }
+    )
+
+    const { leave } = await enterTeammateViewWithChats(runtimeCall, envCall)
+    try {
+      const ownerTabsBefore = structuredClone(useAppStore.getState().unifiedTabsByWorktree[HOME])
+      const agentInView = findBotByWorkspace(readBots(), VIEW)!
+      const tabsInView = (useAppStore.getState().unifiedTabsByWorktree[VIEW] ?? []).map((tab) => ({
+        ...tab,
+        contentType: 'agent-session' as const
+      }))
+
+      // 1. Real TabBar rendered for K: subscribes to catalog, pins Maya's Home, and routes + menu New Home Chat to view env.
+      const bar = render(
+        <TooltipProvider>
+          <ConfirmationDialogProvider>
+            <TabBar
+              tabs={[]}
+              agentSessionTabs={tabsInView}
+              activeTabId={tabsInView[0]?.id ?? null}
+              groupId="g-mate"
+              worktreeId={VIEW}
+              expandedPaneByTabId={{}}
+              onActivate={() => {}}
+              onClose={() => {}}
+              onCloseOthers={() => {}}
+              onCloseToRight={() => {}}
+              onCloseToLeft={() => {}}
+              onNewTerminalTab={() => {}}
+              onNewBrowserTab={() => {}}
+              onSetCustomTitle={() => {}}
+              onSetTabColor={() => {}}
+              onTogglePaneExpand={() => {}}
+              tabBarOrder={tabsInView.map((tab) => tab.id)}
+            />
+          </ConfirmationDialogProvider>
+        </TooltipProvider>
+      )
+      // Teammate's Home tab is rendered in the pinned slot first (requires TabBar's workspace-aware catalog subscription).
+      const pinnedSlot = bar.container.querySelector('[data-pinned-home-slot]')
+      expect(
+        pinnedSlot?.querySelector('[data-tab-id="structured-agent-session-mate-home-session"]')
+      ).not.toBeNull()
+      expect(pinnedSlot?.querySelector('[data-bot-home]')).not.toBeNull()
+
+      // Open TabBar's + menu and click "New Home Chat" -> reaches view environment, never owner's local host.
+      fireEvent.pointerDown(bar.getByRole('button', { name: 'New tab' }))
+      fireEvent.click(await bar.findByText('New Home Chat'))
+      await vi.waitFor(() =>
+        expect(envCalls).toContainEqual({
+          selector: VIEW_ENV_ID,
+          method: 'bots.chat.reset',
+          params: { botId: AGENT_ID }
+        })
+      )
+      bar.unmount()
+
+      // 2. Real TabBarAgentPickerEntry rendered for K: search-launched Home & side chats route to the view environment.
+      const envCountBeforePicker = envCalls.length
+      const picker = render(
+        <TooltipProvider>
+          <ConfirmationDialogProvider>
+            <TabBarAgentPickerEntry
+              inventory={{
+                subscribe: () => () => {},
+                getSnapshot: () => EMPTY_PICKER_INVENTORY
+              }}
+              terminalPending={false}
+              worktreeId={VIEW}
+              groupId="g-mate"
+              excludedTabId={null}
+              menuOpen
+              menuOptions={[]}
+              botHome={{ bot: agentInView, agents: [{ agent: 'claude' }, { agent: 'codex' }] }}
+              onOpenDefaultTerminal={() => {}}
+              onOpenEntry={async () => {}}
+              onSelectMenuOption={() => {}}
+            />
+          </ConfirmationDialogProvider>
+        </TooltipProvider>
+      )
+      fireEvent.change(picker.getByRole('combobox'), { target: { value: 'New Home Chat' } })
+      fireEvent.click(await picker.findByRole('option', { name: /New Home Chat.*starts fresh/i }))
+      await vi.waitFor(() =>
+        expect(envCalls.slice(envCountBeforePicker)).toContainEqual({
+          selector: VIEW_ENV_ID,
+          method: 'bots.chat.reset',
+          params: { botId: AGENT_ID }
+        })
+      )
+      const envCountBeforeSidePicker = envCalls.length
+      fireEvent.change(picker.getByRole('combobox'), { target: { value: 'Codex' } })
+      fireEvent.click(await picker.findByRole('option', { name: /New Codex Chat/i }))
+      await vi.waitFor(() =>
+        expect(envCalls.slice(envCountBeforeSidePicker)).toContainEqual({
+          selector: VIEW_ENV_ID,
+          method: 'bots.session.start',
+          params: { agent: 'codex', botId: AGENT_ID }
+        })
+      )
+      picker.unmount()
+
+      // 3. Real BotChatsPanel rendered while viewing K: clicking rows routes through view environment and stays in K.
+      const chatsPanel = render(
+        <TooltipProvider>
+          <BotChatsPanel />
+        </TooltipProvider>
+      )
+      // Chats opens on the viewer's own; Maya's show under Everyone.
+      fireEvent.pointerDown(await chatsPanel.findByRole('button', { name: /Filter by person/ }), {
+        button: 0,
+        pointerType: 'mouse'
+      })
+      fireEvent.click(await chatsPanel.findByRole('menuitem', { name: 'Everyone' }))
+      const unopenedButton = await chatsPanel.findByRole('button', { name: /Unopened side chat/i })
+      const envCountBeforePanel = envCalls.length
+      fireEvent.click(unopenedButton)
+      await vi.waitFor(() =>
+        expect(envCalls.slice(envCountBeforePanel)).toContainEqual({
+          selector: VIEW_ENV_ID,
+          method: 'agentSession.reveal',
+          // As a teammate's device asks: only its own window moves, never the owner's.
+          params: { sessionId: 'mate-unopened-side', navigation: 'caller' }
+        })
+      )
+
+      const envCountBeforeHomeRow = envCalls.length
+      fireEvent.click(chatsPanel.getByRole('button', { name: /Maya Home/i }))
+      await vi.waitFor(() =>
+        expect(envCalls.slice(envCountBeforeHomeRow)).toContainEqual({
+          selector: VIEW_ENV_ID,
+          method: 'bots.chat.open',
+          params: { botId: AGENT_ID }
+        })
+      )
+      chatsPanel.unmount()
+
+      // Zero write/chat RPCs hit the local owner host, and owner's Home remained completely untouched.
+      const localWriteMethods = localCalls
+        .map((call) => call.method)
+        .filter(
+          (method) =>
+            method === 'bots.chat.reset' ||
+            method === 'bots.session.start' ||
+            method === 'bots.chat.open' ||
+            method === 'bots.chats.seen' ||
+            method === 'agentSession.reveal'
+        )
+      expect(localWriteMethods).toEqual([])
+      expect(useAppStore.getState().activeWorktreeId).toBe(VIEW)
+      expect(useAppStore.getState().unifiedTabsByWorktree[HOME]).toEqual(ownerTabsBefore)
     } finally {
       leave()
     }

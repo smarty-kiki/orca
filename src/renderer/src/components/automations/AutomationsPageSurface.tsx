@@ -37,7 +37,7 @@ export function AutomationsPageSurface({
 }: {
   controller: AutomationsPageController
 }): React.JSX.Element {
-  const bots = useBots(false)
+  const bots = useBots()
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const mainRef = useRef<HTMLElement>(null)

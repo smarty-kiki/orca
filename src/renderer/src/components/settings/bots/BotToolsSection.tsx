@@ -28,7 +28,6 @@ import {
 import { cn } from '@/lib/class-names'
 import { BotHostMcpServersRow } from './BotHostMcpServersRow'
 import { SettingsSubsectionHeader } from '../form-controls/SettingsFormControls'
-import { ComposioToolRow } from '@/components/bots/composio/ComposioToolRow'
 import { BotToolLogo } from '@/components/bots/apps/BotToolAppRow'
 import { COMPOSIO_SESSION_MCP_URL } from '../../../../../shared/composio/composio-apps'
 
@@ -313,7 +312,6 @@ export function BotToolsSection({ bot }: { bot: Bot }): React.JSX.Element {
             workspaceKey={tools.hostMcpWorkspaceKey ?? null}
           />
         ) : null}
-        <ComposioToolRow bot={bot} />
         {tools
           ? tools.own
               // The Composio row above is this tool, drawn as its app catalog.

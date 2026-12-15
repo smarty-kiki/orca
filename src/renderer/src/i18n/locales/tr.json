@@ -4148,6 +4148,7 @@
           "789b59936e": "Komutu çalıştırmak için Enter'a basın ve sorulursa npx'i onaylayın. Bunu Ayarlar'da daha sonra da kurabilirsiniz.",
           "c767ab7061": "Beceri kurulumu"
         },
+        "IntegrationsStep": {},
         "mac": {
           "notification": {
             "permission": {
@@ -6385,6 +6386,14 @@
           "d166ff883d": "Mevcut",
           "ee110e1830": "Varsayılan taban ref yok"
         },
+        "bitbucket": {
+          "credentials": {
+            "dialog": {}
+          },
+          "integration": {
+            "card": {}
+          }
+        },
         "BranchPrefixFeedback": {
           "64d70b156a": "Branch'ler {{example}} olarak adlandırılacak",
           "6c40c0908f": "Önek boşluk veya ~ ^ : ? * [ \\ gibi özel karakterler içeremez",
@@ -6663,6 +6672,15 @@
           },
           "title": "Claude alt ajanları arasında gezinme"
         },
+        "cli": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
+        },
         "CliSection": {
           "068552b191": "Kaldırılıyor…",
           "14444243ba": "`{{value0}}` PATH'ten kaldırılsın mı?",
@@ -6695,6 +6713,7 @@
         "CliSkillRuntimeSetup": {
           "c47127f222": "WSL varsayılanı"
         },
+        "CloudVmSetupGuide": {},
         "commit": {
           "message": {
             "ai": {
@@ -7128,6 +7147,14 @@
           "typographyKw": "tipografi",
           "weightKw": "kalınlık"
         },
+        "EphemeralVmCleanupStopDialog": {},
+        "EphemeralVmRecipeRow": {},
+        "EphemeralVmRuntimesSection": {},
+        "ephemeralVms": {
+          "search": {}
+        },
+        "ephemeralVmsExperimentalSetting": {},
+        "EphemeralVmsPane": {},
         "experimental": {
           "search": {
             "051203d37c": "evcil hayvan",
@@ -7671,6 +7698,10 @@
           "db15068196": "Linux ve macOS'ta varsayılan olarak etkindir. Linux, sistem seçim panosunu kullanır; diğer platformlar özel bir arabellek kullanır.",
           "dc26974909": "Orta Tıkla Seçimden Yapıştır"
         },
+        "integrations": {
+          "search": {}
+        },
+        "IntegrationsPane": {},
         "KagiSessionLinkForm": {
           "0911d5fa4c": "https://kagi.com/search?token=... adresinden bir Kagi özel oturum bağlantısı girin",
           "3e5b7c6c25": "Kagi oturum bağlantısı kaydedildi.",
@@ -9418,6 +9449,7 @@
             "wsl": "wsl"
           }
         },
+        "RepositoryForkSyncSection": {},
         "RepositoryHooksSection": {
           "01bdba296f": "Worktree Hook'ları",
           "022ba10cf2": "Kurulum otomatik olarak çalıştırılır.",
@@ -9605,6 +9637,7 @@
           "showActionsLabel": "Kaynak Kontrolü AI eylemlerini göster",
           "visibilityHelper": "Bu repo için Kaynak Kontrolü AI düğmelerinin gösterilip gösterilmeyeceğini kontrol eder. Ayrı özellikler tarafından kullanılan üretim, o özelliklerin kendi ayarlarını izler. Genel varsayılan {{value0}}."
         },
+        "RepositorySourceControlAiHostedReviewDefaults": {},
         "RepositorySourceControlAiSection": {
           "112f3b934f": "Kaynak Kontrolü AI"
         },
@@ -11018,6 +11051,15 @@
           "fe4d89ef85": "ANSI parlak eflatun rengi",
           "reset_dark_color_overrides": "Koyu tema renk geçersiz kılmalarını sıfırla",
           "reset_light_color_overrides": "Açık tema renk geçersiz kılmalarını sıfırla"
+        },
+        "token": {
+          "source": {
+            "control": {
+              "integration": {
+                "cards": {}
+              }
+            }
+          }
         },
         "UIZoomControl": {
           "c2c64b24d0": "Sıfırla"
@@ -17483,7 +17525,6 @@
       "addWorkspace": "Çalışma alanı ekle",
       "clearSearch": "Aramayı temizle",
       "discord": "Discord kanallarında, yazışmalarında ve doğrudan mesajlarda botla sohbet edin.",
-      "emptyNote": "Kullanıcıların Slack, GitHub ve Linear üzerinden {{name}} botuna ulaşmasına ve botun Google uygulamalarınızla diğer uygulamalarınızda çalışmasına izin verin.",
       "finishInBrowser": "İşlemi tarayıcınızda tamamlayın",
       "github": "Botu @ ile anarak ona iş verin ve GitHub olaylarında otomasyon başlatın.",
       "google": "Botun Gmail, Takvim ve Drive'ınızda çalışmasını sağlayın ve yeni e-postalarda otomasyon başlatın.",
@@ -18183,6 +18224,7 @@
       "handOver": "Devret",
       "hasIt": "Artık onda",
       "leftMoved": "{{reason}} {{name}} artık {{bot}} altında; menüsünden geri taşıyabilirsiniz.",
+      "menu": "Bota devret…",
       "movedSince": "{{reason}} {{name}} taşıdığınız yerde kalır.",
       "moveNote": "Bu çalışma alanı artık {{owner}} botunda. Devretmek, onu ajanlarıyla birlikte {{bot}} botuna taşır.",
       "moveTo": "{{bot}} botuna taşı",
@@ -18639,7 +18681,6 @@
         "lark": "Lark"
       },
       "service": {
-        "combined": "Feishu / Lark",
         "feishu": "Feishu",
         "lark": "Lark"
       },
@@ -18976,6 +19017,8 @@
       "settings": {
         "title": "Ayarlar"
       },
+      "showNeedYou_one": "Paneli göster · {{count}} öğe sizi bekliyor",
+      "showNeedYou_other": "Paneli göster · {{count}} öğe sizi bekliyor",
       "tomorrowAt": "yarın {{time}}",
       "working": "{{count}} çalışıyor",
       "working_one": "{{count}} çalışıyor",
@@ -20221,10 +20264,7 @@
         "waitingDetail": "saatlik çalıştırma sınırı nedeniyle"
       },
       "cancel": "İptal",
-      "card": {
-        "starts": "Webhook · “{{automation}}” otomasyonunu başlatır",
-        "title": "Webhook"
-      },
+      "card": {},
       "checks": {
         "add": "İmza ekle…",
         "change": "Değiştir…",
@@ -20306,14 +20346,11 @@
         "title": "“{{automation}}” için anahtar yenilensin mi?"
       },
       "sample": {
-        "note": "Örnek, gerçek bir çalıştırma başlatır.",
         "send": "Örnek çağrı gönder",
         "sent": "Örnek çağrı gönderildi"
       },
       "secret": {
-        "add": "İmzalama sırrı ekle…",
         "addTitle": "İmzalama sırrı ekle",
-        "change": "İmzalama sırrı: {{sender}} · Değiştir…",
         "changeTitle": "İmzalama sırrını değiştir",
         "copied": "Sır kopyalandı",
         "copy": "Sırrı kopyala",
@@ -20401,6 +20438,7 @@
       "moreAgents": "{{count}} ajan daha",
       "moreAgents_one": "{{count}} ajan daha",
       "moreAgents_other": "{{count}} ajan daha",
+      "moveToProject": "Projeye taşı",
       "showFewer": "Daha az göster",
       "showMore": "{{count}} tane daha göster"
     }
@@ -21930,15 +21968,9 @@
         "you": "Siz"
       },
       "connectorOffer": {
-        "addOrg": "Kuruluş ekle",
-        "addWorkspace": "Çalışma alanı ekle",
         "connected": "Bağlandı",
-        "connectedIn": "Bağlı olduğu yerler: {{places}}",
         "connectService": "{{service}} hizmetine bağlan",
-        "githubAsYou": "Ayrıca gh oturumunuzu kullanarak GitHub’da sizin adınıza çalışabilir.",
-        "heading": "Bir hizmet bağla",
-        "linearAsYou": "Ayrıca Orca’daki kendi Linear oturumunuzu kullanarak Linear’da sizin adınıza çalışabilir.",
-        "pausedStatus": "Duraklatıldı"
+        "heading": "Bir hizmet bağla"
       },
       "context": {
         "summary": "Bağlam: {{used}} / {{window}} token (%{{percent}}), son yanıta göre tahmini değer.",
@@ -23562,6 +23594,9 @@
           "windowsTerminal": "Windows Terminal"
         }
       },
+      "integrations": {
+        "capabilities": {}
+      },
       "launchDemo": {
         "agentMessage": "Sorunu buldum. Testte yeniden deneme zamanlayıcısının yerine bir test nesnesi kullanılmamış.",
         "cliReady": "{{agent}} CLI hazır.",
@@ -23681,6 +23716,11 @@
           "turnOn": "Aç",
           "unsupported": "Bu ayarı {{host}} üzerinde kullanmak için o bilgisayarda Orca’yı güncelleyin.",
           "updateFailed": "{{host}} üzerindeki ayar güncellenemedi."
+        }
+      },
+      "bitbucket": {
+        "credentials": {
+          "dialog": {}
         }
       },
       "git": {
@@ -26966,7 +27006,6 @@
     },
     "bots": {
       "active": "Etkin",
-      "addConnector": "Bağlayıcı ekle",
       "addMemory": "Hafızaya ekle",
       "addMemoryPlaceholder": "Yeni bir bilgi hatırla…",
       "agent": "Ajan",
@@ -26978,20 +27017,13 @@
       "avatarSlackNote": "Slack'e yalnızca resim gönderilir; renk ve kıyafet gönderilmez.",
       "avatarSlackNoteColor": "Slack'e yalnızca resim gönderilir; renk gönderilmez.",
       "cancel": "İptal",
-      "comingSoon": "Yakında",
-      "composioEventsAnotherComputer": "başka bir bilgisayar",
-      "composioEventsElsewhere": "Bu anahtarın Composio olayları {{holder}} adresine gidiyor. {{host}} üzerinde ayrı bir anahtar kullanın.",
-      "composioKey": "Composio anahtarı",
-      "composioKeyDescription": "Composio’dan bağladığınız uygulamalar için bu bilgisayardaki tüm botlar tek anahtar kullanır. Uygulamaların oturum bilgilerini Composio saklar.",
-      "composioKeyOnHost": "Composio’dan bağladığınız uygulamalar için {{host}} üzerindeki tüm botlar tek anahtar kullanır. Uygulamaların oturum bilgilerini Composio saklar.",
       "connectorOnlyYou": "Yalnızca siz",
       "connectorPeopleCount": "{{count}} kişinin erişimi var",
       "connectorRequests": "{{count}} istek",
       "connectorRequests_one": "{{count}} istek",
       "connectorRequests_other": "{{count}} istek",
       "connectors": "Bağlayıcılar",
-      "connectorsDescription": "İnsanların botlarınıza ulaşabileceği yerler.",
-      "connectorsOnHost": "İnsanların {{host}} üzerindeki botlara ulaşabileceği yerler.",
+      "description": "Adı, hafızası ve otomasyonları olan yapay zekâ ekip arkadaşınız.",
       "discordStatus": {
         "checking": "Kontrol ediliyor",
         "linkDiscord": "Discord'u bağla",
@@ -27008,15 +27040,11 @@
       "fileChangedOnDisk": "{{file}} diskte değişti.",
       "fileSaveFailed": "Dosya kaydedilemedi",
       "forget": "Unut",
-      "googleNotConnected": "Henüz bağlanmadı",
       "group": {
-        "noAccount": "Orca hesabı",
-        "notSignedIn": "Oturum açılmadı · {{computers}}",
         "offline": "{{host}} adresine ulaşılamıyor",
         "signedOut": "Orca oturumu kapatıldı",
         "signInChanged": "Orca oturumu değişti",
-        "updateNeeded": "Botları buradan yönetmek için {{host}} üzerindeki Orca’yı güncelleyin",
-        "yourAccount": "hesabınız · {{computers}}"
+        "updateNeeded": "Botları buradan yönetmek için {{host}} üzerindeki Orca’yı güncelleyin"
       },
       "keepMine": "Kendi değişikliğimi koru",
       "lookAround": {
@@ -27077,10 +27105,7 @@
       "muteNotifications": "Bildirimleri sessize al",
       "muteNotificationsDescription": "Sistem bildirimi göndermeyi durdurur. Okunmamış öğe göstergeleri görünmeye devam eder.",
       "noDiscordBots": "Discord'da henüz bot yok",
-      "noGitHubBots": "GitHub’da henüz bot yok",
       "noLarkBots": "Feishu / Lark üzerinde henüz bot yok",
-      "noLinearBots": "Linear’da henüz bot yok",
-      "noSlackWorkspaces": "Henüz Slack çalışma alanı yok",
       "noTelegramBots": "Telegram'da henüz bot yok",
       "notifications": "Bildirimler",
       "notifyCouldNotFinish": "Tamamlanamadı",
@@ -27273,7 +27298,8 @@
         "wontStart": "Başlamaz"
       },
       "unsaved": "Kaydedilmedi",
-      "useTheirs": "Onların değişikliğini kullan"
+      "useTheirs": "Onların değişikliğini kullan",
+      "whoCanAsk": "{{bot}} botuna kim soru sorabilir?"
     },
     "breadcrumb": {
       "close": "Ayarları kapat",
@@ -27846,6 +27872,9 @@
       "supportedKeys": "Yalnızca desteklenen anahtarları tanımlayın: `scripts` ve `setup`.",
       "useExample": "Bu örneği kullan"
     },
+    "integrations": {
+      "gitea": {}
+    },
     "keepAwake": {
       "teamDisabled": "“Bilgisayarı uyanık tut” ekibiniz tarafından kapatıldı."
     },
@@ -28369,7 +28398,12 @@
     },
     "sharedLinks": {
       "bots": "Botlar",
-      "skills": "Beceriler"
+      "description": "Yayımladığınız bağlantılar.",
+      "keywordBots": "botlar",
+      "keywordShare": "paylaş",
+      "keywordSkills": "beceriler",
+      "skills": "Beceriler",
+      "title": "Paylaşılan bağlantılar"
     },
     "shareSkills": {
       "hostReadFailed": "{{host}} üzerindeki beceri yayımlama ayarları yüklenemedi.",
