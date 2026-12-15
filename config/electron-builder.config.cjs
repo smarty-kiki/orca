@@ -837,7 +837,7 @@ module.exports = {
       arch: packagedArch,
       required:
         context.electronPlatformName === 'darwin'
-          ? isMacRelease || process.env.CI === 'true'
+          ? (isMacRelease || process.env.CI === 'true') && canBootMacTargetArch(packagedArch)
           : context.electronPlatformName === process.platform && packagedArch === process.arch
     })
     if (context.electronPlatformName === 'linux') {
@@ -1216,6 +1216,11 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
   })
 }
 
+// An Intel macOS host can package an arm64 slice, but cannot execute its arm64 helpers to smoke-test them.
+function canBootMacTargetArch(arch) {
+  return arch === process.arch || (arch === 'x64' && process.arch === 'arm64')
+}
+
 // electron-builder `Arch` enum: x64=1, arm64=3. A universal (4) slice has no single arch.
 function macSliceArch(archEnum, purpose) {
   const arch = { 1: 'x64', 3: 'arm64' }[archEnum]
@@ -1240,7 +1245,7 @@ async function packageMacTerminalHost(appPath, context) {
   // Only a local build may skip a slice this host cannot run; a shipped slice must serve a PTY.
   await verifyPackagedMacTerminalHostBoots(appPath, {
     arch,
-    required: isMacRelease || process.env.CI === 'true'
+    required: (isMacRelease || process.env.CI === 'true') && canBootMacTargetArch(arch)
   })
   await verifyMacTerminalHost({
     appPath,
