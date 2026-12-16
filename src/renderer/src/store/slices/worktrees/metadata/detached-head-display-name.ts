@@ -1,5 +1,6 @@
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { branchName } from '@/lib/source-control/branches/branch-name'
+import { basename } from '@/lib/path'
 
 export const detachedHeadAutoDerivedDisplayNames = new Map<string, string>()
 
@@ -25,9 +26,12 @@ export function deriveGitIdentityDisplayName(
     worktree.branch === '' &&
     nextBranch !== '' &&
     detachedHeadAutoDerivedDisplayNames.get(worktreeId) === worktree.displayName
+  const mainFolderName = worktree.isMainWorktree ? basename(worktree.path) : ''
   const nextDisplayName =
-    (wasAutoDerived || wasDetachedAutoDerived) && nextBranch
-      ? branchName(nextBranch)
+    (wasAutoDerived || wasDetachedAutoDerived) && (nextBranch || mainFolderName)
+      ? worktree.isMainWorktree
+        ? mainFolderName || branchName(nextBranch)
+        : branchName(nextBranch)
       : worktree.displayName
   if (identityBranch === null && wasAutoDerived) {
     detachedHeadAutoDerivedDisplayNames.set(worktreeId, worktree.displayName)

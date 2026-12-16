@@ -21,11 +21,20 @@ export function mergeWorktree(
     automaticWorktreeDisplayName({
       branch: git.branch,
       projectName: defaultDisplayName,
-      path: git.path
+      path: git.path,
+      isMainWorktree: git.isMainWorktree
     })
   // CLI-created labels predate displayNameIsPinned but are still explicit names.
   const legacyCliDisplayNameIsPinned =
     meta?.displayNameIsPinned === undefined && meta?.cliProvenance?.kind === 'created-by-cli'
+  const displayNameMode =
+    meta?.displayNameIsPinned === true || legacyCliDisplayNameIsPinned
+      ? 'fixed'
+      : meta?.displayNameIsPinned === false
+        ? 'automatic'
+        : meta?.displayName && meta.displayName.trim() !== branchShort
+          ? 'fixed'
+          : 'automatic'
   return {
     id: worktreeId,
     ...(meta?.instanceId && meta.hostId
@@ -64,19 +73,12 @@ export function mergeWorktree(
     ...(git.removalError ? { removalError: git.removalError } : {}),
     ...(git.removing ? { removing: true } : {}),
     ...(git.removalRecorded ? { removalRecorded: true } : {}),
-    // Automatic labels follow the live branch; persisted values are only authoritative when pinned.
+    // Automatic labels follow the live checkout; persisted values are only authoritative when pinned.
     displayName:
-      meta?.displayNameIsPinned === false
+      displayNameMode === 'automatic'
         ? automaticDisplayName
         : meta?.displayName || automaticDisplayName,
-    displayNameMode:
-      meta?.displayNameIsPinned === true || legacyCliDisplayNameIsPinned
-        ? 'fixed'
-        : meta?.displayNameIsPinned === false
-          ? 'automatic'
-          : meta?.displayName && meta.displayName.trim() !== branchShort
-            ? 'fixed'
-            : 'automatic',
+    displayNameMode,
     comment: meta?.comment || '',
     linkedIssue: meta?.linkedIssue ?? null,
     linkedPR: meta?.linkedPR ?? null,

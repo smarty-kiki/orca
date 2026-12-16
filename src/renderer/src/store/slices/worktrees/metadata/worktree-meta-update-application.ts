@@ -2,8 +2,9 @@ import type { WorktreeMeta } from '../../../../../../shared/worktree/meta-types'
 import { getRepoIdFromWorktreeId } from '../../../../../../shared/worktree/id'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { worktreeRowMatchesMetaHost } from '../listing/worktree-meta-host-match'
+import { automaticWorktreeDisplayName } from '../../../../../../shared/worktree/metadata/display-name-provenance'
 import { branchName } from '@/lib/source-control/branches/branch-name'
+import { worktreeRowMatchesMetaHost } from '../listing/worktree-meta-host-match'
 import { replaceRecordEntries } from '@/store/record-transitions/keyed-record-transitions'
 import { normalizeWorkspaceAttachmentUpdate } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 
@@ -42,7 +43,10 @@ export function withoutErasedRequiredWorktreeFields(
 
 /** Applies normalized worktree metadata onto a row, preserving `worktree` identity when unchanged. */
 export function applyWorktreeMetaToRow<
-  T extends Pick<Worktree, 'branch' | 'displayName' | 'displayNameMode'> &
+  T extends Pick<
+    Worktree,
+    'branch' | 'displayName' | 'displayNameMode' | 'path' | 'isMainWorktree'
+  > &
     Partial<WorktreeMeta> &
     Record<string, unknown>
 >(worktree: T, updates: Partial<WorktreeMeta>): T {
@@ -54,7 +58,14 @@ export function applyWorktreeMetaToRow<
   if (displayNameIsPinned !== undefined) {
     next.displayNameMode = displayNameIsPinned ? 'fixed' : 'automatic'
     if (displayNameIsPinned === false && !updates.displayName?.trim()) {
-      const automaticName = branchName(next.branch)
+      const automaticName = next.isMainWorktree
+        ? automaticWorktreeDisplayName({
+            branch: next.branch,
+            projectName: undefined,
+            path: next.path,
+            isMainWorktree: true
+          })
+        : branchName(next.branch)
       // A detached worktree has no branch-derived label; keep the old text until the host
       // projection supplies its repo/path fallback instead of flashing an empty sidebar row.
       next.displayName = automaticName || worktree.displayName

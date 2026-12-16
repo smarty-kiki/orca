@@ -50,7 +50,7 @@ describe('applyWorktreeUpdates & applyDetectedWorktreeUpdates', () => {
     })
 
     expect(next).not.toBe(worktreesByRepo)
-    expect(next['repo-1']?.[0]?.displayName).toBe('main')
+    expect(next['repo-1']?.[0]?.displayName).toBe('repo-1')
     expect(next['repo-1']?.[0]?.displayNameMode).toBe('automatic')
   })
 

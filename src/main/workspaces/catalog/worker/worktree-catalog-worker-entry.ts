@@ -101,7 +101,12 @@ export function createWorktreeCatalogWorkerProcessor() {
         }),
         ...(visibilitySource ? { visibilitySource } : {}),
         branchShort: branch.replace(/^refs\/heads\//, ''),
-        automaticDisplayName: automaticWorktreeDisplayName({ branch, projectName, path })
+        automaticDisplayName: automaticWorktreeDisplayName({
+          branch,
+          projectName,
+          path,
+          isMainWorktree: gitWorktree.isMainWorktree
+        })
       }
     })
     return {
