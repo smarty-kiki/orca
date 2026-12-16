@@ -6273,7 +6273,6 @@
           "d5a112dc9b": "下一个图标"
         },
         "artifacts": {
-          "09f41ce46c": "显示工件按钮",
           "7b2b114099": "打开工件",
           "allowPublishing": "允许发布公开产物链接",
           "allowPublishingDescription": "将 HTML 和 Markdown 文件发布为公开链接，任何持有链接的人都可以打开，现有链接会一直有效，直到你在产物页面中将其删除",
@@ -6287,13 +6286,10 @@
           "howToDescriptionDisabled": "在上方启用产物分享，以将 HTML 或 Markdown 文件发布为公开链接",
           "howToTitle": "如何使用产物",
           "keywordArtifacts": "产物",
-          "keywordHtml": "超文本标记语言",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "权限",
           "keywordPublic": "公开",
           "keywordPublish": "发布",
           "keywordShare": "分享",
-          "keywordUpload": "上传",
           "linkStepDescription": "发布后，复制链接并发送给团队",
           "linkStepTitle": "复制公开链接",
           "manageStepDescription": "从侧边栏打开产物以预览或移除链接",
@@ -6301,7 +6297,6 @@
           "openArtifactsDescriptionV2": "预览、复制并管理通过账户分享的链接",
           "shareStepDescription": "打开 HTML 或 Markdown 文件并选择分享为产物，或让智能体分享",
           "shareStepTitle": "选择要分享的文件",
-          "showButtonDescription": "在侧边栏显示产物快捷入口",
           "signIn": "登录 Orca",
           "signInAgain": "重新登录",
           "signInDescription": "使用 Orca 账户上传产物并管理其公开链接",
@@ -10074,8 +10069,6 @@
           "searchDescription": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "selectDescription": "打开“技能”，选择“分享技能”，然后选择要通过同一链接打包的技能",
           "selectTitle": "选择一个或多个技能",
-          "showButton": "显示“技能”按钮",
-          "showButtonDescription": "在侧边栏显示“技能”快捷入口",
           "signIn": "登录 Orca",
           "signInAgain": "重新登录",
           "signInDescription": "使用 Orca 账户发布技能包并管理链接，接收者无需账户",
@@ -12298,11 +12291,9 @@
           "0c3395fd32": "搜索工作树和浏览器标签页",
           "1b5c41caee": "Orca 手机端",
           "80611a8b10": "搜索",
-          "artifacts": "产物",
           "c86d83b5c3": "新功能",
           "d599269755": "从侧边栏隐藏",
-          "f323383e9a": "自动化",
-          "skills": "技能"
+          "f323383e9a": "自动化"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",

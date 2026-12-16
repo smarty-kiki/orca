@@ -6273,7 +6273,6 @@
           "d5a112dc9b": "Next icon"
         },
         "artifacts": {
-          "09f41ce46c": "Show artifacts button",
           "7b2b114099": "Open artifacts",
           "allowPublishing": "Allow publishing public artifact links",
           "allowPublishingDescription": "Publish HTML and Markdown files as links anyone with the URL can open. Existing links remain until you delete them from Artifacts.",
@@ -6287,13 +6286,10 @@
           "howToDescriptionDisabled": "Enable artifact sharing above to publish HTML or Markdown files as public links.",
           "howToTitle": "How to use Artifacts",
           "keywordArtifacts": "artifacts",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "permission",
           "keywordPublic": "public",
           "keywordPublish": "publish",
           "keywordShare": "share",
-          "keywordUpload": "upload",
           "linkStepDescription": "After publishing, copy the link and send it to your team.",
           "linkStepTitle": "Copy the public link",
           "manageStepDescription": "Open Artifacts from the sidebar to preview or remove links.",
@@ -6301,7 +6297,6 @@
           "openArtifactsDescriptionV2": "Preview, copy, and manage links shared through your account.",
           "shareStepDescription": "Open an HTML or Markdown file and select Share as artifact, or ask an agent to share it.",
           "shareStepTitle": "Choose a file to share",
-          "showButtonDescription": "Show the Artifacts shortcut in the sidebar.",
           "signIn": "Sign in to Orca",
           "signInAgain": "Sign in again",
           "signInDescription": "Use your Orca account to upload artifacts and manage their public links.",
@@ -10074,8 +10069,6 @@
           "searchDescription": "Share your skills with an unlisted link. Anyone who has it can install them.",
           "selectDescription": "Open Skills, choose Share skills, and select the skills to bundle behind one link.",
           "selectTitle": "Select one or more skills",
-          "showButton": "Show Skills button",
-          "showButtonDescription": "Show the Skills shortcut in the sidebar.",
           "signIn": "Sign in to Orca",
           "signInAgain": "Sign in again",
           "signInDescription": "Use your Orca account to publish bundles and manage their links. Recipients do not need an account.",
@@ -12298,11 +12291,9 @@
           "0c3395fd32": "Search worktrees and browser tabs",
           "1b5c41caee": "Orca Mobile",
           "80611a8b10": "Search",
-          "artifacts": "Artifacts",
           "c86d83b5c3": "New",
           "d599269755": "Hide from sidebar",
-          "f323383e9a": "Automations",
-          "skills": "Skills"
+          "f323383e9a": "Automations"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",

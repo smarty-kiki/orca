@@ -6377,7 +6377,6 @@
           "d5a112dc9b": "Icône suivante"
         },
         "artifacts": {
-          "09f41ce46c": "Afficher le bouton Artifacts",
           "7b2b114099": "Ouvrir Artifacts",
           "allowPublishing": "Autoriser la publication de liens d'artifacts publics",
           "allowPublishingDescription": "Publiez des fichiers HTML et Markdown sous forme de liens ouvrables par quiconque possède l'URL. Les liens existants demeurent jusqu'à leur suppression dans Artifacts.",
@@ -6391,13 +6390,10 @@
           "howToDescriptionDisabled": "Activez le partage d'artifacts ci-dessus pour publier des fichiers HTML ou Markdown sous forme de liens publics.",
           "howToTitle": "Comment utiliser Artifacts",
           "keywordArtifacts": "artefacts",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "autorisation",
           "keywordPublic": "publique",
           "keywordPublish": "publier",
           "keywordShare": "partager",
-          "keywordUpload": "télécharger",
           "linkStepDescription": "Après publication, copiez le lien et envoyez-le à votre équipe.",
           "linkStepTitle": "Copier le lien public",
           "manageStepDescription": "Ouvrez Artifacts depuis la barre latérale pour prévisualiser ou supprimer des liens.",
@@ -6405,7 +6401,6 @@
           "openArtifactsDescriptionV2": "Prévisualisez, copiez et gérez les liens partagés via votre compte.",
           "shareStepDescription": "Ouvrez un fichier HTML ou Markdown et sélectionnez Partager comme artifact, ou demandez à un agent de le partager.",
           "shareStepTitle": "Choisir un fichier à partager",
-          "showButtonDescription": "Afficher le raccourci Artifacts dans la barre latérale.",
           "signIn": "Se connecter à Orca",
           "signInAgain": "Se reconnecter",
           "signInDescription": "Utilisez votre compte Orca pour téléverser des artifacts et gérer leurs liens publics.",
@@ -10189,8 +10184,6 @@
           "searchDescription": "Partagez vos skills avec un lien non répertorié. Toute personne qui l'a peut les installer.",
           "selectDescription": "Ouvrez Skills, choisissez Partager des skills, puis sélectionnez les skills à regrouper derrière un seul lien.",
           "selectTitle": "Sélectionnez une ou plusieurs skills",
-          "showButton": "Afficher le bouton Skills",
-          "showButtonDescription": "Afficher le raccourci Skills dans la barre latérale.",
           "signIn": "Se connecter à Orca",
           "signInAgain": "Se reconnecter",
           "signInDescription": "Utilisez votre compte Orca pour publier des bundles et gérer leurs liens. Les destinataires n'ont pas besoin de compte.",
@@ -12450,11 +12443,9 @@
           "0c3395fd32": "Rechercher parmi les worktrees et les onglets du navigateur",
           "1b5c41caee": "Orca Mobile",
           "80611a8b10": "Recherche",
-          "artifacts": "Artefacts",
           "c86d83b5c3": "Nouveau",
           "d599269755": "Masquer de la barre latérale",
-          "f323383e9a": "Automatisations",
-          "skills": "Skills"
+          "f323383e9a": "Automatisations"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",

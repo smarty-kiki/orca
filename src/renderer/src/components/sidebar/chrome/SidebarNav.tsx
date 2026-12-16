@@ -1,5 +1,5 @@
 import React from 'react'
-import { BookOpen, CalendarClock, EyeOff, Files, Search, Smartphone } from 'lucide-react'
+import { CalendarClock, EyeOff, Search, Smartphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -30,18 +30,6 @@ export function shouldShowAutomationsButton(
   return settings?.showAutomationsButton !== false
 }
 
-export function shouldShowArtifactsButton(
-  settings: Partial<Pick<GlobalSettings, 'showArtifactsButton'>> | null | undefined
-): boolean {
-  return settings?.showArtifactsButton === true
-}
-
-export function shouldShowSkillsButton(
-  settings: Partial<Pick<GlobalSettings, 'showSkillsButton'>> | null | undefined
-): boolean {
-  return settings?.showSkillsButton === true
-}
-
 export function shouldShowAgentDashboardButton(
   settings: Partial<Pick<GlobalSettings, 'experimentalAgentDashboardPopout'>> | null | undefined
 ): boolean {
@@ -60,22 +48,16 @@ const SidebarNav = React.memo(function SidebarNav() {
   const worktreePaletteShortcutCombos = useShortcutKeyComboDetails('worktree.palette')
   const openAutomationsPage = useAppStore((s) => s.openAutomationsPage)
   const openMobilePage = useAppStore((s) => s.openMobilePage)
-  const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
-  const openSkillsPage = useAppStore((s) => s.openSkillsPage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const activeView = useAppStore((s) => s.activeView)
   const showAgentDashboardButton = useAppStore((s) => shouldShowAgentDashboardButton(s.settings))
   const showAutomationsButton = useAppStore((s) => shouldShowAutomationsButton(s.settings))
   const showMobileButton = useAppStore((s) => shouldShowMobileButton(s.settings))
-  const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
-  const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const automationsActive = activeView === 'automations'
-  // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
+  // With the experimental rail on, Automations and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
   const mobileActive = activeView === 'mobile'
-  const artifactsActive = activeView === 'artifacts'
-  const skillsActive = activeView === 'skills'
   // The badge's paired-device lookup runs only while the list shows the Mobile row.
   const mobileOnboardingBadge = useMobileSidebarOnboardingBadge(showMobileButton && !appRailVisible)
   const hideAutomationsButton = React.useCallback(() => {
@@ -83,12 +65,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideMobileButton = React.useCallback(() => {
     void updateSettings({ showMobileButton: false })
-  }, [updateSettings])
-  const hideArtifactsButton = React.useCallback(() => {
-    void updateSettings({ showArtifactsButton: false })
-  }, [updateSettings])
-  const hideSkillsButton = React.useCallback(() => {
-    void updateSettings({ showSkillsButton: false })
   }, [updateSettings])
 
   return (
@@ -130,64 +106,6 @@ const SidebarNav = React.memo(function SidebarNav() {
         </span>
       </button>
       <SetupGuideSidebarEntry />
-      {showArtifactsButton && !appRailVisible ? (
-        <ContextMenu>
-          <ContextMenuTrigger asChild>
-            <button
-              type="button"
-              onClick={openArtifactsPage}
-              aria-current={artifactsActive ? 'page' : undefined}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                artifactsActive
-                  ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                  : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-              )}
-            >
-              <Files
-                className={cn(
-                  'size-4 shrink-0',
-                  !artifactsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                )}
-                strokeWidth={artifactsActive ? 2.25 : 1.75}
-              />
-              <span className="flex-1">
-                {t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')}
-              </span>
-            </button>
-          </ContextMenuTrigger>
-          <HideSidebarMenu onHide={hideArtifactsButton} />
-        </ContextMenu>
-      ) : null}
-      {showSkillsButton && !appRailVisible ? (
-        <ContextMenu>
-          <ContextMenuTrigger asChild>
-            <button
-              type="button"
-              onClick={openSkillsPage}
-              aria-current={skillsActive ? 'page' : undefined}
-              className={cn(
-                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',
-                skillsActive
-                  ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
-                  : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-foreground/8'
-              )}
-            >
-              <BookOpen
-                className={cn(
-                  'size-4 shrink-0',
-                  !skillsActive && SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME
-                )}
-                strokeWidth={skillsActive ? 2.25 : 1.75}
-              />
-              <span className="flex-1">
-                {t('auto.components.sidebar.SidebarNav.skills', 'Skills')}
-              </span>
-            </button>
-          </ContextMenuTrigger>
-          <HideSidebarMenu onHide={hideSkillsButton} />
-        </ContextMenu>
-      ) : null}
       {showAutomationsButton && !appRailVisible ? (
         <ContextMenu>
           <ContextMenuTrigger asChild>

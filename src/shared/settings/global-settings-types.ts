@@ -235,7 +235,7 @@ export type GlobalSettings = GlobalSettingsBase & {
   showTasksButton: boolean
   /** Only toggles the sidebar shortcut; Automations stay reachable from Settings/View menu. */
   showAutomationsButton?: boolean
-  /** Deprecated: Artifacts are always available. Use showArtifactsButton for sidebar visibility. */
+  /** Deprecated: unused; artifacts availability is gated by artifactSharingEnabled. */
   artifactsEnabled?: boolean
   /** Capability gate for public artifact publishing; on for new profiles, enforced in main, not just the UI. */
   artifactSharingEnabled?: boolean
@@ -246,9 +246,9 @@ export type GlobalSettings = GlobalSettingsBase & {
   orchestrationWorkerAutoReleaseEnabled?: boolean
   /** Coordinator agents may allow workers' permission prompts on this machine; absent means off. Not in any agent-writable settings RPC. */
   orchestrationCoordinatorApprovalsEnabled?: boolean
-  /** Only toggles the sidebar shortcut; Artifacts stay reachable from Settings. */
+  /** Deprecated: the sidebar/rail entry is retired. */
   showArtifactsButton?: boolean
-  /** Only toggles the sidebar shortcut; Skills stay reachable from Settings. */
+  /** Deprecated: the sidebar/rail entry is retired. */
   showSkillsButton?: boolean
   /** Only toggles the sidebar shortcut; Orca Mobile stays reachable from Settings. */
   showMobileButton?: boolean

@@ -54,13 +54,6 @@ export const customizeOpen = defineFixture({
   interact: openCustomize
 })
 
-export const skillsOn = defineFixture({
-  width: 300,
-  setup: () => echoSettingsWrites({ showSkillsButton: true }),
-  render: () => <RailFrame height={TALL_PX} />,
-  interact: openCustomize
-})
-
 export const shortFolded = defineFixture({
   width: 300,
   setup: () => echoSettingsWrites(),

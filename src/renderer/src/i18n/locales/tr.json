@@ -6273,7 +6273,6 @@
           "d5a112dc9b": "Sonraki simge"
         },
         "artifacts": {
-          "09f41ce46c": "Artifact'ler düğmesini göster",
           "7b2b114099": "Artifact'leri aç",
           "allowPublishing": "Herkese açık artifact bağlantıları yayınlamaya izin ver",
           "allowPublishingDescription": "HTML ve Markdown dosyalarını URL'ye sahip herkesin açabileceği bağlantılar olarak yayınlayın. Var olan bağlantılar, siz onları Artifact'lerden silene kadar kalır.",
@@ -6287,13 +6286,10 @@
           "howToDescriptionDisabled": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlamak için yukarıdan artifact paylaşımını etkinleştirin.",
           "howToTitle": "Artifact'ler nasıl kullanılır",
           "keywordArtifacts": "artifact'ler",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "izin",
           "keywordPublic": "herkese açık",
           "keywordPublish": "yayınla",
           "keywordShare": "paylaş",
-          "keywordUpload": "yükle",
           "linkStepDescription": "Yayınladıktan sonra bağlantıyı kopyalayıp ekibinize gönderin.",
           "linkStepTitle": "Herkese açık bağlantıyı kopyalayın",
           "manageStepDescription": "Bağlantıları önizlemek veya kaldırmak için Artifact'leri kenar çubuğundan açın.",
@@ -6301,7 +6297,6 @@
           "openArtifactsDescriptionV2": "Hesabınız üzerinden paylaşılan bağlantıları önizleyin, kopyalayın ve yönetin.",
           "shareStepDescription": "Bir HTML veya Markdown dosyası açıp Artifact olarak paylaş'ı seçin ya da bir ajandan paylaşmasını isteyin.",
           "shareStepTitle": "Paylaşılacak bir dosya seçin",
-          "showButtonDescription": "Artifact'ler kısayolunu kenar çubuğunda gösterin.",
           "signIn": "Orca'da oturum aç",
           "signInAgain": "Tekrar oturum aç",
           "signInDescription": "Artifact yüklemek ve herkese açık bağlantılarını yönetmek için Orca hesabınızı kullanın.",
@@ -10074,8 +10069,6 @@
           "searchDescription": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
           "selectDescription": "Beceriler bölümünü açın, Becerileri paylaş seçeneğini seçin ve tek bir bağlantı üzerinden paylaşılacak becerileri belirleyin.",
           "selectTitle": "Bir veya daha fazla beceri seçin",
-          "showButton": "Beceriler düğmesini göster",
-          "showButtonDescription": "Beceriler kısayolunu kenar çubuğunda gösterin.",
           "signIn": "Orca'da oturum aç",
           "signInAgain": "Tekrar oturum aç",
           "signInDescription": "Paketleri yayınlamak ve bağlantılarını yönetmek için Orca hesabınızı kullanın. Alıcıların hesaba ihtiyacı yoktur.",
@@ -12298,11 +12291,9 @@
           "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "1b5c41caee": "Orca Mobile",
           "80611a8b10": "Ara",
-          "artifacts": "Artifact'ler",
           "c86d83b5c3": "Yeni",
           "d599269755": "Kenar çubuğundan gizle",
-          "f323383e9a": "Otomasyonlar",
-          "skills": "Beceriler"
+          "f323383e9a": "Otomasyonlar"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",

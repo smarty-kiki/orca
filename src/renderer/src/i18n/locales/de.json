@@ -6273,7 +6273,6 @@
           "d5a112dc9b": "Nächstes Symbol anzeigen"
         },
         "artifacts": {
-          "09f41ce46c": "Artefakte-Schaltfläche anzeigen",
           "7b2b114099": "Artefakte öffnen",
           "allowPublishing": "Veröffentlichung öffentlicher Artefakt-Links erlauben",
           "allowPublishingDescription": "HTML- und Markdown-Dateien als Links veröffentlichen, die alle mit der URL öffnen können. Bestehende Links bleiben erhalten, bis sie unter „Artefakte“ gelöscht werden.",
@@ -6287,13 +6286,10 @@
           "howToDescriptionDisabled": "Oben das Teilen von Artefakten aktivieren, um HTML- oder Markdown-Dateien als öffentliche Links zu veröffentlichen.",
           "howToTitle": "Artefakte verwenden",
           "keywordArtifacts": "Artefakte",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "Berechtigung",
           "keywordPublic": "öffentlich",
           "keywordPublish": "veröffentlichen",
           "keywordShare": "teilen",
-          "keywordUpload": "hochladen",
           "linkStepDescription": "Nach der Veröffentlichung den Link kopieren und an das Team senden.",
           "linkStepTitle": "Öffentlichen Link kopieren",
           "manageStepDescription": "„Artefakte“ in der Seitenleiste öffnen, um Links in der Vorschau anzuzeigen oder zu entfernen.",
@@ -6301,7 +6297,6 @@
           "openArtifactsDescriptionV2": "Über das Konto geteilte Links in der Vorschau anzeigen, kopieren und verwalten.",
           "shareStepDescription": "Eine HTML- oder Markdown-Datei öffnen und „Als Artefakt teilen“ auswählen oder einen Agenten bitten, sie zu teilen.",
           "shareStepTitle": "Datei zum Teilen auswählen",
-          "showButtonDescription": "Die Verknüpfung zu Artefakten in der Seitenleiste anzeigen.",
           "signIn": "Bei Orca anmelden",
           "signInAgain": "Erneut anmelden",
           "signInDescription": "Mit dem Orca-Konto Artefakte hochladen und ihre öffentlichen Links verwalten.",
@@ -10074,8 +10069,6 @@
           "searchDescription": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
           "selectDescription": "„Skills“ öffnen, „Skills teilen“ wählen und die Skills auswählen, die in einem Paket über einen Link geteilt werden sollen.",
           "selectTitle": "Einen oder mehrere Skills auswählen",
-          "showButton": "Skills-Schaltfläche anzeigen",
-          "showButtonDescription": "Die Verknüpfung zu Skills in der Seitenleiste anzeigen.",
           "signIn": "Bei Orca anmelden",
           "signInAgain": "Erneut anmelden",
           "signInDescription": "Mit dem Orca-Konto Pakete veröffentlichen und ihre Links verwalten. Empfänger benötigen kein Konto.",
@@ -12298,11 +12291,9 @@
           "0c3395fd32": "Worktrees und Browser-Tabs durchsuchen",
           "1b5c41caee": "Orca Mobile",
           "80611a8b10": "Suchen",
-          "artifacts": "Artefakte",
           "c86d83b5c3": "Neu",
           "d599269755": "Aus der Seitenleiste ausblenden",
-          "f323383e9a": "Automatisierungen",
-          "skills": "Skills"
+          "f323383e9a": "Automatisierungen"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",

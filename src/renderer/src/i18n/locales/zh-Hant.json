@@ -6273,7 +6273,6 @@
           "d5a112dc9b": "下一個圖示"
         },
         "artifacts": {
-          "09f41ce46c": "顯示成品按鈕",
           "7b2b114099": "開啟成品",
           "allowPublishing": "允許發布公開成品連結",
           "allowPublishingDescription": "將 HTML 和 Markdown 檔案發布為連結。任何知道網址的人都能開啟；除非你從「成品」中刪除，否則現有連結仍會有效。",
@@ -6287,13 +6286,10 @@
           "howToDescriptionDisabled": "啟用上方的成品分享，便可將 HTML 或 Markdown 檔案發布為公開連結。",
           "howToTitle": "如何使用成品",
           "keywordArtifacts": "成品",
-          "keywordHtml": "超文字標記語言",
-          "keywordMarkdown": "Markdown",
           "keywordPermission": "權限",
           "keywordPublic": "公開",
           "keywordPublish": "發布",
           "keywordShare": "分享",
-          "keywordUpload": "上傳",
           "linkStepDescription": "發布後，複製連結並分享給團隊。",
           "linkStepTitle": "複製公開連結",
           "manageStepDescription": "從側邊欄開啟成品以預覽或刪除連結。",
@@ -6301,7 +6297,6 @@
           "openArtifactsDescriptionV2": "預覽、複製和管理透過你的帳戶分享的連結。",
           "shareStepDescription": "開啟 HTML 或 Markdown 檔案並選擇「分享為成品」，或請代理程式分享。",
           "shareStepTitle": "選擇要分享的檔案",
-          "showButtonDescription": "在側邊欄顯示「成品」捷徑。",
           "signIn": "登入 Orca",
           "signInAgain": "重新登入",
           "signInDescription": "使用 Orca 帳戶上傳成品並管理公開連結。",
@@ -10074,8 +10069,6 @@
           "searchDescription": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
           "selectDescription": "開啟「技能」，選擇「分享技能」，然後選擇要打包並透過同一個連結分享的技能。",
           "selectTitle": "選擇一項或多項技能",
-          "showButton": "顯示技能按鈕",
-          "showButtonDescription": "在側邊欄顯示技能捷徑。",
           "signIn": "登入 Orca",
           "signInAgain": "重新登入",
           "signInDescription": "使用你的 Orca 帳戶發布套件並管理其連結。收件者不需要帳戶。",
@@ -12298,11 +12291,9 @@
           "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
           "1b5c41caee": "Orca Mobile",
           "80611a8b10": "搜尋",
-          "artifacts": "成品",
           "c86d83b5c3": "新功能",
           "d599269755": "從側邊欄隱藏",
-          "f323383e9a": "自動化",
-          "skills": "技能"
+          "f323383e9a": "自動化"
         },
         "SidebarRepositoryFilterSection": {
           "2656053db4": "SSH",
