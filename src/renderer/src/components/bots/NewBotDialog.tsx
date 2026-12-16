@@ -278,10 +278,7 @@ export function NewBotDialog({
         // Running someone else's instructions: a plugin theme never restyles it.
         surface={fromShare ? 'security' : undefined}
         showCloseButton
-        className={cn(
-          'max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden',
-          proposal && !template && 'max-w-xl sm:max-w-xl'
-        )}
+        className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden sm:max-w-[960px]"
         // Only a proposal's origin describes it; without one there is no description to point at.
         {...(shownOrigin ? {} : { 'aria-describedby': undefined })}
         {...keyboardNavMarkerHandlers}

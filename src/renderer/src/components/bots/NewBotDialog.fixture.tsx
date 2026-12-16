@@ -44,17 +44,17 @@ const typed = (purpose: string) => async (): Promise<void> => {
   document.querySelector<HTMLTextAreaElement>('[role="dialog"] textarea')?.focus()
 }
 
-export const blank = defineFixture({ width: 720, setup: () => stubBots([]), render: dialog })
+export const blank = defineFixture({ width: 1000, setup: () => stubBots([]), render: dialog })
 
 export const purpose = defineFixture({
-  width: 720,
+  width: 1000,
   setup: () => stubBots([]),
   render: dialog,
   interact: typed('Watch app startup time and catch regressions')
 })
 
 export const longPurpose = defineFixture({
-  width: 720,
+  width: 1000,
   setup: () => stubBots([]),
   render: dialog,
   interact: typed(
