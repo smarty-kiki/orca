@@ -140,8 +140,6 @@ export function UsageLimitFixtureProviders({
       account:
         state.account === undefined ? null : (
           <ProviderAccountChatButton
-            provider={state.agent === 'Antigravity' ? 'antigravity' : 'claude'}
-            target={{ kind: 'local' }}
             disabled={state.account === 'loading'}
             busy={state.account === 'loading'}
           />

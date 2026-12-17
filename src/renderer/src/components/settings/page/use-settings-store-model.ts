@@ -185,13 +185,8 @@ export function useSettingsStoreModel() {
   // Option-click unlocks hidden experiments for this session only.
   const [hiddenExperimentalUnlocked, setHiddenExperimentalUnlocked] = useState(false)
   const optInOnlyExperimentRows = useOptInOnlyExperimentRows(settings, hiddenExperimentalUnlocked)
-  const {
-    settingsHostChoice,
-    setSettingsHostChoice,
-    nativeAccounts,
-    releaseNativeAccounts,
-    consumeSettingsNavigation
-  } = useSettingsHostNavigation(settingsNavigationTarget)
+  const { settingsHostChoice, setSettingsHostChoice, consumeSettingsNavigation } =
+    useSettingsHostNavigation(settingsNavigationTarget)
   const defaultScope = defaultScopeHost(settings)
   const defaultRuntimeEnvironmentId =
     defaultScope.kind === 'environment' ? defaultScope.environmentId : null
@@ -301,8 +296,6 @@ export function useSettingsStoreModel() {
     optInOnlyExperimentRows,
     runtimeEnvironments,
     settingsHostScope,
-    nativeAccounts,
-    releaseNativeAccounts,
     consumeSettingsNavigation,
     setSettingsHostChoice
   }

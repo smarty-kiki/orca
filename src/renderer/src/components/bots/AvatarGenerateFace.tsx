@@ -8,14 +8,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { cn } from '@/lib/class-names'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
-import {
-  MAX_AVATAR_DESCRIPTION_CHARS,
-  type AvatarImageAgent
-} from '../../../../shared/avatar-generation/avatar-generation-contract'
+import { MAX_AVATAR_DESCRIPTION_CHARS } from '../../../../shared/avatar-generation/avatar-generation-contract'
 import {
   AvatarGenerateAgentMenu,
   FieldNoteLine,
-  openAvatarAgentSignInSettings,
   sameNote,
   type FieldNote
 } from './AvatarGenerateFieldNote'
@@ -141,12 +137,10 @@ export function GenerateFaceTile({ face }: { face: GenerateFace }): React.JSX.El
 
 function DescriptionField({
   face,
-  onClose,
-  onSignIn
+  onClose
 }: {
   face: GenerateFace
   onClose: () => void
-  onSignIn: (agent: AvatarImageAgent) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const ref = useRef<HTMLTextAreaElement>(null)
@@ -239,7 +233,6 @@ function DescriptionField({
             face.selectAgent(next)
             face.focusField()
           }}
-          onSignIn={onSignIn}
         />
         <Button
           type="button"
@@ -259,25 +252,14 @@ function DescriptionField({
  *  it needs or an error under it. */
 export function GenerateField({
   face,
-  onClose,
-  onOpenSignIn
+  onClose
 }: {
   face: GenerateFace
   /** Esc, while no run goes on. */
   onClose: () => void
-  /** Lets the host close its popover or dialog before navigating to Settings › Accounts. */
-  onOpenSignIn?: (open: () => void) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const { run } = face
-  const signIn = (target: AvatarImageAgent): void => {
-    const open = (): void => openAvatarAgentSignInSettings(target)
-    if (onOpenSignIn) {
-      onOpenSignIn(open)
-    } else {
-      open()
-    }
-  }
   const note: FieldNote | null =
     run.kind === 'error' && run.failure !== 'signed-out'
       ? { failure: run.failure, agent: run.agent ?? face.agent }
@@ -291,7 +273,7 @@ export function GenerateField({
   return (
     // The carousel's 4px of slack under its tiles plus pt-2 makes the gap above 12px.
     <div className="pt-2">
-      <DescriptionField face={face} onClose={onClose} onSignIn={signIn} />
+      <DescriptionField face={face} onClose={onClose} />
       {face.agents.length === 0 ? (
         <p className="mt-1.5 text-xs text-muted-foreground">
           {t('bots.avatar.generate.needsAgent', 'Needs Codex or Grok signed in.')}

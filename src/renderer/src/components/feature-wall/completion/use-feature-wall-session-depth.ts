@@ -9,9 +9,7 @@ import { getFeatureWallCompletionProgress } from './feature-wall-completion-prog
 
 type FeatureWallSessionDepthInput = {
   isOpen: boolean
-  hasUsageAccount: boolean
   orchestrationSkillInstalled: boolean
-  browserUseSkillInstalled: boolean
   githubConfigured: boolean
   aiCommitPrConfigured: boolean
   onTourDepthSummaryChange?: (summary: FeatureWallTourDepthSummary) => void
@@ -30,9 +28,7 @@ export function useFeatureWallSessionDepth(
 ): FeatureWallSessionDepthTracker {
   const {
     isOpen,
-    hasUsageAccount,
     orchestrationSkillInstalled,
-    browserUseSkillInstalled,
     githubConfigured,
     aiCommitPrConfigured,
     onTourDepthSummaryChange
@@ -61,9 +57,7 @@ export function useFeatureWallSessionDepth(
       visitedAgentSteps: session.visitedAgentSteps,
       visitedWorkbenchSteps: session.visitedWorkbenchSteps,
       visitedReviewSteps: session.visitedReviewSteps,
-      hasUsageAccount,
       orchestrationSkillInstalled,
-      browserUseSkillInstalled,
       githubConfigured,
       aiCommitPrConfigured
     })
@@ -75,13 +69,7 @@ export function useFeatureWallSessionDepth(
       visitedReviewSteps: session.visitedReviewSteps,
       lastGroupId: session.lastGroupId
     })
-  }, [
-    aiCommitPrConfigured,
-    browserUseSkillInstalled,
-    githubConfigured,
-    hasUsageAccount,
-    orchestrationSkillInstalled
-  ])
+  }, [aiCommitPrConfigured, githubConfigured, orchestrationSkillInstalled])
 
   const publishTourDepthSummary = useCallback((): void => {
     onTourDepthSummaryChange?.(getTourDepthSummary())

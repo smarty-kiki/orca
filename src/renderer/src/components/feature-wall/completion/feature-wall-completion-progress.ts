@@ -3,11 +3,7 @@ import type { FeatureWallWorkflowId } from '../../../../../shared/feature-educat
 import type { ReviewStepId } from '../../../../../shared/feature-education/explore/review-steps'
 import type { WorkbenchStepId } from '../../../../../shared/feature-education/explore/workbench-steps'
 
-export const FEATURE_WALL_AGENT_STEP_IDS: readonly AgentsStepId[] = [
-  'statuses',
-  'usage',
-  'orchestration'
-]
+export const FEATURE_WALL_AGENT_STEP_IDS: readonly AgentsStepId[] = ['statuses', 'orchestration']
 export const FEATURE_WALL_WORKBENCH_STEP_IDS: readonly WorkbenchStepId[] = [
   'terminal',
   'editor',
@@ -31,9 +27,7 @@ export type FeatureWallCompletionProgressInput = {
   completedAgentSteps?: ReadonlySet<AgentsStepId>
   completedWorkbenchSteps?: ReadonlySet<WorkbenchStepId>
   completedReviewSteps?: ReadonlySet<ReviewStepId>
-  hasUsageAccount: boolean
   orchestrationSkillInstalled: boolean
-  browserUseSkillInstalled: boolean
   githubConfigured: boolean
   aiCommitPrConfigured: boolean
 }
@@ -47,9 +41,6 @@ export function getFeatureWallCompletionProgress(
   const reviewVisited = input.visitedWorkflows.has('review')
 
   const workspacesDone = workspacesVisited || input.completedWorkflows?.has('workspaces') === true
-  const usageDone =
-    input.completedAgentSteps?.has('usage') === true ||
-    (input.visitedAgentSteps.has('usage') && input.hasUsageAccount)
   const orchestrationDone =
     input.completedAgentSteps?.has('orchestration') === true ||
     (input.visitedAgentSteps.has('orchestration') && input.orchestrationSkillInstalled)
@@ -59,7 +50,7 @@ export function getFeatureWallCompletionProgress(
 
   const agentsWorkflowDone =
     input.completedWorkflows?.has('agents-orchestration') === true ||
-    (agentsVisited && usageDone && orchestrationDone && statusesDone)
+    (agentsVisited && orchestrationDone && statusesDone)
   const workbenchTerminalDone =
     input.completedWorkbenchSteps?.has('terminal') === true ||
     input.visitedWorkbenchSteps.has('terminal')
@@ -68,7 +59,7 @@ export function getFeatureWallCompletionProgress(
     input.visitedWorkbenchSteps.has('editor')
   const workbenchBrowserDone =
     input.completedWorkbenchSteps?.has('browser') === true ||
-    (input.visitedWorkbenchSteps.has('browser') && input.browserUseSkillInstalled)
+    input.visitedWorkbenchSteps.has('browser')
   const workbenchAllStepsDone =
     input.completedWorkflows?.has('workbench') === true ||
     (workbenchVisited && workbenchTerminalDone && workbenchEditorDone && workbenchBrowserDone)
@@ -90,7 +81,6 @@ export function getFeatureWallCompletionProgress(
     },
     agentStepDone: {
       statuses: statusesDone,
-      usage: usageDone,
       orchestration: orchestrationDone
     },
     workbenchStepDone: {

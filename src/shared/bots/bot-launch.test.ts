@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { botLaunchWithPicks } from './bot-launch'
+import { BotLaunchSchema, botLaunchWithArguments, botLaunchWithPicks } from './bot-launch'
 
 const modelPick = (value: string) => ({ modelId: value, optionId: 'model', value })
 
@@ -30,5 +30,26 @@ describe('botLaunchWithPicks', () => {
     expect(
       botLaunchWithPicks('dsh', { model: 'a', options: { effort: 'high' } }, [modelPick('b')])
     ).toEqual({ model: 'b' })
+  })
+
+  it('keeps arguments through a pick and clears them without losing the other choices', () => {
+    const launch = {
+      model: 'claude-opus-5-5',
+      options: { effort: 'medium' },
+      arguments: '--add-dir "my folder"'
+    }
+    const picked = botLaunchWithPicks('claude', launch, [modelPick('claude-sonnet-5-5')])
+    expect(picked).toEqual({ ...launch, model: 'claude-sonnet-5-5' })
+    expect(botLaunchWithArguments(picked, '')).toEqual({
+      model: 'claude-sonnet-5-5',
+      options: { effort: 'medium' }
+    })
+    expect(botLaunchWithArguments(undefined, '--flag')).toEqual({ arguments: '--flag' })
+    expect(botLaunchWithArguments(undefined, '   ')).toBeNull()
+  })
+
+  it('rejects control characters in arguments', () => {
+    expect(BotLaunchSchema.safeParse({ arguments: '--flag\nnext' }).success).toBe(false)
+    expect(BotLaunchSchema.safeParse({ arguments: '--flag '.repeat(700) }).success).toBe(false)
   })
 })

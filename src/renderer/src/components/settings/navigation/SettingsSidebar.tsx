@@ -8,11 +8,6 @@ import type {
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { cn } from '@/lib/class-names'
-import {
-  useSettingsSetupGuideProgress,
-  type SettingsSetupGuideProgress
-} from '../setup-guide/settings-setup-guide-progress'
-
 import { useTranslate } from '@/i18n/use-translate'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
 import { useAppStore } from '@/store/index'
@@ -27,7 +22,6 @@ import { WorkspaceCleanupNavProgress } from '../../workspace-cleanup/removal/run
 import { scrollActiveSettingsNavItemIntoView } from './settings-navigation-foundations'
 import { SettingsSearchField, SettingsSearchResultsList } from './SettingsSidebarSearch'
 import type { SettingsProjectNavSection } from './SettingsProjectNavRow'
-import { SettingsSetupGuideNavRow } from './SettingsSetupGuideNavRow'
 import {
   SettingsProjectGroupNav,
   useSettingsProjectGroupCollapse,
@@ -62,7 +56,6 @@ type SettingsSidebarProps = {
   searchCandidates: readonly SettingsSearchResult[]
   searchInputRef?: RefObject<HTMLInputElement | null>
   searchAutoFocus?: boolean
-  setupGuideProgress?: SettingsSetupGuideProgress
   onBack: () => void
   onSelectSection: (sectionId: string, checkout?: SettingsProjectHostSelection) => void
   onPreloadSection?: (sectionId: string) => void
@@ -91,7 +84,6 @@ export function SettingsSidebar({
   searchCandidates,
   searchInputRef,
   searchAutoFocus = false,
-  setupGuideProgress: setupGuideProgressProp,
   onBack,
   onSelectSection,
   onPreloadSection,
@@ -172,13 +164,7 @@ export function SettingsSidebar({
       pickResult(selectedResult)
     }
   }
-  const liveSetupGuideProgress = useSettingsSetupGuideProgress(setupGuideProgressProp === undefined)
-  const setupGuideProgress = setupGuideProgressProp ?? liveSetupGuideProgress
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
-  const setupActive = activeSectionId === 'setup-guide'
-  // Hiding the app-sidebar prompt must not remove Settings’ stable checklist entry.
-  const showSetupGuideTopRow =
-    setupGuideProgress.ready && setupGuideProgress.doneCount < setupGuideProgress.total
   const resolvedActiveCheckout =
     activeCheckout ?? repoSectionById.get(activeSectionId)?.activeCheckout
   useEffect(() => {
@@ -195,7 +181,6 @@ export function SettingsSidebar({
     resolvedActiveCheckout,
     revealRequestTick,
     isSearching,
-    showSetupGuideTopRow,
     repoSections.length,
     projectTree.length
   ])
@@ -268,16 +253,6 @@ export function SettingsSidebar({
         />
       ) : null}
 
-      {!isSearching && showSetupGuideTopRow ? (
-        <div className="px-3 pb-2">
-          <SettingsSetupGuideNavRow
-            progress={setupGuideProgress}
-            setupActive={setupActive}
-            onSelect={() => onSelectSection('setup-guide')}
-          />
-        </div>
-      ) : null}
-
       {/* Not rendered while searching so typing never re-renders every project row. */}
       {isSearching ? null : (
         <div
@@ -291,46 +266,41 @@ export function SettingsSidebar({
                   {group.title}
                 </p>
                 <div className="space-y-1">
-                  {group.sections
-                    .filter((section) => section.id !== 'setup-guide')
-                    .map((section) => {
-                      const Icon = section.icon
-                      const isActive = activeSectionId === section.id
+                  {group.sections.map((section) => {
+                    const Icon = section.icon
+                    const isActive = activeSectionId === section.id
 
-                      return (
-                        <button
-                          key={section.id}
-                          aria-current={isActive ? 'page' : undefined}
-                          data-current={isActive ? 'true' : undefined}
-                          onPointerEnter={() => onPreloadSection?.(section.id)}
-                          onFocus={() => onPreloadSection?.(section.id)}
-                          onClick={() => onSelectSection(section.id)}
-                          className={navItemClassName(isActive)}
-                        >
-                          {section.bot ? (
-                            <BotAvatar
-                              bot={section.bot}
-                              className="size-4 rounded-[4px] text-3xs"
-                            />
-                          ) : (
-                            <Icon className="size-4 shrink-0" />
-                          )}
-                          <span className="truncate">{section.title}</span>
-                          {section.id === 'workspace-cleanup' ? (
-                            <WorkspaceCleanupNavProgress />
-                          ) : null}
-                          {isVisibleInstallStatus(section.installStatus) ? (
-                            <span className={installStatusClassName}>
-                              {installStatusLabel(section.installStatus)}
-                            </span>
-                          ) : section.badge ? (
-                            <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
-                              {section.badge}
-                            </span>
-                          ) : null}
-                        </button>
-                      )
-                    })}
+                    return (
+                      <button
+                        key={section.id}
+                        aria-current={isActive ? 'page' : undefined}
+                        data-current={isActive ? 'true' : undefined}
+                        onPointerEnter={() => onPreloadSection?.(section.id)}
+                        onFocus={() => onPreloadSection?.(section.id)}
+                        onClick={() => onSelectSection(section.id)}
+                        className={navItemClassName(isActive)}
+                      >
+                        {section.bot ? (
+                          <BotAvatar bot={section.bot} className="size-4 rounded-[4px] text-3xs" />
+                        ) : (
+                          <Icon className="size-4 shrink-0" />
+                        )}
+                        <span className="truncate">{section.title}</span>
+                        {section.id === 'workspace-cleanup' ? (
+                          <WorkspaceCleanupNavProgress />
+                        ) : null}
+                        {isVisibleInstallStatus(section.installStatus) ? (
+                          <span className={installStatusClassName}>
+                            {installStatusLabel(section.installStatus)}
+                          </span>
+                        ) : section.badge ? (
+                          <span className="ml-auto rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
+                            {section.badge}
+                          </span>
+                        ) : null}
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             ))}

@@ -22,6 +22,7 @@ import { sameBotAgentSetup } from '../../../../shared/bots/bot-agent-setup'
 import type { Bot } from '../../../../shared/bot-types'
 import { BOT_TELEGRAM_OFF } from '../../../../shared/connector-bot-telegram-contract'
 import { telegramConnectorOn } from '../../../telegram/telegram-switch'
+import { parseStructuredAgentLaunchArgs } from '../../../native-chat/agent-launch/structured-agent-configured-args'
 
 export async function updateBot(params: BotUpdateParams, context: RpcContext) {
   if (params.updates.slackMirror !== undefined) {
@@ -31,6 +32,23 @@ export async function updateBot(params: BotUpdateParams, context: RpcContext) {
     ownerOnly(context, 'Only the owner can change what posts to Telegram')
   }
   const u = params.updates
+  if (u.launch?.arguments !== undefined) {
+    const agent =
+      u.agent ?? context.runtime.bots.list().find((entry) => entry.id === params.botId)?.agent
+    if (agent) {
+      try {
+        parseStructuredAgentLaunchArgs(
+          agent,
+          u.launch.arguments,
+          context.runtime.requireStore().getSettings()
+        )
+      } catch (error) {
+        throw new InvalidArgumentError(
+          error instanceof Error ? error.message : 'Arguments are invalid.'
+        )
+      }
+    }
+  }
   if ((u.telegramBots !== undefined || u.telegramMirror !== undefined) && !telegramConnectorOn()) {
     throw new Error(BOT_TELEGRAM_OFF)
   }

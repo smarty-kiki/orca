@@ -165,6 +165,15 @@ describe('bot launch settings apply on the next turn', () => {
       expect(botLaunchOptionsMatch('claude', sonnet, { ...sonnet, fastMode: 'false' })).toBe(true)
       expect(botLaunchOptionsMatch('claude', sonnet, { model: 'claude-opus-4-6' })).toBe(false)
       expect(botLaunchOptionsMatch('claude', sonnet, {})).toBe(false)
+      const args = '--add-dir "my folder"'
+      await save({ model: m, options: { effort: 'high' }, arguments: args })
+      expect(cur.store.getRecord('home-chat')?.launchArgs).toEqual(['--add-dir', 'my folder'])
+      expect(cur.store.getRecord('at-rest-1')?.launchArgs).toEqual(['--add-dir', 'my folder'])
+      expect(cur.store.getRecord('other-ws')?.launchArgs).toBeUndefined()
+      expect(cur.store.getRecord('other-provider')?.launchArgs).toBeUndefined()
+      await save({ model: m, options: { effort: 'high' } })
+      expect(cur.store.getRecord('home-chat')?.launchArgs).toBeUndefined()
+      expect(cur.store.getRecord('at-rest-1')?.launchArgs).toBeUndefined()
     } finally {
       vi.restoreAllMocks()
       setStructuredAgentSessionHost(null)

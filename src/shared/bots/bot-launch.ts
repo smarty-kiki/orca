@@ -21,9 +21,30 @@ const ChoiceValue = lazyZodSchema(() =>
     .refine((value) => !value.includes('\0'))
 )
 
-/** The model and session options (effort, fast mode…) the owner picked for the bot's agent; each of its
- *  new chats starts on them. Absent, its chats start on the native chat defaults. Belongs to `agent`:
- *  changing the agent drops it. Permission stays in the bot's own `permissionMode`. */
+export const BOT_LAUNCH_ARGUMENTS_MAX_LENGTH = 4096
+
+function hasControlCharacters(value: string): boolean {
+  for (const char of value) {
+    const code = char.codePointAt(0) ?? 0
+    if (code <= 0x1f || (code >= 0x7f && code <= 0x9f) || code === 0x2028 || code === 0x2029) {
+      return true
+    }
+  }
+  return false
+}
+
+const LaunchArguments = lazyZodSchema(() =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(BOT_LAUNCH_ARGUMENTS_MAX_LENGTH)
+    .refine((value) => !hasControlCharacters(value), 'Invalid arguments')
+)
+
+/** The model, session options (effort, fast mode…) and CLI arguments the owner picked for the bot's
+ *  agent; each of its new chats starts on them. Absent, its chats start on the native chat defaults.
+ *  Belongs to `agent`: changing the agent drops it. Permission stays in the bot's own `permissionMode`. */
 export const BotLaunchSchema = lazyZodSchema(() =>
   z
     .object({
@@ -31,7 +52,8 @@ export const BotLaunchSchema = lazyZodSchema(() =>
       options: z
         .record(OptionKey, ChoiceValue)
         .refine((value) => Object.keys(value).length <= 32)
-        .optional()
+        .optional(),
+      arguments: LaunchArguments.optional()
     })
     .strict()
     // Values a chat's send would refuse never save, so a saved launch cannot refuse every chat it starts.
@@ -65,12 +87,42 @@ export function botLaunchSeedOptions(
 export function botLaunchFromChoices(choices: {
   model?: string
   options?: Readonly<Record<string, string>>
+  arguments?: string
 }): BotLaunch | undefined {
   const { model, ...options } = botLaunchSeedOptions(choices) ?? {}
-  if (!model && !Object.keys(options).length) {
+  const args = choices.arguments?.trim()
+  if (!model && !Object.keys(options).length && !args) {
     return undefined
   }
-  return { ...(model ? { model } : {}), ...(Object.keys(options).length ? { options } : {}) }
+  return {
+    ...(model ? { model } : {}),
+    ...(Object.keys(options).length ? { options } : {}),
+    ...(args ? { arguments: args } : {})
+  }
+}
+
+/** Replaces a bot's launch arguments, keeping the agent-bound model and options. */
+export function botLaunchWithArguments(
+  launch: BotLaunch | undefined,
+  args: string | undefined
+): BotLaunch | null {
+  const next = botLaunchFromChoices({
+    model: launch?.model,
+    options: launch?.options,
+    arguments: args
+  })
+  return next ?? null
+}
+
+/** Whether this agent's chat launch forwards user-supplied CLI arguments. */
+export function botAgentAcceptsArguments(agent: string): boolean {
+  return (
+    agent === 'claude' ||
+    agent === 'codex' ||
+    agent === 'antigravity' ||
+    agent === 'copilot' ||
+    agent === 'pi'
+  )
 }
 
 type BotLaunchPick = {
@@ -120,6 +172,7 @@ export function botLaunchWithPicks(
 ): BotLaunch | undefined {
   let model = launch?.model
   let options: Record<string, string> = { ...launch?.options }
+  const args = launch?.arguments
   const adopt = (modelId: string): void => {
     if (model !== undefined && model !== modelId) {
       options = optionsModelOffers(agent, modelId, options)
@@ -144,6 +197,10 @@ export function botLaunchWithPicks(
       options[pick.optionId] = encoded
     }
   }
-  const next = botLaunchFromChoices({ ...(model ? { model } : {}), options })
+  const next = botLaunchFromChoices({
+    ...(model ? { model } : {}),
+    options,
+    ...(args ? { arguments: args } : {})
+  })
   return next && BotLaunchSchema.safeParse(next).success ? next : launch
 }

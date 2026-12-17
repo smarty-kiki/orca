@@ -138,7 +138,7 @@ beforeEach(() => {
 afterEach(cleanup)
 
 it.each(['claude', 'codex'] as const)(
-  'opens %s Manage Accounts for the visible host and keeps colliding desktop quota out',
+  'lists %s accounts for the visible host and keeps colliding desktop quota out',
   async (provider) => {
     render(
       <TooltipProvider>
@@ -164,13 +164,6 @@ it.each(['claude', 'codex'] as const)(
     expect(await within(row).findByRole('img', { name: /17/ })).toBeDefined()
     expect(within(row).queryByRole('img', { name: /99/ })).toBeNull()
     expect(screen.queryByRole('radiogroup')).toBeNull()
-    fireEvent.click(screen.getByRole('menuitem', { name: /Manage Accounts/ }))
-    expect(openSettingsTarget).toHaveBeenCalledWith(
-      expect.objectContaining({
-        sectionId: `accounts-${provider}`,
-        hostScope: { kind: 'environment', environmentId: 'visible' }
-      })
-    )
   }
 )
 it('cannot dispatch a paired runtime change through desktop quota IPC', async () => {

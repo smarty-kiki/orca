@@ -32,7 +32,6 @@ import {
 import {
   buildClaudeStatusSwitchGroups,
   getClaudeStatusRuntimeKey,
-  signedInClaudeAccountCount,
   getClaudeStatusActiveId,
   normalizeClaudeStatusRuntimeTarget,
   resolveClaudeStatusAccountState
@@ -47,11 +46,7 @@ import { ProviderDetailsMenu } from '../usage/ProviderDetailsMenu'
 import { claudeInactiveUsageId } from '../../../../../shared/agent-accounts/claude/claude-system-default-usage'
 import { claudeSwitcherScope } from './claude-switcher-scope'
 import { getOwnerAccountRows } from './owner-account-rows'
-import {
-  claudeAccountCardSignIn,
-  useClaudeAccountSignIn,
-  useOpenClaudeAccountSettings
-} from './claude-account-card-sign-in'
+import { claudeAccountCardSignIn, useClaudeAccountSignIn } from './claude-account-card-sign-in'
 import { useClaudeResetSlots } from './claude-reset-slots'
 
 const EMPTY_CLAUDE_ACCOUNTS = emptyClaudeAccountsState()
@@ -79,7 +74,6 @@ export function ClaudeSwitcherForOwner({
   const refreshClaudeRateLimitsForTarget = useAppStore((s) => s.refreshClaudeRateLimitsForTarget)
   const fetchInactiveClaudeAccountUsage = useAppStore((s) => s.fetchInactiveClaudeAccountUsage)
   const { runtimeTarget, wslHostDistro, chatOnHost } = claudeSwitcherScope(chatAction, owner)
-  const openAccountSettings = useOpenClaudeAccountSettings(runtimeTarget, Boolean(chatAction))
   const activeRuntimeEnvironmentId = runtimeTargetEnvironmentId(runtimeTarget)
   const hasActiveRuntimeEnvironment = activeRuntimeEnvironmentId !== null
   const { settings, ownHostName, accountSettings, claudeAccountSyncKey } = useClaudeSwitcherState(
@@ -250,18 +244,12 @@ export function ClaudeSwitcherForOwner({
       selectedGroup?.targets.find((target) => target.id === id)?.label
   })
 
-  const accountControl = providerChatAccountControl(
-    'claude',
-    chatAction,
-    rosterLoaded,
-    signedInClaudeAccountCount(roster),
-    isSwitching
-  )
+  const accountControl = providerChatAccountControl(chatAction, rosterLoaded, isSwitching)
   if (chatAction && ownerUsage.remoteUnreachable) {
     return null
   }
-  if (accountControl?.add) {
-    return runtimeTarget.kind === 'local' ? accountControl.button : null
+  if (chatAction && !accountControl) {
+    return null
   }
 
   const rows = (selectedGroup?.targets ?? []).map((target) => ({
@@ -346,28 +334,22 @@ export function ClaudeSwitcherForOwner({
       }
       dialog={resetSlots.dialog}
       panelFooter={resetSlots.panelFooter}
-      trigger={accountControl?.button}
+      trigger={accountControl}
       ariaLabel={t(
         'auto.components.status.bar.StatusBar.3dd7ddfae1',
         'Open Claude details and account switcher'
       )}
       variant="account"
       accountStatus={
-        claudeAccountCardSignIn({
-          claude,
-          target: panelShowsActiveAccount ? activeTarget : undefined,
-          signingInId,
-          disabled: isSwitching,
-          onSignIn: (accountId) => {
-            // Why: the hidden sign-in runs on this device; a server's login runs from its Settings section.
-            if (hasActiveRuntimeEnvironment) {
-              setOpen(false)
-              openAccountSettings()
-            } else {
-              void handleSignIn(accountId)
-            }
-          }
-        }) ??
+        (!hasActiveRuntimeEnvironment
+          ? claudeAccountCardSignIn({
+              claude,
+              target: panelShowsActiveAccount ? activeTarget : undefined,
+              signingInId,
+              disabled: isSwitching,
+              onSignIn: (accountId) => void handleSignIn(accountId)
+            })
+          : undefined) ??
         (activeTarget?.needsSignIn ? (
           <div role="status" className="font-medium">
             {t('auto.components.status.bar.StatusBar.signedOutAccounts', 'Signed out')}
@@ -395,7 +377,6 @@ export function ClaudeSwitcherForOwner({
           heading={t('auto.components.status.bar.AccountSwitchList.accounts', 'Accounts')}
           targets={selectedGroup?.targets ?? []}
           panelShowsActiveAccount={panelShowsActiveAccount}
-          onOpenSettings={openAccountSettings}
         >
           {rows.filter((row) => !signedOutRowSet.has(row)).map(renderRow)}
           {signedOutRows.length > 0 ? (

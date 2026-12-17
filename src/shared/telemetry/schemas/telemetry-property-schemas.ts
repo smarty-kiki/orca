@@ -172,7 +172,6 @@ export const featureWallTileIdSchema = lazyZodSchema(() =>
     'tile-08',
     'tile-09',
     'tile-10',
-    'tile-11',
     'tile-12'
   ])
 )

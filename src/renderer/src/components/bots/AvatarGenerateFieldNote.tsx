@@ -1,44 +1,22 @@
-// The Generate description field's agent switcher and error note, with Sign in shortcuts.
+// The Generate description field's agent switcher and error note.
 import React from 'react'
 import { ChevronDown, CircleAlert } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { Button } from '@/components/ui/button'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { AgentIconLabel } from '@/components/agent/agent-combobox-items'
-import { openAntigravitySignInSettings } from '@/components/provider-accounts/open-antigravity-sign-in-settings'
-import { getUsageProviderAccountsSectionId } from '@/components/status-bar/usage/usage-provider-settings-target'
 import { useTranslate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
-import { ownBotHost } from '@/lib/bot-hosts'
-import { useAppStore } from '@/store'
 import type {
   AvatarGenerationFailure,
   AvatarImageAgent,
   AvatarImageAgentStatus
 } from '../../../../shared/avatar-generation/avatar-generation-contract'
-
-export function openAvatarAgentSignInSettings(agent: AvatarImageAgent): void {
-  const host = ownBotHost().target
-  if (agent === 'antigravity') {
-    openAntigravitySignInSettings(host)
-    return
-  }
-  const sectionId = getUsageProviderAccountsSectionId(agent)
-  const { openSettingsTarget, openSettingsPage } = useAppStore.getState()
-  openSettingsTarget({
-    pane: 'accounts',
-    repoId: null,
-    hostScope: host,
-    intent: 'native-accounts',
-    ...(sectionId ? { sectionId } : {})
-  })
-  openSettingsPage()
-}
 
 function useFailureMessage(): (failure: AvatarGenerationFailure, agent: string) => string {
   const t = useTranslate()
@@ -86,32 +64,16 @@ export function sameNote(a: FieldNote, b: FieldNote | null): boolean {
 
 function SignedOutAgentRow({
   agent,
-  label,
-  onSignIn
+  label
 }: {
   agent: AvatarImageAgent
   label: string
-  onSignIn: (agent: AvatarImageAgent) => void
 }): React.JSX.Element {
-  const t = useTranslate()
   return (
     <div className="flex items-center justify-between gap-2 py-0.5 pr-1 pl-2.5 text-[13px] leading-4 select-none">
       <span aria-disabled="true" className="flex min-w-0 flex-1 py-1 opacity-45">
         <AgentIconLabel icon={<AgentIcon agent={agent} size={14} />} label={label} />
       </span>
-      <DropdownMenuItem asChild variant="account-row-action" onSelect={() => onSignIn(agent)}>
-        <Button
-          type="button"
-          variant="outline"
-          size="xs"
-          aria-label={t('bots.avatar.generate.signInAgent', 'Sign in to {{agent}}', {
-            agent: label
-          })}
-          className="cursor-pointer"
-        >
-          {t('bots.avatar.generate.signIn', 'Sign in')}
-        </Button>
-      </DropdownMenuItem>
     </div>
   )
 }
@@ -120,91 +82,46 @@ export function AvatarGenerateAgentMenu({
   agent,
   agents,
   disabled,
-  onSelectAgent,
-  onSignIn
+  onSelectAgent
 }: {
   agent: AvatarImageAgent | null
   agents: readonly AvatarImageAgentStatus[]
   disabled: boolean
   onSelectAgent: (agent: AvatarImageAgent) => void
-  onSignIn: (agent: AvatarImageAgent) => void
 }): React.JSX.Element {
   const t = useTranslate()
-  if (agents.length === 0) {
+  if (agents.length < 2 || !agent) {
     return <span />
   }
-  // One ready agent needs no choice; one signed-out agent gets a direct regular Sign in button.
-  if (agents.length < 2) {
-    if (agent) {
-      return <span />
-    }
-    const onlyAgent = agents[0].agent
-    const onlyLabel = getAgentLabel(onlyAgent)
-    return (
-      <Button
-        type="button"
-        variant="outline"
-        size="xs"
-        disabled={disabled}
-        aria-label={t('bots.avatar.generate.signInAgent', 'Sign in to {{agent}}', {
-          agent: onlyLabel
-        })}
-        className="ml-1"
-        onClick={() => onSignIn(onlyAgent)}
-      >
-        {t('bots.avatar.generate.signIn', 'Sign in')}
-      </Button>
-    )
-  }
-  const label = agent ? getAgentLabel(agent) : null
+  const label = getAgentLabel(agent)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        {agent && label ? (
-          <Button
-            type="button"
-            variant="ghost-muted-disclosure"
-            size="xs"
-            disabled={disabled}
-            aria-label={t('bots.avatar.generate.agent', 'Generate with {{agent}}', {
-              agent: label
-            })}
-            className="min-w-0 shrink"
+        <Button
+          type="button"
+          variant="ghost-muted-disclosure"
+          size="xs"
+          disabled={disabled}
+          aria-label={t('bots.avatar.generate.agent', 'Generate with {{agent}}', {
+            agent: label
+          })}
+          className="min-w-0 shrink"
+        >
+          <span
+            aria-hidden
+            className="inline-flex size-3.5 shrink-0 items-center justify-center [&_img]:size-3.5 [&_svg]:size-3.5!"
           >
-            <span
-              aria-hidden
-              className="inline-flex size-3.5 shrink-0 items-center justify-center [&_img]:size-3.5 [&_svg]:size-3.5!"
-            >
-              <AgentIcon agent={agent} size={14} />
-            </span>
-            <span className="truncate">{label}</span>
-            <ChevronDown className="size-3 shrink-0 opacity-70" />
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            size="xs"
-            disabled={disabled}
-            className="ml-1 min-w-0 shrink"
-          >
-            <span className="truncate">{t('bots.avatar.generate.signIn', 'Sign in')}</span>
-            <ChevronDown className="size-3 shrink-0 opacity-70" />
-          </Button>
-        )}
+            <AgentIcon agent={agent} size={14} />
+          </span>
+          <span className="truncate">{label}</span>
+          <ChevronDown className="size-3 shrink-0 opacity-70" />
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-44">
         {agents.map((entry) => {
           const entryLabel = getAgentLabel(entry.agent)
           if (entry.status === 'signed-out') {
-            return (
-              <SignedOutAgentRow
-                key={entry.agent}
-                agent={entry.agent}
-                label={entryLabel}
-                onSignIn={onSignIn}
-              />
-            )
+            return <SignedOutAgentRow key={entry.agent} agent={entry.agent} label={entryLabel} />
           }
           return (
             <DropdownMenuItem

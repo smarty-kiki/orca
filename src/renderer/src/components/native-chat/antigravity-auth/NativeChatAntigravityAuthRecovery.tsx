@@ -271,9 +271,6 @@ export function NativeChatAntigravityAuthRecovery({
             {antigravityAlternativeLabel(option, t)}
           </Button>
         ) : null}
-        <Button type="button" size="xs" variant="ghost" onClick={auth.openSettings}>
-          {t('components.native-chat.antigravityAuth.moreOptions', 'More options…')}
-        </Button>
       </div>
     </div>
   )

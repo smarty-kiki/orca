@@ -99,7 +99,6 @@
       "showAccount": "アカウントを表示",
       "signedInUnread": "agy はサインイン済みです",
       "signInAgain": "もう一度サインイン",
-      "signInEllipsis": "サインイン…",
       "signInGoogle": "Google でサインイン",
       "signInHelp": "サインインのヘルプ",
       "switched": "{{account}} に切り替えました",
@@ -374,18 +373,11 @@
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
-    "cardLabel": "Agent CLI のアップデート",
-    "cardLater": "後で",
     "claudeProduct": "Claude Code",
-    "cliOnHost": "{{host}} の {{cli}}",
     "codebuddyProduct": "CodeBuddy Code",
     "codexProduct": "Codex CLI",
-    "commandCopied": "コマンドをコピーしました",
-    "commandNotCopied": "コマンドをコピーできませんでした",
-    "copied": "コピーしました",
     "copilotProduct": "GitHub Copilot CLI",
     "copilotShortProduct": "Copilot CLI",
-    "copyCommand": "コピー",
     "cursorProduct": "Cursor CLI",
     "devinProduct": "Devin CLI",
     "dshProduct": "DeepSeek Harness",
@@ -395,50 +387,27 @@
     "failedChipTooltip": "更新に失敗しました。クリックして詳細を表示します。",
     "failedDescription": "Orca は <strong>{{host}}</strong> で <code>{{command}}</code> を実行し、{{product}} を <strong>{{installedVersion}}</strong> から <strong>{{latestVersion}}</strong> に更新しようとしましたが、失敗しました。",
     "failedDescriptionNoCommand": "Orca は <strong>{{host}}</strong> の {{product}} を更新できませんでした。",
-    "failedStatus": "失敗",
     "failedTitle": "{{product}} を更新できませんでした",
     "gooseProduct": "Goose CLI",
     "grokProduct": "Grok Build",
     "hermesProduct": "Hermes Agent",
-    "hideList": "一覧を非表示",
     "kiloProduct": "Kilo CLI",
     "kimiProduct": "Kimi Code",
-    "manualHint": "ターミナルで実行:",
-    "manualSection": "手動",
     "mimoCodeProduct": "MiMo Code",
     "modelRequires": "{{product}} {{version}} が必要です",
     "modelRequiresClaude": "Claude Code CLI {{version}} が必要です",
     "modelRequiresCodex": "Codex CLI {{version}} が必要です",
     "noOutput": "コマンドの出力はありませんでした。",
     "ompProduct": "OMP",
-    "open": "開く",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
-    "openInstructions": "更新手順を開く",
-    "queued": "キュー待ち",
     "qwenCodeProduct": "Qwen Code",
     "readsBehindLatest": "Orca は {{location}} から {{agent}} {{version}} を読み取ります。最新リリースは {{latest}} です。",
     "readsVersion": "Orca は {{location}} から {{agent}} {{version}} を読み取ります。",
-    "sectionHeading": "CLI",
-    "showList": "一覧を表示",
-    "statusCount_one": "{{count}} 件の CLI アップデート",
-    "statusCount_other": "CLI アップデート {{count}} 件",
-    "statusUpdating": "CLI を更新中",
     "thisComputer": "このコンピューター",
-    "toastClose": "閉じる",
-    "toastDone_one": "{{count}} 件の CLI を更新しました",
-    "toastDone_other": "{{count}} 個の CLI を更新しました",
-    "toastFailedCount_one": "{{count}} 件の更新に失敗",
-    "toastFailedCount_other": "{{count}} 件の更新に失敗しました",
-    "toastRetry": "{{failed}} 件を再試行",
-    "toastUpdate": "{{total}} 件を更新",
-    "toastUpdating_one": "{{count}} 件中 {{current}} 件目の CLI を更新中",
-    "toastUpdating_other": "CLI を更新中（{{count}} 個中 {{current}} 個目）",
     "tryAgain": "再試行",
     "unreadAfterUpdate": "更新後、Orca は {{location}} のバージョンを読み取れませんでした。",
     "update": "更新",
-    "updateAll": "すべて更新",
-    "updateInstructions": "更新手順：",
     "updating": "更新中…",
     "versions": "{{installed}} → {{latest}}"
   },
@@ -3227,35 +3196,11 @@
           "agent": {
             "capability": {
               "setup": {
-                "status": {
-                  "5c9293e51a": "アプリのアクセスを確認する",
-                  "6d2b0a84e1": "このビルドでは利用できません",
-                  "8eccfcb314": "インストール済み",
-                  "9b33e7fb13": "インストールを確認しています",
-                  "aa8e143a2f": "インストールを確認できませんでした",
-                  "needsMacAccess": "macOS のアクセス許可が必要",
-                  "notInstalled": "未インストール",
-                  "requiresOrcaDesktop": "Orca Desktop が必要"
-                }
+                "status": {}
               }
             }
           },
-          "AgentCapabilitiesSetupAction": {
-            "1aa657d8f4": "一部の機能の設定には注意が必要です",
-            "1b51644c2d": "Agent はデスクトップを制御し、カーソルを移動したり、アプリをクリックしたり、入力したりできます。",
-            "362a07517d": "コンピュータ操作",
-            "5e8fe5a72d": "Agent が Orca のブラウザに直接アクセスできるようにすると、ページをテストし、スクリーンショットをキャプチャし、表示された内容に基づいて行動できるようになります。",
-            "ac07f8887f": "Agent オーケストレーション",
-            "b8dc9dd8a2": "インストール済み",
-            "c605f51f2b": "機能セットアップの準備完了",
-            "c61c91e642": "Agent が Orca を通じて調整し、大規模な複数ステップのタスクを完了まで進められるようにします。",
-            "disableRow": "{{title}} を無効にする",
-            "e638da007a": "Agent ブラウザの使用",
-            "e9eb197e12": "開かれたコンピュータ操作許可",
-            "enableRow": "{{title}} を有効にする",
-            "installSkills": "スキルをインストール",
-            "settingUp": "機能を設定中…"
-          },
+          "AgentCapabilitiesSetupAction": {},
           "agents": {
             "orchestration": {
               "OrchestrationPage": {
@@ -3272,28 +3217,8 @@
                 "79971d1539": "認証フローを再設計する",
                 "7b26349cb2": "pnpm 移行最新"
               },
-              "UsageAccountsCard": {
-                "29d0653961": "サインイン",
-                "4e71d72912": "Claude のサインインに失敗しました。",
-                "6986b36708": "表面レート制限とインラインのスワップ口座。",
-                "8919321417": "Codex のサインインに失敗しました。",
-                "945865332e": "サインインする",
-                "9ddeb558f9": "Claude アカウントが追加されました。",
-                "accountStatusUnknown": "アカウントのステータスが不明です",
-                "c7b90c140b": "Codex アカウントが追加されました。",
-                "d90d2e1f6d": "セッションと毎週の使用状況を追跡します。"
-              },
-              "UsagePage": {
-                "0470aaed99": "毎週",
-                "05ce4ecdd3": "38%使用",
-                "277a9c65a9": "Codex アカウント",
-                "4dce5ca3aa": "4d 3h でリセット",
-                "5e45fb1238": "1分前に更新されました",
-                "64265cb295": "29% 使用 5時間",
-                "6a4b1d3c38": "Codex",
-                "be5a165875": "切り替え先",
-                "f421abf962": "セッション"
-              }
+              "UsageAccountsCard": {},
+              "UsagePage": {}
             }
           },
           "AiCommitPrSettingsCard": {
@@ -3328,10 +3253,7 @@
             "f2034c4930": ">",
             "f39be6ca14": "/signup"
           },
-          "BrowserUseSkillSetupCard": {
-            "cbc45022d4": "Agent が Orca のブラウザでページに移動して確認できるようにします。",
-            "d5bb1cd4ba": "ブラウザ使用スキル"
-          },
+          "BrowserUseSkillSetupCard": {},
           "EditorAnimatedVisual": {
             "1fb29ad710": "見出し",
             "218503f9f3": "自動保存された",
@@ -3357,47 +3279,19 @@
               "setup": {
                 "checklist": {
                   "localized": {
-                    "copy": {
-                      "29aa2c2077": "通知を有効化",
-                      "2cf795433b": "複数のリポジトリで作業を開始",
-                      "42525ba8a4": "主要なリポジトリを Orca に取り込んでおくと、フォルダーを探し回らずに Agent の作業を始められます。",
-                      "43781563c3": "Orca から離れずに Web アプリを閲覧できます。任意の要素を選び、ソースとスタイルをそのままワンクリックで Agent に送れます。",
-                      "46db810da8": "デフォルトの Agent を選択",
-                      "56049b74c2": "インストールとセットアップのコマンドを自動で実行し、新規ワークツリーをすぐに Agent が使える状態にします。",
-                      "62bac8f43c": "2 つの異なるワークツリーで同時に作業できます。同じプロジェクト内でもそれぞれ分離されているので、2 つの機能を並列で進めるのに最適です。",
-                      "71bd9a8c95": "Agent の作業が完了したとき、対応が必要なとき、ブロックされたときに、すぐに気づけます。",
-                      "908898c3ee": "Orca のブラウザを使用",
-                      "agentSkillsDescription": "Agent が Orca のブラウザを操作し、コンピューターを制御し、複数ステップの作業を調整するためのスキルをインストールします。",
-                      "agentSkillsName": "Agent に Orca スキルを追加",
-                      "b8e5bae17f": "よく使う Agent をあらかじめ選んでおくと、作業をより速く始められます。",
-                      "eddc532e58": "ワークスペースのセットアップを自動化",
-                      "workOnTwoTasks": "2つのタスクを同時に進める"
-                    }
+                    "copy": {}
                   }
                 }
               },
               "usage": {
-                "tracking": {
-                  "00087eecb2": "接続されました · {{value0}}",
-                  "b94ec70eda": "追跡が設定されていません",
-                  "cc39a87288": "接続済み · システムのデフォルト"
-                }
+                "tracking": {}
               }
             }
           },
           "FeatureWallBody": {
             "25ec5356d6": "設定"
           },
-          "FeatureWallBrowserAction": {
-            "25dd101f15": "ブラウザのセットアップに注意が必要です",
-            "5022c43a88": "ブラウザを開けませんでした",
-            "5f97caf76b": "インストール中…",
-            "78e65f19d9": "ブラウザのセットアップに失敗しました",
-            "b7345c18db": "予期しないエラーが発生しました。",
-            "c9728107c5": "試してみる",
-            "c9eb68b474": "このワークツリーで利用できるワークスペースグループがまだありません。",
-            "e02b11e6b0": "ブラウザのセットアップが完了しました"
-          },
+          "FeatureWallBrowserAction": {},
           "FeatureWallModal": {
             "33dca8bbbe": "Orca のワークフローごとの短いツアー。",
             "3567e147c8": "Orca を知る"
@@ -3409,23 +3303,8 @@
             "69ea857689": "完了",
             "7593d15f94": "ワークフロー"
           },
-          "FeatureWallSetupChecklist": {
-            "13294d3405": "完了",
-            "1a6a7d6c80": "設定",
-            "713cc529a5": "マイルストーン"
-          },
-          "FeatureWallSetupWorkflowActions": {
-            "00078a6134": "設定で表示",
-            "14327073cc": "保存",
-            "486c2f4d8d": "まず git プロジェクトを追加してから、そのリポジトリのセットアップスクリプトを構成します。",
-            "522cce9e33": "プロジェクトを追加",
-            "5c5b65044e": "pnpm install",
-            "6299297dac": "セットアップスクリプトが保存されました",
-            "88469e926b": "セットアップスクリプト",
-            "a7463915b6": "セットアップスクリプトの保存に失敗しました",
-            "addProjectFirst": "まず、作業したいプロジェクトを追加してください。",
-            "f0bbf7da77": "試してみる"
-          },
+          "FeatureWallSetupChecklist": {},
+          "FeatureWallSetupWorkflowActions": {},
           "FeatureWallTourPanel": {
             "af7d622f6f": "任意"
           },
@@ -3434,17 +3313,7 @@
             "done": "完了",
             "reopenHint": "ヘルプ > Orca を探索 からいつでも再度開けます。"
           },
-          "FullDiskAccessSetupPrompt": {
-            "0d6efe9cf4": "プロジェクトやワークツリーが保護されたフォルダーにある場合、macOS で推奨されます。",
-            "48d87edcd2": "許可済み",
-            "6db9a69f4e": "推奨",
-            "6e3d62b816": "フルディスクアクセスを開く",
-            "bbb3f1e404": "確認中",
-            "bfa3402305": "権限をリクエストできませんでした",
-            "c566bca278": "フルディスクアクセス",
-            "dac08ec03e": "開いています…",
-            "fa809e8ada": "macOS のプライバシーとセキュリティを開きました"
-          },
+          "FullDiskAccessSetupPrompt": {},
           "KeepAwakeCard": {
             "209713d3c7": "任意"
           },
@@ -4143,11 +4012,7 @@
           "yoloModeLabel": "Yolo モード",
           "yoloPermissionsDescription": "Agent は確認なしでコマンドを実行しファイルを編集します。一部はサンドボックスも回避します。信頼できるプロジェクトでのみ使用してください。"
         },
-        "FeatureSetupInlineTerminal": {
-          "47fc6cc6dc": "スキルセットアップコマンド",
-          "789b59936e": "Enter キーを押してコマンドを実行し、要求されたら npx を確認します。これは、後で [設定] で設定することもできます。",
-          "c767ab7061": "スキルセットアップ"
-        },
+        "FeatureSetupInlineTerminal": {},
         "IntegrationsStep": {},
         "mac": {
           "notification": {
@@ -5998,33 +5863,25 @@
         "appearance": {
           "search": {
             "006e67b279": "ポート",
-            "00a028f25f": "使用量",
             "0709c794f7": "アプリウィンドウで Orca がどのように見えるかを選択します。",
             "07c7c38fac": "Orca インターフェースで使用されるフォントを選択します。",
             "08c86bf58e": "gitignore",
             "0952091186": "倍率",
             "0c83659f48": "ショートカット",
             "0ececfa190": "ステータスバーにライブワークスペースポートを表示します。",
-            "183e6b8ef9": "ZCode の使用量",
             "18b4c4c30b": "タイトルバーに Orca を表示します。",
             "19aa904233": "アプリアイコン",
             "1b404ee6ad": "Orca Mobile ボタンを表示",
             "1f2880a9d5": "orca",
             "20b33a61c8": "リモートホスト",
-            "20e7d30150": "OpenCode Go の使用量",
             "24094af355": "フォント",
-            "25e51b62ee": "レート制限",
             "262fe1d24f": "ダーク",
-            "2804a920ad": "gemini",
             "2cfb3420c0": "アプリアイコン",
             "2f12e1aa3a": "ui",
-            "35565867cb": "ムーンショット",
             "36e006efc1": "アプリ",
             "37e6b58b0e": "UIズーム",
             "3a9b69d734": "システム",
             "3ae5de6101": "ズーム",
-            "40c10c4deb": "Codex 使用量",
-            "40e5c3c285": "kimi",
             "4355f18ac6": "メモリ",
             "43cfba3b95": "サーバー",
             "44d873fd18": "ライト",
@@ -6035,9 +5892,7 @@
             "4d5b9427b5": "有効にすると、ウィンドウを閉じても Orca は終了せず、システムトレイで実行を続けます。",
             "4ddbde4999": "CPU",
             "5095258df2": "インターフェース",
-            "51b0ccd6a2": "google",
             "51f957ce39": "名前",
-            "585be839e9": "Gemini 使用量",
             "58f4e22fa2": "オートメーション",
             "5bff6a2ef0": "サイドバー",
             "5e5b8878bf": "スマートフォン",
@@ -6050,89 +5905,46 @@
             "71e06350b4": "テーマ",
             "74618577c7": "モバイル",
             "7f5d534f81": "オートメーションボタンを表示",
-            "7f72de7cbe": "OpenCode Go トークンとコストの使用状況をステータスバーに表示します。",
             "81ef5abc2f": "ステータスバーからリソースマネージャーを開くと、CPU、メモリ、ターミナルセッション、ワークスペースのディスク使用量を確認できます。",
             "839fb1e3ed": "ツールボックス",
             "896eb53fd4": "ステータスバー",
             "8b36fb3f64": "タイポグラフィ",
-            "8dfd676c28": "codex",
             "90bdc043ea": "ディスク",
-            "931c53cd16": "Claude 使用量",
-            "9660c5b2f1": "Gemini トークンとコストの使用状況をステータスバーに表示します。",
             "96b4fb0064": "ターミナル",
-            "96e32c1118": "MiniMax 使用量",
-            "97957e374e": "openai",
             "9c4d5f0894": "マネージャー",
             "9f2df826ac": "無視されました",
             "a0e09aed9c": "書体",
             "a278406ed5": "リモート",
             "a895d0f938": "ブランド",
-            "a9d56852eb": "opencode",
             "ac79fe4a04": "表示",
             "adddb91a3d": "アプリケーションインターフェース全体をスケーリングします。",
             "ae13a0d340": "左側のサイドバーの上部に [オートメーション] ボタンを表示します。",
-            "afbb6a3767": "トークン",
             "aff6e6afdf": "IDE フォント",
-            "antigravityKeyword": "antigravity",
-            "antigravityUsageDescription": "ステータスバーに Antigravity サブスクリプションの使用量を表示します。",
             "b186f3cefb": "自動化",
             "b8dc238d07": "リソースマネージャー",
-            "ba1f9d39a6": "Antigravity 使用量",
-            "balance": "残高",
             "bce3ac317a": "git",
             "bed343b03e": "タイトルバー",
             "c1bca1885a": "ファイルエクスプローラー",
-            "c29089716e": "Kimi 使用量",
-            "c5b9f8d1e3": "xai",
             "c690a15849": "リソース",
-            "c927a155d5": "ステータスバーに Kimi サブスクリプションの使用状況を表示します。",
-            "c9fe3a7876": "claude",
-            "ca64c95969": "Grok の使用状況",
             "cb1cc62cf8": "スペース",
             "cf409b6c4d": "ポート",
             "copilot": {
-              "description": "GitHub Copilot CLI の AI クレジットをステータスバーに表示します。",
-              "kw": {
-                "aic": "AI クレジット",
-                "copilot": "copilot",
-                "github": "github"
-              },
-              "title": "GitHub Copilot の使用量"
+              "kw": {}
             },
             "cursor": {
-              "34f2b8c539": "Cursor の使用状況",
-              "description": "このコンピュータの Cursor サインインから Cursor プラン使用状況を表示します。",
-              "kw": {
-                "cursor": "cursor"
-              }
+              "kw": {}
             },
-            "d16378a88f": "minimax",
             "d18b54ca90": "ドック",
             "d408ece868": "閉じるときにトレイへ最小化",
-            "d6c0a9e2f4": "grok",
-            "d77537b580": "opencode-go",
-            "d9e7cef86f": "Cookie",
             "dc02c8759d": "ワークスペース",
-            "de50c6f516": "ステータスバーに Claude トークンとコストの使用状況を表示します。",
-            "de586def95": "サブスクリプション",
-            "dea0a9a665": "anthropic",
-            "deepseek": "deepseek",
-            "deepseekDescription": "ステータスバーに DeepSeek API のプリペイド残高を表示します。",
-            "deepseekTitle": "DeepSeek 残高",
-            "e46178eb1b": "ステータスバーに MiniMax サブスクリプションの使用状況を表示します。",
             "e5bc35d59e": "ウィンドウ",
-            "e7d1b0f3a5": "Grok CLI OAuth から Grok の週次クレジット使用量を表示します。",
             "e80c2af428": "Dock とウィンドウのスイッチャーに表示されるアプリのアイコンを選択します。",
-            "e8d2710689": "Muse 使用量",
-            "e9e4412545": "Codex トークンとコストの使用状況をステータスバーに表示します。",
-            "edbf0f63a0": "料金",
             "f17d66d0d2": "ステータスバーに、リモートホストの接続状態を表示します。",
             "f4997e0f8a": "接続",
             "f586abfa35": "青",
             "fab91464dd": "ide",
             "fb2353b8dd": "タイトルバーアプリ名",
             "fe192b060e": "ホスト",
-            "glm": "グルム",
             "language": {
               "i18n": "i18n",
               "locale": "ロケール",
@@ -6146,9 +5958,6 @@
               "tintDescription": "左サイドバーをデフォルトのままにするか、色合いを付けます。ターミナルに合わせるには、ライトまたはダークのテーマで「ターミナルに合わせる」を選択します。"
             },
             "matchTerminal": "ターミナルに合わせる",
-            "meta": "meta",
-            "muse": "muse",
-            "museUsageDescription": "ステータスバーに Muse のサブスクリプションのクォータを表示します。",
             "showPinnedWorktreesInGroups": {
               "all": "全て",
               "description": "ピン留めしたワークツリーを Pinned に残したまま、すべて、プロジェクト、ステータス、PR にも表示します。",
@@ -6161,13 +5970,7 @@
               "workspace": "ワークスペース",
               "worktree": "ワークツリー"
             },
-            "statusBarUsageFormat": {
-              "description": "プレースホルダーを使って、ステータスバーでの各プロバイダーの使用量の表記をカスタマイズします。",
-              "format": "形式",
-              "placeholder": "プレースホルダー",
-              "template": "テンプレート",
-              "title": "使用量の表示形式"
-            },
+            "statusBarUsageFormat": {},
             "tray": {
               "background": "背景",
               "close": "近い",
@@ -6176,8 +5979,6 @@
               "system": "システムトレイ",
               "tray": "トレイ"
             },
-            "usagePercentageDisplayDescription": "プロバイダーの制限を使用済みまたは残りの割合で表示するかを選択します。",
-            "usagePercentageDisplayTitle": "使用率",
             "workspaceCardLayout": {
               "cardLayout": "カードレイアウト",
               "compact": "コンパクト",
@@ -6188,10 +5989,7 @@
               "workspaceCards": "ワークスペースカード",
               "workspaceOptions": "ワークスペースオプション",
               "worktreeCards": "ワークツリーカード"
-            },
-            "zai": "ザイ",
-            "zcode": "zコード",
-            "zcodeUsageDescription": "ZCode コーディングプランのクォータの使用状況をステータスバーに表示します。"
+            }
           }
         },
         "AppearanceAdvancedDisclosure": {
@@ -6263,10 +6061,7 @@
           "searchThemes": "テーマを検索…",
           "useTerminalTheme": "テーマの色を使用"
         },
-        "AppearanceWindowSidebarSection": {
-          "usagePercentageDisplayRemaining": "残り",
-          "usagePercentageDisplayUsed": "使用済み"
-        },
+        "AppearanceWindowSidebarSection": {},
         "AppIconSelector": {
           "415fa76f64": "選択したアプリのアイコン",
           "5f5142a62a": "前のアイコン",
@@ -6494,34 +6289,7 @@
             }
           },
           "use": {
-            "search": {
-              "02837ee497": "セッション",
-              "088e7a9012": "クロム",
-              "20c1323d1e": "コンピュータ操作",
-              "22fb801af8": "クロムプロファイル",
-              "2e1b09897b": "角",
-              "2fb24d17db": "Chrome、Edge、またはその他のブラウザから Cookie をインポートすると、Agent がログインを再利用できるようになります。",
-              "3f4c559deb": "円弧プロファイル",
-              "48557f639c": "ログイン",
-              "59968bb9b4": "認証されたブラウザ",
-              "62e2a790c0": "既存のセッション",
-              "63a66da648": "システムブラウザ",
-              "96ce3d2de2": "認証",
-              "9d97446873": "Agent",
-              "9e2bfa1405": "ブラウザの Cookie をインポートする",
-              "a2d489263e": "スキル",
-              "a57c2172dc": "Agent ブラウザ",
-              "a7e82445fa": "Browser Use スキルをインストールすると、Agent が Orca のブラウザを操作できるようになります。",
-              "ab349a2dd0": "アーク",
-              "ba4eb53b72": "ブラウザの使用",
-              "cee44fb442": "オートメーション",
-              "d5ad1f7aad": "インポート",
-              "d5afa54d21": "エッジプロファイル",
-              "e5a784bc54": "インストール",
-              "e72d500ca5": "ブラウザ使用スキルをインストールする",
-              "f5b8fdddf5": "orca-cli",
-              "fb8178824f": "Cookie"
-            }
+            "search": {}
           }
         },
         "BrowserDefaultZoomSetting": {
@@ -6597,42 +6365,11 @@
           "plainClickLabel": "プレーンクリック",
           "title": "ターミナル URL のクリック数"
         },
-        "BrowserUseComputerUseNotice": {
-          "333984cf90": "既存のブラウザセッションを使用する",
-          "79209b37b9": "Cookie のインポートが適切でない場合、コンピュータ操作はローカルアプリを制御し、該当する場合は既存のログインブラウザセッションを使用することがあります。Orca Computer Use スキルをインストールします。 macOS ではプライバシー許可も必要です。",
-          "9895ed44de": "コンピュータ操作を開く"
-        },
-        "BrowserUseEnableSwitch": {
-          "ce4d6f80d8": "Agent ブラウザの使用を有効にする"
-        },
-        "BrowserUseExamples": {
-          "1188e56af4": "プロンプトの例をコピーする",
-          "1199258ace": "コピー",
-          "2a180694f7": "試してみてください — プロンプトの例",
-          "59722f31b4": "「",
-          "5ec620ccc4": "コピーに失敗しました。",
-          "a602d43069": "{{value0}} をコピーしました。",
-          "b84807f228": "」",
-          "c5325e91f6": "これらのいずれかを、スキルがインストールされているプロジェクトの Claude Code、Codex、または別の Agent に貼り付けます。"
-        },
-        "BrowserUsePane": {
-          "0462565413": "再インポート",
-          "112f70adc4": "{{value0}} から最後にインポート",
-          "2ccfc9cff8": "インポート",
-          "4451b3c0a6": "ブラウザ使用スキルをインストールする",
-          "507fdae102": "Agent ブラウザの使用",
-          "67d9a53f47": "プロファイルを管理",
-          "68ea76eb71": "Browser Use スキルをインストールすると、Agent が Orca のブラウザを操作できるようになります。",
-          "72d4815523": "既存のログインを Orca に取り込み、Agent が認証されたページにアクセスできるようにします。デフォルトのプロファイルにインポートします。",
-          "96b91c6349": "コーディング Agent がログイン情報を使用してこのブラウザを操作できるようにします。",
-          "af8c83ed61": "Chrome、Edge、またはその他のブラウザから Cookie をインポートすると、Agent がログインを再利用できるようになります。",
-          "b3e79d1c51": "ブラウザの Cookie をインポートする",
-          "finishSteps": "コーディング Agent がログイン状態のままこのブラウザを操作できるようにします。以下の手順を完了してください。"
-        },
-        "BrowserUseSkillStep": {
-          "0871b6998d": "Agent が Orca のブラウザでページに移動して確認できるようにします。",
-          "459e24eebc": "ブラウザ使用スキル"
-        },
+        "BrowserUseComputerUseNotice": {},
+        "BrowserUseEnableSwitch": {},
+        "BrowserUseExamples": {},
+        "BrowserUsePane": {},
+        "BrowserUseSkillStep": {},
         "BundledSkillInstallStatus": {
           "connectHost": "この SSH ホストに接続すると、スキルをインストールできます。",
           "updateServer": "スキルをインストールするには、サーバーの Orca を更新してください。"
@@ -9941,7 +9678,6 @@
           "129ae9859c": "モバイルエミュレータ",
           "17bdee4ff1": "未保存の AI 設定を破棄しますか？",
           "1c87f8d024": "詳細設定",
-          "21f09426ea": "任意。Orca は既存のプロバイダーのログインと連携します。Orca に切り替えを任せたい場合にのみ、アカウントを追加してください。",
           "23931df7e8": "リモートホスト",
           "23bf7a1ad4": "ショートカット",
           "23c6874fdf": "AI 機能",
@@ -9950,7 +9686,6 @@
           "3de4bbb841": "ターミナル",
           "3eac6fb97f": "開発者ツール",
           "3f3e11cb5d": "コンピュータ操作",
-          "4198aae333": "AI プロバイダーアカウント",
           "43b68e10f0": "未保存の AI 設定があります。離れると破棄されます。",
           "475980f53d": "Orca を通じて複数のコーディング Agent を調整します。",
           "499c1cd7f9": "トラブルシューティングのための低レベルの互換性設定。",
@@ -9958,8 +9693,6 @@
           "65358016ea": "破棄",
           "65660d4548": "macOS のアクセス許可",
           "6742c7932c": "グローバルまたはプロジェクトごとにスコープ設定された、保存されたターミナルコマンド。",
-          "6855b0f77d": "Orca を並列 Agent 作業に活用するためのコアワークフローを完了します。",
-          "6d119427ef": "オンボーディングチェックリスト",
           "6d1a27e193": "テーマ、ズーム、アプリとターミナルの外観、サイドバー、ステータスバー。",
           "7118953f14": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
@@ -10024,12 +9757,9 @@
         "SettingsSidebar": {
           "5c9669ff9c": "プロジェクト",
           "60f8a673a7": "アプリに戻る",
-          "6503182299": "オンボーディングチェックリスト",
-          "82db1b7de4": "オンボーディングチェックリスト、{{value0}}/{{value1}} 完了。セットアップガイドを表示。",
           "dbceaa8840": "設定を検索",
           "df38d612b7": "まだ追加されたプロジェクトはありません。",
-          "e0900f83e7": "SSH",
-          "progressComplete": "{{value0}}/{{value1}} 完了"
+          "e0900f83e7": "SSH"
         },
         "shareSkills": {
           "57e360b791": "スキルで管理",
@@ -10488,18 +10218,7 @@
           "selectManualGroup": "Orca で追加したホストをすべて選択"
         },
         "StatusBarUsageFormatSetting": {
-          "placeholder": {
-            "namedUsagePools": "名前付き使用量プール（例: Antigravity や Cursor のプランプール）",
-            "optional": "内側のプレースホルダーが空の場合は省略されます",
-            "plan": "プラン (Codex)",
-            "provider": "プロバイダー名",
-            "reset": "リセットまでの時間 (例: 3h 15m)",
-            "resetAt": "リセット時刻 (例: 20:50)",
-            "windows": "時間枠ごとの使用率"
-          },
-          "previewBuiltin": "空欄にすると Orca の組み込みフォーマットを使用します。",
-          "previewLabel": "プレビュー",
-          "reset": "リセット"
+          "placeholder": {}
         },
         "terminal": {
           "clipboard": {
@@ -11346,14 +11065,8 @@
       },
       "setup": {
         "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Orca を並列 Agent 作業に活用するためのコアワークフローを完了します。",
-            "48a9e5ef2d": "はじめる",
-            "f3b5ffb2a6": "チェックリストを非表示"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value0}}/{{value1}} のセットアップ手順が完了しました"
-          }
+          "SetupGuideModal": {},
+          "SetupGuideProgressRing": {}
         }
       },
       "shared": {
@@ -12159,10 +11872,7 @@
           "wslUnverifiableTitle": "WSL ディストリビューション {{value0}} が実行中か確認できませんでした",
           "xcodeLicenseCause": "Git を実行するには、Xcode のライセンスに同意してください。"
         },
-        "SetupGuideSidebarEntry": {
-          "88d402b71d": "オンボーディングチェックリスト",
-          "b0a7bfc34c": "サイドバーから非表示"
-        },
+        "SetupGuideSidebarEntry": {},
         "SetupScriptCodeBlock": {
           "showLess": "折りたたむ",
           "showMore_one": "さらに {{count}} 行を表示",
@@ -12322,8 +12032,7 @@
           "c4f8e1b72a": "X",
           "cdc87f897e": "ドキュメント",
           "e565171a7c": "キーボードショートカット",
-          "eb9884e55b": "Discord",
-          "f8a2c91d4e": "マイルストーン"
+          "eb9884e55b": "Discord"
         },
         "SidebarToolbar": {
           "49f62c5665": "ワークスペースボード",
@@ -13579,9 +13288,7 @@
           "rangeLast90Days": "過去 90 日間"
         },
         "GrokUsagePane": {
-          "a7b8c9d0e1": "Grok アカウント設定",
           "b2d3e4f5c6": "Grok CLI OAuth (~/.grok/auth.json) から取得した週次サブスクリプションクレジット。ステータスバーと同じ情報源です。",
-          "c3e4f5a6b7": "アカウントで設定",
           "d4f5a6b7c8": "更新",
           "e5a6b7c8d9": "使用済み週次クレジット",
           "f6b7c8d9e0": "請求期間のリセット",
@@ -14043,33 +13750,25 @@
             "24ac89df1a": "リモートホスト",
             "25d8bbde69": "リセットを使用中…",
             "3325d996cb": "レート制限をリセット",
-            "3885eb74d8": "Claude 使用量",
             "38b5647724": "Codex 使用ランタイム",
-            "3bbf140864": "MiniMax 使用量",
             "3dd7ddfae1": "Claude の詳細とアカウント切り替えを開く",
             "4025a6f62f": "無制限",
             "4fba7dc1e7": "残高 {{value0}}",
             "54e8d6bb2d": "Fable",
             "59c6e7b4e0": "表示されているセッションが再開されます。他のものは、ワークツリーがアクティブになると再起動します。",
             "5c938d39ac": "週",
-            "5e59007df4": "Kimi 使用量",
             "6cd6650b4c": "セッションを再開する",
             "6d1042aa6f": "アクティブなアカウントの Codex レート制限リセット枠を 1 回使用し、対象の使用量ウィンドウを直ちにリセットします。",
             "75ded02687": "アカウントを管理…",
-            "8c86cd77b0": "OpenCode Go の使用量",
             "9659e38343": "ポート",
             "972a1ff497": "Codex の制限をリセットしますか？",
             "a79c64f87e": "Fable",
             "a95969101f": "{{value0}} クレジット",
             "addAnotherAccount": "別のアカウントを追加…",
-            "antigravityUsageMenu": "Antigravity 使用量",
             "ba55303942": "Codex の詳細とアカウント切り替えを開く",
-            "c0909c686e": "Codex 使用量",
             "c0e972d726": "キャンセル",
-            "c1df0d67ec": "Gemini 使用量",
             "c35af53b73": "サインイン",
             "c676918adc": "システムのデフォルト",
-            "c8857b40f7": "使用状況データを更新する",
             "cd9d7b40ff": "{{value0}} セッションを再起動します",
             "claudeConfirmAccountReset": "{{account}} の {{kind}} を 1 回使用し、{{effect}}。",
             "claudeConfirmAccountResetCount": "{{account}} の {{kind}}（{{count}} 回中 1 回）を使用し、{{effect}}。",
@@ -14104,18 +13803,13 @@
             "codexSignInError": "Codex のサインインに失敗しました。もう一度お試しください。",
             "codexSignInSuccess": "Codex にサインインしました",
             "confirmHostReset": "{{host}} の {{account}} の Codex レート制限リセット枠を 1 回使用し、対象の使用量ウィンドウを直ちにリセットします。",
-            "copilotUsageMenu": "Copilot の使用状況",
-            "cursorUsageMenu": "Cursor の使用状況",
             "d1e1a7a6bf": "リソースマネージャー",
-            "deepseekUsageMenu": "DeepSeek の残高",
             "e159fc1fd7": "今すぐリセット",
             "f077f586db": "今後表示しない",
             "f19a63e7cd": "サインインして使用状況を確認する",
             "ff0fbe9311": "アクティブ",
             "floatingTerminalNewActivity": "{{label}}、新規アクティビティ",
-            "grokUsageMenu": "Grok の使用状況",
             "hiddenUsageProviders": "ほかに: {{value0}}",
-            "museUsageMenu": "Muse 使用量",
             "rateLimitResetsAvailable_one": "リセットが {{count}} 回利用可能",
             "rateLimitResetsAvailable_other": "レート制限リセットが {{count}} 回利用可能",
             "rateLimitResetsUnsupportedAntigravity_one": "{{count}} 回のリセットが利用可能 · Antigravity で受け取る",
@@ -14134,24 +13828,10 @@
             "staleCodexSessions_other": "{{count}} 件の Codex セッションがまだ以前のアカウントを使用しています。",
             "useResetTooltip_one": "リセット {{count}} 回のうち 1 回を使用します",
             "useResetTooltip_other": "リセット {{count}} 回のうち 1 回を使用します",
-            "windowWeeks": "{{value0}}週",
-            "zcodeUsageMenu": "ZCode の使用量"
+            "windowWeeks": "{{value0}}週"
           },
-          "StatusBarUsageChangeNotices": {
-            "compactBody": "プロバイダーごとに主要な指標を1つ表示します。より多くの上限を表示するには、使用量メニューで「<detailed>詳細</detailed>」を選択してください。",
-            "compactTitle": "使用量がコンパクト表示になりました"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "アカウントを接続する",
-            "84c3b15dca": "Agent の使用量制限",
-            "97957ad3a3": "AI プロバイダーアカウントに接続すると、その使用状況をリアルタイムで確認し、アカウント間を簡単に切り替えることができます。",
-            "9a542f46c7": "ステータスバーから隠す",
-            "caa0f39811": "サポート:",
-            "d663430cf9": "使用状況の追跡を設定",
-            "remoteAccounts": "アカウント",
-            "remoteLabel": "{{host}} の使用量はありません",
-            "remoteNoUsageYet": "まだ使用量はありません。そのホストでサインインしてください。"
-          },
+          "StatusBarUsageChangeNotices": {},
+          "StatusBarUsageEmptyCta": {},
           "tooltip": {
             "0d8d7cfe15": "Claude セッションを待機中",
             "1292d4f2ee": "利用不可",
@@ -14271,13 +13951,7 @@
             "showRemaining": "残りの使用量を表示",
             "showUsed": "使用済みの使用量を表示"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "body": "残量表示にしたい場合は、[設定] で変更できます。",
-            "dismiss": "閉じる",
-            "gotIt": "了解",
-            "openSettings": "設定を開く",
-            "title": "使用状況に、使用済みの割合を表示するようになりました"
-          },
+          "UsagePercentageDisplayChangeNotice": {},
           "usagePercentageLabel": {
             "bare": "{{value0}}%",
             "remaining": "残り {{value0}}%",
@@ -14298,7 +13972,6 @@
             "notChecked": "未確認",
             "notSignedIn": "未サインイン",
             "noUsageData": "使用量データなし",
-            "openDetails": "使用量の詳細を開く",
             "refreshing": "更新中…",
             "refreshProvider": "{{provider}} の使用状況を更新",
             "resetsIn": "{{duration}}後にリセット",
@@ -15487,11 +15160,9 @@
       },
       "useSettingsNavigationMetadata": {
         "0059bd17f3": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
-        "0505d0df29": "Orca を始めましょう",
         "09607cb0fe": "Git とソース管理",
         "0c6ee88a5f": "入力と編集",
         "13241992bd": "一般",
-        "17005c73d4": "セットアップとマイルストーンの手順については、オンボーディングチェックリストを開いてください。",
         "1cd25673df": "モバイル",
         "1e761cff2b": "モバイルエミュレータ",
         "1f452cbd4c": "選択と編集の動作。",
@@ -15509,13 +15180,10 @@
         "4a728cd56b": "まだ形になりつつある新機能。試してみてください。",
         "580a04cd81": "詳細設定",
         "58a868e8e4": "オーケストレーション",
-        "5f32ac08f3": "コア Orca ワークフローのオンボーディングチェックリストを完了します。",
         "65b19f5bde": "フローティングワークスペース",
         "65ec7d1968": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
         "6a50cdcd7c": "音声",
-        "724c440e72": "はじめる",
         "7682607591": "Agent およびターミナルイベントのネイティブデスクトップ通知。",
-        "7c79d3b7bf": "任意",
         "8400cfe1c1": "匿名の使用状況データとテレメトリ制御。",
         "8ac3de82f5": "オンデバイスモデルを使用したローカルの音声からテキストへのディクテーション。",
         "8c197f74a1": "ブラウザ",
@@ -15539,7 +15207,6 @@
         "d91ae31fbd": "macOS のアクセス許可",
         "dcd0d9b74f": "よく使う操作のキーボードショートカット。",
         "de0c2907a1": "リモート Orca サーバー",
-        "ded9e9032f": "オンボーディングチェックリスト",
         "dev": "開発者ツール",
         "devBadge": "Dev",
         "devDescription": "UI の状態を確認するための開発者専用ツール。",
@@ -15552,8 +15219,6 @@
         "devSearchNotificationPlaygroundDescription": "代表的なトーストと通知の UI 状態をトリガーします。",
         "e338c507c1": "トラブルシューティングのための低レベルの互換性設定。",
         "e815fd01bd": "ホームページ、リンクルーティング、およびセッション Cookie。",
-        "ea0b1bc7b8": "セットアップガイド",
-        "f70ac54d38": "AI プロバイダーアカウント",
         "pluginsDescription": "Orca プラグインをインストール・管理します（アルファ版）。",
         "pluginsTitle": "プラグイン",
         "projectHostsSummary": "{{value0}} 台のホスト",
@@ -17216,7 +16881,6 @@
         "noImage": "{{agent}} が画像を作成しませんでした。説明を言い換えてみてください。",
         "placeholder": "見た目を説明してください…",
         "signedOut": "{{agent}} にサインインしていません。サインインしてから、もう一度お試しください。",
-        "signIn": "サインイン",
         "signInAgent": "{{agent}} にサインイン",
         "signInToGenerate": "生成するにはサインイン…",
         "timedOut": "{{agent}} の処理に時間がかかりすぎました。もう一度お試しください。",
@@ -21349,14 +21013,11 @@
         "ineligible": "この Google アカウントでは Antigravity を使用できません。",
         "keepsOwnLogin": "このチャットは agy 独自の Google ログインを使い続けます。新規チャットでは {{method}} を使用します。",
         "menuTitle": "Antigravity のサインイン方法",
-        "moreOptions": "その他のオプション…",
         "noSubscription": "この Google アカウントには Antigravity のサブスクリプションがありません。",
         "otherWays": "API キーまたは gcloud でサインインすることもできます。",
         "otherWaysLabel": "その他のサインイン方法",
-        "otherWaysMenu": "その他のサインイン方法…",
         "refused": "Google がこのチャットの認証情報を拒否しました。",
         "runsOn": "実行元: {{program}}",
-        "settings": "サインイン設定…",
         "signedOut": "Antigravity にサインインしていません。",
         "signInGoogle": "Google でサインイン",
         "switched": "Antigravity は {{method}} を使用するようになりました。",
@@ -22779,7 +22440,6 @@
         "notSent": "送信されませんでした: {{agent}} にサインインしていません。",
         "notSignedIn": "{{agent}} にサインインしていません。",
         "notSignedInOnAccount": "{{agent}} に「{{account}}」アカウントでサインインしていません。",
-        "opensAntigravitySettings": "設定 → アカウント → Antigravity を開きます",
         "runsCommand": "ターミナルで {{command}} を実行します",
         "signedIn": "サインインしました。もう一度送信してください。",
         "signIn": "サインイン",
@@ -23244,7 +22904,6 @@
         "accountOutOfQuota": "{{account}} は {{time}} までクォータ切れです",
         "accountOutOfQuotaAuto": "{{account}} の利用枠は {{time}} までありません · {{autoTime}} に自動再開",
         "accountUnavailable": "このチャットは別のアカウントに移せません。別の Agent に引き継いでください。",
-        "addAccount": "アカウントを追加…",
         "autoAt": "{{time}} に自動再開",
         "autoContinueSettings": "自動続行の設定",
         "autoOn": "{{time}} に自動再開",
@@ -23532,7 +23191,7 @@
         "terminalTip": "<em>設定 → チャット UI</em> でいつでも元に戻せます。<em>+</em> メニューから任意の Agent をターミナルで起動することもできます。",
         "terminalTipCaption": "タブバーの <em>+</em> をクリックし、<em>(CLI)</em> と表示された Agent を選択します。チャット Agent の CLI がインストールされている場合は、その行にカーソルを合わせてターミナルアイコンをクリックすると CLI を使用できます。",
         "terminalTipHow": "ターミナルで Agent を起動する方法を表示",
-        "terminalTipWeb": "<em>設定 → オンボーディングチェックリスト</em> でいつでも元に戻せます。<em>+</em> メニューから任意の Agent をターミナルで起動することもできます。",
+        "terminalTipWeb": "<em>+</em> メニューから任意の Agent をターミナルで起動することもできます。",
         "terminalUi": "ターミナル UI",
         "turnOnChat": "今すぐオンにする",
         "useTerminalInstead": "代わりにターミナルを使用",
@@ -25473,7 +25132,7 @@
   "featureWall": {
     "steps": {
       "browser": {
-        "description": "Orca のブラウザでアプリを実行し、選択した UI 要素を Agent に送信。Agent にウェブページを操作させることもできます。",
+        "description": "Orca のブラウザで、作業の隣でアプリを実行できます。",
         "name": "ブラウザ"
       },
       "editor": {
@@ -25502,10 +25161,7 @@
         "description": "Agent、テスト、開発ログを同時に確認できます。",
         "name": "ターミナル"
       },
-      "usage": {
-        "description": "接続済みの全アカウントの使用量とレート制限を確認し、切り替え時を把握できます。",
-        "name": "使用量"
-      }
+      "usage": {}
     },
     "tiles": {
       "tile01": {
@@ -25538,9 +25194,7 @@
       "tile10": {
         "title": "キーボード中心の操作"
       },
-      "tile11": {
-        "title": "使用量とレート制限を把握"
-      },
+      "tile11": {},
       "tile12": {
         "title": "PDF、画像、CSV、Markdown"
       }
@@ -25961,7 +25615,6 @@
     "exploreOrca": "Orca を探索",
     "file": "ファイル",
     "forceReload": "強制リロード",
-    "gettingStarted": "Orca を使い始める",
     "help": "ヘルプ",
     "hide": "Orca を非表示",
     "hideOthers": "ほかを非表示",
@@ -26941,28 +26594,15 @@
         }
       },
       "statusBar": {
-        "antigravityToggleDescription": "アクティブなワークスペースの Antigravity サブスクリプション使用量を表示します。",
-        "claudeToggleDescription": "アクティブなワークスペースの Claude トークンとコストの使用状況を表示します。",
-        "codexToggleDescription": "アクティブなワークスペースの Codex トークンとコストの使用状況を表示します。",
-        "copilotToggleDescription": "GitHub Copilot CLI アカウントの残り AI クレジットを表示します。",
-        "cursorToggleDescription": "cursor-agent または Cursor IDE でサインインしている場合に Cursor プランの使用状況を表示します。",
-        "deepseekToggleDescription": "DeepSeek API のプリペイド残高を表示します。",
-        "geminiToggleDescription": "アクティブなワークスペースの Gemini トークンとコストの使用状況を表示します。",
         "gitBlameDescription": "カーソル行を最後に変更した人をステータスバーに表示します。",
         "gitBlameKeywordAuthor": "作成者",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordCommit": "コミット",
         "gitBlameTitle": "Git blame",
         "gitBlameToggleDescription": "カーソル行を最後に変更した人と、その変更からの経過時間を表示します。クリックするとコミットを開きます。",
-        "grokToggleDescription": "Grok CLI でサインインしている場合に Grok サブスクリプションのクレジット使用量を表示します。",
-        "kimiToggleDescription": "アクティブなワークスペースの Kimi サブスクリプション使用状況を表示します。",
-        "minimaxToggleDescription": "アクティブなワークスペースの MiniMax サブスクリプション使用状況を表示します。",
-        "museToggleDescription": "Muse CLI から取得した Muse サブスクリプションのクォータを表示します。",
-        "opencodeGoToggleDescription": "アクティブなワークスペースの OpenCode Go トークンと使用コストを表示します。",
         "portsToggleDescription": "ライブワークスペースポートを表示します。ワークスペーススコープのポートと外部リスナーの場合はこれをクリックします。",
         "resourceUsageToggleDescription": "リソースマネージャーを表示します。クリックすると、CPU、メモリ、セッション、デーモンコントロール、ワークスペースディスクスキャンの情報を確認できます。",
-        "sshToggleDescription": "設定済み SSH ホストとリモート Orca ホストがある場合に表示します。",
-        "zcodeToggleDescription": "ZCode コーディングプランのクォータ使用量を表示します。"
+        "sshToggleDescription": "設定済み SSH ホストとリモート Orca ホストがある場合に表示します。"
       },
       "tilingWindowMode": {
         "description": "最小化ボタンと最大化ボタンを非表示にし、ワークスペースのタブを上端に移動します。ウィンドウの移動とサイズ変更はウィンドウマネージャーで行います。",
@@ -27510,9 +27150,7 @@
         "unavailable": "ブラウザ ID が利用できません。"
       }
     },
-    "browserUse": {
-      "teamDisabled": "Browser Use はチームによってオフにされています。"
-    },
+    "browserUse": {},
     "chat": {
       "description": "チャットの外観と動作を選びます。",
       "launch": {
@@ -28116,9 +27754,7 @@
       "teamDisabledRelay": "Orca Relay はチームによってオフにされています。LAN を使用してください。"
     },
     "navigation": {
-      "accounts": {
-        "description": "Claude、Codex、Antigravity、OpenCode Go、MiniMax、Grok のアカウント切り替えと使用量の設定（任意）。"
-      }
+      "accounts": {}
     },
     "network": {
       "proxyUrlErrors": {

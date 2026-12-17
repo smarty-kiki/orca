@@ -166,7 +166,8 @@ export const storedAutomationSaved = {
         launch: z
           .object({
             model: z.string().optional(),
-            options: z.record(z.string(), z.string()).optional()
+            options: z.record(z.string(), z.string()).optional(),
+            arguments: z.string().optional()
           })
           .optional()
       })

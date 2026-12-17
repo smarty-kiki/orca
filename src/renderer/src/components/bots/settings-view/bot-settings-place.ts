@@ -6,6 +6,7 @@ import { translate } from '@/i18n/i18n'
 export type BotSettingsPage =
   | 'agent'
   | 'permissions'
+  | 'arguments'
   | 'computer'
   | 'look-around'
   | 'tidy-up'
@@ -56,6 +57,8 @@ export function botSettingsPageTitle(page: BotSettingsPage): string {
       return translate('bots.settingsView.agent', 'Agent and model')
     case 'permissions':
       return translate('settings.bots.permissions', 'Permissions')
+    case 'arguments':
+      return translate('settings.bots.arguments', 'Arguments')
     case 'computer':
       return translate('bots.settingsView.computer', 'Computer')
     case 'look-around':

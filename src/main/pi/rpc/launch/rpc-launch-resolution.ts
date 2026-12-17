@@ -11,20 +11,21 @@ import { agentSessionProviderHandleKey } from '../../../../shared/agent-session/
 import { requireLegacyAgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
 import type { resolveCliCommand } from '../../../../shared/shell/command-resolution/node-cli-command-resolution'
 import { hasReachedAppVersion } from '../../../../shared/app-lifecycle/identity/app-version'
-import {
-  checkAgentCliVersion,
-  type AgentCliVersionCheck,
-  type AgentCliVersionReader
-} from '../../../agent-launch/preflight/agent-cli-version-probe'
+import type { AgentCliVersionReader } from '../../../agent-launch/preflight/agent-cli-version-probe'
 import { AgentCliInstallationError } from '../../../native-chat/agent-launch/agent-cli-installation-error'
 import {
   resolveAgainAfterRefreshOnMissingProgram,
   assertStructuredAgentResolutionCurrent,
-  type StructuredAgentResolutionOperation,
-  resolveStructuredAgentCommand,
   type StructuredAgentCommand,
-  type StructuredAgentCommandSettings
+  type StructuredAgentCommandSettings,
+  type StructuredAgentResolutionOperation
 } from '../../../native-chat/agent-launch/structured-agent-command-resolution'
+export {
+  PI_RPC_MINIMUM_VERSIONS,
+  checkPiRpcVersion,
+  resolvePiRpcCommand
+} from './rpc-launch-command'
+import { checkPiRpcVersion, resolvePiRpcCommand } from './rpc-launch-command'
 import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-session/launch/structured-agent-launch-composition'
 import { isWindowsProcessStartTimeAvailable } from '../../../windows/windows-process-table'
 import { sessionIdFromFileName } from '../../../ai-vault/parsing/session-scanner-accumulator'
@@ -65,52 +66,14 @@ export type PiRpcLaunchPartDeps = {
   resolveFullAccess?: () => boolean
   ensureBackgroundWorkBridge?: () => Promise<PiBackgroundWorkLaunch | null>
   managedExtensionsEnabled?: () => boolean
+  resolveLaunchArgs?: () => Promise<string[]> | string[]
   logger?: StructuredAgentSessionLogger
   /** Where a chat's standing instructions are written for Pi to read. */
   dataDirectory: string
 }
 
-// RPC turns require agent_settled (Pi 0.84+); older versions remain terminal-only.
-export const PI_RPC_MINIMUM_VERSIONS = ['0.84.0'] as const
 // Before 1.5.1 Pi shrinks prompt images but sends steered and follow-up ones as given.
 const PI_SHRINKS_EVERY_IMAGE_VERSION = '1.5.1'
-
-export function resolvePiRpcCommand(
-  env: Readonly<Record<string, string>>,
-  commandSettings: StructuredAgentCommandSettings = {},
-  resolve?: typeof resolveCliCommand
-): StructuredAgentCommand {
-  const homePath = env.HOME ?? env.USERPROFILE
-  return resolveStructuredAgentCommand(
-    'pi',
-    commandSettings,
-    { pathEnv: env.PATH ?? env.Path ?? null, ...(homePath ? { homePath } : {}) },
-    resolve ? { resolve } : {}
-  )
-}
-
-export function checkPiRpcVersion(
-  launch: {
-    operation?: StructuredAgentResolutionOperation
-    command: string
-    prefixArgs?: readonly string[]
-    cwd: string
-    env: Record<string, string>
-  },
-  read?: AgentCliVersionReader
-): Promise<AgentCliVersionCheck> {
-  return checkAgentCliVersion(
-    {
-      program: launch.command,
-      prefixArgs: launch.prefixArgs,
-      cwd: launch.cwd,
-      env: launch.env,
-      operation: launch.operation
-    },
-    PI_RPC_MINIMUM_VERSIONS,
-    read
-  )
-}
 
 /** Resolve chat/catalog launches identically; refresh the environment once if Pi is missing. */
 export function resolvePiRpcInvocation(deps: {
@@ -151,6 +114,8 @@ export function piRpcLaunchPart(
     }
     const accountHome = requireLegacyAgentSessionAccountHome(record.accountHome)
     const cwd = await basis.launchDirectory()
+    const launchArgs =
+      record.launchArgs ?? (deps.resolveLaunchArgs ? await deps.resolveLaunchArgs() : undefined)
     const { env, command, prefixArgs } = await resolvePiRpcInvocation({
       accountDir: accountHome.path,
       resolveEnvironment: basis.environment,
@@ -238,6 +203,7 @@ export function piRpcLaunchPart(
       launch: {
         command,
         prefixArgs,
+        ...(launchArgs ? { extraArgs: [...launchArgs] } : {}),
         fullAccess: deps.resolveFullAccess?.() ?? true,
         previous,
         ...(sessionFile || forkFile

@@ -16,7 +16,12 @@ function launchKey(setup: BotAgentSetup | undefined): string {
   const options = Object.entries(setup?.launch?.options ?? {}).sort(([a], [b]) =>
     a.localeCompare(b)
   )
-  return JSON.stringify([setup?.agent ?? null, setup?.launch?.model ?? null, options])
+  return JSON.stringify([
+    setup?.agent ?? null,
+    setup?.launch?.model ?? null,
+    options,
+    setup?.launch?.arguments ?? null
+  ])
 }
 
 export function sameBotAgentSetup(

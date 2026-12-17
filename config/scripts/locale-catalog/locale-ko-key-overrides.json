@@ -359,12 +359,6 @@
   "auto.components.feature.wall.EditorAnimatedVisual.e16479c1c5": {
     "ko": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
   },
-  "auto.components.feature.wall.FeatureWallSetupChecklist.713cc529a5": {
-    "ko": "마일스톤"
-  },
-  "auto.components.feature.wall.FullDiskAccessSetupPrompt.0d6efe9cf4": {
-    "ko": "프로젝트나 워크트리가 보호된 폴더에 있는 경우 macOS에서 권장됩니다."
-  },
   "auto.components.feature.wall.ReviewNotesAnimatedVisual.1eee3a397e": {
     "ko": "src/server/migrate.ts (diff)"
   },
@@ -415,12 +409,6 @@
   },
   "auto.components.feature.wall.agents.orchestration.StatusesPage.7b26349cb2": {
     "ko": "pnpm migrate latest"
-  },
-  "auto.components.feature.wall.agents.orchestration.UsageAccountsCard.6986b36708": {
-    "ko": "사용량 한도를 표시하고 계정을 인라인으로 전환하세요."
-  },
-  "auto.components.feature.wall.agents.orchestration.UsageAccountsCard.945865332e": {
-    "ko": "로그인 중"
   },
   "auto.components.feature.wall.review.notes.diff.rows.f621c734f8": {
     "ko": "메모 · 줄"
@@ -1256,20 +1244,11 @@
   "auto.components.settings.agents.search.77c02fa3c3": {
     "ko": "Windows"
   },
-  "auto.components.settings.appearance.search.00a028f25f": {
-    "ko": "사용량"
-  },
   "auto.components.settings.appearance.search.0c83659f48": {
     "ko": "단축키"
   },
-  "auto.components.settings.appearance.search.35565867cb": {
-    "ko": "Moonshot"
-  },
   "auto.components.settings.appearance.search.3a9b69d734": {
     "ko": "시스템"
-  },
-  "auto.components.settings.appearance.search.40e5c3c285": {
-    "ko": "kimi"
   },
   "auto.components.settings.appearance.search.43cfba3b95": {
     "ko": "서버"
@@ -1283,17 +1262,11 @@
   "auto.components.settings.appearance.search.71e06350b4": {
     "ko": "테마"
   },
-  "auto.components.settings.appearance.search.97957e374e": {
-    "ko": "OpenAI"
-  },
   "auto.components.settings.appearance.search.bce3ac317a": {
     "ko": "git"
   },
   "auto.components.settings.appearance.search.c690a15849": {
     "ko": "리소스"
-  },
-  "auto.components.settings.appearance.search.de586def95": {
-    "ko": "구독"
   },
   "auto.components.settings.appearance.search.e5bc35d59e": {
     "ko": "창"
@@ -1351,21 +1324,6 @@
   },
   "auto.components.settings.browser.search.c3d89ed4d0": {
     "ko": "새로 열린 브라우저 탭에 적용되는 확대/축소 수준입니다."
-  },
-  "auto.components.settings.browser.use.search.2e1b09897b": {
-    "ko": "Edge"
-  },
-  "auto.components.settings.browser.use.search.3f4c559deb": {
-    "ko": "Arc 프로필"
-  },
-  "auto.components.settings.browser.use.search.a57c2172dc": {
-    "ko": "agent-browser"
-  },
-  "auto.components.settings.browser.use.search.ab349a2dd0": {
-    "ko": "Arc"
-  },
-  "auto.components.settings.browser.use.search.d5afa54d21": {
-    "ko": "Edge 프로필"
   },
   "auto.components.settings.commit.message.ai.search.37c65bbb44": {
     "ko": "수정"
@@ -1990,9 +1948,6 @@
   },
   "auto.components.settings.voice.pane.search.f6e0dfa61c": {
     "ko": "클라우드"
-  },
-  "auto.components.setup.guide.SetupGuideProgressRing.dac3a4724a": {
-    "ko": "설정 단계 {{value1}}개 중 {{value0}}개 완료"
   },
   "auto.components.sidebar.AddRepoCreateStep.0ae45b8238": {
     "ko": "my-project"
@@ -2756,9 +2711,6 @@
   "sessionHistory.settings.computersConsent": {
     "ko": "각 컴퓨터는 자체 에이전트 대화와 도구 출력의 검색 가능한 사본을 보관합니다. 이 데이터는 해당 컴퓨터 밖으로 전송되지 않습니다."
   },
-  "settings.appearance.statusBar.zcodeToggleDescription": {
-    "ko": "ZCode Coding Plan 할당량 사용량을 표시합니다."
-  },
   "auto.components.settings.AppearancePane.ef89200c1f": {
     "ko": "터미널 창에 없을 때."
   },
@@ -2806,9 +2758,6 @@
   },
   "auto.components.settings.appearance.search.d18b54ca90": {
     "ko": "Dock"
-  },
-  "auto.components.settings.appearance.search.zcodeUsageDescription": {
-    "ko": "상태 표시줄에 ZCode Coding Plan 할당량 사용량을 표시합니다."
   },
   "auto.components.settings.terminal.search.3023e01415": {
     "ko": "개별 터미널 색상을 재정의합니다."
@@ -3473,9 +3422,6 @@
   "auto.components.settings.browser.search.sshWorkspaceRouting.network": {
     "ko": "네트워크"
   },
-  "auto.components.settings.browser.use.search.9d97446873": {
-    "ko": "에이전트"
-  },
   "auto.components.settings.BrowserLinkRoutingModifierSetting.titleSystem": {
     "ko": "Shift를 누른 채 클릭하면 웹 브라우저에서 열기"
   },
@@ -3640,9 +3586,6 @@
   },
   "auto.components.settings.OrchestrationPane.coordinatorApprovalsKeywordPermission": {
     "ko": "권한"
-  },
-  "auto.components.settings.Settings.6855b0f77d": {
-    "ko": "Orca를 병렬 에이전트 작업에 유용하게 만드는 핵심 워크플로를 완료합니다."
   },
   "sessionHistory.settings.open": {
     "ko": "열기"

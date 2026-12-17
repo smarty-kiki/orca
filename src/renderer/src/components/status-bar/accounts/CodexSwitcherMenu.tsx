@@ -81,8 +81,6 @@ function CodexSwitcherForOwner({
     isRedeemingReset,
     isSwitching,
     open,
-    openSettingsPage,
-    openSettingsTarget,
     providerAccountHostLabel,
     reauthenticatingAccountId,
     resetBlocked,
@@ -301,15 +299,6 @@ function CodexSwitcherForOwner({
           heading={t('auto.components.status.bar.AccountSwitchList.accounts', 'Accounts')}
           targets={selectedGroup?.targets ?? []}
           panelShowsActiveAccount={!(activeSignInRequired && canSignInLocally)}
-          onOpenSettings={() => {
-            openSettingsTarget({
-              pane: 'accounts',
-              repoId: null,
-              sectionId: 'accounts-codex',
-              hostScope: owner.target
-            })
-            openSettingsPage()
-          }}
         >
           {rows.filter((row) => !isUnavailableUsageRow(row)).map(renderRow)}
           {unavailableUsageRows.length > 0 ? (

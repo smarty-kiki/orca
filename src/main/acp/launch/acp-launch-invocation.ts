@@ -72,7 +72,7 @@ export async function resolveAcpLaunchUserOverrides(
   let userArgs: string[] = []
   if (allowUserOverrides && kept !== 'only' && spec.userLaunchArgs) {
     try {
-      const raw = resolveLaunchArgs ? await resolveLaunchArgs() : (basis.record.launchArgs ?? [])
+      const raw = basis.record.launchArgs ?? (resolveLaunchArgs ? await resolveLaunchArgs() : [])
       userArgs = spec.userLaunchArgs(raw, env, cwd)
     } catch (error) {
       if (!kept) {

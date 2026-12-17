@@ -259,7 +259,6 @@ describe('pure usage-limit notice rows in the main transcript', () => {
       switching: null,
       switchTo: () => {},
       signInWithGoogle: () => {},
-      openSettings: () => {},
       refresh: () => {},
       detection: {
         method,
@@ -364,7 +363,6 @@ describe('pure usage-limit notice rows in the main transcript', () => {
         switching: null,
         switchTo: () => {},
         signInWithGoogle: () => {},
-        openSettings: () => {},
         refresh: () => {},
         detection: {
           method: 'oauth-personal',
@@ -468,7 +466,6 @@ describe('pure usage-limit notice rows in the main transcript', () => {
         switching: null,
         switchTo: () => {},
         signInWithGoogle: () => {},
-        openSettings: () => {},
         refresh: () => {},
         detection: {
           method: 'oauth-personal',

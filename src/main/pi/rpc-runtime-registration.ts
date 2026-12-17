@@ -28,7 +28,8 @@ function createPiRpcAdapter(context: StructuredAgentAdapterContext): StructuredA
         piRpcLaunchPart({
           logger: deps.logger,
           dataDirectory: deps.stateDirectory,
-          managedExtensionsEnabled: deps.piManagedExtensionsEnabled
+          managedExtensionsEnabled: deps.piManagedExtensionsEnabled,
+          resolveLaunchArgs: () => deps.resolveLaunchArgs('pi')
         })
       ),
     ...(deps.openPiConnection ? { openConnection: deps.openPiConnection } : {}),

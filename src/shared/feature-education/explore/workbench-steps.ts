@@ -29,8 +29,7 @@ export const WORKBENCH_STEPS: readonly WorkbenchStep[] = [
     id: 'browser',
     name: 'Browser',
     subtitle: 'Browser',
-    description:
-      "Run your app in Orca's browser, send selected UI elements to agents, and let your agents interact with your webpage."
+    description: "Run your app in Orca's browser beside your work."
   }
 ] as const
 

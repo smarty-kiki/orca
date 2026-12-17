@@ -99,7 +99,6 @@
       "showAccount": "Hesabı göster",
       "signedInUnread": "agy'de oturum açık",
       "signInAgain": "Yeniden oturum aç",
-      "signInEllipsis": "Oturum aç…",
       "signInGoogle": "Google ile oturum aç",
       "signInHelp": "Oturum açma yardımı",
       "switched": "Şu hesaba geçildi: {{account}}",
@@ -374,18 +373,11 @@
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
-    "cardLabel": "Ajan CLI güncellemeleri",
-    "cardLater": "Daha sonra",
     "claudeProduct": "Claude Code",
-    "cliOnHost": "{{host}} üzerindeki {{cli}}",
     "codebuddyProduct": "CodeBuddy Code",
     "codexProduct": "Codex CLI",
-    "commandCopied": "Komut kopyalandı",
-    "commandNotCopied": "Komut kopyalanamadı",
-    "copied": "Kopyalandı",
     "copilotProduct": "GitHub Copilot CLI",
     "copilotShortProduct": "Copilot CLI",
-    "copyCommand": "Kopyala",
     "cursorProduct": "Cursor CLI",
     "devinProduct": "Devin CLI",
     "dshProduct": "DeepSeek Harness",
@@ -395,50 +387,27 @@
     "failedChipTooltip": "Güncelleme yapılamadı. Ayrıntılar için tıklayın.",
     "failedDescription": "Orca, <strong>{{host}}</strong> üzerinde {{product}} sürümünü <strong>{{installedVersion}}</strong> sürümünden <strong>{{latestVersion}}</strong> sürümüne yükseltmek için <code>{{command}}</code> komutunu çalıştırdı ancak güncelleme yapılamadı.",
     "failedDescriptionNoCommand": "Orca, <strong>{{host}}</strong> üzerinde {{product}} güncellemesini yapamadı.",
-    "failedStatus": "Başarısız",
     "failedTitle": "{{product}} güncellenemedi",
     "gooseProduct": "Goose CLI",
     "grokProduct": "Grok Build",
     "hermesProduct": "Hermes Agent",
-    "hideList": "Listeyi gizle",
     "kiloProduct": "Kilo CLI",
     "kimiProduct": "Kimi Code",
-    "manualHint": "Terminalde çalıştırın:",
-    "manualSection": "Manuel güncelleme",
     "mimoCodeProduct": "MiMo Code",
     "modelRequires": "{{product}} {{version}} gerektirir",
     "modelRequiresClaude": "Claude Code CLI {{version}} gerektirir",
     "modelRequiresCodex": "Codex CLI {{version}} gerektirir",
     "noOutput": "Komut çıktı vermedi.",
     "ompProduct": "OMP",
-    "open": "Aç",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
-    "openInstructions": "Güncelleme talimatlarını aç",
-    "queued": "Kuyrukta",
     "qwenCodeProduct": "Qwen Code",
     "readsBehindLatest": "Orca, {{agent}} {{version}} sürümünü {{location}} konumundan okuyor; en son sürüm {{latest}}.",
     "readsVersion": "Orca, {{agent}} {{version}} sürümünü {{location}} konumundan okuyor.",
-    "sectionHeading": "CLI'lar",
-    "showList": "Listeyi göster",
-    "statusCount_one": "{{count}} CLI güncellemesi",
-    "statusCount_other": "{{count}} CLI güncellemesi",
-    "statusUpdating": "CLI'ler güncelleniyor",
     "thisComputer": "Bu bilgisayar",
-    "toastClose": "Kapat",
-    "toastDone_one": "{{count}} CLI güncellendi",
-    "toastDone_other": "{{count}} CLI güncellendi",
-    "toastFailedCount_one": "{{count}} güncelleme başarısız oldu",
-    "toastFailedCount_other": "{{count}} güncelleme başarısız oldu",
-    "toastRetry": "Yeniden dene ({{failed}})",
-    "toastUpdate": "Güncelle ({{total}})",
-    "toastUpdating_one": "CLI güncelleniyor: {{current}}/{{count}}",
-    "toastUpdating_other": "CLI'ler güncelleniyor: {{current}}/{{count}}",
     "tryAgain": "Yeniden deneyin",
     "unreadAfterUpdate": "Orca, güncellemeden sonra {{location}} konumundaki programın sürümünü okuyamadı.",
     "update": "Güncelle",
-    "updateAll": "Tümünü güncelle",
-    "updateInstructions": "Güncelleme talimatları:",
     "updating": "Güncelleniyor…",
     "versions": "{{installed}} → {{latest}}"
   },
@@ -3227,35 +3196,11 @@
           "agent": {
             "capability": {
               "setup": {
-                "status": {
-                  "5c9293e51a": "uygulama erişimi kontrol ediliyor",
-                  "6d2b0a84e1": "Bu derlemede kullanılamıyor",
-                  "8eccfcb314": "Kuruldu",
-                  "9b33e7fb13": "Kurulum kontrol ediliyor",
-                  "aa8e143a2f": "Kurulum kontrol edilemedi",
-                  "needsMacAccess": "macOS erişimi gerekiyor",
-                  "notInstalled": "Yüklü değil",
-                  "requiresOrcaDesktop": "Orca Desktop gerekiyor"
-                }
+                "status": {}
               }
             }
           },
-          "AgentCapabilitiesSetupAction": {
-            "1aa657d8f4": "Bazı yetenek kurulumları dikkat gerektiriyor",
-            "1b51644c2d": "Ajanların masaüstünü kontrol etmesine izin verin; herhangi bir uygulamada imleci hareket ettirebilir, tıklayabilir ve yazabilirler.",
-            "362a07517d": "Bilgisayar Kullanımı",
-            "5e8fe5a72d": "Ajanlara Orca'nın tarayıcısına doğrudan erişim verin; böylece sayfaları test edebilir, ekran görüntüsü alabilir ve gördükleri üzerinde işlem yapabilirler.",
-            "ac07f8887f": "Ajan Orkestrasyonu",
-            "b8dc9dd8a2": "Kuruldu",
-            "c605f51f2b": "Yetenek kurulumu hazır",
-            "c61c91e642": "Büyük, çok adımlı görevlerin tamamlanmaya devam etmesi için ajanların Orca üzerinden koordinasyon sağlamasına izin verin.",
-            "disableRow": "{{title}} özelliğini devre dışı bırak",
-            "e638da007a": "Ajan Tarayıcı Kullanımı",
-            "e9eb197e12": "Bilgisayar Kullanımı izinleri açıldı",
-            "enableRow": "{{title}} özelliğini etkinleştir",
-            "installSkills": "Becerileri yükle",
-            "settingUp": "Yetenekler ayarlanıyor…"
-          },
+          "AgentCapabilitiesSetupAction": {},
           "agents": {
             "orchestration": {
               "OrchestrationPage": {
@@ -3272,28 +3217,8 @@
                 "79971d1539": "auth akışını yeniden tasarla",
                 "7b26349cb2": "pnpm migrate latest"
               },
-              "UsageAccountsCard": {
-                "29d0653961": "Oturum aç",
-                "4e71d72912": "Claude'da oturum açılamadı.",
-                "6986b36708": "Hız sınırlarını görünür kılın ve hesapları satır içinde değiştirin.",
-                "8919321417": "Codex'te oturum açılamadı.",
-                "945865332e": "Oturum açılıyor",
-                "9ddeb558f9": "Claude hesabı eklendi.",
-                "accountStatusUnknown": "Hesap durumu bilinmiyor",
-                "c7b90c140b": "Codex hesabı eklendi.",
-                "d90d2e1f6d": "Oturum ve haftalık kullanımı izleyin."
-              },
-              "UsagePage": {
-                "0470aaed99": "Haftalık",
-                "05ce4ecdd3": "%38 kullanıldı",
-                "277a9c65a9": "Codex Hesabı",
-                "4dce5ca3aa": "4g 3s içinde sıfırlanır",
-                "5e45fb1238": "1dk önce güncellendi",
-                "64265cb295": "%29 kullanıldı, 5s",
-                "6a4b1d3c38": "Codex",
-                "be5a165875": "Şuna geç:",
-                "f421abf962": "Oturum"
-              }
+              "UsageAccountsCard": {},
+              "UsagePage": {}
             }
           },
           "AiCommitPrSettingsCard": {
@@ -3328,10 +3253,7 @@
             "f2034c4930": ">",
             "f39be6ca14": "/signup"
           },
-          "BrowserUseSkillSetupCard": {
-            "cbc45022d4": "Ajanların Orca'nın tarayıcısında sayfalarda gezinmesini ve sayfaları doğrulamasını sağlar.",
-            "d5bb1cd4ba": "Tarayıcı Kullanımı becerisi"
-          },
+          "BrowserUseSkillSetupCard": {},
           "EditorAnimatedVisual": {
             "1fb29ad710": "Başlıklar",
             "218503f9f3": "otomatik kaydedildi",
@@ -3357,47 +3279,19 @@
               "setup": {
                 "checklist": {
                   "localized": {
-                    "copy": {
-                      "29aa2c2077": "Bildirimleri açın",
-                      "2cf795433b": "Birden fazla repoda çalışmaya başlayın",
-                      "42525ba8a4": "Klasör aramadan ajan işine başlayabilmeniz için önemli repolarınızı Orca'ya getirin.",
-                      "43781563c3": "Orca'dan çıkmadan web uygulamanıza göz atın. Herhangi bir öğeyi seçin ve tam kaynağını ve stillerini tek tıklamayla bir ajana gönderin.",
-                      "46db810da8": "Varsayılan ajanınızı seçin",
-                      "56049b74c2": "Her yeni worktree'nin ajanlar için hazır olması için kurulum komutlarını otomatik olarak çalıştırın.",
-                      "62bac8f43c": "Aynı anda 2 farklı worktree'de çalışın. Her biri izole edilmiştir (aynı proje içinde bile). Aynı anda 2 özellik üzerinde çalışmak için idealdir.",
-                      "71bd9a8c95": "Bir ajan işini bitirdiği, dikkat gerektirdiği veya engellendiği anı hemen öğrenin.",
-                      "908898c3ee": "Orca'nın tarayıcısını kullanın",
-                      "agentSkillsDescription": "Ajanların Orca'nın tarayıcısını kullanmak, bilgisayarınızı kontrol etmek ve birden fazla adımdan oluşan işleri koordine etmek için kullandığı becerileri yükleyin.",
-                      "agentSkillsName": "Ajanlara Orca becerilerini kazandırın",
-                      "b8e5bae17f": "Tercih ettiğiniz ajan önceden seçili olduğu için yeni işlere daha hızlı başlayın.",
-                      "eddc532e58": "Çalışma alanı kurulumunu otomatikleştirin",
-                      "workOnTwoTasks": "Aynı anda iki görev üzerinde çalışın"
-                    }
+                    "copy": {}
                   }
                 }
               },
               "usage": {
-                "tracking": {
-                  "00087eecb2": "Bağlandı · {{value0}}",
-                  "b94ec70eda": "İzleme kurulmadı",
-                  "cc39a87288": "Bağlandı · Sistem varsayılanı"
-                }
+                "tracking": {}
               }
             }
           },
           "FeatureWallBody": {
             "25ec5356d6": "Kurulum"
           },
-          "FeatureWallBrowserAction": {
-            "25dd101f15": "Tarayıcı kurulumu dikkat gerektiriyor",
-            "5022c43a88": "Tarayıcı açılamadı",
-            "5f97caf76b": "Kuruluyor…",
-            "78e65f19d9": "Tarayıcı kurulumu başarısız oldu",
-            "b7345c18db": "Beklenmeyen bir hata oluştu.",
-            "c9728107c5": "Deneyin",
-            "c9eb68b474": "Bu worktree için henüz kullanılabilir bir çalışma alanı grubu yok.",
-            "e02b11e6b0": "Tarayıcı kurulumu hazır"
-          },
+          "FeatureWallBrowserAction": {},
           "FeatureWallModal": {
             "33dca8bbbe": "Orca'nın iş akışlarını tek tek gösteren kısa bir tur.",
             "3567e147c8": "Orca'yı tanıyın"
@@ -3409,23 +3303,8 @@
             "69ea857689": "Tamamlandı",
             "7593d15f94": "İş Akışları"
           },
-          "FeatureWallSetupChecklist": {
-            "13294d3405": "Bitti",
-            "1a6a7d6c80": "Kurulum",
-            "713cc529a5": "Kilometre Taşları"
-          },
-          "FeatureWallSetupWorkflowActions": {
-            "00078a6134": "Ayarlarda görüntüle",
-            "14327073cc": "Kaydet",
-            "486c2f4d8d": "Önce bir git projesi ekleyin, ardından o repository için kurulum betiğini yapılandırın.",
-            "522cce9e33": "Proje ekle",
-            "5c5b65044e": "pnpm install",
-            "6299297dac": "Kurulum betiği kaydedildi",
-            "88469e926b": "Kurulum betiği",
-            "a7463915b6": "Kurulum betiği kaydedilemedi",
-            "addProjectFirst": "Önce üzerinde çalışmak istediğiniz bir proje ekleyin.",
-            "f0bbf7da77": "Deneyin"
-          },
+          "FeatureWallSetupChecklist": {},
+          "FeatureWallSetupWorkflowActions": {},
           "FeatureWallTourPanel": {
             "af7d622f6f": "Opsiyonel"
           },
@@ -3434,17 +3313,7 @@
             "done": "Bitti",
             "reopenHint": "Yardım > Orca'yı keşfet bölümünden istediğiniz zaman yeniden açın."
           },
-          "FullDiskAccessSetupPrompt": {
-            "0d6efe9cf4": "Projeler veya worktree'ler korunan klasörlerde bulunduğunda macOS'ta önerilir.",
-            "48d87edcd2": "Verildi",
-            "6db9a69f4e": "Önerilir",
-            "6e3d62b816": "Tam Disk Erişimini Aç",
-            "bbb3f1e404": "Kontrol ediliyor",
-            "bfa3402305": "İzin istenemedi",
-            "c566bca278": "Tam Disk Erişimi",
-            "dac08ec03e": "Açılıyor...",
-            "fa809e8ada": "macOS Gizlilik ve Güvenlik açıldı"
-          },
+          "FullDiskAccessSetupPrompt": {},
           "KeepAwakeCard": {
             "209713d3c7": "Opsiyonel"
           },
@@ -4143,11 +4012,7 @@
           "yoloModeLabel": "Yolo modu",
           "yoloPermissionsDescription": "Ajanlar sormadan komut çalıştırır ve dosyaları düzenler; bazıları da korumalı alanlarını atlar. Yalnızca güvendiğiniz projelerde kullanın."
         },
-        "FeatureSetupInlineTerminal": {
-          "47fc6cc6dc": "Beceri kurulum komutu",
-          "789b59936e": "Komutu çalıştırmak için Enter'a basın ve sorulursa npx'i onaylayın. Bunu Ayarlar'da daha sonra da kurabilirsiniz.",
-          "c767ab7061": "Beceri kurulumu"
-        },
+        "FeatureSetupInlineTerminal": {},
         "IntegrationsStep": {},
         "mac": {
           "notification": {
@@ -5998,33 +5863,25 @@
         "appearance": {
           "search": {
             "006e67b279": "portlar",
-            "00a028f25f": "kullanım",
             "0709c794f7": "Orca'nın uygulama penceresinde nasıl göründüğünü seçin.",
             "07c7c38fac": "Orca arayüzü tarafından kullanılan yazı tipini seçin.",
             "08c86bf58e": "gitignore",
             "0952091186": "ölçek",
             "0c83659f48": "kısayol",
             "0ececfa190": "Durum çubuğunda canlı çalışma alanı portlarını gösterin.",
-            "183e6b8ef9": "ZCode Kullanımı",
             "18b4c4c30b": "Başlık çubuğunda Orca'yı gösterin.",
             "19aa904233": "Uygulama Simgesi",
             "1b404ee6ad": "Orca Mobile Düğmesini Göster",
             "1f2880a9d5": "orca",
             "20b33a61c8": "Uzak Sunucular",
-            "20e7d30150": "OpenCode Go Kullanımı",
             "24094af355": "yazı tipi",
-            "25e51b62ee": "hız sınırı",
             "262fe1d24f": "koyu",
-            "2804a920ad": "gemini",
             "2cfb3420c0": "uygulama simgesi",
             "2f12e1aa3a": "ui",
-            "35565867cb": "moonshot",
             "36e006efc1": "uygulama",
             "37e6b58b0e": "UI Yakınlaştırma",
             "3a9b69d734": "sistem",
             "3ae5de6101": "yakınlaştırma",
-            "40c10c4deb": "Codex Kullanımı",
-            "40e5c3c285": "kimi",
             "4355f18ac6": "bellek",
             "43cfba3b95": "sunucu",
             "44d873fd18": "açık",
@@ -6035,9 +5892,7 @@
             "4d5b9427b5": "Etkinleştirildiğinde, pencereyi kapatmak Orca'nın çıkmak yerine sistem tepsisinde çalışmaya devam etmesini sağlar.",
             "4ddbde4999": "cpu",
             "5095258df2": "arayüz",
-            "51b0ccd6a2": "google",
             "51f957ce39": "ad",
-            "585be839e9": "Gemini Kullanımı",
             "58f4e22fa2": "otomasyon",
             "5bff6a2ef0": "kenar çubuğu",
             "5e5b8878bf": "telefon",
@@ -6050,89 +5905,46 @@
             "71e06350b4": "Tema",
             "74618577c7": "mobil",
             "7f5d534f81": "Otomasyonlar Düğmesini Göster",
-            "7f72de7cbe": "Durum çubuğunda OpenCode Go token ve maliyet kullanımını gösterin.",
             "81ef5abc2f": "CPU ve bellek kullanımını, terminal oturumlarını ve çalışma alanı disk kullanımını görmek için durum çubuğundan Kaynak Yöneticisini açın.",
             "839fb1e3ed": "araç kutusu",
             "896eb53fd4": "durum çubuğu",
             "8b36fb3f64": "tipografi",
-            "8dfd676c28": "codex",
             "90bdc043ea": "disk",
-            "931c53cd16": "Claude Kullanımı",
-            "9660c5b2f1": "Durum çubuğunda Gemini token ve maliyet kullanımını gösterin.",
             "96b4fb0064": "terminal",
-            "96e32c1118": "MiniMax Kullanımı",
-            "97957e374e": "openai",
             "9c4d5f0894": "yönetici",
             "9f2df826ac": "yok sayıldı",
             "a0e09aed9c": "yazı tipi",
             "a278406ed5": "uzak",
             "a895d0f938": "marka",
-            "a9d56852eb": "opencode",
             "ac79fe4a04": "göster",
             "adddb91a3d": "Tüm uygulama arayüzünü ölçeklendirin.",
             "ae13a0d340": "Sol kenar çubuğunun üstünde Otomasyonlar düğmesini gösterin.",
-            "afbb6a3767": "token'lar",
             "aff6e6afdf": "IDE Yazı Tipi",
-            "antigravityKeyword": "antigravity",
-            "antigravityUsageDescription": "Durum çubuğunda Antigravity abonelik kullanımını gösterin.",
             "b186f3cefb": "otomasyonlar",
             "b8dc238d07": "Kaynak Yöneticisi",
-            "ba1f9d39a6": "Antigravity kullanımı",
-            "balance": "bakiye",
             "bce3ac317a": "git",
             "bed343b03e": "başlık çubuğu",
             "c1bca1885a": "dosya gezgini",
-            "c29089716e": "Kimi Kullanımı",
-            "c5b9f8d1e3": "xai",
             "c690a15849": "kaynak",
-            "c927a155d5": "Durum çubuğunda Kimi abonelik kullanımını gösterin.",
-            "c9fe3a7876": "claude",
-            "ca64c95969": "Grok Kullanımı",
             "cb1cc62cf8": "alan",
             "cf409b6c4d": "Portlar",
             "copilot": {
-              "description": "GitHub Copilot CLI yapay zekâ kredilerini durum çubuğunda göster.",
-              "kw": {
-                "aic": "yapay zekâ kredileri",
-                "copilot": "copilot",
-                "github": "github"
-              },
-              "title": "GitHub Copilot kullanımı"
+              "kw": {}
             },
             "cursor": {
-              "34f2b8c539": "Cursor Kullanımı",
-              "description": "Bu bilgisayardaki Cursor oturumundan Cursor plan kullanımını gösterin.",
-              "kw": {
-                "cursor": "cursor"
-              }
+              "kw": {}
             },
-            "d16378a88f": "minimax",
             "d18b54ca90": "dock",
             "d408ece868": "Kapatınca Sistem Tepsisine Küçült",
-            "d6c0a9e2f4": "grok",
-            "d77537b580": "opencode-go",
-            "d9e7cef86f": "çerez",
             "dc02c8759d": "çalışma alanı",
-            "de50c6f516": "Durum çubuğunda Claude token ve maliyet kullanımını gösterin.",
-            "de586def95": "abonelik",
-            "dea0a9a665": "anthropic",
-            "deepseek": "deepseek",
-            "deepseekDescription": "DeepSeek API ön ödemeli bakiyenizi durum çubuğunda gösterin.",
-            "deepseekTitle": "DeepSeek bakiyesi",
-            "e46178eb1b": "Durum çubuğunda MiniMax abonelik kullanımını gösterin.",
             "e5bc35d59e": "pencere",
-            "e7d1b0f3a5": "Grok CLI OAuth'tan haftalık kredi kullanımını gösterin.",
             "e80c2af428": "Dock ve pencere değiştiricide gösterilen uygulama simgesini seçin.",
-            "e8d2710689": "Muse kullanımı",
-            "e9e4412545": "Durum çubuğunda Codex token ve maliyet kullanımını gösterin.",
-            "edbf0f63a0": "maliyet",
             "f17d66d0d2": "Durum çubuğunda uzak sunucu bağlantı durumunu gösterin.",
             "f4997e0f8a": "bağlantı",
             "f586abfa35": "mavi",
             "fab91464dd": "ide",
             "fb2353b8dd": "Başlık Çubuğu Uygulama Adı",
             "fe192b060e": "sunucu",
-            "glm": "glm",
             "language": {
               "i18n": "i18n",
               "locale": "yerel ayar",
@@ -6146,9 +5958,6 @@
               "tintDescription": "Sol kenar çubuğunu varsayılan bırakın veya renklendirin. Terminali izlemek için açık veya koyu tema olarak Terminalle Eşleştir seçeneğini seçin."
             },
             "matchTerminal": "Terminalle Eşleştir",
-            "meta": "meta",
-            "muse": "muse",
-            "museUsageDescription": "Muse abonelik kotasını durum çubuğunda göster.",
             "showPinnedWorktreesInGroups": {
               "all": "tümü",
               "description": "Sabitlenmiş worktree'ler Sabitlenenler listesinde kalır ve ayrıca Tümü, Proje, Durum ve PR listelerinde de görünür.",
@@ -6161,13 +5970,7 @@
               "workspace": "çalışma alanı",
               "worktree": "worktree"
             },
-            "statusBarUsageFormat": {
-              "description": "Her sağlayıcının kullanım bilgisinin durum çubuğunda nasıl gösterileceğini yer tutucularla özelleştirin.",
-              "format": "biçim",
-              "placeholder": "yer tutucu",
-              "template": "şablon",
-              "title": "Kullanım biçimi"
-            },
+            "statusBarUsageFormat": {},
             "tray": {
               "background": "arka plan",
               "close": "kapat",
@@ -6176,8 +5979,6 @@
               "system": "sistem tepsisi",
               "tray": "tepsi"
             },
-            "usagePercentageDisplayDescription": "Sağlayıcı sınırlarında kullanım yüzdesinin mi yoksa kalan yüzdenin mi gösterileceğini seçin.",
-            "usagePercentageDisplayTitle": "Kullanım yüzdeleri",
             "workspaceCardLayout": {
               "cardLayout": "kart düzeni",
               "compact": "kompakt",
@@ -6188,10 +5989,7 @@
               "workspaceCards": "çalışma alanı kartları",
               "workspaceOptions": "çalışma alanı seçenekleri",
               "worktreeCards": "worktree kartları"
-            },
-            "zai": "zai",
-            "zcode": "zcode",
-            "zcodeUsageDescription": "Durum çubuğunda ZCode Coding Plan kota kullanımını gösterin."
+            }
           }
         },
         "AppearanceAdvancedDisclosure": {
@@ -6263,10 +6061,7 @@
           "searchThemes": "Temalarda ara…",
           "useTerminalTheme": "Tema renklerini kullan"
         },
-        "AppearanceWindowSidebarSection": {
-          "usagePercentageDisplayRemaining": "Kalan",
-          "usagePercentageDisplayUsed": "Kullanılan"
-        },
+        "AppearanceWindowSidebarSection": {},
         "AppIconSelector": {
           "415fa76f64": "Seçili uygulama simgesi",
           "5f5142a62a": "Önceki simge",
@@ -6494,34 +6289,7 @@
             }
           },
           "use": {
-            "search": {
-              "02837ee497": "oturum",
-              "088e7a9012": "chrome",
-              "20c1323d1e": "bilgisayar kullanımı",
-              "22fb801af8": "chrome profili",
-              "2e1b09897b": "edge",
-              "2fb24d17db": "Ajanların girişlerinizi yeniden kullanabilmesi için Chrome, Edge veya diğer tarayıcılardan çerezleri içe aktarın.",
-              "3f4c559deb": "arc profili",
-              "48557f639c": "giriş",
-              "59968bb9b4": "kimliği doğrulanmış tarayıcı",
-              "62e2a790c0": "mevcut oturum",
-              "63a66da648": "sistem tarayıcısı",
-              "96ce3d2de2": "kimlik doğrulama",
-              "9d97446873": "ajan",
-              "9e2bfa1405": "Tarayıcı Çerezlerini İçe Aktar",
-              "a2d489263e": "beceri",
-              "a57c2172dc": "agent-browser",
-              "a7e82445fa": "Ajanların Orca'nın tarayıcısını çalıştırabilmesi için Tarayıcı Kullanımı becerisini yükleyin.",
-              "ab349a2dd0": "arc",
-              "ba4eb53b72": "tarayıcı kullanımı",
-              "cee44fb442": "otomasyon",
-              "d5ad1f7aad": "içe aktar",
-              "d5afa54d21": "edge profili",
-              "e5a784bc54": "kur",
-              "e72d500ca5": "Tarayıcı Kullanımı Becerisini Yükle",
-              "f5b8fdddf5": "orca-cli",
-              "fb8178824f": "çerezler"
-            }
+            "search": {}
           }
         },
         "BrowserDefaultZoomSetting": {
@@ -6597,42 +6365,11 @@
           "plainClickLabel": "Düz tıklama",
           "title": "Terminal URL tıklamaları"
         },
-        "BrowserUseComputerUseNotice": {
-          "333984cf90": "Mevcut bir tarayıcı oturumunu kullan",
-          "79209b37b9": "Çerez içe aktarma uygun değilse Computer Use, yerel uygulamaları kontrol edebilir ve uygun olduğunda mevcut oturum açılmış tarayıcı oturumlarını kullanabilir. Orca Computer Use becerisini yükleyin; macOS ayrıca gizlilik izinleri gerektirir.",
-          "9895ed44de": "Computer Use'u Aç"
-        },
-        "BrowserUseEnableSwitch": {
-          "ce4d6f80d8": "Ajan Tarayıcı Kullanımını Etkinleştir"
-        },
-        "BrowserUseExamples": {
-          "1188e56af4": "Örnek istemi kopyala",
-          "1199258ace": "Kopyala",
-          "2a180694f7": "Deneyin: örnek istemler",
-          "59722f31b4": "\"",
-          "5ec620ccc4": "Kopyalanamadı.",
-          "a602d43069": "{{value0}} kopyalandı.",
-          "b84807f228": "\"",
-          "c5325e91f6": "Bunlardan herhangi birini, becerinin yüklü olduğu bir projede Claude Code, Codex veya başka bir ajana yapıştırın."
-        },
-        "BrowserUsePane": {
-          "0462565413": "Yeniden içe aktar",
-          "112f70adc4": "Son içe aktarma: {{value0}}",
-          "2ccfc9cff8": "İçe Aktar",
-          "4451b3c0a6": "Browser Use Becerisini Yükle",
-          "507fdae102": "Ajan Tarayıcı Kullanımı",
-          "67d9a53f47": "Profilleri yönet",
-          "68ea76eb71": "Ajanların Orca'nın tarayıcısını kullanabilmesi için Browser Use becerisini yükleyin.",
-          "72d4815523": "Ajanların kimlik doğrulaması gereken sayfalara erişebilmesi için mevcut girişlerinizi Orca'ya taşıyın. Varsayılan profile aktarır.",
-          "96b91c6349": "Kodlama ajanlarının bu tarayıcıyı sizin girişlerinizle kullanmasına izin verin.",
-          "af8c83ed61": "Ajanların girişlerinizi yeniden kullanabilmesi için Chrome, Edge veya diğer tarayıcılardan çerezleri içe aktarın.",
-          "b3e79d1c51": "Tarayıcı Çerezlerini İçe Aktar",
-          "finishSteps": "Kodlama ajanlarının oturum açtığınız hesaplarla bu tarayıcıyı kullanmasına izin verin. Aşağıdaki adımları tamamlayın."
-        },
-        "BrowserUseSkillStep": {
-          "0871b6998d": "Ajanların Orca'nın tarayıcısında sayfalarda gezinmesini ve doğrulama yapmasını sağlar.",
-          "459e24eebc": "Browser Use becerisi"
-        },
+        "BrowserUseComputerUseNotice": {},
+        "BrowserUseEnableSwitch": {},
+        "BrowserUseExamples": {},
+        "BrowserUsePane": {},
+        "BrowserUseSkillStep": {},
         "BundledSkillInstallStatus": {
           "connectHost": "Becerilerini yüklemek için bu SSH sunucusuna bağlanın.",
           "updateServer": "Becerilerini yüklemek için sunucudaki Orca'yı güncelleyin."
@@ -9941,7 +9678,6 @@
           "129ae9859c": "Mobil Emülatör",
           "17bdee4ff1": "Kaydedilmemiş yapay zekâ ayarları atılsın mı?",
           "1c87f8d024": "Gelişmiş",
-          "21f09426ea": "İsteğe bağlı. Orca, mevcut sağlayıcı girişlerinizle çalışır; hesapları yalnızca Orca'nın aralarında geçiş yapmanıza yardımcı olmasını istiyorsanız ekleyin.",
           "23931df7e8": "Uzak Sunucular",
           "23bf7a1ad4": "Kısayollar",
           "23c6874fdf": "AI Özellikleri",
@@ -9950,7 +9686,6 @@
           "3de4bbb841": "Terminal",
           "3eac6fb97f": "Geliştirici Araçları",
           "3f3e11cb5d": "Bilgisayar Kullanımı",
-          "4198aae333": "AI Sağlayıcı Hesapları",
           "43b68e10f0": "Kaydedilmemiş yapay zekâ ayarlarınız var. Çıkarsanız bunlar atılır.",
           "475980f53d": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
           "499c1cd7f9": "Sorun giderme için düşük seviyeli uyumluluk ayarları.",
@@ -9958,8 +9693,6 @@
           "65358016ea": "At",
           "65660d4548": "macOS İzinleri",
           "6742c7932c": "Genel olarak veya proje başına kapsamlandırılmış, kayıtlı terminal komutları.",
-          "6855b0f77d": "Orca'yı paralel ajan çalışması için kullanışlı kılan temel iş akışlarını tamamlayın.",
-          "6d119427ef": "Başlangıç kontrol listesi",
           "6d1a27e193": "Tema, yakınlaştırma, uygulama ve terminal görünümü, kenar çubukları ve durum çubuğu.",
           "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
           "7210ac09c4": "Ajan etkinliği ve terminal olayları için yerel masaüstü bildirimleri.",
@@ -10024,12 +9757,9 @@
         "SettingsSidebar": {
           "5c9669ff9c": "Projeler",
           "60f8a673a7": "Uygulamaya dön",
-          "6503182299": "Başlangıç kontrol listesi",
-          "82db1b7de4": "Başlangıç kontrol listesi, {{value1}} adımdan {{value0}} tanesi tamamlandı. Kurulum kılavuzunu göster.",
           "dbceaa8840": "Ayarlarda ara",
           "df38d612b7": "Henüz proje eklenmedi.",
-          "e0900f83e7": "SSH",
-          "progressComplete": "{{value0}}/{{value1}} tamamlandı"
+          "e0900f83e7": "SSH"
         },
         "shareSkills": {
           "57e360b791": "Beceriler bölümünde yönet",
@@ -10488,18 +10218,7 @@
           "selectManualGroup": "Orca'da eklenen tüm SSH sunucularını seç"
         },
         "StatusBarUsageFormatSetting": {
-          "placeholder": {
-            "namedUsagePools": "adlandırılmış kullanım havuzları, örn. Antigravity ve Cursor plan havuzları",
-            "optional": "içindeki yer tutuculardan biri boşsa bu bölüm gösterilmez",
-            "plan": "abonelik planı (Codex)",
-            "provider": "sağlayıcı adı",
-            "reset": "sıfırlamaya kalan süre, ör. 3 sa 15 dk",
-            "resetAt": "sıfırlama saati, ör. 20:50",
-            "windows": "kullanım aralığının yüzdesi"
-          },
-          "previewBuiltin": "Orca’nın yerleşik biçimini kullanmak için boş bırakın.",
-          "previewLabel": "Önizleme",
-          "reset": "Sıfırla"
+          "placeholder": {}
         },
         "terminal": {
           "clipboard": {
@@ -11346,14 +11065,8 @@
       },
       "setup": {
         "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Orca'yı paralel ajan çalışması için kullanışlı hale getiren temel iş akışlarını tamamlayın.",
-            "48a9e5ef2d": "Başlarken",
-            "f3b5ffb2a6": "Kontrol listesini gizle"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value1}} kurulum adımından {{value0}} tanesi tamamlandı"
-          }
+          "SetupGuideModal": {},
+          "SetupGuideProgressRing": {}
         }
       },
       "shared": {
@@ -12159,10 +11872,7 @@
           "wslUnverifiableTitle": "WSL dağıtımı {{value0}} öğesinin çalıştığı doğrulanamadı",
           "xcodeLicenseCause": "Git'i çalıştırmak için Xcode lisansını kabul edin."
         },
-        "SetupGuideSidebarEntry": {
-          "88d402b71d": "Başlangıç kontrol listesi",
-          "b0a7bfc34c": "Kenar çubuğundan gizle"
-        },
+        "SetupGuideSidebarEntry": {},
         "SetupScriptCodeBlock": {
           "showLess": "Daha az göster",
           "showMore_one": "{{count}} satır daha göster",
@@ -12322,8 +12032,7 @@
           "c4f8e1b72a": "X",
           "cdc87f897e": "Belgeler",
           "e565171a7c": "Klavye Kısayolları",
-          "eb9884e55b": "Discord",
-          "f8a2c91d4e": "Dönüm noktaları"
+          "eb9884e55b": "Discord"
         },
         "SidebarToolbar": {
           "49f62c5665": "Çalışma alanı panosu",
@@ -13579,9 +13288,7 @@
           "rangeLast90Days": "Son 90 gün"
         },
         "GrokUsagePane": {
-          "a7b8c9d0e1": "Grok hesap ayarları",
           "b2d3e4f5c6": "Grok CLI OAuth'tan (~/.grok/auth.json) haftalık abonelik kredileri. Durum çubuğuyla aynı kaynak.",
-          "c3e4f5a6b7": "Hesaplar bölümünde ayarla",
           "d4f5a6b7c8": "Yenile",
           "e5a6b7c8d9": "Kullanılan haftalık kredi",
           "f6b7c8d9e0": "Fatura dönemi sıfırlanması",
@@ -14043,33 +13750,25 @@
             "24ac89df1a": "Uzak Ana Bilgisayarlar",
             "25d8bbde69": "Sıfırlama kullanılıyor…",
             "3325d996cb": "Hız sınırlarını yenile",
-            "3885eb74d8": "Claude Kullanımı",
             "38b5647724": "Codex kullanım çalışma zamanı",
-            "3bbf140864": "MiniMax Kullanımı",
             "3dd7ddfae1": "Claude ayrıntılarını ve hesap değiştiriciyi aç",
             "4025a6f62f": "Sınırsız",
             "4fba7dc1e7": "{{value0}} bakiye",
             "54e8d6bb2d": "Fable",
             "59c6e7b4e0": "Görünür oturumlar şimdi yeniden başlar. Diğerleri, worktree'leri etkin hale geldiğinde yeniden başlar.",
             "5c938d39ac": "hf",
-            "5e59007df4": "Kimi Kullanımı",
             "6cd6650b4c": "Oturumu Yeniden Başlat",
             "6d1042aa6f": "Bu, etkin hesap için bir Codex hız sınırı sıfırlama kredisi kullanır ve uygun kullanım pencerelerini hemen sıfırlar.",
             "75ded02687": "Hesapları Yönet…",
-            "8c86cd77b0": "OpenCode Go Kullanımı",
             "9659e38343": "Bağlantı Noktaları",
             "972a1ff497": "Codex sınırları sıfırlansın mı?",
             "a79c64f87e": "Fable",
             "a95969101f": "{{value0}} kredi",
             "addAnotherAccount": "Başka hesap ekle…",
-            "antigravityUsageMenu": "Antigravity Kullanımı",
             "ba55303942": "Codex ayrıntılarını ve hesap değiştiriciyi aç",
-            "c0909c686e": "Codex Kullanımı",
             "c0e972d726": "İptal",
-            "c1df0d67ec": "Gemini Kullanımı",
             "c35af53b73": "Oturum aç",
             "c676918adc": "Sistem varsayılanı",
-            "c8857b40f7": "Kullanım verilerini yenile",
             "cd9d7b40ff": "{{value0}} Oturumu Yeniden Başlat",
             "claudeConfirmAccountReset": "Bu işlem, {{account}} için bir {{kind}} kullanır ve {{effect}}.",
             "claudeConfirmAccountResetCount": "Bu işlem, {{account}} için {{count}} {{kind}} arasından birini kullanır ve {{effect}}.",
@@ -14104,18 +13803,13 @@
             "codexSignInError": "Codex'te oturum açılamadı. Lütfen tekrar deneyin.",
             "codexSignInSuccess": "Codex'te oturum açıldı",
             "confirmHostReset": "Bu işlem, {{host}} üzerindeki {{account}} hesabından bir Codex kota sıfırlama kredisi kullanır ve uygun kullanım dönemlerini hemen sıfırlar.",
-            "copilotUsageMenu": "Copilot kullanımı",
-            "cursorUsageMenu": "Cursor Kullanımı",
             "d1e1a7a6bf": "Kaynak Yöneticisi",
-            "deepseekUsageMenu": "DeepSeek bakiyesi",
             "e159fc1fd7": "Şimdi sıfırla",
             "f077f586db": "Tekrar sorma",
             "f19a63e7cd": "Kullanımı görmek için oturum açın",
             "ff0fbe9311": "Etkin",
             "floatingTerminalNewActivity": "{{label}}, yeni etkinlik",
-            "grokUsageMenu": "Grok Kullanımı",
             "hiddenUsageProviders": "Ayrıca: {{value0}}",
-            "museUsageMenu": "Muse kullanımı",
             "rateLimitResetsAvailable_one": "{{count}} hız sınırı sıfırlama hakkı kullanılabilir",
             "rateLimitResetsAvailable_other": "{{count}} hız sınırı sıfırlama hakkı kullanılabilir",
             "rateLimitResetsUnsupportedAntigravity_one": "{{count}} sıfırlama hakkı kullanılabilir · Antigravity'de talep edin",
@@ -14134,24 +13828,10 @@
             "staleCodexSessions_other": "{{count}} Codex oturumu hâlâ eski hesapta.",
             "useResetTooltip_one": "{{count}} sıfırlama hakkından 1 tanesini kullanır",
             "useResetTooltip_other": "{{count}} sıfırlama hakkından 1 tanesini kullanır",
-            "windowWeeks": "{{value0}} hf",
-            "zcodeUsageMenu": "ZCode Kullanımı"
+            "windowWeeks": "{{value0}} hf"
           },
-          "StatusBarUsageChangeNotices": {
-            "compactBody": "Her sağlayıcı için tek bir temel ölçüm gösterilir. Daha fazla sınır görmek için Kullanım menüsünden <detailed>Ayrıntılı</detailed> seçeneğini seçin.",
-            "compactTitle": "Kullanım görünümü artık kompakt"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "Bir hesap bağlayın",
-            "84c3b15dca": "Ajan kullanım sınırları",
-            "97957ad3a3": "Kullanımlarını gerçek zamanlı görmek ve hesaplar arasında kolayca geçiş yapmak için AI sağlayıcı hesaplarınızı bağlayın.",
-            "9a542f46c7": "Durum çubuğundan gizle",
-            "caa0f39811": "Destekler:",
-            "d663430cf9": "Kullanım izlemeyi yapılandır",
-            "remoteAccounts": "Hesaplar",
-            "remoteLabel": "{{host}} üzerinde kullanım yok",
-            "remoteNoUsageYet": "Henüz kullanım yok. Orada oturum açın."
-          },
+          "StatusBarUsageChangeNotices": {},
+          "StatusBarUsageEmptyCta": {},
           "tooltip": {
             "0d8d7cfe15": "Claude oturumu bekleniyor",
             "1292d4f2ee": "Kullanılamıyor",
@@ -14271,13 +13951,7 @@
             "showRemaining": "Kalan kullanımı göster",
             "showUsed": "Kullanılan miktarı göster"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "body": "Kalanı mı tercih edersiniz? Ayarlar bölümünde değiştirin.",
-            "dismiss": "Kapat",
-            "gotIt": "Anladım",
-            "openSettings": "Ayarları Aç",
-            "title": "Kullanım artık % kullanıldı olarak gösteriliyor"
-          },
+          "UsagePercentageDisplayChangeNotice": {},
           "usagePercentageLabel": {
             "bare": "{{value0}}%",
             "remaining": "%{{value0}} kaldı",
@@ -14298,7 +13972,6 @@
             "notChecked": "Kontrol edilmedi",
             "notSignedIn": "oturum açılmadı",
             "noUsageData": "Kullanım verisi yok",
-            "openDetails": "Kullanım ayrıntılarını aç",
             "refreshing": "Yenileniyor…",
             "refreshProvider": "{{provider}} kullanımını yenile",
             "resetsIn": "{{duration}} içinde sıfırlanır",
@@ -15487,11 +15160,9 @@
       },
       "useSettingsNavigationMetadata": {
         "0059bd17f3": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini etkinleştirin.",
-        "0505d0df29": "Orca ile başlayın",
         "09607cb0fe": "Git ve Kaynak Kontrolü",
         "0c6ee88a5f": "Giriş ve Düzenleme",
         "13241992bd": "Genel",
-        "17005c73d4": "Kurulum ve kilometre taşı adımları için katılım kontrol listesini açın.",
         "1cd25673df": "Mobil",
         "1e761cff2b": "Mobil Emülatör",
         "1f452cbd4c": "Seçim ve düzenleme davranışı.",
@@ -15509,13 +15180,10 @@
         "4a728cd56b": "Henüz şekillenmekte olan yeni özellikler. Bir deneyin.",
         "580a04cd81": "Gelişmiş",
         "58a868e8e4": "Orkestrasyon",
-        "5f32ac08f3": "Temel Orca iş akışları için katılım kontrol listesini tamamlayın.",
         "65b19f5bde": "Yüzen Çalışma Alanı",
         "65ec7d1968": "Terminalden başlatılan geliştirici araçları için macOS gizlilik erişimi.",
         "6a50cdcd7c": "Ses",
-        "724c440e72": "başlarken",
         "7682607591": "Ajan ve terminal olayları için yerel masaüstü bildirimleri.",
-        "7c79d3b7bf": "Opsiyonel",
         "8400cfe1c1": "Anonim kullanım verisi ve telemetri denetimleri.",
         "8ac3de82f5": "Cihaz üzerindeki modellerle yerel sesten metne dikte.",
         "8c197f74a1": "Tarayıcı",
@@ -15539,7 +15207,6 @@
         "d91ae31fbd": "macOS İzinleri",
         "dcd0d9b74f": "Sık kullanılan eylemler için klavye kısayolları.",
         "de0c2907a1": "Uzak Orca Sunucuları",
-        "ded9e9032f": "Katılım kontrol listesi",
         "dev": "Geliştirici Araçları",
         "devBadge": "Dev",
         "devDescription": "UI durumlarını denemek için yalnızca geliştiriciye yönelik araçlar.",
@@ -15552,8 +15219,6 @@
         "devSearchNotificationPlaygroundDescription": "Temsili toast ve bildirim UI durumlarını tetikleyin.",
         "e338c507c1": "Sorun giderme için düşük seviyeli uyumluluk ayarları.",
         "e815fd01bd": "Ana sayfa, bağlantı yönlendirme ve oturum çerezleri.",
-        "ea0b1bc7b8": "kurulum kılavuzu",
-        "f70ac54d38": "AI Sağlayıcı Hesapları",
         "pluginsDescription": "Deneysel Orca eklentilerini yükleyin ve yönetin.",
         "pluginsTitle": "Eklentiler",
         "projectHostsSummary": "{{value0}} sunucu",
@@ -17216,7 +16881,6 @@
         "noImage": "{{agent}} bir görsel oluşturmadı. Açıklamanızı farklı sözcüklerle yazmayı deneyin.",
         "placeholder": "Bir görünüm tarif edin…",
         "signedOut": "{{agent}} oturumu açık değil. Oturum açıp yeniden deneyin.",
-        "signIn": "Oturum aç",
         "signInAgent": "{{agent}} oturumu aç",
         "signInToGenerate": "Oluşturmak için oturum açın…",
         "timedOut": "{{agent}} zamanında yanıt vermedi. Yeniden deneyin.",
@@ -21349,14 +21013,11 @@
         "ineligible": "Bu Google hesabı Antigravity’yi kullanamıyor.",
         "keepsOwnLogin": "Bu sohbet agy’nin kendi Google oturumunu kullanmaya devam eder. Yeni sohbetlerde kullanılacak yöntem: {{method}}.",
         "menuTitle": "Antigravity oturum açma yöntemi",
-        "moreOptions": "Diğer seçenekler…",
         "noSubscription": "Bu Google hesabının Antigravity aboneliği yok.",
         "otherWays": "Bunun yerine API anahtarıyla veya gcloud ile oturum açabilirsiniz.",
         "otherWaysLabel": "Diğer oturum açma yolları",
-        "otherWaysMenu": "Diğer oturum açma yolları…",
         "refused": "Google bu sohbetin kimlik bilgilerini kabul etmedi.",
         "runsOn": "Çalıştığı program: {{program}}",
-        "settings": "Oturum açma ayarları…",
         "signedOut": "Antigravity oturumu açık değil.",
         "signInGoogle": "Google ile oturum aç",
         "switched": "Antigravity artık {{method}} yöntemini kullanıyor.",
@@ -22779,7 +22440,6 @@
         "notSent": "Gönderilmedi: {{agent}} oturumu açık değil.",
         "notSignedIn": "{{agent}} oturumu açık değil.",
         "notSignedInOnAccount": "{{agent}} için “{{account}}” hesabında oturum açık değil.",
-        "opensAntigravitySettings": "Ayarlar → Hesaplar → Antigravity bölümünü açar",
         "runsCommand": "Terminalde {{command}} komutunu çalıştırır",
         "signedIn": "Oturum açıldı. Yeniden gönderin.",
         "signIn": "Oturum aç",
@@ -23244,7 +22904,6 @@
         "accountOutOfQuota": "{{account}} hesabının kotası doldu, {{time}} saatinde yenilenecek",
         "accountOutOfQuotaAuto": "{{account}} hesabının kotası tükenmiş; {{time}} zamanına kadar kullanılamıyor · Otomatik devam: {{autoTime}}",
         "accountUnavailable": "Bu sohbet başka bir hesaba taşınamaz. Bunun yerine sohbeti başka bir ajana devredin.",
-        "addAccount": "Hesap ekle…",
         "autoAt": "Otomatik devam: {{time}}",
         "autoContinueSettings": "Otomatik devam ayarları",
         "autoOn": "Otomatik: {{time}}",
@@ -23532,7 +23191,7 @@
         "terminalTip": "<em>Ayarlar → Sohbet arayüzü</em> bölümünden istediğiniz zaman geri dönebilirsiniz. Ayrıca <em>+</em> menüsünden herhangi bir ajanı terminalde başlatabilirsiniz.",
         "terminalTipCaption": "Sekme çubuğunda <em>+</em> düğmesine tıklayıp <em>(CLI)</em> etiketli bir ajan seçin. Bir sohbet ajanının CLI'si kuruluysa CLI'yi kullanmak için ilgili satırın üzerine gelip terminal simgesine tıklayın.",
         "terminalTipHow": "Terminalde ajan başlatmayı göster",
-        "terminalTipWeb": "<em>Ayarlar → Başlangıç kontrol listesi</em> bölümünden istediğiniz zaman geri dönebilirsiniz. Ayrıca <em>+</em> menüsünden herhangi bir ajanı terminalde başlatabilirsiniz.",
+        "terminalTipWeb": "Ayrıca <em>+</em> menüsünden herhangi bir ajanı terminalde başlatabilirsiniz.",
         "terminalUi": "Terminal arayüzü",
         "turnOnChat": "Şimdi aç",
         "useTerminalInstead": "Bunun yerine terminali kullan",
@@ -25473,7 +25132,7 @@
   "featureWall": {
     "steps": {
       "browser": {
-        "description": "Uygulamanızı Orca'nın tarayıcısında çalıştırın, seçili arayüz öğelerini ajanlara gönderin ve ajanların web sayfanızla etkileşime girmesini sağlayın.",
+        "description": "Uygulamanızı çalışmanızın yanında Orca'nın tarayıcısında çalıştırın.",
         "name": "Tarayıcı"
       },
       "editor": {
@@ -25502,10 +25161,7 @@
         "description": "Ajanlarınızı, testlerinizi ve geliştirme günlüklerinizi aynı anda görünür tutun.",
         "name": "Terminal"
       },
-      "usage": {
-        "description": "Ne zaman hesap değiştireceğinizi bilmek için bağlı tüm hesapların kullanımını ve hız sınırlarını izleyin.",
-        "name": "Kullanım"
-      }
+      "usage": {}
     },
     "tiles": {
       "tile01": {
@@ -25538,9 +25194,7 @@
       "tile10": {
         "title": "Klavye odaklı"
       },
-      "tile11": {
-        "title": "Kullanım ve hız sınırı takibi"
-      },
+      "tile11": {},
       "tile12": {
         "title": "PDF'ler, görseller, CSV, Markdown"
       }
@@ -25961,7 +25615,6 @@
     "exploreOrca": "Orca'yı Keşfet",
     "file": "Dosya",
     "forceReload": "Zorla Yenile",
-    "gettingStarted": "Orca ile Başlarken",
     "help": "Yardım",
     "hide": "Orca’yı gizle",
     "hideOthers": "Diğerlerini gizle",
@@ -26941,28 +26594,15 @@
         }
       },
       "statusBar": {
-        "antigravityToggleDescription": "Etkin çalışma alanı için Antigravity abonelik kullanımını göster.",
-        "claudeToggleDescription": "Etkin çalışma alanı için Claude token ve maliyet kullanımını göster.",
-        "codexToggleDescription": "Etkin çalışma alanı için Codex token ve maliyet kullanımını göster.",
-        "copilotToggleDescription": "GitHub Copilot CLI hesabınızın kalan yapay zekâ kredilerini gösterin.",
-        "cursorToggleDescription": "cursor-agent veya Cursor IDE üzerinden oturum açıldığında Cursor plan kullanımını göster.",
-        "deepseekToggleDescription": "DeepSeek API ön ödemeli bakiyesini gösterin.",
-        "geminiToggleDescription": "Etkin çalışma alanı için Gemini token ve maliyet kullanımını göster.",
         "gitBlameDescription": "İmlecin bulunduğu satırı en son kimin değiştirdiğini durum çubuğunda göster.",
         "gitBlameKeywordAuthor": "yazar",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordCommit": "commit",
         "gitBlameTitle": "Git blame",
         "gitBlameToggleDescription": "İmlecin bulunduğu satırı kimin, ne zaman değiştirdiğini göster. Commit’i açmak için bilgiye tıklayın.",
-        "grokToggleDescription": "Grok CLI üzerinden oturum açıldığında Grok abonelik kredisi kullanımını göster.",
-        "kimiToggleDescription": "Etkin çalışma alanı için Kimi abonelik kullanımını göster.",
-        "minimaxToggleDescription": "Etkin çalışma alanı için MiniMax abonelik kullanımını göster.",
-        "museToggleDescription": "Muse abonelik kotasını Muse CLI üzerinden göster.",
-        "opencodeGoToggleDescription": "Etkin çalışma alanı için OpenCode Go token ve maliyet kullanımını göster.",
         "portsToggleDescription": "Canlı çalışma alanı portlarını göster. Çalışma alanı kapsamındaki portlar ve dış dinleyiciler için tıklayın.",
         "resourceUsageToggleDescription": "Kaynak Yöneticisini göster. CPU, bellek, oturumlar, arka plan hizmeti kontrolleri ve çalışma alanı disk taramaları için tıklayın.",
-        "sshToggleDescription": "Herhangi biri kullanılabilir olduğunda yapılandırılmış SSH ve uzak Orca sunucularını göster.",
-        "zcodeToggleDescription": "ZCode Coding Plan kota kullanımını göster."
+        "sshToggleDescription": "Herhangi biri kullanılabilir olduğunda yapılandırılmış SSH ve uzak Orca sunucularını göster."
       },
       "tilingWindowMode": {
         "description": "Simge durumuna küçültme ve ekranı kaplama düğmelerini gizler, çalışma alanı sekmelerini üst kenara taşır. Pencereyi pencere yöneticinizle taşıyıp yeniden boyutlandırın.",
@@ -27510,9 +27150,7 @@
         "unavailable": "Tarayıcı kimliği kullanılamıyor."
       }
     },
-    "browserUse": {
-      "teamDisabled": "Ekibiniz Tarayıcı Kullanımı özelliğini kapattı."
-    },
+    "browserUse": {},
     "chat": {
       "description": "Sohbetlerin görünümünü ve davranışını seçin.",
       "launch": {
@@ -28116,9 +27754,7 @@
       "teamDisabledRelay": "Orca Relay ekibiniz tarafından kapatıldı. LAN kullanın."
     },
     "navigation": {
-      "accounts": {
-        "description": "Claude, Codex, Antigravity, OpenCode Go, MiniMax ve Grok için isteğe bağlı hesap değiştirme ve kullanım ayarları."
-      }
+      "accounts": {}
     },
     "network": {
       "proxyUrlErrors": {

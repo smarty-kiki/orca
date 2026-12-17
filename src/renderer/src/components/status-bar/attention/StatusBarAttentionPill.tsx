@@ -4,15 +4,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
-import { agentCliUpdateHostTarget } from '@/store/slices/runtime-host-updates/agent-cli-updates'
-import { agentCliUpdateStartable } from '../../../../../shared/agent-launch/installation/agent-cli-update-runs'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from '../composition/status-bar-context-menu-policy'
-import { runAgentCliUpdateRow, type AgentCliUpdateGroup } from '../updates/AgentCliUpdateList'
-import {
-  summarizeAttention,
-  type AttentionHeadline,
-  type AttentionUpdateFact
-} from './attention-summary'
+import { summarizeAttention, type AttentionHeadline } from './attention-summary'
 import type { AttentionUpdateId, AttentionUpdateNotice } from './attention-update-notices'
 import {
   StatusBarAttentionPopoverBody,
@@ -129,22 +122,17 @@ function attentionPillAria(headline: AttentionHeadline, dot: boolean, t: Transla
 export type StatusBarAttentionInput = Readonly<{
   hosts: readonly AttentionHostRow[]
   notices: readonly AttentionUpdateNotice[]
-  cliGroups: readonly AgentCliUpdateGroup[]
-  cliFact: AttentionUpdateFact | null
 }>
 
 /** What the pill does when a row is pressed. Resume and Retry report what the computer's
  *  occurrence did with the action; the pill closes only when it was taken. */
 export type StatusBarAttentionHandlers = Readonly<{
-  onOpen: () => void
   onShowHost: (key: string) => void
   onResumeHost: (key: string) => RestartContinueAdmission
   onRetryHost: (key: string) => RestartContinueAdmission
   /** One admission per computer that had agents to resume, so none is skipped silently. */
   onResumeAll: () => readonly HostAdmission[]
   onOpenUpdate: (id: AttentionUpdateId) => void
-  onUpdateCli: AttentionPopoverActions['onUpdateCli']
-  onUpdateAllClis: () => void
 }>
 
 export type HostAdmission = Readonly<{ key: string; admission: RestartContinueAdmission }>
@@ -239,10 +227,7 @@ function OpenablePill({
     onResumeHost: (key) => settle([{ key, admission: handlers.onResumeHost(key) }]),
     onRetryHost: (key) => settle([{ key, admission: handlers.onRetryHost(key) }]),
     onResumeAll: () => settle(handlers.onResumeAll()),
-    onOpenUpdate: closing(handlers.onOpenUpdate),
-    // Updating a CLI keeps the list open, as its own popover did, so progress stays in view.
-    onUpdateCli: handlers.onUpdateCli,
-    onUpdateAllClis: handlers.onUpdateAllClis
+    onOpenUpdate: closing(handlers.onOpenUpdate)
   }
   const aria = attentionPillAria(headline, dot, t)
   const tooltip =
@@ -250,15 +235,7 @@ function OpenablePill({
       ? t('statusBar.attention.updates', 'Updates')
       : t('statusBar.attention.agents', 'Agents')
   return (
-    <Popover
-      open={open}
-      onOpenChange={(next) => {
-        if (next) {
-          handlers.onOpen()
-        }
-        setPopoverOpen(next)
-      }}
-    >
+    <Popover open={open} onOpenChange={setPopoverOpen}>
       {/* Always controlled; it stays closed while the popover is open, so the two never overlap. */}
       <Tooltip open={tooltipOpen && !open} onOpenChange={setTooltipOpen}>
         <TooltipTrigger asChild>
@@ -323,7 +300,6 @@ function OpenablePill({
           <StatusBarAttentionPopoverBody
             hosts={input.hosts}
             notices={input.notices}
-            cliGroups={input.cliGroups}
             busy={busy}
             actions={actions}
           />
@@ -345,7 +321,7 @@ export function StatusBarAttentionPillPresenter({
 }): React.JSX.Element | null {
   const { headline, dot } = summarizeAttention(
     input.hosts.map((host) => host.summary),
-    input.cliFact ? [...input.notices, input.cliFact] : input.notices
+    input.notices
   )
   return headline ? (
     <OpenablePill input={input} headline={headline} dot={dot} handlers={handlers} />
@@ -360,19 +336,9 @@ function startHost(
 }
 
 /** Each row runs the action its old status item had. Also drives the real-occurrence fixture. */
-export function attentionHandlers(
-  hosts: readonly AttentionHost[],
-  cliGroups: readonly AgentCliUpdateGroup[]
-): StatusBarAttentionHandlers {
+export function attentionHandlers(hosts: readonly AttentionHost[]): StatusBarAttentionHandlers {
   const hostByKey = (key: string) => hosts.find((host) => host.key === key)
   return {
-    // A CLI the user updated in a terminal clears once its host is asked again.
-    onOpen: () => {
-      const { checkAgentCliUpdatesOnOpen } = useAppStore.getState()
-      for (const group of cliGroups) {
-        void checkAgentCliUpdatesOnOpen(agentCliUpdateHostTarget(group.hostKey))
-      }
-    },
     onShowHost: (key) => void hostByKey(key)?.store.reopenNativeChatRestartOffer(),
     // The occurrence itself says whether it took the action; it never queues or re-sends one.
     onResumeHost: (key) => startHost(hostByKey(key), (summary) => summary.pendingIds),
@@ -385,14 +351,7 @@ export function attentionHandlers(
           key: host.key,
           admission: startHost(host, (summary) => summary.pendingIds)
         })),
-    onOpenUpdate: (id) => openAttentionUpdate(id),
-    onUpdateCli: runAgentCliUpdateRow,
-    onUpdateAllClis: () => {
-      cliGroups
-        .flatMap((group) => group.rows)
-        .filter(agentCliUpdateStartable)
-        .forEach(runAgentCliUpdateRow)
-    }
+    onOpenUpdate: (id) => openAttentionUpdate(id)
   }
 }
 
@@ -402,7 +361,7 @@ export function StatusBarAttentionPill(): React.JSX.Element | null {
   return (
     <StatusBarAttentionPillPresenter
       input={attention}
-      handlers={attentionHandlers(attention.hosts, attention.cliGroups)}
+      handlers={attentionHandlers(attention.hosts)}
     />
   )
 }

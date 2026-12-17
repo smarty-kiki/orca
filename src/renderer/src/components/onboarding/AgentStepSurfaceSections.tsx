@@ -202,7 +202,7 @@ export function ChatModeTerminalTip() {
             isWebClientLocation()
               ? t(
                   'components.onboarding.agentStep.terminalTipWeb',
-                  'Switch back any time in <em>Settings → Onboarding checklist</em>. You can also start any agent in a terminal from the <em>+</em> menu.'
+                  'You can also start any agent in a terminal from the <em>+</em> menu.'
                 )
               : t(
                   'components.onboarding.agentStep.terminalTip',

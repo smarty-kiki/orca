@@ -28,7 +28,11 @@ import {
   type ExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import { keptSetupCatalog } from '../../../../shared/agent-launch/picker/agent-launch-kept-setup-catalog'
-import { botLaunchFromChoices, type BotLaunch } from '../../../../shared/bots/bot-launch'
+import {
+  botLaunchFromChoices,
+  botLaunchWithArguments,
+  type BotLaunch
+} from '../../../../shared/bots/bot-launch'
 import {
   botDefaultPermissionBadgeLabel,
   botKeptDefaultPermission
@@ -57,8 +61,15 @@ function permissionOn(
 }
 
 /** What a pick in the bot's picker keeps: the choices made, and nothing for what follows the defaults. */
-export function botAgentSetupFromDraft(agent: BotAgent, draft: AgentPickerDraft): BotAgentSetup {
-  const launch = botLaunchFromChoices(draft.choices)
+export function botAgentSetupFromDraft(
+  agent: BotAgent,
+  draft: AgentPickerDraft,
+  argumentsText?: string
+): BotAgentSetup {
+  const launch = botLaunchFromChoices({
+    ...draft.choices,
+    ...(argumentsText ? { arguments: argumentsText } : {})
+  })
   const { permissionMode } = draft.choices
   return {
     agent,
@@ -76,9 +87,11 @@ function botAgentSetupOnDefaults(
   if (!value.launch && !(withPermission && value.permissionMode)) {
     return undefined
   }
+  const launch = botLaunchWithArguments(undefined, value.launch?.arguments)
   return {
     agent: value.agent,
-    ...(!withPermission && value.permissionMode ? { permissionMode: value.permissionMode } : {})
+    ...(!withPermission && value.permissionMode ? { permissionMode: value.permissionMode } : {}),
+    ...(launch ? { launch } : {})
   }
 }
 
@@ -328,20 +341,24 @@ function BotAgentLaunchPickerInner({
   }, [openEntry, observeModel, hintedModel, draftForEntry])
   // A kept setup reseeds the panel's drafts from what the bot now has.
   const scope = useAgentPickerDraftScope(JSON.stringify(value))
+  const keptArguments = value.launch?.arguments
   const onPick = useCallback<ComponentProps<typeof AgentLaunchPicker>['onPick']>(
     (agent, draft, _entry, _surface, permissionPicked) => {
       if (!isBotAgent(agent)) {
         return
       }
       if (draft) {
-        onChange(botAgentSetupFromDraft(agent, draft), permissionPicked)
+        onChange(
+          botAgentSetupFromDraft(agent, draft, agent === value.agent ? keptArguments : undefined),
+          permissionPicked
+        )
       } else if (agent !== value.agent) {
         // Another agent's row: its own defaults, and the bot's permission where it offers it.
         const permissionMode = permissionOn(agent, carried)
         onChange({ agent, ...(permissionMode ? { permissionMode } : {}) })
       }
     },
-    [onChange, value.agent, carried]
+    [onChange, value.agent, carried, keptArguments]
   )
   const resetLabel = t('bots.new.useChatDefaults', 'Use chat defaults')
   const defaults =

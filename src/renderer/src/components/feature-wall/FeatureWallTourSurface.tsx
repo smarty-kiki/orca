@@ -118,16 +118,13 @@ export function FeatureWallTourSurface({
     }
   }
   // Read skills in the completion owner instead of reporting upward from child passive effects.
-  const { orchestrationSkill, browserUseSkill } = useFeatureWallTourSkills(
+  const { orchestrationSkill } = useFeatureWallTourSkills(
     isOpen,
     activeSkillRuntime.discoveryTarget
   )
-  const completion = useFeatureWallCompletion(
-    isOpen,
-    orchestrationSkill.installed,
-    browserUseSkill.installed,
-    { onTourDepthSummaryChange }
-  )
+  const completion = useFeatureWallCompletion(isOpen, orchestrationSkill.installed, {
+    onTourDepthSummaryChange
+  })
   const { markExitAction } = useFeatureWallTourTelemetry({
     isOpen,
     source,
@@ -402,7 +399,6 @@ export function FeatureWallTourSurface({
       prefersReducedMotion={prefersReducedMotion}
       source={source}
       orchestrationSkill={orchestrationSkill}
-      browserUseSkill={browserUseSkill}
       settings={settings}
       updateSettings={updateSettings}
       footerText={footerText}

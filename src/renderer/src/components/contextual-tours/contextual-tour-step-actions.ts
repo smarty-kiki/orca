@@ -10,7 +10,6 @@ export function performContextualTourStepAction(args: {
   advanceContextualTour: () => void
   detachContextualTourSource: () => void
   setSidebarOpen: (open: boolean) => void
-  openModal: (modal: 'setup-guide', data?: Record<string, unknown>) => void
   openClientHostedBrowserSettings: () => void
   openChromeWebStore: () => Promise<boolean>
   reportChromeWebStoreOpenFailure: () => void
@@ -59,9 +58,6 @@ export function performContextualTourStepAction(args: {
       return
     case 'open-getting-started':
       args.finishTour()
-      args.schedule(() => {
-        args.openModal('setup-guide', { telemetrySource: 'contextual_tour' })
-      })
       return
     case 'open-client-hosted-browser-settings':
       // Why: the settings page replaces the pane the tooltip is anchored to.

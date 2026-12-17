@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useUserManagedRepos } from '@/store/repos/user-managed-repos'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -6,12 +6,10 @@ import { useAppStore } from '../../../store/index'
 import { matchesSettingsSearch } from '../search/settings-search'
 import { getBrowserPaneSearchEntries } from './browser-search'
 import { getBrowserLinkRoutingDescription } from './routing/browser-link-routing-copy'
-import { getBrowserUsePaneSearchEntries } from './use/browser-use-search'
 import { BrowserHomePageSetting } from './BrowserHomePageSetting'
 import { BrowserDefaultZoomSetting } from './BrowserDefaultZoomSetting'
 import { BrowserMemorySaverSetting } from './BrowserMemorySaverSetting'
 import { getBrowserMemorySaverSearchEntry } from './browser-memory-saver-search'
-import { BrowserUseSetup } from './use/BrowserUsePane'
 import { BrowserSearchEngineSetting } from './BrowserSearchEngineSetting'
 import { BrowserLinkRoutingSetting } from './routing/BrowserLinkRoutingSetting'
 import { BrowserLinkRoutingModifierSetting } from './routing/BrowserLinkRoutingModifierSetting'
@@ -51,26 +49,13 @@ import {
   resolveAvailableBrowserSessionHostId
 } from './profiles/browser-session-host-selection'
 import { getDefaultBrowserProfileForHost } from '@/store/slices/browser/hosts/browser-host-state'
-import { motionSafeScrollBehavior } from '@/hooks/theme/usePrefersReducedMotion'
 
 type BrowserPaneProps = {
   settings: GlobalSettings
   updateSettings: (updates: Partial<GlobalSettings>) => void
-  onOpenComputerUse?: () => void
 }
 
-function cancelBrowserSessionCookieScrollFrames(frameIds: MutableRefObject<number[]>): void {
-  for (const frameId of frameIds.current) {
-    cancelAnimationFrame(frameId)
-  }
-  frameIds.current = []
-}
-
-export function BrowserPane({
-  settings,
-  updateSettings,
-  onOpenComputerUse
-}: BrowserPaneProps): React.JSX.Element {
+export function BrowserPane({ settings, updateSettings }: BrowserPaneProps): React.JSX.Element {
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
   const searchQuery = useAppStore((s) => s.settingsSearchQuery)
@@ -98,7 +83,6 @@ export function BrowserPane({
     createBrowserHomePageDraftState(persistedHomePageDraft)
   )
   const [newProfileDialogOpen, setNewProfileDialogOpen] = useState(false)
-  const sessionCookieScrollFrameIdsRef = useRef<number[]>([])
   const resolvedHomePageDraftState = resolveBrowserHomePageDraftState(
     homePageDraftState,
     persistedHomePageDraft
@@ -111,13 +95,6 @@ export function BrowserPane({
   const setHomePageDraft = (value: string): void => {
     setHomePageDraftState((current) => ({ ...current, value }))
   }
-
-  const setBrowserPaneRootNode = useCallback((node: HTMLDivElement | null) => {
-    if (node !== null) {
-      return
-    }
-    cancelBrowserSessionCookieScrollFrames(sessionCookieScrollFrameIdsRef)
-  }, [])
 
   const selectedSearchEngine = browserDefaultSearchEngine ?? 'google'
 
@@ -141,7 +118,6 @@ export function BrowserPane({
   const showMemorySaver =
     !isWebClientLocation() &&
     matchesSettingsSearch(searchQuery, [getBrowserMemorySaverSearchEntry()])
-  const showBrowserUse = matchesSettingsSearch(searchQuery, getBrowserUsePaneSearchEntries())
   const isMac = isMacUserAgent()
   const linkRoutingDescription = getBrowserLinkRoutingDescription(
     { isMac },
@@ -207,37 +183,6 @@ export function BrowserPane({
     [setBrowserSessionHostId]
   )
 
-  const requestSessionCookieScrollFrame = (callback: FrameRequestCallback): void => {
-    let completed = false
-    let frameId: number | undefined
-    frameId = requestAnimationFrame((timestamp) => {
-      completed = true
-      if (frameId !== undefined) {
-        sessionCookieScrollFrameIdsRef.current = sessionCookieScrollFrameIdsRef.current.filter(
-          (pendingFrameId) => pendingFrameId !== frameId
-        )
-      }
-      callback(timestamp)
-    })
-    if (!completed) {
-      sessionCookieScrollFrameIdsRef.current.push(frameId)
-    }
-  }
-
-  const scrollToSessionCookies = (): void => {
-    cancelBrowserSessionCookieScrollFrames(sessionCookieScrollFrameIdsRef)
-    useAppStore.getState().setSettingsSearchQuery('')
-    requestSessionCookieScrollFrame(() => {
-      requestSessionCookieScrollFrame(() => {
-        const el = document.getElementById('browser-session-cookies')
-        if (!el) {
-          return
-        }
-        el.scrollIntoView({ behavior: motionSafeScrollBehavior(), block: 'start' })
-      })
-    })
-  }
-
   const showPasswordsSection =
     showPasswords &&
     !isWebClientLocation() &&
@@ -247,17 +192,7 @@ export function BrowserPane({
     selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
 
   return (
-    <div ref={setBrowserPaneRootNode} className="space-y-8">
-      {showBrowserUse ? (
-        <SettingsGroup>
-          <BrowserUseSetup
-            hostId={selectedBrowserSessionHostId}
-            onConfigureMoreBrowsers={scrollToSessionCookies}
-            onOpenComputerUse={onOpenComputerUse}
-          />
-        </SettingsGroup>
-      ) : null}
-
+    <div className="space-y-8">
       {showHomePage ||
       showSearchEngine ||
       showDefaultZoom ||

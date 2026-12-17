@@ -5,8 +5,6 @@ import type { AppState } from '@/store/types'
 import { getUpdateInstallBlockGuidance } from '../../maintenance/update-card/update-install-block-guidance'
 import type { SkillUpdateRun } from '../../skills/freshness/skill-update-run-store'
 import { updatedSkillsLabel } from '../../skills/freshness/skill-plan-op-copy'
-import type { AgentCliUpdateHostRow } from '../../../../../shared/agent-launch/installation/agent-cli-update-runs'
-import type { AttentionUpdateFact } from './attention-summary'
 
 export type AttentionUpdateId = 'app' | 'servers' | 'wsl-runtime' | 'skills'
 
@@ -281,15 +279,4 @@ export function skillUpdateNotice(run: SkillUpdateRun, t: Translate): AttentionU
     attention: true,
     count: 1
   }
-}
-
-/** The CLI list renders its own rows; the pill only needs how many updates wait and whether one failed. */
-export function agentCliUpdatesFact(
-  rows: readonly AgentCliUpdateHostRow[]
-): AttentionUpdateFact | null {
-  if (rows.length === 0) {
-    return null
-  }
-  const failed = rows.filter((row) => row.run?.phase === 'failed').length
-  return { attention: failed > 0, count: rows.length, attentionCount: failed }
 }

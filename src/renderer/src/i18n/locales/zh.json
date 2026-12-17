@@ -99,7 +99,6 @@
       "showAccount": "显示账户",
       "signedInUnread": "agy 已登录",
       "signInAgain": "重新登录",
-      "signInEllipsis": "登录…",
       "signInGoogle": "使用 Google 登录",
       "signInHelp": "登录帮助",
       "switched": "已切换到 {{account}}",
@@ -374,18 +373,11 @@
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
-    "cardLabel": "智能体 CLI 更新",
-    "cardLater": "稍后",
     "claudeProduct": "Claude Code",
-    "cliOnHost": "{{host}} 上的 {{cli}}",
     "codebuddyProduct": "CodeBuddy Code",
     "codexProduct": "Codex CLI",
-    "commandCopied": "命令已复制",
-    "commandNotCopied": "无法复制命令",
-    "copied": "已复制",
     "copilotProduct": "GitHub Copilot CLI",
     "copilotShortProduct": "Copilot CLI",
-    "copyCommand": "复制",
     "cursorProduct": "Cursor CLI",
     "devinProduct": "Devin CLI",
     "dshProduct": "DeepSeek Harness",
@@ -395,50 +387,27 @@
     "failedChipTooltip": "更新失败，点击查看详情",
     "failedDescription": "Orca 在 <strong>{{host}}</strong> 上运行了 <code>{{command}}</code>，以将你的 {{product}} 从 <strong>{{installedVersion}}</strong> 更新到 <strong>{{latestVersion}}</strong>，但运行失败",
     "failedDescriptionNoCommand": "Orca 无法更新你在 <strong>{{host}}</strong> 上的 {{product}}",
-    "failedStatus": "失败",
     "failedTitle": "无法更新 {{product}}",
     "gooseProduct": "Goose CLI",
     "grokProduct": "Grok Build",
     "hermesProduct": "Hermes Agent",
-    "hideList": "收起列表",
     "kiloProduct": "Kilo CLI",
     "kimiProduct": "Kimi Code",
-    "manualHint": "在终端中运行：",
-    "manualSection": "需手动更新",
     "mimoCodeProduct": "MiMo Code",
     "modelRequires": "需要 {{product}} {{version}} 或更高版本",
     "modelRequiresClaude": "需要 Claude Code CLI {{version}} 或更高版本",
     "modelRequiresCodex": "需要 Codex CLI {{version}} 或更高版本",
     "noOutput": "该命令没有任何输出",
     "ompProduct": "OMP",
-    "open": "打开",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
-    "openInstructions": "打开更新说明",
-    "queued": "已排队",
     "qwenCodeProduct": "Qwen Code",
     "readsBehindLatest": "Orca 从 {{location}} 读取到 {{agent}} {{version}}；最新版本为 {{latest}}",
     "readsVersion": "Orca 从 {{location}} 读取到 {{agent}} {{version}}",
-    "sectionHeading": "CLI",
-    "showList": "展开列表",
-    "statusCount_one": "{{count}} 个 CLI 更新",
-    "statusCount_other": "{{count}} 个 CLI 更新",
-    "statusUpdating": "正在更新 CLI",
     "thisComputer": "此电脑",
-    "toastClose": "关闭",
-    "toastDone_one": "已更新 {{count}} 个 CLI",
-    "toastDone_other": "已更新 {{count}} 个 CLI",
-    "toastFailedCount_one": "{{count}} 个更新失败",
-    "toastFailedCount_other": "{{count}} 个更新失败",
-    "toastRetry": "重试 {{failed}} 个",
-    "toastUpdate": "更新 {{total}} 个",
-    "toastUpdating_one": "正在更新第 {{current}} / {{count}} 个 CLI",
-    "toastUpdating_other": "正在更新第 {{current}} 个，共 {{count}} 个 CLI",
     "tryAgain": "重试",
     "unreadAfterUpdate": "更新后，Orca 无法读取 {{location}} 的版本",
     "update": "更新",
-    "updateAll": "全部更新",
-    "updateInstructions": "更新说明：",
     "updating": "正在更新…",
     "versions": "{{installed}} → {{latest}}"
   },
@@ -3227,35 +3196,11 @@
           "agent": {
             "capability": {
               "setup": {
-                "status": {
-                  "5c9293e51a": "检查应用程序访问权限",
-                  "6d2b0a84e1": "此版本不可用",
-                  "8eccfcb314": "已安装",
-                  "9b33e7fb13": "检查安装",
-                  "aa8e143a2f": "无法检查安装",
-                  "needsMacAccess": "需要 macOS 访问权限",
-                  "notInstalled": "未安装",
-                  "requiresOrcaDesktop": "需要 Orca 桌面应用"
-                }
+                "status": {}
               }
             }
           },
-          "AgentCapabilitiesSetupAction": {
-            "1aa657d8f4": "一些能力设置需要注意",
-            "1b51644c2d": "让智能体控制桌面、手机光标、单击并在任何应用程序中键入",
-            "362a07517d": "计算机控制",
-            "5e8fe5a72d": "让智能体直接访问 Orca 的浏览器，以便测试页面、捕获屏幕截图并根据所见内容执行操作",
-            "ac07f8887f": "智能体编排",
-            "b8dc9dd8a2": "已安装",
-            "c605f51f2b": "能力设置就绪",
-            "c61c91e642": "让智能体通过 Orca 进行协调，以确保大型、多步骤的任务顺利完成",
-            "disableRow": "禁用 {{title}}",
-            "e638da007a": "智能体浏览器使用",
-            "e9eb197e12": "打开计算机使用权限",
-            "enableRow": "启用 {{title}}",
-            "installSkills": "安装技能",
-            "settingUp": "正在设置能力…"
-          },
+          "AgentCapabilitiesSetupAction": {},
           "agents": {
             "orchestration": {
               "OrchestrationPage": {
@@ -3272,28 +3217,8 @@
                 "79971d1539": "重新设计身份验证流程",
                 "7b26349cb2": "pnpm 迁移最新"
               },
-              "UsageAccountsCard": {
-                "29d0653961": "登入",
-                "4e71d72912": "Claude 登录失败",
-                "6986b36708": "表面利率限制和内联掉期账户",
-                "8919321417": "Codex 登录失败",
-                "945865332e": "登录",
-                "9ddeb558f9": "已添加 Claude 账户",
-                "accountStatusUnknown": "账户状态未知",
-                "c7b90c140b": "添加了 Codex 账户",
-                "d90d2e1f6d": "跟踪会话和每周使用情况"
-              },
-              "UsagePage": {
-                "0470aaed99": "每周",
-                "05ce4ecdd3": "已用 38%",
-                "277a9c65a9": "Codex 账户",
-                "4dce5ca3aa": "4d 3h后重置",
-                "5e45fb1238": "更新于 1 分钟前",
-                "64265cb295": "29% 已用 5小时",
-                "6a4b1d3c38": "Codex",
-                "be5a165875": "切换到",
-                "f421abf962": "会话"
-              }
+              "UsageAccountsCard": {},
+              "UsagePage": {}
             }
           },
           "AiCommitPrSettingsCard": {
@@ -3328,10 +3253,7 @@
             "f2034c4930": ">",
             "f39be6ca14": "/报名"
           },
-          "BrowserUseSkillSetupCard": {
-            "cbc45022d4": "使智能体能够在 Orca 浏览器中导航和验证页面",
-            "d5bb1cd4ba": "浏览器使用技能"
-          },
+          "BrowserUseSkillSetupCard": {},
           "EditorAnimatedVisual": {
             "1fb29ad710": "标题",
             "218503f9f3": "自动保存",
@@ -3357,47 +3279,19 @@
               "setup": {
                 "checklist": {
                   "localized": {
-                    "copy": {
-                      "29aa2c2077": "开启通知",
-                      "2cf795433b": "在多个仓库中开始工作",
-                      "42525ba8a4": "把常用仓库加入 Orca，启动智能体时不必再翻文件夹",
-                      "43781563c3": "无需离开 Orca 即可浏览网页应用，一键抓取元素，并把精确源码与样式发给智能体",
-                      "46db810da8": "选择默认智能体",
-                      "56049b74c2": "自动运行安装与配置命令，让每个新工作树都能直接给智能体使用",
-                      "62bac8f43c": "同时在 2 个工作树中工作，即使属于同一项目也彼此隔离，适合并行推进两个功能",
-                      "71bd9a8c95": "智能体完成、需要关注或受阻时立即收到提醒",
-                      "908898c3ee": "使用 Orca 浏览器",
-                      "agentSkillsDescription": "安装智能体用于操作 Orca 浏览器、控制你的电脑以及协调多步骤工作的技能",
-                      "agentSkillsName": "为智能体提供 Orca 技能",
-                      "b8e5bae17f": "预先选好常用智能体，开始新工作时更快",
-                      "eddc532e58": "自动完成工作区准备",
-                      "workOnTwoTasks": "同时处理两项任务"
-                    }
+                    "copy": {}
                   }
                 }
               },
               "usage": {
-                "tracking": {
-                  "00087eecb2": "已连接 · {{value0}}",
-                  "b94ec70eda": "未设置跟踪",
-                  "cc39a87288": "已连接·系统默认"
-                }
+                "tracking": {}
               }
             }
           },
           "FeatureWallBody": {
             "25ec5356d6": "设置"
           },
-          "FeatureWallBrowserAction": {
-            "25dd101f15": "浏览器设置需要处理",
-            "5022c43a88": "无法打开浏览器",
-            "5f97caf76b": "正在安装…",
-            "78e65f19d9": "浏览器设置失败",
-            "b7345c18db": "发生了意外错误",
-            "c9728107c5": "试试看",
-            "c9eb68b474": "此工作树尚无可用的工作区组",
-            "e02b11e6b0": "浏览器设置已就绪"
-          },
+          "FeatureWallBrowserAction": {},
           "FeatureWallModal": {
             "33dca8bbbe": "Orca 的一个简短的、逐个工作流程的浏览",
             "3567e147c8": "了解 Orca"
@@ -3409,23 +3303,8 @@
             "69ea857689": "已完成",
             "7593d15f94": "工作流程"
           },
-          "FeatureWallSetupChecklist": {
-            "13294d3405": "完成",
-            "1a6a7d6c80": "设置",
-            "713cc529a5": "里程碑"
-          },
-          "FeatureWallSetupWorkflowActions": {
-            "00078a6134": "在设置中查看",
-            "14327073cc": "保存",
-            "486c2f4d8d": "首先添加 git 项目，然后配置该存储库的安装脚本",
-            "522cce9e33": "添加项目",
-            "5c5b65044e": "pnpm install",
-            "6299297dac": "设置脚本已保存",
-            "88469e926b": "设置脚本",
-            "a7463915b6": "无法保存设置脚本",
-            "addProjectFirst": "请先添加一个你想参与的项目",
-            "f0bbf7da77": "尝试一下"
-          },
+          "FeatureWallSetupChecklist": {},
+          "FeatureWallSetupWorkflowActions": {},
           "FeatureWallTourPanel": {
             "af7d622f6f": "可选"
           },
@@ -3434,17 +3313,7 @@
             "done": "完成",
             "reopenHint": "可随时从 帮助 > 探索 Orca 重新打开"
           },
-          "FullDiskAccessSetupPrompt": {
-            "0d6efe9cf4": "当项目或工作树位于受保护文件夹时，建议在 macOS 上开启",
-            "48d87edcd2": "已授予",
-            "6db9a69f4e": "推荐",
-            "6e3d62b816": "打开完全磁盘访问权限",
-            "bbb3f1e404": "检查中",
-            "bfa3402305": "无法请求权限",
-            "c566bca278": "完全磁盘访问权限",
-            "dac08ec03e": "正在打开...",
-            "fa809e8ada": "已打开 macOS 隐私与安全性"
-          },
+          "FullDiskAccessSetupPrompt": {},
           "KeepAwakeCard": {
             "209713d3c7": "可选"
           },
@@ -4143,11 +4012,7 @@
           "yoloModeLabel": "Yolo 模式",
           "yoloPermissionsDescription": "智能体会在不询问的情况下运行命令和编辑文件，部分智能体还会绕过沙箱，仅在你信任的项目中使用"
         },
-        "FeatureSetupInlineTerminal": {
-          "47fc6cc6dc": "技能设置命令",
-          "789b59936e": "按 Enter 运行命令并在询问时确认 npx，你也可以稍后在“设置”中进行设置",
-          "c767ab7061": "技能设置"
-        },
+        "FeatureSetupInlineTerminal": {},
         "IntegrationsStep": {},
         "mac": {
           "notification": {
@@ -5998,33 +5863,25 @@
         "appearance": {
           "search": {
             "006e67b279": "端口",
-            "00a028f25f": "用量",
             "0709c794f7": "选择 Orca 在应用程序窗口中的外观",
             "07c7c38fac": "选择 Orca 界面使用的字体",
             "08c86bf58e": "吉蒂诺尔",
             "0952091186": "比例",
             "0c83659f48": "捷径",
             "0ececfa190": "在状态栏中显示实时工作区端口",
-            "183e6b8ef9": "Z代码使用",
             "18b4c4c30b": "在标题栏中显示 Orca",
             "19aa904233": "应用程序图标",
             "1b404ee6ad": "显示 Orca 手机端按钮",
             "1f2880a9d5": "orca",
             "20b33a61c8": "远程主机",
-            "20e7d30150": "OpenCode Go 使用情况",
             "24094af355": "字体",
-            "25e51b62ee": "速率限制",
             "262fe1d24f": "深色",
-            "2804a920ad": "gemini",
             "2cfb3420c0": "应用程序图标",
             "2f12e1aa3a": "用户界面",
-            "35565867cb": "moonshot",
             "36e006efc1": "应用程序",
             "37e6b58b0e": "用户界面缩放",
             "3a9b69d734": "系统",
             "3ae5de6101": "缩放",
-            "40c10c4deb": "Codex 使用情况",
-            "40e5c3c285": "kimi",
             "4355f18ac6": "内存",
             "43cfba3b95": "服务器",
             "44d873fd18": "浅色",
@@ -6035,9 +5892,7 @@
             "4d5b9427b5": "启用后，关闭窗口会让 Orca 继续在系统托盘中运行，而不是退出",
             "4ddbde4999": "CPU",
             "5095258df2": "界面",
-            "51b0ccd6a2": "google",
             "51f957ce39": "名称",
-            "585be839e9": "Gemini 使用情况",
             "58f4e22fa2": "自动化",
             "5bff6a2ef0": "侧边栏",
             "5e5b8878bf": "手机",
@@ -6050,89 +5905,46 @@
             "71e06350b4": "主题",
             "74618577c7": "移动端",
             "7f5d534f81": "显示自动化按钮",
-            "7f72de7cbe": "在状态栏中显示 OpenCode Go Token 和成本使用情况",
             "81ef5abc2f": "从状态栏打开资源管理器，即可查看 CPU、内存、终端会话和工作区磁盘用量。",
             "839fb1e3ed": "工具箱",
             "896eb53fd4": "状态栏",
             "8b36fb3f64": "版式",
-            "8dfd676c28": "codex",
             "90bdc043ea": "磁盘",
-            "931c53cd16": "Claude 使用情况",
-            "9660c5b2f1": "在状态栏中显示 Gemini Token 和成本使用情况",
             "96b4fb0064": "终端",
-            "96e32c1118": "MiniMax 使用情况",
-            "97957e374e": "开放伊",
             "9c4d5f0894": "经理",
             "9f2df826ac": "被忽略",
             "a0e09aed9c": "字体",
             "a278406ed5": "远程",
             "a895d0f938": "品牌",
-            "a9d56852eb": "opencode",
             "ac79fe4a04": "显示",
             "adddb91a3d": "缩放整个应用程序界面",
             "ae13a0d340": "在左侧边栏顶部显示“自动化”按钮",
-            "afbb6a3767": "Token",
             "aff6e6afdf": "IDE字体",
-            "antigravityKeyword": "antigravity",
-            "antigravityUsageDescription": "在状态栏中显示 Antigravity 订阅使用情况",
             "b186f3cefb": "自动化",
             "b8dc238d07": "资源管理器",
-            "ba1f9d39a6": "Antigravity 用量",
-            "balance": "余额",
             "bce3ac317a": "git",
             "bed343b03e": "标题栏",
             "c1bca1885a": "文件浏览器",
-            "c29089716e": "Kimi 使用情况",
-            "c5b9f8d1e3": "xai",
             "c690a15849": "资源",
-            "c927a155d5": "在状态栏中显示 Kimi 订阅使用情况",
-            "c9fe3a7876": "claude",
-            "ca64c95969": "Grok 使用情况",
             "cb1cc62cf8": "空间",
             "cf409b6c4d": "端口",
             "copilot": {
-              "description": "在状态栏中显示 GitHub Copilot CLI 的 AI 额度",
-              "kw": {
-                "aic": "AI 额度",
-                "copilot": "copilot",
-                "github": "github"
-              },
-              "title": "GitHub Copilot 用量"
+              "kw": {}
             },
             "cursor": {
-              "34f2b8c539": "Cursor 用量",
-              "description": "显示来自此电脑上 Cursor 登录的 Cursor 套餐用量",
-              "kw": {
-                "cursor": "cursor"
-              }
+              "kw": {}
             },
-            "d16378a88f": "minimax",
             "d18b54ca90": "程序坞",
             "d408ece868": "关闭时最小化到托盘",
-            "d6c0a9e2f4": "grok",
-            "d77537b580": "opencode-go",
-            "d9e7cef86f": "Cookie",
             "dc02c8759d": "工作区",
-            "de50c6f516": "在状态栏中显示 Claude Token 和成本使用情况",
-            "de586def95": "订阅",
-            "dea0a9a665": "anthropic",
-            "deepseek": "deepseek",
-            "deepseekDescription": "在状态栏中显示你的 DeepSeek API 预付余额",
-            "deepseekTitle": "DeepSeek 余额",
-            "e46178eb1b": "在状态栏中显示 MiniMax 订阅使用情况",
             "e5bc35d59e": "窗户",
-            "e7d1b0f3a5": "显示来自 Grok CLI OAuth 的 Grok 每周额度使用情况",
             "e80c2af428": "选择程序坞和窗口切换器中显示的应用程序图标",
-            "e8d2710689": "Muse 使用情况",
-            "e9e4412545": "在状态栏中显示 Codex Token 和成本使用情况",
-            "edbf0f63a0": "成本",
             "f17d66d0d2": "在状态栏显示远程主机连接状态",
             "f4997e0f8a": "联系",
             "f586abfa35": "蓝色",
             "fab91464dd": "IDE",
             "fb2353b8dd": "标题栏应用程序名称",
             "fe192b060e": "主机",
-            "glm": "格鲁姆",
             "language": {
               "i18n": "国际化",
               "locale": "区域设置",
@@ -6146,9 +5958,6 @@
               "tintDescription": "保持左侧边栏默认或为其着色。要跟随终端，请将浅色或深色主题设为“匹配终端”"
             },
             "matchTerminal": "匹配终端",
-            "meta": "meta",
-            "muse": "muse",
-            "museUsageDescription": "在状态栏中显示 Muse 订阅配额",
             "showPinnedWorktreesInGroups": {
               "all": "全部",
               "description": "已固定的工作树会保留在已固定分组中，同时也显示在全部、项目、状态和 PR 中",
@@ -6161,13 +5970,7 @@
               "workspace": "工作区",
               "worktree": "工作树"
             },
-            "statusBarUsageFormat": {
-              "description": "使用占位符自定义各提供商的用量在状态栏中的显示方式",
-              "format": "格式",
-              "placeholder": "占位符",
-              "template": "模板",
-              "title": "用量格式"
-            },
+            "statusBarUsageFormat": {},
             "tray": {
               "background": "后台",
               "close": "关闭",
@@ -6176,8 +5979,6 @@
               "system": "系统托盘",
               "tray": "托盘"
             },
-            "usagePercentageDisplayDescription": "选择以已用或剩余百分比显示提供商限额",
-            "usagePercentageDisplayTitle": "用量百分比",
             "workspaceCardLayout": {
               "cardLayout": "卡片布局",
               "compact": "紧凑",
@@ -6188,10 +5989,7 @@
               "workspaceCards": "工作区卡片",
               "workspaceOptions": "工作区选项",
               "worktreeCards": "工作树卡片"
-            },
-            "zai": "在",
-            "zcode": "零码",
-            "zcodeUsageDescription": "在状态栏中显示 ZCode 编码计划配额使用情况"
+            }
           }
         },
         "AppearanceAdvancedDisclosure": {
@@ -6263,10 +6061,7 @@
           "searchThemes": "搜索主题…",
           "useTerminalTheme": "使用主题配色"
         },
-        "AppearanceWindowSidebarSection": {
-          "usagePercentageDisplayRemaining": "剩余",
-          "usagePercentageDisplayUsed": "已用"
-        },
+        "AppearanceWindowSidebarSection": {},
         "AppIconSelector": {
           "415fa76f64": "选定的应用程序图标",
           "5f5142a62a": "上一个图标",
@@ -6494,34 +6289,7 @@
             }
           },
           "use": {
-            "search": {
-              "02837ee497": "会话",
-              "088e7a9012": "铬合金",
-              "20c1323d1e": "计算机控制",
-              "22fb801af8": "镀铬型材",
-              "2e1b09897b": "边缘",
-              "2fb24d17db": "从 Chrome、Edge 或其他浏览器导入 cookie，以便智能体可以重复使用你的登录信息",
-              "3f4c559deb": "圆弧轮廓",
-              "48557f639c": "登录",
-              "59968bb9b4": "经过身份验证的浏览器",
-              "62e2a790c0": "现有会话",
-              "63a66da648": "系统浏览器",
-              "96ce3d2de2": "授权",
-              "9d97446873": "智能体",
-              "9e2bfa1405": "导入浏览器 Cookie",
-              "a2d489263e": "技能",
-              "a57c2172dc": "智能体浏览器",
-              "a7e82445fa": "安装浏览器使用技能，以便智能体可以操作 Orca 的浏览器",
-              "ab349a2dd0": "弧",
-              "ba4eb53b72": "浏览器使用",
-              "cee44fb442": "自动化",
-              "d5ad1f7aad": "导入",
-              "d5afa54d21": "边缘轮廓",
-              "e5a784bc54": "安装",
-              "e72d500ca5": "安装浏览器使用技能",
-              "f5b8fdddf5": "orca-cli",
-              "fb8178824f": "Cookie"
-            }
+            "search": {}
           }
         },
         "BrowserDefaultZoomSetting": {
@@ -6597,42 +6365,11 @@
           "plainClickLabel": "单击",
           "title": "显示链接操作"
         },
-        "BrowserUseComputerUseNotice": {
-          "333984cf90": "使用现有的浏览器会话",
-          "79209b37b9": "如果 cookie 导入不合适，“计算机使用”可以控制本地应用程序，并可以在适用的情况下使用现有的登录浏览器会话。安装 Orca Computer Use 技能； macOS 还需要隐私权限",
-          "9895ed44de": "开放计算机使用"
-        },
-        "BrowserUseEnableSwitch": {
-          "ce4d6f80d8": "启用智能体浏览器使用"
-        },
-        "BrowserUseExamples": {
-          "1188e56af4": "复制示例提示",
-          "1199258ace": "复制",
-          "2a180694f7": "尝试一下 - 示例提示",
-          "59722f31b4": "“",
-          "5ec620ccc4": "复制失败",
-          "a602d43069": "复制{{value0}}",
-          "b84807f228": "”",
-          "c5325e91f6": "将其中任何内容粘贴到 Claude Code、Codex 或安装该技能的项目中的其他智能体中"
-        },
-        "BrowserUsePane": {
-          "0462565413": "重新导入",
-          "112f70adc4": "上次导入自 {{value0}}",
-          "2ccfc9cff8": "导入",
-          "4451b3c0a6": "安装浏览器使用技能",
-          "507fdae102": "智能体浏览器使用",
-          "67d9a53f47": "管理配置文件",
-          "68ea76eb71": "安装浏览器使用技能，以便智能体可以操作 Orca 的浏览器",
-          "72d4815523": "将你现有的登录信息带入 Orca，以便智能体可以访问经过身份验证的页面，导入到默认配置文件中",
-          "96b91c6349": "让编码智能体通过你的登录来驱动此浏览器",
-          "af8c83ed61": "从 Chrome、Edge 或其他浏览器导入 cookie，以便智能体可以重复使用你的登录信息",
-          "b3e79d1c51": "导入浏览器 Cookie",
-          "finishSteps": "让编程智能体使用你的登录状态操作此浏览器，请完成以下步骤"
-        },
-        "BrowserUseSkillStep": {
-          "0871b6998d": "使智能体能够在 Orca 浏览器中导航和验证页面",
-          "459e24eebc": "浏览器使用技能"
-        },
+        "BrowserUseComputerUseNotice": {},
+        "BrowserUseEnableSwitch": {},
+        "BrowserUseExamples": {},
+        "BrowserUsePane": {},
+        "BrowserUseSkillStep": {},
         "BundledSkillInstallStatus": {
           "connectHost": "请连接此 SSH 主机，才能安装其技能",
           "updateServer": "请更新服务器上的 Orca 以安装其技能"
@@ -9941,7 +9678,6 @@
           "129ae9859c": "手机模拟器",
           "17bdee4ff1": "放弃未保存的 AI 设置？",
           "1c87f8d024": "高级",
-          "21f09426ea": "Orca 可直接使用你现有的提供商登录，需要在账户间切换时再添加账户",
           "23931df7e8": "远程主机",
           "23bf7a1ad4": "快捷键",
           "23c6874fdf": "AI 能力",
@@ -9950,7 +9686,6 @@
           "3de4bbb841": "终端",
           "3eac6fb97f": "开发工具",
           "3f3e11cb5d": "计算机控制",
-          "4198aae333": "AI 提供商账户",
           "43b68e10f0": "你有未保存的 AI 设置，离开后这些设置将被放弃",
           "475980f53d": "通过 Orca 协调多个编码智能体",
           "499c1cd7f9": "排查问题用的底层兼容性设置",
@@ -9958,8 +9693,6 @@
           "65358016ea": "放弃",
           "65660d4548": "macOS 权限",
           "6742c7932c": "已保存的终端命令，可全局或按项目",
-          "6855b0f77d": "完成 Orca 并行智能体工作流所需的核心步骤",
-          "6d119427ef": "入门清单",
           "6d1a27e193": "主题、缩放、应用与终端外观，以及侧边栏和状态栏",
           "7118953f14": "让智能体控制本机应用",
           "7210ac09c4": "智能体与终端事件的桌面通知",
@@ -10024,12 +9757,9 @@
         "SettingsSidebar": {
           "5c9669ff9c": "项目",
           "60f8a673a7": "返回应用",
-          "6503182299": "入门清单",
-          "82db1b7de4": "入门清单，已完成 {{value0}}/{{value1}}，显示设置指南",
           "dbceaa8840": "搜索设置",
           "df38d612b7": "尚未添加项目",
-          "e0900f83e7": "SSH",
-          "progressComplete": "已完成 {{value0}}/{{value1}}"
+          "e0900f83e7": "SSH"
         },
         "shareSkills": {
           "57e360b791": "管理技能",
@@ -10488,18 +10218,7 @@
           "selectManualGroup": "选择所有在 Orca 中添加的主机"
         },
         "StatusBarUsageFormatSetting": {
-          "placeholder": {
-            "namedUsagePools": "命名用量池，例如 Antigravity 和 Cursor 套餐池",
-            "optional": "其中的占位符为空时省略该组",
-            "plan": "套餐（Codex）",
-            "provider": "提供商名称",
-            "reset": "距重置的时间，例如 3h 15m",
-            "resetAt": "重置时刻，例如 20:50",
-            "windows": "时间窗口的已用或剩余百分比"
-          },
-          "previewBuiltin": "留空以使用 Orca 的内置格式",
-          "previewLabel": "预览",
-          "reset": "重置"
+          "placeholder": {}
         },
         "terminal": {
           "clipboard": {
@@ -11346,14 +11065,8 @@
       },
       "setup": {
         "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "完成使 Orca 对于并行智能体工作有用的核心工作流程",
-            "48a9e5ef2d": "入门",
-            "f3b5ffb2a6": "隐藏清单"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value1}} 设置步骤中的 {{value0}} 已完成"
-          }
+          "SetupGuideModal": {},
+          "SetupGuideProgressRing": {}
         }
       },
       "shared": {
@@ -12159,10 +11872,7 @@
           "wslUnverifiableTitle": "无法确认 WSL 发行版 {{value0}} 正在运行",
           "xcodeLicenseCause": "请接受 Xcode 许可协议以运行 Git。"
         },
-        "SetupGuideSidebarEntry": {
-          "88d402b71d": "入门清单",
-          "b0a7bfc34c": "从侧边栏隐藏"
-        },
+        "SetupGuideSidebarEntry": {},
         "SetupScriptCodeBlock": {
           "showLess": "收起",
           "showMore_one": "再显示 {{count}} 行",
@@ -12322,8 +12032,7 @@
           "c4f8e1b72a": "X",
           "cdc87f897e": "文档",
           "e565171a7c": "键盘快捷键",
-          "eb9884e55b": "Discord",
-          "f8a2c91d4e": "里程碑"
+          "eb9884e55b": "Discord"
         },
         "SidebarToolbar": {
           "49f62c5665": "工作区板",
@@ -13579,9 +13288,7 @@
           "rangeLast90Days": "过去 90 天"
         },
         "GrokUsagePane": {
-          "a7b8c9d0e1": "Grok 账户设置",
           "b2d3e4f5c6": "来自 Grok CLI OAuth(~/.grok/auth.json)的每周订阅额度，与状态栏使用同一来源",
-          "c3e4f5a6b7": "在账户中设置",
           "d4f5a6b7c8": "刷新",
           "e5a6b7c8d9": "已用每周额度",
           "f6b7c8d9e0": "计费周期重置",
@@ -14043,33 +13750,25 @@
             "24ac89df1a": "远程主机",
             "25d8bbde69": "正在使用重置…",
             "3325d996cb": "刷新速率限制",
-            "3885eb74d8": "Claude 使用情况",
             "38b5647724": "Codex 使用量运行时",
-            "3bbf140864": "MiniMax 使用情况",
             "3dd7ddfae1": "打开 Claude 详情和账户切换器",
             "4025a6f62f": "无限制",
             "4fba7dc1e7": "余额 {{value0}}",
             "54e8d6bb2d": "Fable",
             "59c6e7b4e0": "可见会话将立即重启，其他会话会在其工作树变为活动状态时重启",
             "5c938d39ac": "周",
-            "5e59007df4": "Kimi 使用情况",
             "6cd6650b4c": "重新启动会话",
             "6d1042aa6f": "这会为当前账户使用一次 Codex 速率限制重置额度，并立即重置所有符合条件的用量窗口",
             "75ded02687": "管理账户…",
-            "8c86cd77b0": "OpenCode Go 使用情况",
             "9659e38343": "端口",
             "972a1ff497": "重置 Codex 限额？",
             "a79c64f87e": "Fable",
             "a95969101f": "{{value0}} 积分",
             "addAnotherAccount": "添加其他账户…",
-            "antigravityUsageMenu": "Antigravity 用量",
             "ba55303942": "打开 Codex 详情和账户切换器",
-            "c0909c686e": "Codex 使用情况",
             "c0e972d726": "取消",
-            "c1df0d67ec": "Gemini 使用情况",
             "c35af53b73": "登录",
             "c676918adc": "系统默认",
-            "c8857b40f7": "刷新使用数据",
             "cd9d7b40ff": "重新启动 {{value0}} 会话",
             "claudeConfirmAccountReset": "这将为 {{account}} 消耗 1 次{{kind}}，并{{effect}}。",
             "claudeConfirmAccountResetCount": "这将为 {{account}} 消耗 {{count}} 次{{kind}}中的 1 次，并{{effect}}。",
@@ -14104,18 +13803,13 @@
             "codexSignInError": "Codex 登录失败，请重试",
             "codexSignInSuccess": "已登录 Codex",
             "confirmHostReset": "这会为 {{host}} 上的 {{account}} 使用一次 Codex 速率限制重置额度，并立即重置所有符合条件的用量窗口",
-            "copilotUsageMenu": "Copilot 用量",
-            "cursorUsageMenu": "Cursor 用量",
             "d1e1a7a6bf": "资源管理器",
-            "deepseekUsageMenu": "DeepSeek 余额",
             "e159fc1fd7": "立即重置",
             "f077f586db": "不再询问",
             "f19a63e7cd": "登录查看使用情况",
             "ff0fbe9311": "当前",
             "floatingTerminalNewActivity": "{{label}}，有新活动",
-            "grokUsageMenu": "Grok 使用情况",
             "hiddenUsageProviders": "另有：{{value0}}",
-            "museUsageMenu": "Muse 使用情况",
             "rateLimitResetsAvailable_one": "可重置 {{count}} 次",
             "rateLimitResetsAvailable_other": "可重置速率限制 {{count}} 次",
             "rateLimitResetsUnsupportedAntigravity_one": "可重置 {{count}} 次 · 在 Antigravity 中领取",
@@ -14134,24 +13828,10 @@
             "staleCodexSessions_other": "{{count}} 个 Codex 会话仍在使用旧账户",
             "useResetTooltip_one": "使用 {{count}} 次重置中的 1 次",
             "useResetTooltip_other": "使用 {{count}} 次重置中的 1 次",
-            "windowWeeks": "{{value0}} 周",
-            "zcodeUsageMenu": "Z代码使用"
+            "windowWeeks": "{{value0}} 周"
           },
-          "StatusBarUsageChangeNotices": {
-            "compactBody": "每个服务提供商显示一个主要指标，在用量菜单中选择“<detailed>详细</detailed>”即可查看更多限额",
-            "compactTitle": "用量显示现已精简"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "连接账户",
-            "84c3b15dca": "智能体用量限制",
-            "97957ad3a3": "连接 AI 提供商账户，即可实时查看使用量并在账户间快速切换",
-            "9a542f46c7": "从状态栏隐藏",
-            "caa0f39811": "支持：",
-            "d663430cf9": "设置用量跟踪",
-            "remoteAccounts": "账户",
-            "remoteLabel": "{{host}} 上没有用量",
-            "remoteNoUsageYet": "暂无用量。请在该主机上登录。"
-          },
+          "StatusBarUsageChangeNotices": {},
+          "StatusBarUsageEmptyCta": {},
           "tooltip": {
             "0d8d7cfe15": "等待 Claude 会话",
             "1292d4f2ee": "不可用",
@@ -14271,13 +13951,7 @@
             "showRemaining": "显示剩余用量",
             "showUsed": "显示已用用量"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "body": "更喜欢剩余额度？请在设置中更改",
-            "dismiss": "关闭",
-            "gotIt": "知道了",
-            "openSettings": "打开设置",
-            "title": "用量现在显示已用百分比"
-          },
+          "UsagePercentageDisplayChangeNotice": {},
           "usagePercentageLabel": {
             "bare": "{{value0}}%",
             "remaining": "剩余 {{value0}}%",
@@ -14298,7 +13972,6 @@
             "notChecked": "未检查",
             "notSignedIn": "未登录",
             "noUsageData": "无使用数据",
-            "openDetails": "查看使用详情",
             "refreshing": "正在刷新…",
             "refreshProvider": "刷新 {{provider}} 用量",
             "resetsIn": "{{duration}}后重置",
@@ -15487,11 +15160,9 @@
       },
       "useSettingsNavigationMetadata": {
         "0059bd17f3": "让智能体控制本机应用",
-        "0505d0df29": "开始使用 Orca",
         "09607cb0fe": "Git 和源代码控制",
         "0c6ee88a5f": "输入与编辑",
         "13241992bd": "通用",
-        "17005c73d4": "打开入门清单，查看设置与里程碑",
         "1cd25673df": "移动端",
         "1e761cff2b": "手机模拟器",
         "1f452cbd4c": "选择与编辑相关行为",
@@ -15509,13 +15180,10 @@
         "4a728cd56b": "仍在完善中的新功能，欢迎试用",
         "580a04cd81": "高级",
         "58a868e8e4": "编排",
-        "5f32ac08f3": "完成 Orca 核心工作流的入门清单",
         "65b19f5bde": "浮动工作区",
         "65ec7d1968": "终端启动的开发者工具所需的 macOS 隐私权限",
         "6a50cdcd7c": "语音",
-        "724c440e72": "入门",
         "7682607591": "智能体与终端事件的桌面通知",
-        "7c79d3b7bf": "可选",
         "8400cfe1c1": "匿名使用数据与遥测控制",
         "8ac3de82f5": "设备端模型本地语音转文字",
         "8c197f74a1": "浏览器",
@@ -15539,7 +15207,6 @@
         "d91ae31fbd": "macOS 权限",
         "dcd0d9b74f": "常用操作的键盘快捷键",
         "de0c2907a1": "远程 Orca 服务器",
-        "ded9e9032f": "入门清单",
         "dev": "开发工具",
         "devBadge": "开发",
         "devDescription": "仅用于调试 UI 状态",
@@ -15552,8 +15219,6 @@
         "devSearchNotificationPlaygroundDescription": "触发典型的提示与通知界面状态",
         "e338c507c1": "排查问题用的底层兼容性设置",
         "e815fd01bd": "主页、链接路由和会话 Cookie",
-        "ea0b1bc7b8": "设置指南",
-        "f70ac54d38": "AI 提供商账户",
         "pluginsDescription": "安装和管理 Orca 插件（Alpha 版）",
         "pluginsTitle": "插件",
         "projectHostsSummary": "{{value0}} 个主机",
@@ -17216,7 +16881,6 @@
         "noImage": "{{agent}} 未生成图片。请尝试换一种描述方式",
         "placeholder": "描述外观…",
         "signedOut": "{{agent}} 未登录。请先登录，然后重试",
-        "signIn": "登录",
         "signInAgent": "登录 {{agent}}",
         "signInToGenerate": "登录以生成…",
         "timedOut": "{{agent}} 耗时过长。请重试",
@@ -21349,14 +21013,11 @@
         "ineligible": "此 Google 账户无法使用 Antigravity",
         "keepsOwnLogin": "此聊天沿用 agy 自带的 Google 登录，新聊天将使用 {{method}}",
         "menuTitle": "Antigravity 登录方式",
-        "moreOptions": "更多选项…",
         "noSubscription": "此 Google 账户没有 Antigravity 订阅",
         "otherWays": "你也可以改用 API 密钥或 gcloud 登录",
         "otherWaysLabel": "其他登录方式",
-        "otherWaysMenu": "其他登录方式…",
         "refused": "Google 拒绝了此聊天的凭据",
         "runsOn": "运行于：{{program}}",
-        "settings": "登录设置…",
         "signedOut": "Antigravity 尚未登录",
         "signInGoogle": "使用 Google 登录",
         "switched": "Antigravity 现已改用 {{method}}",
@@ -22779,7 +22440,6 @@
         "notSent": "未发送：{{agent}} 尚未登录",
         "notSignedIn": "{{agent}} 尚未登录",
         "notSignedInOnAccount": "{{agent}} 尚未使用“{{account}}”账户登录。",
-        "opensAntigravitySettings": "打开设置 → 账户 → Antigravity",
         "runsCommand": "在终端中运行 {{command}}",
         "signedIn": "已登录，请重新发送",
         "signIn": "登录",
@@ -23244,7 +22904,6 @@
         "accountOutOfQuota": "{{account}} 的配额已用完，将于 {{time}} 恢复",
         "accountOutOfQuotaAuto": "{{account}} 的配额已用完，将于 {{time}} 恢复 · {{autoTime}} 自动继续",
         "accountUnavailable": "此聊天无法切换到其他账户。请将其移交给其他智能体",
-        "addAccount": "添加账号…",
         "autoAt": "{{time}} 自动继续",
         "autoContinueSettings": "自动继续设置",
         "autoOn": "{{time}} 自动继续",
@@ -23532,7 +23191,7 @@
         "terminalTip": "可随时在<em>设置 → 聊天界面</em>中切换回来，也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
         "terminalTipCaption": "点击标签栏中的 <em>+</em>，然后选择标有 <em>(CLI)</em> 的智能体，如果已安装聊天智能体的 CLI，将鼠标悬停在其所在行上并点击终端图标即可使用 CLI",
         "terminalTipHow": "查看如何在终端中启动智能体",
-        "terminalTipWeb": "可随时在<em>设置 → 入门清单</em>中切换回来，也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
+        "terminalTipWeb": "也可以通过 <em>+</em> 菜单在终端中启动任意智能体",
         "terminalUi": "终端界面",
         "turnOnChat": "立即开启",
         "useTerminalInstead": "改用终端",
@@ -25473,7 +25132,7 @@
   "featureWall": {
     "steps": {
       "browser": {
-        "description": "在 Orca 浏览器中运行应用，将选中的 UI 元素发送给智能体，并让智能体与你的网页交互",
+        "description": "在 Orca 浏览器中运行应用，与工作区并排查看",
         "name": "浏览器"
       },
       "editor": {
@@ -25502,10 +25161,7 @@
         "description": "同时查看智能体、测试和开发日志",
         "name": "终端"
       },
-      "usage": {
-        "description": "查看所有已连接账户的用量和速率限制，掌握切换账户的时机",
-        "name": "用量"
-      }
+      "usage": {}
     },
     "tiles": {
       "tile01": {
@@ -25538,9 +25194,7 @@
       "tile10": {
         "title": "键盘优先"
       },
-      "tile11": {
-        "title": "掌握用量与速率限制"
-      },
+      "tile11": {},
       "tile12": {
         "title": "PDF、图片、CSV、Markdown"
       }
@@ -25961,7 +25615,6 @@
     "exploreOrca": "探索 Orca",
     "file": "文件",
     "forceReload": "强制重新加载",
-    "gettingStarted": "Orca 入门",
     "help": "帮助",
     "hide": "隐藏 Orca",
     "hideOthers": "隐藏其他",
@@ -26941,28 +26594,15 @@
         }
       },
       "statusBar": {
-        "antigravityToggleDescription": "显示当前工作区的 Antigravity 订阅使用情况",
-        "claudeToggleDescription": "显示当前工作区的 Claude Token 与费用消耗情况",
-        "codexToggleDescription": "显示当前工作区的 Codex Token 与费用消耗情况",
-        "copilotToggleDescription": "显示你的 GitHub Copilot CLI 账户剩余的 AI 额度",
-        "cursorToggleDescription": "通过 cursor-agent 或 Cursor IDE 登录后显示 Cursor 套餐用量",
-        "deepseekToggleDescription": "显示 DeepSeek API 预付余额",
-        "geminiToggleDescription": "显示当前工作区的 Gemini Token 与费用消耗情况",
         "gitBlameDescription": "在状态栏中显示光标所在行的最后修改者",
         "gitBlameKeywordAuthor": "作者",
         "gitBlameKeywordBlame": "追溯",
         "gitBlameKeywordCommit": "提交",
         "gitBlameTitle": "Git blame",
         "gitBlameToggleDescription": "显示光标所在行的作者和修改时间，点击可打开对应的提交",
-        "grokToggleDescription": "通过 Grok CLI 登录后显示 Grok 订阅额度使用情况",
-        "kimiToggleDescription": "显示当前工作区的 Kimi 订阅使用情况",
-        "minimaxToggleDescription": "显示当前工作区的 MiniMax 订阅使用情况",
-        "museToggleDescription": "显示 Muse CLI 提供的 Muse 订阅配额",
-        "opencodeGoToggleDescription": "显示当前工作区的 OpenCode Go Token 与费用消耗情况",
         "portsToggleDescription": "显示实时工作区端口，点击可查看工作区范围的端口和外部监听器",
         "resourceUsageToggleDescription": "显示资源管理器，点击可查看 CPU、内存、会话、守护进程控制和工作区磁盘扫描",
-        "sshToggleDescription": "当有可用的 SSH 和远程 Orca 主机时显示它们",
-        "zcodeToggleDescription": "显示 ZCode 编码计划配额使用情况"
+        "sshToggleDescription": "当有可用的 SSH 和远程 Orca 主机时显示它们"
       },
       "tilingWindowMode": {
         "description": "隐藏最小化和最大化按钮，并将工作区标签页移到顶部边缘。使用你的窗口管理器移动窗口和调整窗口大小",
@@ -27510,9 +27150,7 @@
         "unavailable": "浏览器身份不可用"
       }
     },
-    "browserUse": {
-      "teamDisabled": "你的团队已关闭浏览器使用"
-    },
+    "browserUse": {},
     "chat": {
       "description": "选择聊天的外观和行为方式",
       "launch": {
@@ -28116,9 +27754,7 @@
       "teamDisabledRelay": "你的团队已关闭 Orca Relay，请使用局域网"
     },
     "navigation": {
-      "accounts": {
-        "description": "可以选择为 Claude、Codex、Antigravity、OpenCode Go、MiniMax 和 Grok 配置账户切换和用量"
-      }
+      "accounts": {}
     },
     "network": {
       "proxyUrlErrors": {

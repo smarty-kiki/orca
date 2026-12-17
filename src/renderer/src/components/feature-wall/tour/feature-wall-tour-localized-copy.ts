@@ -63,14 +63,6 @@ const getStepCopyById = createLocalizedCatalog(
         'Enable agents to manage and coordinate Orca workspaces to execute larger tasks.'
       )
     },
-    usage: {
-      name: translate('featureWall.steps.usage.name', 'Usage'),
-      subtitle: translate('featureWall.steps.usage.name', 'Usage'),
-      description: translate(
-        'featureWall.steps.usage.description',
-        'Watch your usage and rate limits across every connected account, so you know when to switch.'
-      )
-    },
     terminal: {
       name: translate('featureWall.steps.terminal.name', 'Terminal'),
       subtitle: translate('featureWall.steps.terminal.name', 'Terminal'),
@@ -92,7 +84,7 @@ const getStepCopyById = createLocalizedCatalog(
       subtitle: translate('featureWall.steps.browser.name', 'Browser'),
       description: translate(
         'featureWall.steps.browser.description',
-        "Run your app in Orca's browser, send selected UI elements to agents, and let your agents interact with your webpage."
+        "Run your app in Orca's browser beside your work."
       )
     },
     notes: {
@@ -125,7 +117,6 @@ const getTileTitleById = createLocalizedCatalog((): Record<FeatureWallMediaTileI
   'tile-08': translate('featureWall.tiles.tile08.title', 'Inline review, back to the agent'),
   'tile-09': translate('featureWall.tiles.tile09.title', 'Orca CLI'),
   'tile-10': translate('featureWall.tiles.tile10.title', 'Keyboard-native'),
-  'tile-11': translate('featureWall.tiles.tile11.title', 'Usage & rate-limit aware'),
   'tile-12': translate('featureWall.tiles.tile12.title', 'PDFs, images, CSV, Markdown')
 }))
 

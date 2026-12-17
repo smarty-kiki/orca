@@ -20,7 +20,6 @@ export type SettingsNavInstallStatus =
 const SETTINGS_NAV_TARGETS = [
   'general',
   'workspace-cleanup',
-  'accounts',
   'browser',
   'git',
   'tasks',
@@ -53,7 +52,6 @@ const SETTINGS_NAV_TARGETS = [
   'bots',
   'orca-account',
   'linear',
-  'setup-guide',
   'servers',
   'mobile',
   'mobile-emulator',

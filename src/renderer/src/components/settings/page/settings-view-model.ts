@@ -34,7 +34,6 @@ export function useSettingsNavigationActions(
     | 'setPendingNavRequestTick'
     | 'setSettingsSearchQuery'
     | 'settingsSearchQuery'
-    | 'releaseNativeAccounts'
   >,
   interactions: SettingsInteractionController
 ) {
@@ -50,8 +49,7 @@ export function useSettingsNavigationActions(
     setSettingsProjectHostSelection,
     setPendingNavRequestTick,
     setSettingsSearchQuery,
-    settingsSearchQuery,
-    releaseNativeAccounts
+    settingsSearchQuery
   } = model
   const {
     confirmDiscardSourceControlAiPromptChanges,
@@ -107,7 +105,6 @@ export function useSettingsNavigationActions(
       setGeneralSubPage(null)
       setMcpServerSubPage(null)
       setProjectSubPage(null)
-      releaseNativeAccounts()
       if (checkout) {
         setSettingsProjectHostSelection(checkout.selectionKey, checkout.hostId, checkout.setupId)
       }
@@ -115,7 +112,6 @@ export function useSettingsNavigationActions(
     },
     [
       activeSectionId,
-      releaseNativeAccounts,
       confirmDiscardSourceControlAiPromptChanges,
       contentScrollRef,
       pendingNavSectionRef,
@@ -141,7 +137,6 @@ export function useSettingsNavigationActions(
         if (!(await confirmDiscardSourceControlAiPromptChanges())) {
           return
         }
-        releaseNativeAccounts()
       }
       cancelSettingsListReveal()
       setHighlightedSettingsTarget(null)
@@ -158,37 +153,12 @@ export function useSettingsNavigationActions(
       pendingScrollTargetRef,
       pendingFocusTargetRef,
       pendingFocusWatchRef,
-      releaseNativeAccounts,
       setHighlightedSettingsTarget,
       setPendingNavRequestTick
     ]
   )
 
-  const openComputerUseFromBrowser = useCallback(async () => {
-    if (!(await confirmDiscardSourceControlAiPromptChanges())) {
-      return
-    }
-    cancelPendingSettingsTargetFocus({ pendingFocusTargetRef, pendingFocusWatchRef })
-    pendingNavSectionRef.current = 'computer-use'
-    pendingScrollTargetRef.current = 'computer-use'
-    if (settingsSearchQuery !== '') {
-      setSettingsSearchQuery('')
-      return
-    }
-    // Pending refs cannot schedule the jump effect; trigger a render.
-    setPendingNavRequestTick((tick) => tick + 1)
-  }, [
-    confirmDiscardSourceControlAiPromptChanges,
-    pendingNavSectionRef,
-    pendingScrollTargetRef,
-    pendingFocusTargetRef,
-    pendingFocusWatchRef,
-    setPendingNavRequestTick,
-    setSettingsSearchQuery,
-    settingsSearchQuery
-  ])
-
-  return { scrollToSection, openSettingsSearchResult, openComputerUseFromBrowser }
+  return { scrollToSection, openSettingsSearchResult }
 }
 
 export type SettingsNavigationActions = ReturnType<typeof useSettingsNavigationActions>
@@ -239,8 +209,6 @@ export function buildSettingsViewModel(
     navigation.neededSectionIds.has(sectionId)
   const isFocusedShortcutsPane =
     model.activeSectionId === 'shortcuts' && model.settingsSearchQuery.trim() === ''
-  const isFocusedSetupGuidePane =
-    model.activeSectionId === 'setup-guide' && model.settingsSearchQuery.trim() === ''
   // Why no query check: search still shows only the active section.
   const isWidePluginsPane = model.activeSectionId === 'plugins'
 
@@ -251,7 +219,6 @@ export function buildSettingsViewModel(
     activeCheckout,
     isSectionMounted,
     isFocusedShortcutsPane,
-    isFocusedSetupGuidePane,
     isWidePluginsPane
   }
 }

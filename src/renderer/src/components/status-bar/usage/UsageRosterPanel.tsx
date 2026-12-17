@@ -198,7 +198,6 @@ export function UsageRosterPanel({
   onOpenProvider,
   onSignIn,
   canSignIn,
-  onManageAccounts,
   onUsageDetails,
   actionsAvailable = true,
   renderRow
@@ -214,7 +213,6 @@ export function UsageRosterPanel({
   onOpenProvider: (provider: ProviderId) => void
   onSignIn: (provider: ProviderId) => void
   canSignIn: (provider: ProviderId) => boolean
-  onManageAccounts: () => void
   actionsAvailable?: boolean
   onUsageDetails: () => void
   // Return null to use the default row instead of a host-supplied detail/account wrapper.
@@ -373,14 +371,6 @@ export function UsageRosterPanel({
         className="w-full cursor-pointer justify-between rounded-none px-3.5 py-2.5 text-[13px] text-foreground"
       >
         {t('auto.components.status.bar.UsageRosterPanel.usageDetails', 'Usage details & history')}
-        <ChevronRight size={14} className="text-muted-foreground" />
-      </DropdownMenuItem>
-      <DropdownMenuItem
-        disabled={!actionsAvailable}
-        onSelect={onManageAccounts}
-        className="w-full cursor-pointer justify-between rounded-none px-3.5 py-2.5 text-[13px] text-foreground"
-      >
-        {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
         <ChevronRight size={14} className="text-muted-foreground" />
       </DropdownMenuItem>
     </div>

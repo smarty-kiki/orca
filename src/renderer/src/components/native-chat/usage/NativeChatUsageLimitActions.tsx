@@ -163,7 +163,7 @@ export function NativeChatUsageLimitActionsProvider({
       recovery.canSwitchAntigravityAccount
     ) {
       if (!active) {
-        return <ProviderAccountChatButton provider="antigravity" target={pane.target} disabled />
+        return <ProviderAccountChatButton disabled />
       }
       return (
         <AntigravityChatSwitcherMenu
@@ -178,11 +178,11 @@ export function NativeChatUsageLimitActionsProvider({
     }
     if (pane.agent === 'claude' && hasUsageLimitStop && pane.isVisible) {
       if (canSwitchAccount === undefined) {
-        return <ProviderAccountChatButton provider="claude" target={pane.target} disabled busy />
+        return <ProviderAccountChatButton disabled busy />
       }
       if (canSwitchAccount) {
         if (!active) {
-          return <ProviderAccountChatButton provider="claude" target={pane.target} disabled />
+          return <ProviderAccountChatButton disabled />
         }
         return (
           <ClaudeSwitcherMenu

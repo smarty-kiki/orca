@@ -1,5 +1,4 @@
 import React, { useCallback, useState } from 'react'
-import { DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
 import { runWithFinally } from '@/lib/run-with-finally'
 import {
@@ -14,7 +13,6 @@ import { selectAntigravityAccount } from '@/runtime/provider-accounts/sign-in/ru
 import { useAgyAccountList } from '@/runtime/provider-accounts/sign-in/agy-account-list-store'
 import type { AccountOwner } from '@/runtime/provider-accounts/ownership/wsl-host-account-owner'
 import { useAppStore } from '../../../store/index'
-import { ACCOUNTS_SECTION_IDS } from '../../settings/accounts/accounts-search'
 import { useOnLaterChange } from '../../settings/accounts/providers/use-on-later-change'
 import type {
   AntigravityAccountState,
@@ -134,8 +132,6 @@ function AntigravitySwitcherForOwner({
   const t = useTranslate()
   const [open, setOpen] = useState(false)
   const [isSwitching, setIsSwitching] = useState(false)
-  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
-  const openSettingsPage = useAppStore((s) => s.openSettingsPage)
   const fetchInactiveAntigravityAccountUsage = useAppStore(
     (s) => s.fetchInactiveAntigravityAccountUsage
   )
@@ -172,17 +168,6 @@ function AntigravitySwitcherForOwner({
     },
     [fetchInactiveAntigravityAccountUsage, owner.target.kind, targetRuntime]
   )
-
-  const openAccountSettings = useCallback((): void => {
-    setOpen(false)
-    openSettingsTarget({
-      pane: 'accounts',
-      repoId: null,
-      sectionId: ACCOUNTS_SECTION_IDS.antigravity,
-      hostScope: owner.target
-    })
-    openSettingsPage()
-  }, [openSettingsPage, openSettingsTarget, owner.target])
 
   const handleSelectAccount = async (accountId: string): Promise<void> => {
     if (isSwitching) {
@@ -352,7 +337,6 @@ function AntigravitySwitcherForOwner({
           heading={t('auto.components.status.bar.AccountSwitchList.accounts', 'Accounts')}
           targets={rows}
           panelShowsActiveAccount={Boolean(accountLabel)}
-          onOpenSettings={openAccountSettings}
         >
           {rows.map((row) => (
             <AccountSwitchRowItem
@@ -373,14 +357,7 @@ function AntigravitySwitcherForOwner({
             </AccountSwitchRowItem>
           ))}
         </AccountSwitchSection>
-      ) : (
-        <>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={openAccountSettings}>
-            {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
-          </DropdownMenuItem>
-        </>
-      )}
+      ) : null}
     </ProviderDetailsMenu>
   )
 }

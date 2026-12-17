@@ -228,6 +228,9 @@ export class AgentSessionRecordStore extends AgentSessionRecordForgets {
   pinLaunchDirectory = (sessionId: string, launchDirectory: string): Promise<AgentSessionRecord> =>
     this.updateRecord(sessionId, { kind: 'launch-directory', launchDirectory, now: Date.now() })
 
+  setLaunchArgs = (sessionId: string, launchArgs: string[] | null): Promise<AgentSessionRecord> =>
+    this.updateRecord(sessionId, { kind: 'launch-args', launchArgs, now: Date.now() })
+
   /** Unreadable records still count as present and can never grant writers. */
   isSessionUnreadable = (sessionId: string): boolean => this.state.unreadableRecords.has(sessionId)
 

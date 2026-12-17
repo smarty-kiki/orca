@@ -3,9 +3,7 @@ import { toast } from 'sonner'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { useTranslate } from '@/i18n/use-translate'
@@ -19,7 +17,6 @@ import {
   announceAntigravityAccountSwitch,
   announceAntigravityAccountSwitchFailure
 } from '@/lib/provider-accounts/antigravity-account-switch-toasts'
-import { openAntigravitySignInSettings } from '@/components/provider-accounts/open-antigravity-sign-in-settings'
 import type {
   AntigravityAccountState,
   AntigravityAccountTarget
@@ -108,15 +105,9 @@ export function AntigravityChatSwitcherMenu({
   }
 
   const accounts = state?.accounts ?? []
-  const control = providerChatAccountControl(
-    'antigravity',
-    chatAction,
-    state !== null,
-    accounts.length,
-    switching
-  )
-  if (!control || control.add) {
-    return control?.button ?? null
+  const control = providerChatAccountControl(chatAction, state !== null, switching)
+  if (!control) {
+    return null
   }
   const current = selectedAccountId ?? activeAccountId
   return (
@@ -132,7 +123,7 @@ export function AntigravityChatSwitcherMenu({
       }}
       modal={false}
     >
-      <DropdownMenuTrigger asChild>{control.button}</DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>{control}</DropdownMenuTrigger>
       <DropdownMenuContent
         side="top"
         align="start"
@@ -169,10 +160,6 @@ export function AntigravityChatSwitcherMenu({
             )
           })}
         </div>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => openAntigravitySignInSettings(owner)}>
-          {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -7,7 +7,7 @@ import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-sc
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { workspaceConversationKeys } from '../runtime/agent-session/records/agent-session-conversation-key-index'
 import { botHomeRootOf } from './bot-home-chat-name'
-import { botEffectiveLaunchOptions } from './bot-start-options'
+import { botEffectiveLaunchOptions, botLaunchArgs } from './bot-start-options'
 import { requireStructuredHost } from './bot-structured-host'
 
 const launchSyncQueues = new Map<string, Promise<void>>()
@@ -98,6 +98,46 @@ export function syncBotLaunchOptions(
         options,
         ...(previousOptions ? { previousOptions } : {})
       })
+      const nextArgs = bot.launch?.arguments?.trim()
+      const previousArgs =
+        previousSetup?.agent === bot.agent ? previousSetup.launch?.arguments?.trim() : undefined
+      if (previousArgs !== nextArgs) {
+        try {
+          const launchArgs = nextArgs ? botLaunchArgs(settings, bot) : undefined
+          for (const sessionId of targetIds) {
+            try {
+              const record = store.getRecord(sessionId)
+              if (!record || record.provider !== bot.agent) {
+                continue
+              }
+              if (launchArgs) {
+                const current = record.launchArgs
+                if (
+                  current &&
+                  current.length === launchArgs.length &&
+                  current.every((arg, index) => arg === launchArgs[index])
+                ) {
+                  continue
+                }
+                await store.setLaunchArgs(sessionId, launchArgs)
+              } else if (record.launchArgs !== undefined) {
+                await store.setLaunchArgs(sessionId, null)
+              }
+            } catch (error: unknown) {
+              console.warn('[bots] could not apply updated launch arguments to a chat', {
+                botId,
+                sessionId,
+                error
+              })
+            }
+          }
+        } catch (error: unknown) {
+          console.warn("[bots] could not apply updated launch arguments to bot's chats", {
+            botId,
+            error
+          })
+        }
+      }
     } catch (error: unknown) {
       console.warn("[bots] could not propagate updated launch options to bot's chats", botId, error)
     }

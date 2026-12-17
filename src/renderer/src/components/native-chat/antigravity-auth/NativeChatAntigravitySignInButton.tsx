@@ -1,10 +1,9 @@
-import { ChevronDown, Cloud, Globe, KeyRound, LogIn, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, Cloud, Globe, KeyRound, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
@@ -19,7 +18,7 @@ const ICONS = {
   'oauth-personal': LogIn
 } as const
 
-/** Sign in with Google, the one main action; what Orca found and Settings wait in its menu. */
+/** Sign in with Google, the one main action; what Orca found waits in its menu. */
 export function NativeChatAntigravitySignInButton({
   auth,
   alternatives,
@@ -89,11 +88,6 @@ export function NativeChatAntigravitySignInButton({
             </DropdownMenuItem>
           )
         })}
-        {alternatives.length > 0 ? <DropdownMenuSeparator /> : null}
-        <DropdownMenuItem onSelect={auth.openSettings}>
-          <SlidersHorizontal className="size-3.5 text-muted-foreground" aria-hidden />
-          {t('components.native-chat.antigravityAuth.otherWaysMenu', 'Other ways to sign in…')}
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

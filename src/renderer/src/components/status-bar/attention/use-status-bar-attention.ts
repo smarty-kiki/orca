@@ -4,7 +4,6 @@ import { useAppStore } from '@/store/index'
 import { useRemoteServerUpdates } from '@/runtime/hosts/updates/use-remote-server-updates'
 import { useShallow } from 'zustand/react/shallow'
 import { wslHostsAvailable } from '@/runtime/hosts/wsl/use-wsl-hosts-enabled'
-import { useAgentCliUpdateGroups } from '@/components/agent-cli-update/use-agent-cli-update-groups'
 import {
   localNativeChatRestartStore,
   useLocalRestartOffersEnabled,
@@ -16,16 +15,13 @@ import type { NativeChatRestartOffer } from '../../native-chat-recovery/offers/n
 import { useNativeChatRestartRuntimes } from '../../native-chat-recovery/offers/native-chat-restart-runtimes'
 import type { ResumeRun } from '../../native-chat-recovery/runs/native-chat-resume-run'
 import { useLatestSkillUpdateRun } from '../../skills/freshness/skill-update-run-store'
-import type { AgentCliUpdateGroup } from '../updates/AgentCliUpdateList'
 import {
   attentionHostRevision,
   resumeHostHasItems,
   summarizeResumeHost,
-  type AttentionUpdateFact,
   type ResumeHostSummary
 } from './attention-summary'
 import {
-  agentCliUpdatesFact,
   appUpdateNotice,
   serverUpdatesNotice,
   skillUpdateNotice,
@@ -50,9 +46,6 @@ export type AttentionHost = Readonly<{
 export type StatusBarAttention = Readonly<{
   hosts: readonly AttentionHost[]
   notices: readonly AttentionUpdateNotice[]
-  cliGroups: readonly AgentCliUpdateGroup[]
-  /** How many agent CLI updates wait, and whether one failed; null when none. */
-  cliFact: AttentionUpdateFact | null
 }>
 
 type StoreSnapshot = Readonly<{
@@ -127,7 +120,6 @@ export function useStatusBarAttention(): StatusBarAttention {
     useShallow((state) => pendingWslRuntimeUpdateHostIds(state, wslHostsAvailable()))
   )
   const skillRun = useLatestSkillUpdateRun()
-  const cliGroups = useAgentCliUpdateGroups()
 
   const hosts = useMemo(() => {
     const all: AttentionHost[] = []
@@ -167,10 +159,5 @@ export function useStatusBarAttention(): StatusBarAttention {
       ].filter((notice): notice is AttentionUpdateNotice => notice !== null),
     [updateStatus, serverUpdates, serversRunning, wslPendingHostIds, skillRun, t]
   )
-  const cliFact = useMemo(
-    () => agentCliUpdatesFact(cliGroups.flatMap((group) => group.rows)),
-    [cliGroups]
-  )
-
-  return { hosts, notices, cliGroups, cliFact }
+  return { hosts, notices }
 }

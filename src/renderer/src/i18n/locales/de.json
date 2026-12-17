@@ -99,7 +99,6 @@
       "showAccount": "Konto anzeigen",
       "signedInUnread": "agy ist angemeldet",
       "signInAgain": "Erneut anmelden",
-      "signInEllipsis": "Anmelden…",
       "signInGoogle": "Mit Google anmelden",
       "signInHelp": "Hilfe zur Anmeldung",
       "switched": "Zu {{account}} gewechselt",
@@ -374,18 +373,11 @@
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
-    "cardLabel": "Updates der Agenten-CLIs",
-    "cardLater": "Später",
     "claudeProduct": "Claude Code",
-    "cliOnHost": "{{cli}} auf {{host}}",
     "codebuddyProduct": "CodeBuddy Code",
     "codexProduct": "Codex CLI",
-    "commandCopied": "Befehl kopiert",
-    "commandNotCopied": "Befehl konnte nicht kopiert werden",
-    "copied": "Kopiert",
     "copilotProduct": "GitHub Copilot CLI",
     "copilotShortProduct": "Copilot CLI",
-    "copyCommand": "Kopieren",
     "cursorProduct": "Cursor CLI",
     "devinProduct": "Devin CLI",
     "dshProduct": "DeepSeek Harness",
@@ -395,50 +387,27 @@
     "failedChipTooltip": "Update fehlgeschlagen. Klicken, um Details anzuzeigen.",
     "failedDescription": "Orca hat <code>{{command}}</code> auf <strong>{{host}}</strong> ausgeführt, um dein {{product}} von <strong>{{installedVersion}}</strong> auf <strong>{{latestVersion}}</strong> zu aktualisieren, und dabei ist ein Fehler aufgetreten.",
     "failedDescriptionNoCommand": "Orca konnte dein {{product}} auf <strong>{{host}}</strong> nicht aktualisieren.",
-    "failedStatus": "Fehlgeschlagen",
     "failedTitle": "{{product}} konnte nicht aktualisiert werden",
     "gooseProduct": "Goose CLI",
     "grokProduct": "Grok Build",
     "hermesProduct": "Hermes Agent",
-    "hideList": "Liste ausblenden",
     "kiloProduct": "Kilo CLI",
     "kimiProduct": "Kimi Code",
-    "manualHint": "In einem Terminal ausführen:",
-    "manualSection": "Manuell",
     "mimoCodeProduct": "MiMo Code",
     "modelRequires": "Erfordert {{product}} {{version}}",
     "modelRequiresClaude": "Erfordert Claude Code CLI {{version}}",
     "modelRequiresCodex": "Erfordert Codex CLI {{version}}",
     "noOutput": "Der Befehl hat nichts ausgegeben.",
     "ompProduct": "OMP",
-    "open": "Öffnen",
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
-    "openInstructions": "Update-Anleitung öffnen",
-    "queued": "In der Warteschlange",
     "qwenCodeProduct": "Qwen Code",
     "readsBehindLatest": "Orca verwendet {{agent}} {{version}} aus {{location}}; die neueste Version ist {{latest}}.",
     "readsVersion": "Orca verwendet {{agent}} {{version}} aus {{location}}.",
-    "sectionHeading": "CLIs",
-    "showList": "Liste anzeigen",
-    "statusCount_one": "{{count}} CLI-Update",
-    "statusCount_other": "{{count}} CLI-Updates",
-    "statusUpdating": "CLIs werden aktualisiert",
     "thisComputer": "Dieser Computer",
-    "toastClose": "Schließen",
-    "toastDone_one": "{{count}} CLI aktualisiert",
-    "toastDone_other": "{{count}} CLIs aktualisiert",
-    "toastFailedCount_one": "{{count}} Update fehlgeschlagen",
-    "toastFailedCount_other": "{{count}} Updates fehlgeschlagen",
-    "toastRetry": "{{failed}} erneut versuchen",
-    "toastUpdate": "{{total}} aktualisieren",
-    "toastUpdating_one": "CLI {{current}} von {{count}} wird aktualisiert",
-    "toastUpdating_other": "CLI {{current}} von {{count}} wird aktualisiert",
     "tryAgain": "Erneut versuchen",
     "unreadAfterUpdate": "Orca konnte nach dem Update die Version von {{location}} nicht lesen.",
     "update": "Aktualisieren",
-    "updateAll": "Alle aktualisieren",
-    "updateInstructions": "Update-Anleitung:",
     "updating": "Wird aktualisiert…",
     "versions": "{{installed}} → {{latest}}"
   },
@@ -3227,35 +3196,11 @@
           "agent": {
             "capability": {
               "setup": {
-                "status": {
-                  "5c9293e51a": "App-Zugriff wird geprüft",
-                  "6d2b0a84e1": "In dieser Version nicht verfügbar",
-                  "8eccfcb314": "Installiert",
-                  "9b33e7fb13": "Installation wird geprüft",
-                  "aa8e143a2f": "Installation konnte nicht geprüft werden",
-                  "needsMacAccess": "macOS-Zugriff erforderlich",
-                  "notInstalled": "Nicht installiert",
-                  "requiresOrcaDesktop": "Orca Desktop erforderlich"
-                }
+                "status": {}
               }
             }
           },
-          "AgentCapabilitiesSetupAction": {
-            "1aa657d8f4": "Die Einrichtung einiger Funktionen erfordert Aufmerksamkeit",
-            "1b51644c2d": "Agenten die Steuerung des Desktops ermöglichen: den Cursor bewegen, klicken und in beliebigen Apps tippen.",
-            "362a07517d": "Computersteuerung",
-            "5e8fe5a72d": "Agenten direkten Zugriff auf Orcas Browser geben, damit sie Seiten testen, Screenshots erstellen und anhand der angezeigten Inhalte handeln können.",
-            "ac07f8887f": "Agenten-Orchestrierung",
-            "b8dc9dd8a2": "Installiert",
-            "c605f51f2b": "Funktionen eingerichtet",
-            "c61c91e642": "Agenten die Koordination über Orca ermöglichen, um große Aufgaben mit mehreren Schritten bis zum Abschluss voranzubringen.",
-            "disableRow": "{{title}} deaktivieren",
-            "e638da007a": "Browsersteuerung durch Agenten",
-            "e9eb197e12": "Berechtigungen für die Computersteuerung geöffnet",
-            "enableRow": "{{title}} aktivieren",
-            "installSkills": "Skills installieren",
-            "settingUp": "Funktionen werden eingerichtet…"
-          },
+          "AgentCapabilitiesSetupAction": {},
           "agents": {
             "orchestration": {
               "OrchestrationPage": {
@@ -3272,28 +3217,8 @@
                 "79971d1539": "Authentifizierungsablauf neu gestalten",
                 "7b26349cb2": "pnpm migrate latest"
               },
-              "UsageAccountsCard": {
-                "29d0653961": "Anmelden",
-                "4e71d72912": "Anmeldung bei Claude fehlgeschlagen.",
-                "6986b36708": "Ratenlimits anzeigen und Konten direkt wechseln.",
-                "8919321417": "Anmeldung bei Codex fehlgeschlagen.",
-                "945865332e": "Anmeldung läuft",
-                "9ddeb558f9": "Claude-Konto hinzugefügt.",
-                "accountStatusUnknown": "Kontostatus unbekannt",
-                "c7b90c140b": "Codex-Konto hinzugefügt.",
-                "d90d2e1f6d": "Sitzungs- und Wochennutzung verfolgen."
-              },
-              "UsagePage": {
-                "0470aaed99": "Wöchentlich",
-                "05ce4ecdd3": "38 % genutzt",
-                "277a9c65a9": "Codex-Konto",
-                "4dce5ca3aa": "Zurücksetzung in 4 Tagen 3 Stunden",
-                "5e45fb1238": "Vor 1 Min. aktualisiert",
-                "64265cb295": "29 % genutzt · 5 h",
-                "6a4b1d3c38": "Codex",
-                "be5a165875": "Wechseln zu",
-                "f421abf962": "Sitzung"
-              }
+              "UsageAccountsCard": {},
+              "UsagePage": {}
             }
           },
           "AiCommitPrSettingsCard": {
@@ -3328,10 +3253,7 @@
             "f2034c4930": ">",
             "f39be6ca14": "/signup"
           },
-          "BrowserUseSkillSetupCard": {
-            "cbc45022d4": "Ermöglicht Agenten, im Browser von Orca zu navigieren und Seiten zu prüfen.",
-            "d5bb1cd4ba": "Browser Use-Skill"
-          },
+          "BrowserUseSkillSetupCard": {},
           "EditorAnimatedVisual": {
             "1fb29ad710": "Überschriften",
             "218503f9f3": "automatisch gespeichert",
@@ -3357,47 +3279,19 @@
               "setup": {
                 "checklist": {
                   "localized": {
-                    "copy": {
-                      "29aa2c2077": "Benachrichtigungen aktivieren",
-                      "2cf795433b": "Arbeit in mehreren Repos starten",
-                      "42525ba8a4": "Wichtige Repos in Orca einbinden, um die Arbeit mit Agenten ohne Ordnersuche zu starten.",
-                      "43781563c3": "Die Web-App direkt in Orca nutzen. Ein beliebiges Element auswählen und dessen exakten Quellcode und Stile mit einem Klick an einen Agenten senden.",
-                      "46db810da8": "Standardagenten auswählen",
-                      "56049b74c2": "Installations- und Einrichtungsbefehle automatisch ausführen, damit jeder neue Worktree für Agenten bereit ist.",
-                      "62bac8f43c": "Gleichzeitig in 2 verschiedenen Worktrees arbeiten. Jeder ist isoliert (auch innerhalb desselben Projekts). Ideal, um 2 Funktionen gleichzeitig zu entwickeln.",
-                      "71bd9a8c95": "Sofort erfahren, wenn ein Agent fertig ist, Aufmerksamkeit benötigt oder blockiert wird.",
-                      "908898c3ee": "Orcas Browser verwenden",
-                      "agentSkillsDescription": "Die Skills installieren, mit denen Agenten Orcas Browser steuern, den Computer bedienen und Aufgaben mit mehreren Schritten koordinieren.",
-                      "agentSkillsName": "Agenten mit Orca-Skills ausstatten",
-                      "b8e5bae17f": "Neue Aufgaben schneller starten, da der bevorzugte Agent bereits ausgewählt ist.",
-                      "eddc532e58": "Einrichtung von Arbeitsbereichen automatisieren",
-                      "workOnTwoTasks": "Zwei Aufgaben gleichzeitig bearbeiten"
-                    }
+                    "copy": {}
                   }
                 }
               },
               "usage": {
-                "tracking": {
-                  "00087eecb2": "Verbunden · {{value0}}",
-                  "b94ec70eda": "Nutzungserfassung nicht eingerichtet",
-                  "cc39a87288": "Verbunden · Systemstandard"
-                }
+                "tracking": {}
               }
             }
           },
           "FeatureWallBody": {
             "25ec5356d6": "Einrichtung"
           },
-          "FeatureWallBrowserAction": {
-            "25dd101f15": "Browser-Einrichtung erfordert Aufmerksamkeit",
-            "5022c43a88": "Browser konnte nicht geöffnet werden",
-            "5f97caf76b": "Wird installiert…",
-            "78e65f19d9": "Browser-Einrichtung fehlgeschlagen",
-            "b7345c18db": "Ein unerwarteter Fehler ist aufgetreten.",
-            "c9728107c5": "Ausprobieren",
-            "c9eb68b474": "Für diesen Worktree ist noch keine Arbeitsbereichsgruppe verfügbar.",
-            "e02b11e6b0": "Browser fertig eingerichtet"
-          },
+          "FeatureWallBrowserAction": {},
           "FeatureWallModal": {
             "33dca8bbbe": "Eine kurze Tour durch Orca, Arbeitsablauf für Arbeitsablauf.",
             "3567e147c8": "Orca kennenlernen"
@@ -3409,23 +3303,8 @@
             "69ea857689": "Abgeschlossen",
             "7593d15f94": "Arbeitsabläufe"
           },
-          "FeatureWallSetupChecklist": {
-            "13294d3405": "Erledigt",
-            "1a6a7d6c80": "Einrichtung",
-            "713cc529a5": "Meilensteine"
-          },
-          "FeatureWallSetupWorkflowActions": {
-            "00078a6134": "In den Einstellungen anzeigen",
-            "14327073cc": "Speichern",
-            "486c2f4d8d": "Zuerst ein Git-Projekt hinzufügen, dann das Einrichtungsskript für dieses Repository konfigurieren.",
-            "522cce9e33": "Projekt hinzufügen",
-            "5c5b65044e": "pnpm install",
-            "6299297dac": "Einrichtungsskript gespeichert",
-            "88469e926b": "Einrichtungsskript",
-            "a7463915b6": "Setup-Skript konnte nicht gespeichert werden",
-            "addProjectFirst": "Zuerst ein Projekt hinzufügen, an dem du arbeiten möchtest.",
-            "f0bbf7da77": "Ausprobieren"
-          },
+          "FeatureWallSetupChecklist": {},
+          "FeatureWallSetupWorkflowActions": {},
           "FeatureWallTourPanel": {
             "af7d622f6f": "Optional"
           },
@@ -3434,17 +3313,7 @@
             "done": "Fertig",
             "reopenHint": "Jederzeit über Hilfe > Orca erkunden erneut öffnen."
           },
-          "FullDiskAccessSetupPrompt": {
-            "0d6efe9cf4": "Unter macOS empfohlen, wenn Projekte oder Worktrees in geschützten Ordnern liegen.",
-            "48d87edcd2": "Erteilt",
-            "6db9a69f4e": "Empfohlen",
-            "6e3d62b816": "Full Disk Access öffnen",
-            "bbb3f1e404": "Wird geprüft",
-            "bfa3402305": "Berechtigung konnte nicht angefordert werden",
-            "c566bca278": "Full Disk Access",
-            "dac08ec03e": "Wird geöffnet…",
-            "fa809e8ada": "macOS-Bereich „Privacy & Security“ geöffnet"
-          },
+          "FullDiskAccessSetupPrompt": {},
           "KeepAwakeCard": {
             "209713d3c7": "Optional"
           },
@@ -4143,11 +4012,7 @@
           "yoloModeLabel": "Yolo-Modus",
           "yoloPermissionsDescription": "Agenten führen Befehle aus und bearbeiten Dateien ohne Rückfrage. Einige umgehen dabei auch ihre Sandbox. Nur in vertrauenswürdigen Projekten verwenden."
         },
-        "FeatureSetupInlineTerminal": {
-          "47fc6cc6dc": "Befehl zur Skill-Einrichtung",
-          "789b59936e": "Zum Ausführen des Befehls Enter drücken und npx bei Nachfrage bestätigen. Die Einrichtung ist auch später in den Einstellungen möglich.",
-          "c767ab7061": "Skill-Einrichtung"
-        },
+        "FeatureSetupInlineTerminal": {},
         "IntegrationsStep": {},
         "mac": {
           "notification": {
@@ -5998,33 +5863,25 @@
         "appearance": {
           "search": {
             "006e67b279": "Ports",
-            "00a028f25f": "Nutzung",
             "0709c794f7": "Das Erscheinungsbild von Orca im App-Fenster auswählen.",
             "07c7c38fac": "Die Schriftart der Orca-Oberfläche auswählen.",
             "08c86bf58e": "gitignore",
             "0952091186": "Skalierung",
             "0c83659f48": "Tastenkürzel",
             "0ececfa190": "Aktive Ports der Arbeitsbereiche in der Statusleiste anzeigen.",
-            "183e6b8ef9": "ZCode-Nutzung",
             "18b4c4c30b": "Orca in der Titelleiste anzeigen.",
             "19aa904233": "App-Symbol",
             "1b404ee6ad": "Schaltfläche „Orca Mobile“ anzeigen",
             "1f2880a9d5": "orca",
             "20b33a61c8": "Remote-Hosts",
-            "20e7d30150": "OpenCode Go-Nutzung",
             "24094af355": "Schriftart",
-            "25e51b62ee": "Ratenlimit",
             "262fe1d24f": "dunkel",
-            "2804a920ad": "gemini",
             "2cfb3420c0": "App-Symbol",
             "2f12e1aa3a": "Benutzeroberfläche",
-            "35565867cb": "moonshot",
             "36e006efc1": "App",
             "37e6b58b0e": "Zoom der Benutzeroberfläche",
             "3a9b69d734": "System",
             "3ae5de6101": "Zoom",
-            "40c10c4deb": "Codex-Nutzung",
-            "40e5c3c285": "kimi",
             "4355f18ac6": "Arbeitsspeicher",
             "43cfba3b95": "Server",
             "44d873fd18": "hell",
@@ -6035,9 +5892,7 @@
             "4d5b9427b5": "Wenn aktiviert, läuft Orca beim Schließen des Fensters im Infobereich weiter, statt beendet zu werden.",
             "4ddbde4999": "CPU",
             "5095258df2": "Oberfläche",
-            "51b0ccd6a2": "google",
             "51f957ce39": "Name",
-            "585be839e9": "Gemini-Nutzung",
             "58f4e22fa2": "Automatisierung",
             "5bff6a2ef0": "Seitenleiste",
             "5e5b8878bf": "Telefon",
@@ -6050,89 +5905,46 @@
             "71e06350b4": "Design",
             "74618577c7": "mobil",
             "7f5d534f81": "Schaltfläche „Automatisierungen“ anzeigen",
-            "7f72de7cbe": "Token-Nutzung und Kosten von OpenCode Go in der Statusleiste anzeigen.",
             "81ef5abc2f": "Öffne die Ressourcenverwaltung über die Statusleiste, um CPU- und Arbeitsspeichernutzung, Terminalsitzungen und die Speicherplatzbelegung der Arbeitsbereiche zu sehen.",
             "839fb1e3ed": "Werkzeugkasten",
             "896eb53fd4": "Statusleiste",
             "8b36fb3f64": "Typografie",
-            "8dfd676c28": "codex",
             "90bdc043ea": "Datenträger",
-            "931c53cd16": "Claude-Nutzung",
-            "9660c5b2f1": "Token-Nutzung und Kosten von Gemini in der Statusleiste anzeigen.",
             "96b4fb0064": "Terminal",
-            "96e32c1118": "MiniMax-Nutzung",
-            "97957e374e": "openai",
             "9c4d5f0894": "Verwaltung",
             "9f2df826ac": "ignoriert",
             "a0e09aed9c": "Schriftart",
             "a278406ed5": "entfernt",
             "a895d0f938": "Marke",
-            "a9d56852eb": "opencode",
             "ac79fe4a04": "Anzeigen",
             "adddb91a3d": "Die gesamte Anwendungsoberfläche skalieren.",
             "ae13a0d340": "Die Schaltfläche „Automatisierungen“ oben in der linken Seitenleiste anzeigen.",
-            "afbb6a3767": "Token",
             "aff6e6afdf": "IDE-Schriftart",
-            "antigravityKeyword": "antigravity",
-            "antigravityUsageDescription": "Nutzung des Antigravity-Abonnements in der Statusleiste anzeigen.",
             "b186f3cefb": "Automatisierungen",
             "b8dc238d07": "Ressourcenverwaltung",
-            "ba1f9d39a6": "Antigravity-Nutzung",
-            "balance": "Guthaben",
             "bce3ac317a": "git",
             "bed343b03e": "Titelleiste",
             "c1bca1885a": "Datei-Explorer",
-            "c29089716e": "Kimi-Nutzung",
-            "c5b9f8d1e3": "xai",
             "c690a15849": "Ressource",
-            "c927a155d5": "Nutzung des Kimi-Abonnements in der Statusleiste anzeigen.",
-            "c9fe3a7876": "claude",
-            "ca64c95969": "Grok-Nutzung",
             "cb1cc62cf8": "Speicherplatz",
             "cf409b6c4d": "Ports",
             "copilot": {
-              "description": "KI-Guthaben von GitHub Copilot CLI in der Statusleiste anzeigen.",
-              "kw": {
-                "aic": "KI-Credits",
-                "copilot": "copilot",
-                "github": "github"
-              },
-              "title": "Nutzung von GitHub Copilot"
+              "kw": {}
             },
             "cursor": {
-              "34f2b8c539": "Cursor-Nutzung",
-              "description": "Tarifnutzung aus der Cursor-Anmeldung auf diesem Computer anzeigen.",
-              "kw": {
-                "cursor": "cursor"
-              }
+              "kw": {}
             },
-            "d16378a88f": "minimax",
             "d18b54ca90": "Dock",
             "d408ece868": "Beim Schließen in den Infobereich minimieren",
-            "d6c0a9e2f4": "grok",
-            "d77537b580": "opencode-go",
-            "d9e7cef86f": "Cookie",
             "dc02c8759d": "Arbeitsbereich",
-            "de50c6f516": "Token-Nutzung und Kosten von Claude in der Statusleiste anzeigen.",
-            "de586def95": "Abonnement",
-            "dea0a9a665": "anthropic",
-            "deepseek": "deepseek",
-            "deepseekDescription": "Zeige dein DeepSeek-API-Prepaid-Guthaben in der Statusleiste an.",
-            "deepseekTitle": "DeepSeek-Guthaben",
-            "e46178eb1b": "Nutzung des MiniMax-Abonnements in der Statusleiste anzeigen.",
             "e5bc35d59e": "Fenster",
-            "e7d1b0f3a5": "Wöchentliche Credit-Nutzung von Grok über OAuth von Grok CLI anzeigen.",
             "e80c2af428": "Das im Dock und im Fensterwechsler angezeigte App-Symbol auswählen.",
-            "e8d2710689": "Muse-Nutzung",
-            "e9e4412545": "Token-Nutzung und Kosten von Codex in der Statusleiste anzeigen.",
-            "edbf0f63a0": "Kosten",
             "f17d66d0d2": "Verbindungsstatus der Remote-Hosts in der Statusleiste anzeigen.",
             "f4997e0f8a": "Verbindung",
             "f586abfa35": "blau",
             "fab91464dd": "IDE",
             "fb2353b8dd": "App-Name in der Titelleiste",
             "fe192b060e": "Host",
-            "glm": "glm",
             "language": {
               "i18n": "i18n",
               "locale": "Gebietsschema",
@@ -6146,9 +5958,6 @@
               "tintDescription": "Behalte die Standard-Seitenleiste bei oder töne sie ein. Um dem Terminal zu folgen, wähle „An Terminal anpassen“ als helles oder dunkles Design."
             },
             "matchTerminal": "An Terminal anpassen",
-            "meta": "meta",
-            "muse": "muse",
-            "museUsageDescription": "Muse-Abonnementkontingent in der Statusleiste anzeigen.",
             "showPinnedWorktreesInGroups": {
               "all": "alle",
               "description": "Angeheftete Worktrees bleiben unter „Angeheftet“ und erscheinen auch unter „Alle“, „Projekt“, „Status“ und „PR“.",
@@ -6161,13 +5970,7 @@
               "workspace": "Arbeitsbereich",
               "worktree": "Worktree"
             },
-            "statusBarUsageFormat": {
-              "description": "Lege mit Platzhaltern fest, wie die Nutzung jedes Anbieters in der Statusleiste angezeigt wird.",
-              "format": "Format",
-              "placeholder": "Platzhalter",
-              "template": "Vorlage",
-              "title": "Nutzungsformat"
-            },
+            "statusBarUsageFormat": {},
             "tray": {
               "background": "Hintergrund",
               "close": "Schließen",
@@ -6176,8 +5979,6 @@
               "system": "Infobereich",
               "tray": "Infobereich"
             },
-            "usagePercentageDisplayDescription": "Auswählen, ob bei Anbieterlimits der genutzte oder verbleibende Prozentsatz angezeigt wird.",
-            "usagePercentageDisplayTitle": "Nutzung in Prozent",
             "workspaceCardLayout": {
               "cardLayout": "Kartenlayout",
               "compact": "kompakt",
@@ -6188,10 +5989,7 @@
               "workspaceCards": "Arbeitsbereichskarten",
               "workspaceOptions": "Arbeitsbereichsoptionen",
               "worktreeCards": "Worktree-Karten"
-            },
-            "zai": "zai",
-            "zcode": "zcode",
-            "zcodeUsageDescription": "Kontingentnutzung des ZCode Coding Plan in der Statusleiste anzeigen."
+            }
           }
         },
         "AppearanceAdvancedDisclosure": {
@@ -6263,10 +6061,7 @@
           "searchThemes": "Themes suchen…",
           "useTerminalTheme": "Designfarben verwenden"
         },
-        "AppearanceWindowSidebarSection": {
-          "usagePercentageDisplayRemaining": "Verbleibend",
-          "usagePercentageDisplayUsed": "Verbraucht"
-        },
+        "AppearanceWindowSidebarSection": {},
         "AppIconSelector": {
           "415fa76f64": "Ausgewähltes App-Symbol",
           "5f5142a62a": "Vorheriges Symbol anzeigen",
@@ -6494,34 +6289,7 @@
             }
           },
           "use": {
-            "search": {
-              "02837ee497": "Sitzung",
-              "088e7a9012": "chrome",
-              "20c1323d1e": "Computersteuerung",
-              "22fb801af8": "Chrome-Profil",
-              "2e1b09897b": "edge",
-              "2fb24d17db": "Cookies aus Chrome, Edge oder anderen Browsern importieren, damit Agenten bestehende Anmeldungen wiederverwenden können.",
-              "3f4c559deb": "Arc-Profil",
-              "48557f639c": "Anmeldung",
-              "59968bb9b4": "Authentifizierter Browser",
-              "62e2a790c0": "Bestehende Sitzung",
-              "63a66da648": "Systembrowser",
-              "96ce3d2de2": "Authentifizierung",
-              "9d97446873": "Agent",
-              "9e2bfa1405": "Browser-Cookies importieren",
-              "a2d489263e": "Skill",
-              "a57c2172dc": "agent-browser",
-              "a7e82445fa": "Den Browser Use-Skill installieren, damit Agenten den Browser von Orca bedienen können.",
-              "ab349a2dd0": "arc",
-              "ba4eb53b72": "Browsersteuerung",
-              "cee44fb442": "Automatisierung",
-              "d5ad1f7aad": "Importieren",
-              "d5afa54d21": "Edge-Profil",
-              "e5a784bc54": "Installieren",
-              "e72d500ca5": "Browser Use-Skill installieren",
-              "f5b8fdddf5": "orca-cli",
-              "fb8178824f": "Cookies"
-            }
+            "search": {}
           }
         },
         "BrowserDefaultZoomSetting": {
@@ -6597,42 +6365,11 @@
           "plainClickLabel": "Normaler Klick",
           "title": "Klicks auf Terminal-URLs"
         },
-        "BrowserUseComputerUseNotice": {
-          "333984cf90": "Bestehende Browser-Sitzung verwenden",
-          "79209b37b9": "Falls der Cookie-Import nicht geeignet ist, kann Computer Use lokale Apps steuern und gegebenenfalls bestehende angemeldete Browser-Sitzungen nutzen. Den Orca Computer Use-Skill installieren; unter macOS sind zusätzlich Datenschutzberechtigungen erforderlich.",
-          "9895ed44de": "Computer Use öffnen"
-        },
-        "BrowserUseEnableSwitch": {
-          "ce4d6f80d8": "Browser-Nutzung durch Agenten aktivieren"
-        },
-        "BrowserUseExamples": {
-          "1188e56af4": "Beispiel-Prompt kopieren",
-          "1199258ace": "Kopieren",
-          "2a180694f7": "Ausprobieren – Beispiel-Prompts",
-          "59722f31b4": "“",
-          "5ec620ccc4": "Kopieren fehlgeschlagen.",
-          "a602d43069": "{{value0}} kopiert.",
-          "b84807f228": "„",
-          "c5325e91f6": "Eines dieser Beispiele in Claude Code, Codex oder einen anderen Agenten in einem Projekt einfügen, in dem der Skill installiert ist."
-        },
-        "BrowserUsePane": {
-          "0462565413": "Erneut importieren",
-          "112f70adc4": "Zuletzt aus {{value0}} importiert",
-          "2ccfc9cff8": "Importieren",
-          "4451b3c0a6": "Browser Use-Skill installieren",
-          "507fdae102": "Browsersteuerung durch Agenten",
-          "67d9a53f47": "Profile verwalten",
-          "68ea76eb71": "Den Browser Use-Skill installieren, damit Agenten den Browser von Orca bedienen können.",
-          "72d4815523": "Bestehende Anmeldungen in Orca übernehmen, damit Agenten auf Seiten mit erforderlicher Anmeldung zugreifen können. Der Import erfolgt in das Standardprofil.",
-          "96b91c6349": "Coding-Agenten diesen Browser mit bestehenden Anmeldungen steuern lassen.",
-          "af8c83ed61": "Cookies aus Chrome, Edge oder anderen Browsern importieren, damit Agenten bestehende Anmeldungen wiederverwenden können.",
-          "b3e79d1c51": "Browser-Cookies importieren",
-          "finishSteps": "Coding-Agenten diesen Browser mit bestehenden Anmeldungen steuern lassen. Dazu die folgenden Schritte abschließen."
-        },
-        "BrowserUseSkillStep": {
-          "0871b6998d": "Ermöglicht Agenten, im Browser von Orca zu navigieren und Seiten zu prüfen.",
-          "459e24eebc": "Browser Use-Skill"
-        },
+        "BrowserUseComputerUseNotice": {},
+        "BrowserUseEnableSwitch": {},
+        "BrowserUseExamples": {},
+        "BrowserUsePane": {},
+        "BrowserUseSkillStep": {},
         "BundledSkillInstallStatus": {
           "connectHost": "Mit diesem SSH-Host verbinden, um dessen Skills zu installieren.",
           "updateServer": "Orca auf dem Server aktualisieren, um dessen Skills zu installieren."
@@ -9941,7 +9678,6 @@
           "129ae9859c": "Mobilgeräte-Emulator",
           "17bdee4ff1": "Ungespeicherte KI-Einstellungen verwerfen?",
           "1c87f8d024": "Erweitert",
-          "21f09426ea": "Optional. Orca nutzt vorhandene Anmeldungen bei Anbietern. Konten nur hinzufügen, wenn Orca beim Wechsel zwischen ihnen helfen soll.",
           "23931df7e8": "Remote-Hosts",
           "23bf7a1ad4": "Tastenkürzel",
           "23c6874fdf": "KI-Funktionen",
@@ -9950,7 +9686,6 @@
           "3de4bbb841": "Terminal",
           "3eac6fb97f": "Entwicklerwerkzeuge",
           "3f3e11cb5d": "Computersteuerung",
-          "4198aae333": "Konten bei KI-Anbietern",
           "43b68e10f0": "Es gibt ungespeicherte KI-Einstellungen. Beim Verlassen werden sie verworfen.",
           "475980f53d": "Mehrere Coding-Agenten über Orca koordinieren.",
           "499c1cd7f9": "Systemnahe Kompatibilitätseinstellungen zur Fehlerbehebung.",
@@ -9958,8 +9693,6 @@
           "65358016ea": "Verwerfen",
           "65660d4548": "macOS-Berechtigungen",
           "6742c7932c": "Gespeicherte Terminalbefehle, global oder pro Projekt.",
-          "6855b0f77d": "Die grundlegenden Abläufe abschließen, die Orca für die parallele Arbeit mit Agenten nützlich machen.",
-          "6d119427ef": "Checkliste für den Einstieg",
           "6d1a27e193": "Design, Zoom, Darstellung von App und Terminal, Seitenleisten und Statusleiste.",
           "7118953f14": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
           "7210ac09c4": "Native Desktop-Benachrichtigungen für Agentenaktivitäten und Terminalereignisse.",
@@ -10024,12 +9757,9 @@
         "SettingsSidebar": {
           "5c9669ff9c": "Projekte",
           "60f8a673a7": "Zur App zurückkehren",
-          "6503182299": "Checkliste für den Einstieg",
-          "82db1b7de4": "Einrichtungscheckliste, {{value0}} von {{value1}} erledigt. Einrichtungsanleitung anzeigen.",
           "dbceaa8840": "Einstellungen suchen",
           "df38d612b7": "Noch keine Projekte hinzugefügt.",
-          "e0900f83e7": "SSH",
-          "progressComplete": "{{value0}}/{{value1}} abgeschlossen"
+          "e0900f83e7": "SSH"
         },
         "shareSkills": {
           "57e360b791": "Unter „Skills“ verwalten",
@@ -10488,18 +10218,7 @@
           "selectManualGroup": "Alle in Orca hinzugefügten Hosts auswählen"
         },
         "StatusBarUsageFormatSetting": {
-          "placeholder": {
-            "namedUsagePools": "benannte Nutzungspools, z. B. Antigravity- und Cursor-Tarifpools",
-            "optional": "entfällt, wenn ein Platzhalter darin leer ist",
-            "plan": "Tarif (Codex)",
-            "provider": "Name des Anbieters",
-            "reset": "Zeit bis zum Zurücksetzen, z. B. 3h 15m",
-            "resetAt": "Uhrzeit des Zurücksetzens, z. B. 20:50",
-            "windows": "Prozentsatz des Fensters"
-          },
-          "previewBuiltin": "Leer lassen, um Orcas integriertes Format zu verwenden.",
-          "previewLabel": "Vorschau",
-          "reset": "Zurücksetzen"
+          "placeholder": {}
         },
         "terminal": {
           "clipboard": {
@@ -11346,14 +11065,8 @@
       },
       "setup": {
         "guide": {
-          "SetupGuideModal": {
-            "3598a3ca0c": "Die grundlegenden Abläufe abschließen, die Orca für die parallele Arbeit mit Agenten nützlich machen.",
-            "48a9e5ef2d": "Erste Schritte",
-            "f3b5ffb2a6": "Checkliste ausblenden"
-          },
-          "SetupGuideProgressRing": {
-            "dac3a4724a": "{{value0}} von {{value1}} Einrichtungsschritten abgeschlossen"
-          }
+          "SetupGuideModal": {},
+          "SetupGuideProgressRing": {}
         }
       },
       "shared": {
@@ -12159,10 +11872,7 @@
           "wslUnverifiableTitle": "Konnte nicht bestätigen, dass die WSL-Distribution {{value0}} läuft",
           "xcodeLicenseCause": "Akzeptiere die Xcode-Lizenz, um Git auszuführen."
         },
-        "SetupGuideSidebarEntry": {
-          "88d402b71d": "Checkliste für den Einstieg",
-          "b0a7bfc34c": "Aus der Seitenleiste ausblenden"
-        },
+        "SetupGuideSidebarEntry": {},
         "SetupScriptCodeBlock": {
           "showLess": "Weniger anzeigen",
           "showMore_one": "{{count}} weitere Zeile anzeigen",
@@ -12322,8 +12032,7 @@
           "c4f8e1b72a": "X",
           "cdc87f897e": "Dokumentation",
           "e565171a7c": "Tastenkürzel",
-          "eb9884e55b": "Discord",
-          "f8a2c91d4e": "Meilensteine"
+          "eb9884e55b": "Discord"
         },
         "SidebarToolbar": {
           "49f62c5665": "Arbeitsbereichsübersicht",
@@ -13579,9 +13288,7 @@
           "rangeLast90Days": "Letzte 90 Tage"
         },
         "GrokUsagePane": {
-          "a7b8c9d0e1": "Grok-Kontoeinstellungen",
           "b2d3e4f5c6": "Wöchentliche Abonnement-Credits aus Grok CLI OAuth (~/.grok/auth.json). Gleiche Quelle wie in der Statusleiste.",
-          "c3e4f5a6b7": "Unter „Konten“ einrichten",
           "d4f5a6b7c8": "Aktualisieren",
           "e5a6b7c8d9": "Wöchentlich verbrauchte Credits",
           "f6b7c8d9e0": "Zurücksetzung des Abrechnungszeitraums",
@@ -14043,33 +13750,25 @@
             "24ac89df1a": "Remote-Hosts",
             "25d8bbde69": "Zurücksetzung wird verwendet…",
             "3325d996cb": "Ratenlimits aktualisieren",
-            "3885eb74d8": "Claude-Nutzung",
             "38b5647724": "Codex-Nutzung: Laufzeitumgebung",
-            "3bbf140864": "MiniMax-Nutzung",
             "3dd7ddfae1": "Claude-Details und Kontowechsel öffnen",
             "4025a6f62f": "Unbegrenzt",
             "4fba7dc1e7": "{{value0}} Guthaben",
             "54e8d6bb2d": "Fable",
             "59c6e7b4e0": "Sichtbare Sitzungen werden jetzt neu gestartet. Andere werden neu gestartet, sobald ihr Worktree aktiv wird.",
             "5c938d39ac": "Wo.",
-            "5e59007df4": "Kimi-Nutzung",
             "6cd6650b4c": "Sitzung neu starten",
             "6d1042aa6f": "Dabei wird ein Credit zur Zurücksetzung des Codex-Ratenlimits für das aktive Konto verbraucht und alle berechtigten Nutzungszeitfenster werden sofort zurückgesetzt.",
             "75ded02687": "Konten verwalten…",
-            "8c86cd77b0": "OpenCode Go-Nutzung",
             "9659e38343": "Ports",
             "972a1ff497": "Codex-Limits zurücksetzen?",
             "a79c64f87e": "Fable",
             "a95969101f": "{{value0}} Credits",
             "addAnotherAccount": "Weiteres Konto hinzufügen…",
-            "antigravityUsageMenu": "Antigravity-Nutzung",
             "ba55303942": "Codex-Details und Kontowechsel öffnen",
-            "c0909c686e": "Codex-Nutzung",
             "c0e972d726": "Abbrechen",
-            "c1df0d67ec": "Gemini-Nutzung",
             "c35af53b73": "Anmelden",
             "c676918adc": "Systemstandard",
-            "c8857b40f7": "Nutzungsdaten aktualisieren",
             "cd9d7b40ff": "{{value0}} Sitzungen neu starten",
             "claudeConfirmAccountReset": "Dies verbraucht eine {{kind}} für {{account}} und {{effect}}.",
             "claudeConfirmAccountResetCount": "Dies verbraucht eine von {{count}} {{kind}} für {{account}} und {{effect}}.",
@@ -14104,18 +13803,13 @@
             "codexSignInError": "Anmeldung bei Codex fehlgeschlagen. Bitte erneut versuchen.",
             "codexSignInSuccess": "Bei Codex angemeldet",
             "confirmHostReset": "Dies verbraucht ein Codex-Guthaben zum Zurücksetzen des Ratenlimits für {{account}} auf {{host}} und setzt alle berechtigten Nutzungsfenster sofort zurück.",
-            "copilotUsageMenu": "Copilot-Nutzung",
-            "cursorUsageMenu": "Cursor-Nutzung",
             "d1e1a7a6bf": "Ressourcenverwaltung",
-            "deepseekUsageMenu": "DeepSeek-Guthaben",
             "e159fc1fd7": "Jetzt zurücksetzen",
             "f077f586db": "Nicht erneut fragen",
             "f19a63e7cd": "Anmelden, um die Nutzung anzuzeigen",
             "ff0fbe9311": "Aktiv",
             "floatingTerminalNewActivity": "{{label}}, neue Aktivität",
-            "grokUsageMenu": "Grok-Nutzung",
             "hiddenUsageProviders": "Außerdem: {{value0}}",
-            "museUsageMenu": "Muse-Nutzung",
             "rateLimitResetsAvailable_one": "{{count}} Ratenlimit-Zurücksetzung verfügbar",
             "rateLimitResetsAvailable_other": "{{count}} Ratenlimit-Zurücksetzungen verfügbar",
             "rateLimitResetsUnsupportedAntigravity_one": "{{count}} Zurücksetzung verfügbar · in Antigravity einlösen",
@@ -14131,24 +13825,10 @@
             "staleCodexSessions_other": "{{count}} Codex-Sitzungen verwenden noch das alte Konto.",
             "useResetTooltip_one": "Verbraucht 1 Zurücksetzung von insgesamt {{count}}",
             "useResetTooltip_other": "Verbraucht 1 Zurücksetzung von insgesamt {{count}}",
-            "windowWeeks": "{{value0}} Wo.",
-            "zcodeUsageMenu": "ZCode-Nutzung"
+            "windowWeeks": "{{value0}} Wo."
           },
-          "StatusBarUsageChangeNotices": {
-            "compactBody": "Eine Hauptkennzahl pro Anbieter. Im Menü „Nutzung“ <detailed>Detailliert</detailed> auswählen, um weitere Limits anzuzeigen.",
-            "compactTitle": "Nutzungsanzeige ist jetzt kompakt"
-          },
-          "StatusBarUsageEmptyCta": {
-            "828c764a79": "Konto verbinden",
-            "84c3b15dca": "Nutzungslimits der Agenten",
-            "97957ad3a3": "Konten bei KI-Anbietern verbinden, um deren Nutzung in Echtzeit anzuzeigen und einfach zwischen Konten zu wechseln.",
-            "9a542f46c7": "In der Statusleiste ausblenden",
-            "caa0f39811": "Unterstützt:",
-            "d663430cf9": "Nutzungserfassung konfigurieren",
-            "remoteAccounts": "Konten",
-            "remoteLabel": "Keine Nutzung auf {{host}}",
-            "remoteNoUsageYet": "Noch keine Nutzung. Dort anmelden."
-          },
+          "StatusBarUsageChangeNotices": {},
+          "StatusBarUsageEmptyCta": {},
           "tooltip": {
             "0d8d7cfe15": "Warten auf Claude-Sitzung",
             "1292d4f2ee": "Nicht verfügbar",
@@ -14268,13 +13948,7 @@
             "showRemaining": "Verbleibende Nutzung anzeigen",
             "showUsed": "Verbrauchte Nutzung anzeigen"
           },
-          "UsagePercentageDisplayChangeNotice": {
-            "body": "Lieber den verbleibenden Anteil anzeigen? In den Einstellungen ändern.",
-            "dismiss": "Ausblenden",
-            "gotIt": "Verstanden",
-            "openSettings": "Einstellungen öffnen",
-            "title": "Nutzung zeigt jetzt den Verbrauch in %"
-          },
+          "UsagePercentageDisplayChangeNotice": {},
           "usagePercentageLabel": {
             "bare": "{{value0}}%",
             "remaining": "{{value0}}% verbleibend",
@@ -14295,7 +13969,6 @@
             "notChecked": "Nicht geprüft",
             "notSignedIn": "nicht angemeldet",
             "noUsageData": "Keine Nutzungsdaten",
-            "openDetails": "Nutzungsdetails öffnen",
             "refreshing": "Wird aktualisiert…",
             "refreshProvider": "{{provider}}-Nutzung aktualisieren",
             "resetsIn": "Zurücksetzung in {{duration}}",
@@ -15484,11 +15157,9 @@
       },
       "useSettingsNavigationMetadata": {
         "0059bd17f3": "Agenten die Steuerung beliebiger Apps auf dem Computer ermöglichen.",
-        "0505d0df29": "Erste Schritte mit Orca",
         "09607cb0fe": "Git & Quellcodeverwaltung",
         "0c6ee88a5f": "Eingabe & Bearbeitung",
         "13241992bd": "Allgemein",
-        "17005c73d4": "Die Checkliste für den Einstieg mit Einrichtungs- und Meilensteinschritten öffnen.",
         "1cd25673df": "Mobil",
         "1e761cff2b": "Mobilgeräte-Emulator",
         "1f452cbd4c": "Verhalten bei Auswahl und Bearbeitung.",
@@ -15506,13 +15177,10 @@
         "4a728cd56b": "Neue Funktionen, die noch in Entwicklung sind. Einfach ausprobieren.",
         "580a04cd81": "Erweitert",
         "58a868e8e4": "Orchestrierung",
-        "5f32ac08f3": "Die Checkliste für den Einstieg in die grundlegenden Orca-Arbeitsabläufe abschließen.",
         "65b19f5bde": "Schwebender Arbeitsbereich",
         "65ec7d1968": "macOS-Datenschutzberechtigungen für Entwicklerwerkzeuge, die im Terminal gestartet werden.",
         "6a50cdcd7c": "Spracheingabe",
-        "724c440e72": "Erste Schritte",
         "7682607591": "Native Desktop-Benachrichtigungen zu Agenten- und Terminalereignissen.",
-        "7c79d3b7bf": "Optional",
         "8400cfe1c1": "Anonyme Nutzungsdaten und Telemetrieeinstellungen.",
         "8ac3de82f5": "Lokales Diktieren mit Spracherkennungsmodellen auf dem Gerät.",
         "8c197f74a1": "Browser",
@@ -15536,7 +15204,6 @@
         "d91ae31fbd": "macOS-Berechtigungen",
         "dcd0d9b74f": "Tastenkürzel für häufige Aktionen.",
         "de0c2907a1": "Entfernte Orca-Server",
-        "ded9e9032f": "Checkliste für den Einstieg",
         "dev": "Entwicklerwerkzeuge",
         "devBadge": "Entwicklung",
         "devDescription": "Werkzeuge nur für die Entwicklung zum Testen von UI-Zuständen.",
@@ -15549,8 +15216,6 @@
         "devSearchNotificationPlaygroundDescription": "Typische UI-Zustände für Kurzmeldungen und Benachrichtigungen auslösen.",
         "e338c507c1": "Systemnahe Kompatibilitätseinstellungen zur Fehlerbehebung.",
         "e815fd01bd": "Startseite, Linkweiterleitung und Sitzungs-Cookies.",
-        "ea0b1bc7b8": "Einrichtungsanleitung",
-        "f70ac54d38": "Konten bei KI-Anbietern",
         "pluginsDescription": "Experimentelle Orca-Plugins installieren und verwalten.",
         "pluginsTitle": "Plugins",
         "projectHostsSummary": "{{value0}} Hosts",
@@ -17213,7 +16878,6 @@
         "noImage": "{{agent}} hat kein Bild erzeugt. Formuliere deine Beschreibung um.",
         "placeholder": "Ein Aussehen beschreiben…",
         "signedOut": "{{agent}} ist nicht angemeldet. Melde dich dort an und versuche es dann erneut.",
-        "signIn": "Anmelden",
         "signInAgent": "Bei {{agent}} anmelden",
         "signInToGenerate": "Zum Generieren anmelden…",
         "timedOut": "{{agent}} hat zu lange gebraucht. Versuche es erneut.",
@@ -21346,14 +21010,11 @@
         "ineligible": "Dieses Google-Konto kann Antigravity nicht verwenden.",
         "keepsOwnLogin": "Dieser Chat behält die eigene Google-Anmeldung von agy. Neue Chats verwenden „{{method}}“.",
         "menuTitle": "Antigravity-Anmeldung über",
-        "moreOptions": "Weitere Optionen…",
         "noSubscription": "Dieses Google-Konto hat kein Antigravity-Abonnement.",
         "otherWays": "Die Anmeldung ist auch mit einem API-Schlüssel oder gcloud möglich.",
         "otherWaysLabel": "Andere Anmeldemöglichkeiten",
-        "otherWaysMenu": "Andere Anmeldemöglichkeiten…",
         "refused": "Google hat die Zugangsdaten dieses Chats abgelehnt.",
         "runsOn": "Läuft auf: {{program}}",
-        "settings": "Anmeldeeinstellungen…",
         "signedOut": "Antigravity ist nicht angemeldet.",
         "signInGoogle": "Mit Google anmelden",
         "switched": "Antigravity verwendet jetzt „{{method}}“.",
@@ -22776,7 +22437,6 @@
         "notSent": "Nicht gesendet: {{agent}} ist nicht angemeldet.",
         "notSignedIn": "{{agent}} ist nicht angemeldet.",
         "notSignedInOnAccount": "{{agent}} ist nicht mit dem Konto „{{account}}“ angemeldet.",
-        "opensAntigravitySettings": "Öffnet Einstellungen → Konten → Antigravity",
         "runsCommand": "Führt {{command}} in einem Terminal aus",
         "signedIn": "Angemeldet. Erneut senden.",
         "signIn": "Anmelden",
@@ -23241,7 +22901,6 @@
         "accountOutOfQuota": "{{account}} hat bis {{time}} kein Kontingent",
         "accountOutOfQuotaAuto": "Kontingent für {{account}} bis {{time}} aufgebraucht · Automatische Fortsetzung: {{autoTime}}",
         "accountUnavailable": "Dieser Chat kann nicht zu einem anderen Konto wechseln. Stattdessen an einen anderen Agenten übergeben.",
-        "addAccount": "Konto hinzufügen…",
         "autoAt": "Auto um {{time}}",
         "autoContinueSettings": "Einstellungen für automatisches Fortsetzen",
         "autoOn": "Auto: {{time}}",
@@ -23529,7 +23188,7 @@
         "terminalTip": "Du kannst jederzeit unter <em>Einstellungen → Chat-Oberfläche</em> zurückwechseln. Über das Menü <em>+</em> kannst du außerdem jeden Agenten in einem Terminal starten.",
         "terminalTipCaption": "Klicke in der Tab-Leiste auf <em>+</em> und wähle einen mit <em>(CLI)</em> markierten Agenten. Ist die CLI eines Chat-Agenten installiert, fahre mit der Maus über seine Zeile und klicke auf das Terminal-Symbol, um die CLI zu verwenden.",
         "terminalTipHow": "Zeigen, wie man einen Agenten in einem Terminal startet",
-        "terminalTipWeb": "Du kannst jederzeit unter <em>Einstellungen → Checkliste für den Einstieg</em> zurückwechseln. Über das Menü <em>+</em> kannst du außerdem jeden Agenten in einem Terminal starten.",
+        "terminalTipWeb": "Über das Menü <em>+</em> kannst du außerdem jeden Agenten in einem Terminal starten.",
         "terminalUi": "Terminal-Oberfläche",
         "turnOnChat": "Jetzt aktivieren",
         "useTerminalInstead": "Stattdessen Terminal verwenden",
@@ -25470,7 +25129,7 @@
   "featureWall": {
     "steps": {
       "browser": {
-        "description": "Die App im Orca-Browser ausführen, ausgewählte UI-Elemente an Agenten senden und Agenten mit der Webseite interagieren lassen.",
+        "description": "Führe deine App neben deiner Arbeit im Orca-Browser aus.",
         "name": "Browser"
       },
       "editor": {
@@ -25499,10 +25158,7 @@
         "description": "Agenten, Tests und Entwicklungslogs gleichzeitig im Blick behalten.",
         "name": "Terminal"
       },
-      "usage": {
-        "description": "Nutzung und Ratenlimits aller verbundenen Konten im Blick behalten, um rechtzeitig zu wechseln.",
-        "name": "Nutzung"
-      }
+      "usage": {}
     },
     "tiles": {
       "tile01": {
@@ -25535,9 +25191,7 @@
       "tile10": {
         "title": "Für die Tastatur gemacht"
       },
-      "tile11": {
-        "title": "Nutzung & Ratenlimits im Blick"
-      },
+      "tile11": {},
       "tile12": {
         "title": "PDFs, Bilder, CSV, Markdown"
       }
@@ -25958,7 +25612,6 @@
     "exploreOrca": "Orca erkunden",
     "file": "Datei",
     "forceReload": "Neuladen erzwingen",
-    "gettingStarted": "Erste Schritte mit Orca",
     "help": "Hilfe",
     "hide": "Orca ausblenden",
     "hideOthers": "Andere ausblenden",
@@ -26938,28 +26591,15 @@
         }
       },
       "statusBar": {
-        "antigravityToggleDescription": "Nutzung des Antigravity-Abonnements für den aktiven Arbeitsbereich anzeigen.",
-        "claudeToggleDescription": "Token-Verbrauch und Kosten von Claude für den aktiven Arbeitsbereich anzeigen.",
-        "codexToggleDescription": "Token-Verbrauch und Kosten von Codex für den aktiven Arbeitsbereich anzeigen.",
-        "copilotToggleDescription": "Verbleibendes KI-Guthaben für dein GitHub Copilot CLI-Konto anzeigen.",
-        "cursorToggleDescription": "Nutzung des Cursor-Tarifs bei Anmeldung über cursor-agent oder Cursor IDE anzeigen.",
-        "deepseekToggleDescription": "DeepSeek-API-Prepaid-Guthaben anzeigen.",
-        "geminiToggleDescription": "Token-Verbrauch und Kosten von Gemini für den aktiven Arbeitsbereich anzeigen.",
         "gitBlameDescription": "Zeigt in der Statusleiste, wer die Zeile am Cursor zuletzt geändert hat.",
         "gitBlameKeywordAuthor": "Autor",
         "gitBlameKeywordBlame": "blame",
         "gitBlameKeywordCommit": "Commit",
         "gitBlameTitle": "Git Blame",
         "gitBlameToggleDescription": "Autor und Alter der Zeile am Cursor anzeigen. Klicke darauf, um den Commit zu öffnen.",
-        "grokToggleDescription": "Credit-Verbrauch des Grok-Abonnements bei Anmeldung über Grok CLI anzeigen.",
-        "kimiToggleDescription": "Nutzung des Kimi-Abonnements für den aktiven Arbeitsbereich anzeigen.",
-        "minimaxToggleDescription": "Nutzung des MiniMax-Abonnements für den aktiven Arbeitsbereich anzeigen.",
-        "museToggleDescription": "Muse-Abonnementkontingent aus der Muse CLI anzeigen.",
-        "opencodeGoToggleDescription": "Token-Verbrauch und Kosten von OpenCode Go für den aktiven Arbeitsbereich anzeigen.",
         "portsToggleDescription": "Aktive Ports der Arbeitsbereiche anzeigen. Ein Klick zeigt Ports des Arbeitsbereichs und externe lauschende Dienste an.",
         "resourceUsageToggleDescription": "Den Ressourcenverwaltung anzeigen. Ein Klick öffnet eine Übersicht mit CPU- und Arbeitsspeichernutzung, Sitzungen, Daemon-Steuerung und Speicherplatzanalysen für Arbeitsbereiche.",
-        "sshToggleDescription": "Konfigurierte SSH-Hosts und entfernte Orca-Hosts anzeigen, sofern vorhanden.",
-        "zcodeToggleDescription": "Kontingentnutzung des ZCode Coding Plan anzeigen."
+        "sshToggleDescription": "Konfigurierte SSH-Hosts und entfernte Orca-Hosts anzeigen, sofern vorhanden."
       },
       "tilingWindowMode": {
         "description": "Blendet die Schaltflächen zum Minimieren und Maximieren aus und verschiebt die Arbeitsbereich-Tabs an den oberen Rand. Verschiebe und skaliere das Fenster mit deinem Fenstermanager.",
@@ -27507,9 +27147,7 @@
         "unavailable": "Die Browser-Identität ist nicht verfügbar."
       }
     },
-    "browserUse": {
-      "teamDisabled": "Dein Team hat die Browsersteuerung durch Agenten deaktiviert."
-    },
+    "browserUse": {},
     "chat": {
       "description": "Aussehen und Verhalten von Chats auswählen.",
       "launch": {
@@ -28113,9 +27751,7 @@
       "teamDisabledRelay": "Orca Relay ist vom Team ausgeschaltet. LAN verwenden."
     },
     "navigation": {
-      "accounts": {
-        "description": "Optionaler Kontowechsel und Nutzungseinrichtung für Claude, Codex, Antigravity, OpenCode Go, MiniMax und Grok."
-      }
+      "accounts": {}
     },
     "network": {
       "proxyUrlErrors": {

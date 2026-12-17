@@ -39,7 +39,6 @@ import {
 import { NewWorkspaceComposerLoadingFallback } from '../components/new-workspace/composer/NewWorkspaceComposerLoadingFallback'
 import { AiVaultSessionHistoryDialog } from '../components/right-sidebar/ai-vault/session-list/agent-session-history-dialog-preload'
 import { usePrefetchAvatarCapability } from '../components/bots/avatar-generation-capability-store'
-import { useLocalAgentCliUpdateCheck } from '../components/agent-cli-update/use-local-agent-cli-update-check'
 import {
   selectAppRootSurfacePetEnabled,
   selectAppRootSurfaceTelemetryOptedIn,
@@ -67,8 +66,6 @@ import {
   ProjectAddedDialog,
   QuickOpen,
   RemoteServerUpdateDialog,
-  SetupGuideModal,
-  SetupGuideTelemetryObserver,
   SshPassphraseDialog,
   StatusBar,
   WorkspaceCleanupDialog
@@ -92,7 +89,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   usePreloadWorktreeJumpPalette()
   usePreloadNewWorkspaceComposerModal()
   usePrefetchAvatarCapability()
-  useLocalAgentCliUpdateCheck()
   const activeView = useAppStore((s) => s.activeView)
   const activeModal = useAppStore((s) => s.activeModal)
   // Subscribe only to consumed settings so unrelated preferences cannot rerender every overlay.
@@ -227,11 +223,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
             <WorktreeJumpPalette />
           </ModalBoundary>
         ) : null}
-        {mountedLazyModalIds.has('setup-guide') ? (
-          <ModalBoundary boundaryId="modal.setup-guide" resetKey={activeModal === 'setup-guide'}>
-            <SetupGuideModal />
-          </ModalBoundary>
-        ) : null}
         {mountedLazyModalIds.has('feature-wall') ? (
           <ModalBoundary boundaryId="modal.feature-wall" resetKey={activeModal === 'feature-wall'}>
             <FeatureWallModal />
@@ -243,11 +234,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
           </ModalBoundary>
         ) : null}
       </Suspense>
-      {persistedUIReady && (
-        <Suspense fallback={null}>
-          <SetupGuideTelemetryObserver />
-        </Suspense>
-      )}
       {activeContextualTourId !== null && (
         <Suspense fallback={null}>
           <ContextualTourOverlay />

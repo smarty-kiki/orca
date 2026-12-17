@@ -80,11 +80,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '快捷键',
     ja: 'ショートカット'
   },
-  'auto.hooks.useSettingsNavigationMetadata.ded9e9032f': {
-    ko: '온보딩 체크리스트',
-    zh: '入门清单',
-    ja: 'オンボーディングチェックリスト'
-  },
   'auto.hooks.useSettingsNavigationMetadata.3618579df6': {
     ko: '개인정보 및 텔레메트리',
     zh: '隐私与遥测',
@@ -114,11 +109,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '앱으로 돌아가기',
     zh: '返回应用',
     ja: 'アプリに戻る'
-  },
-  'auto.components.settings.SettingsSidebar.82db1b7de4': {
-    ko: '온보딩 체크리스트, {{value0}}/{{value1}} 완료. 설정 가이드 보기.',
-    zh: '入门清单，已完成 {{value0}}/{{value1}}。显示设置指南',
-    ja: 'オンボーディングチェックリスト、{{value0}}/{{value1}} 完了。セットアップガイドを表示。'
   },
   'auto.components.settings.ShortcutFilterRail.02dc7d4251': {
     ko: '단축키 검색',
@@ -321,11 +311,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '지금 다시 시작',
     zh: '立即重启',
     ja: '今すぐ再起動'
-  },
-  'settings.appearance.statusBar.kimiToggleDescription': {
-    ko: '활성 워크스페이스의 Kimi 구독 사용량을 표시합니다.',
-    zh: '显示当前工作区的 Kimi 订阅使用情况',
-    ja: 'アクティブなワークスペースの Kimi サブスクリプション使用状況を表示します。'
   },
   'auto.components.mobile.MobileHero.cd4e5e816f': {
     ko: '주머니 속의 워크스페이스.',

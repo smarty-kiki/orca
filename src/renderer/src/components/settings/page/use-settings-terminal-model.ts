@@ -41,7 +41,6 @@ export function useSettingsTerminalModel(
     (hasActiveRuntimeEnvironment ||
       ((model.isWindows || model.isWebClient) &&
         (navigation.neededSectionIds.has('terminal') ||
-          navigation.neededSectionIds.has('accounts') ||
           needsRepoWindowsRuntimeCapabilities ||
           (runtimeTarget.kind === 'local' && needsLocalWindowsRuntimeCapabilities))))
   // Capabilities describe the host selected in Settings.

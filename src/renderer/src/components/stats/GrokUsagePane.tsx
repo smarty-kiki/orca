@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarClock, ExternalLink, RefreshCw, Sparkles } from 'lucide-react'
+import { CalendarClock, RefreshCw, Sparkles } from 'lucide-react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '../../store/index'
 import { Button } from '../ui/button'
@@ -14,9 +14,6 @@ export function GrokUsagePane(): React.JSX.Element {
   const grok = useAppStore((s) => s.rateLimits.grok)
   const grokAuthConfigured = useAppStore((s) => s.rateLimits.grokAuthConfigured)
   const refreshGrokRateLimits = useAppStore((s) => s.refreshGrokRateLimits)
-  const openSettingsPage = useAppStore((s) => s.openSettingsPage)
-  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
-  const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   // Settled snapshots hide background refetch status; track manual-refresh feedback locally like StatusBar.
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -26,11 +23,6 @@ export function GrokUsagePane(): React.JSX.Element {
     }
     setIsRefreshing(true)
     void refreshGrokRateLimits().finally(() => setIsRefreshing(false))
-  }
-
-  const openGrokAccounts = (): void => {
-    openSettingsTarget({ pane: 'accounts', repoId: null, sectionId: 'accounts-grok' })
-    openSettingsPage()
   }
 
   const paneTitle = t('auto.components.stats.GrokUsagePane.g8h9i0j1k2', 'Grok usage')
@@ -51,17 +43,6 @@ export function GrokUsagePane(): React.JSX.Element {
               )}
             </p>
           </div>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            onClick={() => {
-              recordFeatureInteraction('usage-tracking')
-              openGrokAccounts()
-            }}
-          >
-            {t('auto.components.stats.GrokUsagePane.c3e4f5a6b7', 'Set up in Accounts')}
-          </Button>
         </div>
       </div>
     )
@@ -131,18 +112,6 @@ export function GrokUsagePane(): React.JSX.Element {
       {grok?.usageMetadata?.authProvenance ? (
         <p className="px-1 text-xs text-muted-foreground">{grok.usageMetadata.authProvenance}</p>
       ) : null}
-
-      <div className="flex flex-wrap items-center gap-2 px-1">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-auto gap-1 px-0 text-xs"
-          onClick={openGrokAccounts}
-        >
-          {t('auto.components.stats.GrokUsagePane.a7b8c9d0e1', 'Grok account settings')}
-          <ExternalLink className="size-3" />
-        </Button>
-      </div>
     </div>
   )
 }

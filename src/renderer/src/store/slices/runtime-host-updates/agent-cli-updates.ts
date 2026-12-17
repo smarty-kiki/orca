@@ -27,8 +27,6 @@ import { subscribeRuntimeRpc } from '@/runtime/rpc/subscriptions/runtime-rpc-sub
 
 // Chat starts come in bursts; one ask per host in this window is enough.
 const CHECK_INTERVAL_MS = 10 * 60_000
-// Opening the update list checks sooner; a CLI updated in a terminal sends no finish event.
-const OPEN_CHECK_INTERVAL_MS = 10_000
 
 export type { AgentCliUpdateHost, AgentCliUpdateRun }
 
@@ -56,8 +54,6 @@ export type AgentCliUpdatesSlice = {
   checkAgentCliUpdates: (target: RuntimeClientTarget) => Promise<void>
   /** Checks again now, after any answer already on its way, e.g. once an update finished on the host. */
   recheckAgentCliUpdates: (target: RuntimeClientTarget) => void
-  /** Checks as `checkAgentCliUpdates` does, but past a much shorter interval, when the user opens the list. */
-  checkAgentCliUpdatesOnOpen: (target: RuntimeClientTarget) => Promise<void>
   /** Drops the answers of paired hosts that were removed or re-paired; a disconnected host keeps its own. */
   forgetAgentCliUpdateHosts: (environmentIds: readonly string[]) => void
   /** Clears cached CLI update state when background agent CLI update checks are turned off. */
@@ -235,8 +231,6 @@ export const createAgentCliUpdatesSlice: StateCreator<AppState, [], [], AgentCli
     agentCliUpdates: new Map(),
 
     checkAgentCliUpdates: (target) => checkPastInterval(target, CHECK_INTERVAL_MS),
-
-    checkAgentCliUpdatesOnOpen: (target) => checkPastInterval(target, OPEN_CHECK_INTERVAL_MS),
 
     forgetAgentCliUpdateHosts: (environmentIds) => {
       environmentIds.forEach((id) => {

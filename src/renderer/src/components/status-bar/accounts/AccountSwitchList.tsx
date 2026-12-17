@@ -63,11 +63,14 @@ export function AccountSwitchSection({
   heading: string
   targets: readonly { active: boolean }[]
   panelShowsActiveAccount: boolean
-  onOpenSettings: () => void
+  onOpenSettings?: () => void
   children: React.ReactNode
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const t = useTranslate()
   if (panelShowsActiveAccount && targets.length === 1 && targets[0].active) {
+    if (!onOpenSettings) {
+      return null
+    }
     return (
       <>
         <DropdownMenuSeparator />
@@ -81,10 +84,14 @@ export function AccountSwitchSection({
   return (
     <>
       <AccountSwitchList heading={heading}>{children}</AccountSwitchList>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem onSelect={onOpenSettings}>
-        {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
-      </DropdownMenuItem>
+      {onOpenSettings ? (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={onOpenSettings}>
+            {t('auto.components.status.bar.StatusBar.75ded02687', 'Manage Accounts…')}
+          </DropdownMenuItem>
+        </>
+      ) : null}
     </>
   )
 }

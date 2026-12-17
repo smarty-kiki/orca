@@ -32,7 +32,8 @@ export function applyBotAgentSetupEdit(
   const kept = agent === base.agent ? base.launch : undefined
   const launch = botLaunchFromChoices({
     model: edit.model ?? kept?.model,
-    options: { ...kept?.options, ...(edit.effort ? { effort: edit.effort } : {}) }
+    options: { ...kept?.options, ...(edit.effort ? { effort: edit.effort } : {}) },
+    ...(kept?.arguments ? { arguments: kept.arguments } : {})
   })
   if (launch && !BotLaunchSchema.safeParse(launch).success) {
     throw new RuntimeClientError('invalid_argument', 'Invalid launch choice')

@@ -13,6 +13,7 @@ import {
   Share2,
   Shield,
   Smile,
+  Terminal,
   Trash2,
   Users,
   Wrench
@@ -345,6 +346,17 @@ export function BotSettingsRoot({
           value={permissionValue}
           page="permissions"
           onOpen={() => open('permissions')}
+        />
+        <SettingsInsetRow
+          icon={<Terminal />}
+          title={t('settings.bots.arguments', 'Arguments')}
+          value={
+            bot.launch?.arguments?.trim()
+              ? t('settings.bots.argumentsCustom', 'Custom')
+              : t('settings.bots.argumentsDefault', 'Default')
+          }
+          page="arguments"
+          onOpen={() => open('arguments')}
         />
         <SettingsInsetRow
           icon={bot.hostId === 'local' ? <Laptop /> : <Server />}

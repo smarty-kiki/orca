@@ -9,25 +9,6 @@ import {
 } from './palette-results'
 
 describe('Cmd+J settings results', () => {
-  it('opens the single DeepSeek provider result for its balance row wording', () => {
-    const sections = buildSettingsNavigationMetadata({
-      isMac: true,
-      isWindows: false,
-      isWebClient: false,
-      repos: []
-    })
-    const settingsResults = buildCmdJSettingsResults(sections)
-    const deepSeekId = 'settings:accounts:accounts-deepseek'
-
-    expect(settingsResults.filter((result) => result.id === deepSeekId)).toHaveLength(1)
-    const [top] = rankCmdJMiddleResults({
-      query: 'account balance',
-      settingsResults,
-      actionResults: []
-    })
-    expect(top).toMatchObject({ id: deepSeekId, qualityClass: 'exact-intent' })
-  })
-
   it('lists a single Han, Kana or Hangul character only where it starts a title', async () => {
     const rank = async (language: UiLanguage, query: string): Promise<CmdJRankedMiddleResult[]> => {
       await setRendererUiLanguage(language)

@@ -7,8 +7,29 @@ import {
 } from '../../shared/native-chat/input/session-options/native-chat-session-option-defaults'
 import { unpickedFastModeIsOff } from '../../shared/agent-session/options/model-catalog/agent-model-catalog-ownership'
 import { supportedStructuredSeedOptions } from '../runtime/agent-session/installation/structured-agent-runtime-metadata'
+import { parseStructuredAgentLaunchArgs } from '../native-chat/agent-launch/structured-agent-configured-args'
 
 type LaunchSettings = Parameters<typeof explicitStructuredLaunchSeedOptions>[0]
+
+export function warnDroppedBotLaunchOptions(
+  agent: string,
+  saved: Readonly<Record<string, string>>,
+  launch: Readonly<Record<string, string>>
+): void {
+  const dropped = Object.keys(saved).filter((key) => !(key in launch))
+  if (dropped.length) {
+    console.warn(`[bots] ${agent} no longer offers ${dropped.join(', ')}; starting without them`)
+  }
+}
+
+/** The bot's own launch arguments, tokenized for its host, or undefined to follow the host defaults. */
+export function botLaunchArgs(
+  settings: Parameters<typeof parseStructuredAgentLaunchArgs>[2],
+  bot: Pick<Bot, 'agent' | 'launch'>
+): string[] | undefined {
+  const args = bot.launch?.arguments?.trim()
+  return args ? parseStructuredAgentLaunchArgs(bot.agent, args, settings) : undefined
+}
 
 /**
  * The bot's own launch comes first. A conversation the owner opens keeps the chat defaults otherwise.

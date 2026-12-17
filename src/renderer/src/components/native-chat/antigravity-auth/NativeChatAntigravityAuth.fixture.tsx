@@ -34,7 +34,6 @@ const auth = (detection: AntigravityChatAuthDetection): NativeChatAntigravityAut
   switching: null,
   switchTo: () => undefined,
   signInWithGoogle: () => undefined,
-  openSettings: () => undefined,
   refresh: () => undefined
 })
 

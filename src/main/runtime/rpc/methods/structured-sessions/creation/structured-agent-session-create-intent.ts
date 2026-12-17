@@ -16,6 +16,7 @@ export function structuredAgentSessionCreateIntentFingerprint(params: {
   firstMessage?: StructuredAgentSessionFirstMessage
   optionsMode?: 'replace-model-selection'
   options?: Readonly<Record<string, string>>
+  launchArgs?: string[]
   userConversationName?: string
 }): string {
   return computeAgentSessionPayloadFingerprint({
@@ -30,6 +31,7 @@ export function structuredAgentSessionCreateIntentFingerprint(params: {
       firstMessage: params.firstMessage,
       optionsMode: params.optionsMode,
       options: params.options,
+      launchArgs: params.launchArgs,
       userConversationName: params.userConversationName
     }
   })

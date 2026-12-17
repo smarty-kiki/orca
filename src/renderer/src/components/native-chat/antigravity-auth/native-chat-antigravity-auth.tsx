@@ -32,7 +32,6 @@ import {
   subscribeAntigravityChatSignIns
 } from '@/runtime/provider-accounts/sign-in/antigravity-chat-sign-in-status'
 import { useStructuredAgentSessionHostCapabilityState } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
-import { openAntigravitySignInSettings } from '@/components/provider-accounts/open-antigravity-sign-in-settings'
 import { useAntigravityChatSignIn } from '@/components/provider-accounts/use-antigravity-chat-sign-in'
 import { antigravityChatAuthMethodLabel } from '@/components/provider-accounts/AntigravityChatAuthMethodItems'
 import { isAntigravityGoogleMethod } from '@/components/provider-accounts/antigravity-chat-runtime-sign-in-policy'
@@ -61,7 +60,6 @@ export type NativeChatAntigravityAuth = NativeChatAntigravityAuthTarget & {
   switching: Method | null
   switchTo: (method: AntigravitySwitchableMethod) => void
   signInWithGoogle: () => void
-  openSettings: () => void
   refresh: () => void
 }
 
@@ -234,7 +232,6 @@ export function NativeChatAntigravityAuthProvider({
             ? GOOGLE_SIGN_IN
             : 'oauth-personal'
         ),
-      openSettings: () => openAntigravitySignInSettings(host),
       refresh: () => void refreshAntigravityChatAuthDetection(host, { force: true })
     }
   }, [host, ownLogin, detection, keyAndAdc, switching, decide])

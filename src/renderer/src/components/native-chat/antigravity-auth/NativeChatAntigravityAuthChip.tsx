@@ -1,9 +1,8 @@
-import { ChevronDown, Cloud, Globe, KeyRound, LogIn, Settings2 } from 'lucide-react'
+import { ChevronDown, Cloud, Globe, KeyRound, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -88,16 +87,14 @@ export function NativeChatAntigravityAuthChip({
             <DropdownMenuRadioItem
               key={item.method}
               value={item.method}
-              disabled={auth.switching !== null}
+              disabled={
+                auth.switching !== null || item.opensSettings || item.method === 'oauth-business'
+              }
               onSelect={() => {
-                if (item.active) {
+                if (item.active || item.opensSettings || item.method === 'oauth-business') {
                   return
                 }
-                if (item.opensSettings || item.method === 'oauth-business') {
-                  auth.openSettings()
-                } else {
-                  auth.switchTo(item.method)
-                }
+                auth.switchTo(item.method)
               }}
             >
               <span className="min-w-0 flex-1 truncate">
@@ -129,10 +126,6 @@ export function NativeChatAntigravityAuthChip({
             })}
           </p>
         ) : null}
-        <DropdownMenuItem onSelect={auth.openSettings}>
-          <Settings2 className="size-3.5" aria-hidden />
-          {t('components.native-chat.antigravityAuth.settings', 'Sign-in settings…')}
-        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

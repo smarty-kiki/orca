@@ -92,8 +92,7 @@ export function BotPicturePicker({
   intake: sharedIntake,
   footer,
   generate: sharedFace,
-  onIntakeStart,
-  onOpenSignIn
+  onIntakeStart
 }: {
   value: BotPictureValue
   custom: BotPictureCustom | null
@@ -120,8 +119,6 @@ export function BotPicturePicker({
   generate?: GenerateFace
   /** A picture starts being taken in by this picker's own intake; see useBotAvatarIntakeState's onTake. */
   onIntakeStart?: () => () => void
-  /** Closes the host popover or dialog before navigating to Settings › Accounts for sign-in. */
-  onOpenSignIn?: (open: () => void) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -329,7 +326,6 @@ export function BotPicturePicker({
                 setGenerating(false)
                 generateRef.current?.focus()
               }}
-              onOpenSignIn={onOpenSignIn}
             />
           </BotPictureRowFold>
         ) : null}
